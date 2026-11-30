@@ -13,7 +13,7 @@ gantt.plugins({ context_menu: true });
 gantt.init("gantt_here");
 ~~~
 
-The plugin is available in Community and paid browser editions. Actions that depend on a feature appear when that feature is available.
+The plugin is available in both the Community and PRO editions. Actions that depend on a feature appear when that feature is available.
 
 ## Zones and default menus
 
