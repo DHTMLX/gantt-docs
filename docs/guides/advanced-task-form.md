@@ -6,7 +6,11 @@ description: "Configure tabs, fields, dependency editing and validation in the a
 
 # Advanced Task Form
 
-The advanced task form is available in paid browser editions. It supports tabs, rows and columns, built-in dependency editing, resource assignments and field-level validation.
+:::info
+This functionality is available in the PRO edition only.
+:::
+
+The advanced task form supports tabs, rows and columns, built-in dependency editing, resource assignments and field-level validation.
 
 ## Enable the form
 

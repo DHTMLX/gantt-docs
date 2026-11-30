@@ -52,7 +52,7 @@ The default preset lists items in this order:
 | `today` | Scrolls to the current date. Add it explicitly when needed. |
 | `"\|"`, `separator`, `spacer` | Add a divider or a flexible gap. |
 
-The toolbar plugin is available in Community and paid browser editions. Each built-in action follows its feature's availability. For example, Undo, Redo and Critical Path require a paid edition. Gantt hides items whose requirements are unavailable.
+The toolbar plugin is available in both the Community and PRO editions. Each built-in action follows its feature's availability. For example, Undo, Redo and Critical Path require the PRO edition. Gantt hides items whose requirements are unavailable.
 
 The **Built-in toolbar** sample is included in the paid packages at `samples/02_extensions/31_toolbar.html`.
 
