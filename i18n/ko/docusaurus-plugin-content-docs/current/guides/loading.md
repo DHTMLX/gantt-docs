@@ -1,6 +1,6 @@
 ---
 title: "Data Loading"
-sidebar_label: "Data Loading"
+sidebar_label: "데이터 로딩"
 ---
 
 # 데이터 로딩

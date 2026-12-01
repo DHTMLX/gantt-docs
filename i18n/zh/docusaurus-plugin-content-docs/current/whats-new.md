@@ -76,6 +76,60 @@ sidebar_label: "更新日志"
 - 修复 [日历](api/method/addcalendar.md) 的 `customWeeks` 时间段的日期导出到 MS Project 时出现取决于用户时区的偏移的问题
 - 修复启用自动排程且任务有进度但没有分配资源时，[导出到 MS Project](api/method/exporttomsproject.md) 返回错误而不是文件的问题（需要导出模块 2.5.0.0 或更高版本）
 
+## 10.0.3
+
+<span class='release_date'>2026年9月3日。缺陷修复版本</span>
+
+### 更新
+
+- 改进加载任务的性能：解析大型数据集时，不再随同一层级任务数量的增长而呈二次方变慢，因此在扁平或较宽的结构上提升最大，而在每层任务很少的深层树上提升很小
+- 改进使用 [parse()](api/method/parse.md) 重新加载数据的性能
+- 改进在包含大量项目任务的图表上运行 [自动排程](guides/auto-scheduling.md) 的性能：[autoSchedule()](api/method/autoschedule.md) 和 [parse()](api/method/parse.md) 都显著加快，且耗时不再与任务数量的平方成正比
+- 改进应用 [自动排程](guides/auto-scheduling.md) 结果的性能：所需时间不再随图表中链接的数量增长，而是随实际移动的任务数量增长
+- 改进在 [batchUpdate()](api/method/batchupdate.md) 中应用批量更改的性能
+- 改进在大型数据集上选择任务、编辑任务和渲染图表的性能
+
+### 修复
+
+- 修复当同级子任务具有自己的传入链接时，[自动排程](guides/auto-scheduling.md) 会将未链接的子任务移动到其项目开始处的问题
+- 修复当某个子任务自身的链接将其移动到超过项目链接所指向的日期时，项目的子任务失去相对位置的问题
+- 修复向前拖动项目时增大了其子任务之间的间隔而不是保持该间隔的问题
+- 修复向后拖动项目时可能挤压或重叠其子任务，而不是拒绝违反链接的移动的问题
+- 修复为单个任务调用 [autoSchedule()](api/method/autoschedule.md) 时可能破坏与排程范围之外任务的现有链接的问题
+- 修复拖动项目可能减少其前置任务的受保护松弛时间的问题
+- 修复当时间线被隐藏（[show_chart](api/config/show_chart.md): false）时，保存或关闭 lightbox 会抛出错误，并导致 lightbox 无法关闭的问题
+- 修复对静默数据存储调用 [clearAll()](api/method/clearall.md) 后其内部缓存未刷新，导致 getItems() 和 eachItem() 等方法仍返回刚被移除的任务的问题
+
+## 10.0.2
+
+<span class='release_date'>2026年8月20日。缺陷修复版本</span>
+
+### 修复
+
+- 修复应用或重置 [分组](guides/grouping.md) 后，任务按 id 排序而不是保持加载顺序的问题：这也影响 [React Gantt](integrations/react.md)、[Angular Gantt](integrations/angular.md) 和 [Vue Gantt](integrations/vue.md)，在这些组件中替换数据集合或向其添加任务会按 id 重新排序其余任务
+- 修复禁用 [smart_scales](api/config/smart_scales.md) 配置时，更改 [缩放](guides/zoom.md) 级别或滚动时间线后时间线刻度单元格渲染为空的问题
+- 修复 [导出](guides/export.md) 的 PDF/PNG 图表丢失可见时间线区域左侧单元格的刻度标签的问题
+- 修复拖动子任务后，[自动排程](guides/auto-scheduling.md) 为嵌套子项目之间的链接添加了错误的延迟，且重复调用 [autoSchedule()](api/method/autoschedule.md) 无法将其移除的问题
+
+## 10.0.1
+
+<span class='release_date'>2026年8月4日。缺陷修复版本</span>
+
+### 修复
+
+- 修复 [React Gantt](integrations/react.md)、[Vue Gantt](integrations/vue.md) 和 [Angular Gantt](integrations/angular.md) 中，`config.zoom` 属性的 [缩放级别](guides/zoom.md#zoom-levels)（以及 React 中的 [useZoom](integrations/react/hooks.md#usezoom) hook）在初始渲染后更改时未应用到图表的问题
+- 修复 [React Gantt](integrations/react.md) 中导出的 `ZoomLevel` 类型与 `config.zoom` 属性所需类型不匹配的问题
+- 修复 [Vue Gantt](integrations/vue.md) 中运行时更新 `baselines` 属性时所有基线条消失的问题：现在通过该属性传入的 [基线](guides/inbuilt-baselines.md) 在初始加载和每次更新时都会关联到其任务
+- 修复 [Angular Gantt](integrations/angular.md) 中内部的 `@dhx/gantt` 依赖被列入已发布的包，导致除非安装了 `@dhx/gantt`，否则使用该封装的应用无法构建的问题
+- 修复对于尚未添加到 Gantt 的链接，[isCircularLink](api/method/iscircularlink.md) 始终返回 `false`，导致无法在创建链接之前检测循环依赖的问题
+- 修复在 [zoom-to-fit](guides/zoom.md#zoom-to-fit) 模式启用时，将任务拖动到可见日期范围之外后任务从图表中消失的问题
+- 修复打开 [编辑表单](guides/edit-form.md) 后 [内联编辑器](guides/inline-editing.md) 仍保持打开，且在其所属任务被删除后仍留在屏幕上的问题
+- 修复 [exportToExcel](api/method/exporttoexcel.md) 方法的 `date_format` 属性被忽略，导致日期使用默认格式导出的问题
+- 修复使用 `visual: true` 选项且数据包含里程碑时，[exportToExcel](api/method/exporttoexcel.md) 抛出错误的问题
+- 修复无论 [show_tasks_outside_timescale](api/config/show_tasks_outside_timescale.md) 配置如何，超出 [start_date](api/config/start_date.md) 和 [end_date](api/config/end_date.md) 配置所设日期范围的任务都被导出到 Excel 的问题
+- 修复 [exportToExcel](api/method/exporttoexcel.md) 方法的 `start` 和 `end` 属性抛出错误而不是限制导出日期范围的问题
+- 修复启用 [RTL 模式](guides/rtl-mode.md) 时，导出的 Excel 文件中任务条位置日期错误且部分缺失的问题
+
 ## 10.0
 
 <span class='release_date'>2026年6月11日。重大版本发布</span>

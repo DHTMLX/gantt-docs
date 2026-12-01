@@ -1,6 +1,6 @@
 ---
 title: "Accessibility Conformance Report (VPAT 2.5)"
-sidebar_label: "Conformance Report (VPAT)"
+sidebar_label: "Konformitätsbericht (VPAT)"
 description: "DHTMLX Gantt Accessibility Conformance Report auf Basis von VPAT 2.5 - Konformität mit WCAG 2.2 AA, Section 508 und EN 301 549."
 ---
 

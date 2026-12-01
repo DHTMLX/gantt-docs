@@ -1,6 +1,6 @@
 ---
 title: "Video Guides"
-sidebar_label: "Video Guides"
+sidebar_label: "视频指南"
 ---
 
 # 视频指南

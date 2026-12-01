@@ -1,6 +1,6 @@
 ---
 title: "Resource Assignments Control"
-sidebar_label: "Resource Assignments Control"
+sidebar_label: "Контрол назначения ресурсов"
 ---
 
 # Контроль назначений ресурсов

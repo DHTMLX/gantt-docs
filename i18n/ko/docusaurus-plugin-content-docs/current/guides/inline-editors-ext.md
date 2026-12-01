@@ -1,6 +1,6 @@
 ---
 title: "Inline Editors Extension"
-sidebar_label: "Inline Editors Extension"
+sidebar_label: "인라인 편집기 확장"
 ---
 
 # 인라인 에디터 확장

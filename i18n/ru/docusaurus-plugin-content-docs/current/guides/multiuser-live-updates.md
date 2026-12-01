@@ -1,6 +1,6 @@
 ---
 title: "Multi-User Live Updates"
-sidebar_label: "Multi-User Live Updates"
+sidebar_label: "Многопользовательские обновления в реальном времени"
 ---
 
 # Обновления в реальном времени для нескольких пользователей
