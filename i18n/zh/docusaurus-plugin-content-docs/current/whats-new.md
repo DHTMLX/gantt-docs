@@ -9,6 +9,127 @@ sidebar_label: "更新日志"
 从较早版本更新？请参阅 [迁移指南](migration.md) 了解所需变更和更新步骤。
 :::
 
+## 10.1
+
+<span class='release_date'>2026年11月25日。小版本更新</span>
+
+此次更新对 Gantt 软件包的结构和功能行为带来了一些变化。为确保安全，请务必查看 [迁移说明](migration.md#100---101)。
+
+
+### 新增功能
+
+- 新增 [无障碍设置](api/config/accessibility.md)，包括屏幕阅读器播报、表格语义、Terrace 皮肤中更高的文本对比度以及非颜色提示。
+- 为资源面板和经典 lightbox 的资源分配新增 [键盘导航](guides/keyboard-navigation.md)。改进了任务行、依赖单元格和资源负载的屏幕阅读器描述。
+- 新增 [排程方法](api/other/autoscheduling-ext.md)，用于求解排程、预览变更集、分析松弛时间和关键路径以及应用编辑。
+- 新增 [约束冲突解决](guides/auto-scheduling.md#resolving-constraint-conflicts)，提供对话框和事件，用于查看可选方案或提供自定义决策。
+- 新增 [排程引擎选择](guides/planning-engine.md)，可选集成 PlanningEngine，用于资源平衡、候选方案评估和人员配置。
+- 在任务数据模型和时间线中新增 [资源平衡调整和任务暂停](guides/resource-leveling.md)。
+- 新增 [leveling_delays](api/config/leveling_delays.md) 配置和 [leveling_delay_text](api/template/leveling_delay_text.md) 模板，用于在时间线中显示平衡延迟。
+- 新增 [工作量驱动任务](guides/effort-driven-tasks.md)，支持固定工期、固定单位和固定工作量模式。
+- 新增 [非活动任务和链接](guides/inactive-tasks-links.md)，使工作保持可见，同时将其排除在排程之外。
+- 新增 [存储的 WBS 代码、规范大纲编号和行号](guides/wbs-and-task-numbering.md)，包括 WBS 掩码、锁定、批量生成和新的依赖引用模式。
+- 新增 [批量 JSON DataProcessor 请求](api/other/dataprocessor.md)，并在 [serialize](api/method/serialize.md) 中新增序列化顺序选项。
+- 为已配置的 `predecessors` 和 `successors` 列新增 [默认模板和编辑器](guides/specifying-columns.md#dependencycolumns)，新增 `successor` 内联编辑器，以及可选的 [工期列格式化](api/config/columns.md)。
+- 新增可配置的 [工具栏](guides/toolbar.md) 和 [上下文菜单](guides/context-menu.md)。付费软件包包含带默认预设的工具栏示例。
+- 新增 [高级任务表单](guides/advanced-task-form.md)，支持可配置的标签页和字段、任务和链接列表以及资源分配编辑。
+
+### 更新
+
+- Terrace（浅色）主题和 Dark 主题符合 [WCAG 2.2 AA](api/config/accessibility.md)。
+- 移除 v1 排程引擎和分析引擎及其回退设置。请参阅 [从 10.0 迁移](migration.md#legacy-scheduling-engine)。
+- 在所有图表中读取 `active`、`pauses` 和 `leveling_delay` 数据字段。如果您的数据已将这些字段用于其他值，请重命名这些字段。请参阅 [从 10.0 迁移](migration.md#new-task-fields)。
+- 改进深色主题中的文本对比度，并完善对强制颜色和减少动态效果的支持。请参阅 [无障碍指南](guides/accessibility.md)。
+
+### 修复
+
+- 修复使用 [parse](api/method/parse.md) 重新加载任务时，如果父级关系发生变化可能导致页面卡死的问题。循环的任务层级现在会在重新加载时报告无效树错误。
+- 修复任务更新期间资源面板的冗余重绘和资源单元格模板的冗余调用。
+- 修复启用键盘导航时，Enter、Ctrl+Enter、Shift+Right 和 Shift+Left 会修改 [只读任务](guides/readonly-mode.md) 的问题（感谢 Stepan Kuntso）。请参阅 [从 10.0 迁移](migration.md#readonly-task-add-button)。
+- 修复对多次更新同一任务的操作（例如会重新排程任务的任务表单保存）执行 [撤销](guides/undo-ext.md) 的问题。现在一次撤销即可恢复到第一次更新之前的状态。
+
+## 10.0.4
+
+<span class='release_date'>2026年11月19日。缺陷修复版本</span>
+
+### 更新
+
+- 为 [React Gantt](integrations/react/overview.md#taskorder) 新增 `syncTaskOrder` 属性，用于将 `tasks` 数组的行顺序应用到图表
+- 改进视口中存在大量 [拆分任务](guides/split-tasks.md) 时滚动时间线的性能：已渲染的拆分任务条保持不变，仅添加或移除进入或离开视口的任务条
+- 为 [importFromMSProject()](api/method/importfrommsproject.md) 新增 `assignmentProperties` 参数，用于从 MS Project 文件导入 [资源分配](guides/export-msproject.md#resources-and-resource-assignments) 的附加属性和自定义属性（需要导出模块 2.5.0.0 或更高版本）
+
+### 修复
+
+- 修复仅 `tasks` 数组的顺序发生变化时，React Gantt 不更改行顺序的问题
+- 修复在 React Gantt 中任务获得新 id 时被移动到其分支末尾的问题
+- 修复在 [silent()](api/method/silent.md) 中移动任务时仍会触发任务移动事件、将移动添加到撤销历史并发送到服务器的问题。当应用在其数据中更改任务的父级时，这也会影响 React Gantt、Vue Gantt 和 Angular Gantt
+- 修复当 `config` 属性来自冻结状态（Valtio 快照，或开发模式下的 Immer 和 Redux Toolkit 状态）时 React Gantt 崩溃，以及更改可变 `config` 属性的对象的问题，请参阅 [迁移说明](migration.md#1003---1004)
+- 修复当 `config` 属性获得新的但相等的对象（例如在 JSX 中内联编写的 `config` 对象）时，React Gantt 重置已调整的列宽的问题
+- 修复布局单元的 `config` 被更改两次后 React Gantt 抛出错误的问题
+- 修复在 `config` 属性中的 `editor_types` 被更改后，React Gantt 的 `inlineEditors` 属性中的编辑器无法打开的问题
+- 修复当组件接收到回调 ref 时，React Gantt 的每个模板都返回空字符串，以及将实例存入状态的内联回调 ref 引发无限更新循环的问题
+- 修复当任务 id 为数字时，通过 UI 创建的任务和链接在 `parent`、`source` 和 `target` 属性中存储字符串 id 的问题。[locate()](api/method/locate.md)、[getSelectedId()](api/method/getselectedid.md) 和多选方法现在也会返回与任务类型一致的 id
+- 修复 DataProcessor 对以已删除项的 id 重新添加的项（例如在使用状态管理器的 React Gantt 中撤销之后）不发送删除请求的问题
+- 修复当 [日历](api/method/addcalendar.md) 的 `customWeeks` 时间段设置了 `hours: false` 且 [duration_unit](api/config/duration_unit.md) 配置为 "minute" 时抛出错误的问题
+- 修复当整个月都是非工作时间且其第一天为星期日时，使用 `dir: "past"` 的 [getClosestWorkTime()](api/method/getclosestworktime.md) 进入循环并抛出错误的问题
+- 修复拖动任务期间及之后，[展开的资源面板](guides/resource-management.md#expanding-resources-panel) 中的任务行未重绘的问题
+- 修复屏幕阅读器对 lightbox 的工期字段（包括基线工期）播报 0 而非其当前值的问题（感谢 Stepan Kuntso）
+- 修复 [日历](api/method/addcalendar.md) 的 `customWeeks` 时间段的日期导出到 MS Project 时出现取决于用户时区的偏移的问题
+- 修复启用自动排程且任务有进度但没有分配资源时，[导出到 MS Project](api/method/exporttomsproject.md) 返回错误而不是文件的问题（需要导出模块 2.5.0.0 或更高版本）
+
+## 10.0.3
+
+<span class='release_date'>2026年9月3日。缺陷修复版本</span>
+
+### 更新
+
+- 改进加载任务的性能：解析大型数据集时，不再随同一层级任务数量的增长而呈二次方变慢，因此在扁平或较宽的结构上提升最大，而在每层任务很少的深层树上提升很小
+- 改进使用 [parse()](api/method/parse.md) 重新加载数据的性能
+- 改进在包含大量项目任务的图表上运行 [自动排程](guides/auto-scheduling.md) 的性能：[autoSchedule()](api/method/autoschedule.md) 和 [parse()](api/method/parse.md) 都显著加快，且耗时不再与任务数量的平方成正比
+- 改进应用 [自动排程](guides/auto-scheduling.md) 结果的性能：所需时间不再随图表中链接的数量增长，而是随实际移动的任务数量增长
+- 改进在 [batchUpdate()](api/method/batchupdate.md) 中应用批量更改的性能
+- 改进在大型数据集上选择任务、编辑任务和渲染图表的性能
+
+### 修复
+
+- 修复当同级子任务具有自己的传入链接时，[自动排程](guides/auto-scheduling.md) 会将未链接的子任务移动到其项目开始处的问题
+- 修复当某个子任务自身的链接将其移动到超过项目链接所指向的日期时，项目的子任务失去相对位置的问题
+- 修复向前拖动项目时增大了其子任务之间的间隔而不是保持该间隔的问题
+- 修复向后拖动项目时可能挤压或重叠其子任务，而不是拒绝违反链接的移动的问题
+- 修复为单个任务调用 [autoSchedule()](api/method/autoschedule.md) 时可能破坏与排程范围之外任务的现有链接的问题
+- 修复拖动项目可能减少其前置任务的受保护松弛时间的问题
+- 修复当时间线被隐藏（[show_chart](api/config/show_chart.md): false）时，保存或关闭 lightbox 会抛出错误，并导致 lightbox 无法关闭的问题
+- 修复对静默数据存储调用 [clearAll()](api/method/clearall.md) 后其内部缓存未刷新，导致 getItems() 和 eachItem() 等方法仍返回刚被移除的任务的问题
+
+## 10.0.2
+
+<span class='release_date'>2026年8月20日。缺陷修复版本</span>
+
+### 修复
+
+- 修复应用或重置 [分组](guides/grouping.md) 后，任务按 id 排序而不是保持加载顺序的问题：这也影响 [React Gantt](integrations/react.md)、[Angular Gantt](integrations/angular.md) 和 [Vue Gantt](integrations/vue.md)，在这些组件中替换数据集合或向其添加任务会按 id 重新排序其余任务
+- 修复禁用 [smart_scales](api/config/smart_scales.md) 配置时，更改 [缩放](guides/zoom.md) 级别或滚动时间线后时间线刻度单元格渲染为空的问题
+- 修复 [导出](guides/export.md) 的 PDF/PNG 图表丢失可见时间线区域左侧单元格的刻度标签的问题
+- 修复拖动子任务后，[自动排程](guides/auto-scheduling.md) 为嵌套子项目之间的链接添加了错误的延迟，且重复调用 [autoSchedule()](api/method/autoschedule.md) 无法将其移除的问题
+
+## 10.0.1
+
+<span class='release_date'>2026年8月4日。缺陷修复版本</span>
+
+### 修复
+
+- 修复 [React Gantt](integrations/react.md)、[Vue Gantt](integrations/vue.md) 和 [Angular Gantt](integrations/angular.md) 中，`config.zoom` 属性的 [缩放级别](guides/zoom.md#zoom-levels)（以及 React 中的 [useZoom](integrations/react/hooks.md#usezoom) hook）在初始渲染后更改时未应用到图表的问题
+- 修复 [React Gantt](integrations/react.md) 中导出的 `ZoomLevel` 类型与 `config.zoom` 属性所需类型不匹配的问题
+- 修复 [Vue Gantt](integrations/vue.md) 中运行时更新 `baselines` 属性时所有基线条消失的问题：现在通过该属性传入的 [基线](guides/inbuilt-baselines.md) 在初始加载和每次更新时都会关联到其任务
+- 修复 [Angular Gantt](integrations/angular.md) 中内部的 `@dhx/gantt` 依赖被列入已发布的包，导致除非安装了 `@dhx/gantt`，否则使用该封装的应用无法构建的问题
+- 修复对于尚未添加到 Gantt 的链接，[isCircularLink](api/method/iscircularlink.md) 始终返回 `false`，导致无法在创建链接之前检测循环依赖的问题
+- 修复在 [zoom-to-fit](guides/zoom.md#zoom-to-fit) 模式启用时，将任务拖动到可见日期范围之外后任务从图表中消失的问题
+- 修复打开 [编辑表单](guides/edit-form.md) 后 [内联编辑器](guides/inline-editing.md) 仍保持打开，且在其所属任务被删除后仍留在屏幕上的问题
+- 修复 [exportToExcel](api/method/exporttoexcel.md) 方法的 `date_format` 属性被忽略，导致日期使用默认格式导出的问题
+- 修复使用 `visual: true` 选项且数据包含里程碑时，[exportToExcel](api/method/exporttoexcel.md) 抛出错误的问题
+- 修复无论 [show_tasks_outside_timescale](api/config/show_tasks_outside_timescale.md) 配置如何，超出 [start_date](api/config/start_date.md) 和 [end_date](api/config/end_date.md) 配置所设日期范围的任务都被导出到 Excel 的问题
+- 修复 [exportToExcel](api/method/exporttoexcel.md) 方法的 `start` 和 `end` 属性抛出错误而不是限制导出日期范围的问题
+- 修复启用 [RTL 模式](guides/rtl-mode.md) 时，导出的 Excel 文件中任务条位置日期错误且部分缺失的问题
+
 ## 10.0
 
 <span class='release_date'>2026年6月11日。重大版本发布</span>

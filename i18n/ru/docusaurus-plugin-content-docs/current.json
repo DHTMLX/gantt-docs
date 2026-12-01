@@ -158,5 +158,105 @@
 	"sidebar.docs.category.React Gantt": {
 		"message": "React Gantt",
 		"description": "Метка категории React Gantt в боковой панели документации"
+	},
+	"sidebar.docs.category.What's New & Migration": {
+		"message": "Что нового и миграция",
+		"description": "The label for category 'What's New & Migration' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.What's New & Migration.link.generated-index.title": {
+		"message": "Что нового и миграция",
+		"description": "The generated-index page title for category 'What's New & Migration' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.Getting Started": {
+		"message": "Начало работы",
+		"description": "The label for category 'Getting Started' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.Integrations": {
+		"message": "Интеграции",
+		"description": "The label for category 'Integrations' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.React": {
+		"message": "React",
+		"description": "The label for category 'React' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.Data & State Management": {
+		"message": "Управление данными и состоянием",
+		"description": "The label for category 'Data & State Management' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.Framework Integrations": {
+		"message": "Интеграции с фреймворками",
+		"description": "The label for category 'Framework Integrations' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.Framework Integrations.link.generated-index.title": {
+		"message": "React Gantt - интеграции с фреймворками",
+		"description": "The generated-index page title for category 'Framework Integrations' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.Using JS Gantt in React": {
+		"message": "Использование JS Gantt в React",
+		"description": "The label for category 'Using JS Gantt in React' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.Using JS Gantt in React.link.generated-index.title": {
+		"message": "Использование dhtmlxGantt JS в React",
+		"description": "The generated-index page title for category 'Using JS Gantt in React' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.Vue": {
+		"message": "Vue",
+		"description": "The label for category 'Vue' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.vue-data-&-state": {
+		"message": "Управление данными и состоянием",
+		"description": "The label for category 'Data & State Management' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.Using JS Gantt in Vue": {
+		"message": "Использование JS Gantt во Vue",
+		"description": "The label for category 'Using JS Gantt in Vue' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.Using JS Gantt in Vue.link.generated-index.title": {
+		"message": "Использование dhtmlxGantt JS во Vue",
+		"description": "The generated-index page title for category 'Using JS Gantt in Vue' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.Angular": {
+		"message": "Angular",
+		"description": "The label for category 'Angular' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.angular-data-&-state": {
+		"message": "Управление данными и состоянием",
+		"description": "The label for category 'Data & State Management' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.Using JS Gantt in Angular": {
+		"message": "Использование JS Gantt в Angular",
+		"description": "The label for category 'Using JS Gantt in Angular' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.Using JS Gantt in Angular.link.generated-index.title": {
+		"message": "Использование dhtmlxGantt JS в Angular",
+		"description": "The generated-index page title for category 'Using JS Gantt in Angular' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.AI Tools": {
+		"message": "Инструменты ИИ",
+		"description": "The label for category 'AI Tools' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.Backends": {
+		"message": "Бэкенд",
+		"description": "The label for category 'Backends' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.Backends.link.generated-index.title": {
+		"message": "Интеграция с бэкендом",
+		"description": "The generated-index page title for category 'Backends' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.Templates of the Gantt Chart": {
+		"message": "Шаблоны диаграммы Ганта",
+		"description": "The label for category 'Templates of the Gantt Chart' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.Migrating": {
+		"message": "Миграция",
+		"description": "The label for category 'Migrating' in sidebar 'docs'"
+	},
+	"sidebar.docs.category.Accessibility": {
+		"message": "Доступность",
+		"description": "The label for category 'Accessibility' in sidebar 'docs'"
+	},
+	"sidebar.docs.link.Overview": {
+		"message": "Обзор",
+		"description": "The label for link 'Overview' in sidebar 'docs', linking to '/guides/accessibility/'"
 	}
 }

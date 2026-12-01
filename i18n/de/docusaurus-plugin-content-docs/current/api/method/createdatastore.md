@@ -1,6 +1,6 @@
 ---
 sidebar_label: createDatastore
-title: createDatastore method
+title: createDatastore-Methode
 description: "erstellt einen Datastore gemäß der bereitgestellten Konfiguration"
 ---
 
@@ -38,11 +38,11 @@ var resourcesStore = gantt.createDatastore({
 
 ### Details
 
-Configuration object properties:
+Eigenschaften des Konfigurationsobjekts:
 
   
 - **name** - (*string*) - ein beliebiger String-Name des Datastore. Der Datastore kann über seinen Namen mit [getDatastore](api/method/getdatastore.md) aufgerufen werden.
-- **initItem? (item): any** - optional, preprocesses items loaded into the datastore. It is a good place to set the default values of the datastore items. The function takes the following parameter:
+- **initItem? (item): any** - optional, verarbeitet in den Datastore geladene Elemente vor. Hier lassen sich gut die Standardwerte der Datastore-Elemente festlegen. Die Funktion nimmt den folgenden Parameter entgegen:
     - **_item_** - (*any*) - das Ressourcenobjekt.
 - **type?** - (*string*) - optional, akzeptiert nur einen festen Wert **"treeDatastore"**. Wenn der Typ "treeDatastore" angegeben wird, unterstützt der datastore hierarchische Daten, wobei die **id**-Eigenschaft als Primärschlüssel dient und **parent** als Link zur Eltern-ID fungiert. Jeder andere Wert erzeugt einen flachen Listen-Datastore.
 - **fetchTasks?** - (*boolean*) - optional, aktiviert das Anzeigen aller Aufgaben, die einer bestimmten Ressource zugewiesen sind, im Ressourcen-Ansichtsfenster. Diese Funktionalität funktioniert sowohl für den Ressourcen-Diagramm-Typ als auch für den Ressourcen-Histogramm-Typ des Layouts.

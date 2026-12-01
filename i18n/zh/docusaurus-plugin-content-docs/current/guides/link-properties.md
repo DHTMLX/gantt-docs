@@ -56,6 +56,11 @@ gantt.config.links.start_to_start = "start2start";
   <th>名称</th><th>类型</th><th>描述</th>
   </tr>
   <tr>
+  <td><b class="subproperty">active</b></td>
+  <td><i>boolean</i></td>
+  <td>设置为 <i>false</i> 可使链接变为[非活动](guides/inactive-tasks-links.md)状态。当任一端点任务为非活动状态时，该链接同样为非活动。</td>
+  </tr>
+  <tr>
   <td><b class="subproperty">lag</b></td>
   <td><i>number</i></td>
   <td>[任务的滞后时间](guides/auto-scheduling.md#settinglagandleadtimesbetweentasks)</td>

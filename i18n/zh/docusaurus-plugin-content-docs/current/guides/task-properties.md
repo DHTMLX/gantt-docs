@@ -54,9 +54,39 @@ sidebar_label: "任务属性"
   <th>名称</th><th>类型</th><th>描述</th>
   </tr>
   <tr>
+  <td><b class="subproperty">active</b></td>
+  <td><i>boolean</i></td>
+  <td>设置为 <i>false</i> 可使该任务及其所有后代任务变为[非活动状态](guides/inactive-tasks-links.md)。</td>
+  </tr>
+  <tr>
   <td><b class="subproperty">auto_scheduling</b></td>
   <td><i>boolean</i></td>
   <td>定义 Gantt 是否应对任务进行自动排程（为 <i>true</i> 或未指定）还是不进行（为 <i>false</i>）</td>
+  </tr>
+  <tr>
+  <td><b class="subproperty">work</b></td>
+  <td><i>number</i></td>
+  <td>任务的工作量，以配置的[工作量单位](guides/effort-driven-tasks.md)表示。默认单位为小时。</td>
+  </tr>
+  <tr>
+  <td><b class="subproperty">scheduling_mode</b></td>
+  <td><i>string</i></td>
+  <td>任务的[工作量排程模式](guides/effort-driven-tasks.md)：<i>fixed_duration</i>、<i>fixed_units</i> 或 <i>fixed_work</i>。启用该功能时，默认使用配置的工作量模式。</td>
+  </tr>
+  <tr>
+  <td><b class="subproperty">effort_driven</b></td>
+  <td><i>boolean</i></td>
+  <td>控制在“固定工期”或“固定单位”模式下，添加或移除分配如何影响任务。启用该功能时，默认使用配置的[工作量设置](guides/effort-driven-tasks.md)。</td>
+  </tr>
+  <tr>
+  <td><b class="subproperty">leveling_delay</b></td>
+  <td><i>number</i></td>
+  <td>有限的非负[资源均衡延迟](guides/resource-leveling.md)，以经过的 <b>duration_unit</b> 为单位。加载数据时接受数字字符串。[leveling_delays](api/config/leveling_delays.md) 配置项会在时间线中显示该延迟。</td>
+  </tr>
+  <tr>
+  <td><b class="subproperty">pauses</b></td>
+  <td><i>TaskPause[]</i></td>
+  <td>有序且互不重叠的[任务暂停](guides/resource-leveling.md)，包含经过的偏移量 <b>at</b>、为正数的经过时长 <b>length</b>，以及可选的 <b>by</b> 标记，其值为 <i>leveling</i>。两个数值均使用 <b>duration_unit</b>。加载数据时也接受包含该数组的 JSON 字符串。</td>
   </tr>
   <tr>
   <td><b class="subproperty">bar_height</b></td>

@@ -54,7 +54,7 @@ Das Kalender-Konfigurationsobjekt kann die folgenden Eigenschaften enthalten:
         - **_[timespan: string]_** - (*object*) - der Zeitraum mit seinen Arbeitszeiteinstellungen. Der Schlüssel dient als Name des Zeitraums.
             - **_from_** - (*Date*) - das Anfangsdatum des Zeitraums
             - **_to_** - (*Date*) - das Enddatum des Zeitraums
-            - **_hours?_** - (*Array&lt;string | number&gt;*) - optional, ein Array von Arbeitszeitintervallen als 'von'-'bis' Paare. Ein Wert 'false' markiert einen freien Tag, während 'true' (Standard) die Standardzeiten (["8:00-17:00"]) anwendet
+            - **_hours?_** - (*Array&lt;string | number&gt; | boolean*) - optional, ein Array von Arbeitszeitintervallen als 'von'-'bis' Paare. Ein Wert 'false' markiert einen freien Tag, während 'true' (Standard) die Standardzeiten (["8:00-17:00"]) anwendet
             - **_days?_** - (*WorkDaysTuple | boolean*) - optional, ein Array mit 7 Elementen, die die Wochentage repräsentieren (0 - Sonntag bis 6 - Samstag), wobei 1/true einen Arbeitstag und 0/false einen freien Tag anzeigt.
 
 

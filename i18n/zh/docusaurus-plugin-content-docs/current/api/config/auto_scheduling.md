@@ -279,6 +279,24 @@ gantt.config.auto_scheduling = {
 
 当设为 `true` 时，每当排程将任务移动到其自身的非工作时间，就会触发 [onAutoScheduleConflict](api/event/onautoscheduleconflict.md) 事件（`kind: "calendar-non-working"`）。在两种模式下，任务日期都会应用 — 这个选项只控制是否报告这种情况，因此可以在用户界面中将其暴露。
 
+#### resolve_constraint_conflicts
+
+**类型**：`"keep" | "prompt" | "adjust"`
+
+**默认值**：`"keep"`
+
+控制 Gantt 如何处理用户编辑所产生的新的约束冲突。需同时将 `enabled` 和 `apply_constraints` 设为 `true` 才能使用此设置。默认值会保留约束。使用 `"prompt"` 可让用户选择补救方式，使用 `"adjust"` 则会在保持约束类型不变的情况下自动移动约束日期。
+
+有关支持的编辑操作和对话框行为，请参阅 [Resolving constraint conflicts](guides/auto-scheduling.md#resolving-constraint-conflicts)。
+
+#### engine
+
+**类型**：`string`
+
+**默认值**：`"v2"`
+
+选择图表所使用的排程与分析引擎。使用默认设置时，Gantt 使用其内置引擎。若要选择其他引擎，请在首次进行排程或分析调用之前 [按名称注册该引擎](api/other/gantt.md#registerschedulingengine)，然后将 `engine` 设置为已注册的名称。请参阅 [Using PlanningEngine with Gantt](guides/planning-engine.md)。
+
 ### Related API
 - [project_start](api/config/project_start.md)
 - [project_end](api/config/project_end.md)
@@ -299,11 +317,15 @@ gantt.config.auto_scheduling = {
 - [onAutoScheduleCircularLink](api/event/onautoschedulecircularlink.md)
 - [onAutoScheduleConflict](api/event/onautoscheduleconflict.md)
 - [onAutoScheduleNoConverge](api/event/onautoschedulenoconverge.md)
+- [onBeforeAutoScheduleConflictResolve](api/event/onbeforeautoscheduleconflictresolve.md)
+- [onAfterAutoScheduleConflictResolve](api/event/onafterautoscheduleconflictresolve.md)
+- [ext.autoScheduling](api/other/autoscheduling-ext.md)
 
 ### Related Guides
 - [Auto Scheduling](guides/auto-scheduling.md)
 
 ### Change log
+- 已在 v10.1 版本中新增 `resolve_constraint_conflicts` 和 `engine`。
 - 已在 v10.0 版本中新增了 `strict_calendar` 选项
 - 自 v9.1 版本起，建議使用物件配置 `auto_scheduling`。
 - 自 v9.0 版本起，可將其設定為物件。

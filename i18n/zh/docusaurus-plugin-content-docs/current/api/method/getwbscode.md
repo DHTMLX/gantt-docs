@@ -42,6 +42,8 @@ const wbs_code = gantt.getWBSCode(gantt.getTask(3)) // -> returns "1.2"
 
 ### Details
 
+这是一个旧版方法，其结果遵循显示顺序。对网格排序可能会改变返回的编号。如需基于任务层级和同级顺序的编号，请使用 [getOutlineNumber](api/method/getoutlinenumber.md)。
+
 在版本4.2中新增
 
 ### Related API
@@ -49,3 +51,4 @@ const wbs_code = gantt.getWBSCode(gantt.getTask(3)) // -> returns "1.2"
 
 ### Related Guides
 - [指定列](guides/specifying-columns.md#wbscode)
+- [WBS 代码与任务编号](guides/wbs-and-task-numbering.md)

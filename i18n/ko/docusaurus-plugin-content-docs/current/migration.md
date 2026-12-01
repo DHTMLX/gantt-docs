@@ -5,6 +5,152 @@ sidebar_label: "구 버전에서의 마이그레이션"
 
 # 구 버전에서의 마이그레이션
 
+## 10.0 -> 10.1
+
+### 레거시 스케줄링 엔진 제거 {#legacy-scheduling-engine}
+
+Gantt 10.1은 v1 스케줄링 및 분석 엔진과 해당 폴백 설정을 제거합니다.
+`_engine` 또는 `_analysis_engine`을 설정했다면 해당 키를 제거하고 나머지 스케줄링
+옵션은 그대로 유지하세요.
+
+이전:
+
+~~~js
+gantt.config.auto_scheduling = {
+    enabled: true,
+    _engine: "v1",
+    _analysis_engine: "v1"
+};
+~~~
+
+이후:
+
+~~~js
+gantt.config.auto_scheduling = { enabled: true };
+~~~
+
+기본값은 내장 엔진입니다. 추가 제공자를 등록하고 선택하는 방법은 [PlanningEngine](guides/planning-engine.md)을 참조하세요.
+
+### 새로운 의미를 갖는 작업 및 링크 필드 {#new-task-fields}
+
+Gantt 10.1은 모든 차트에서 다음 필드를 읽습니다. 이를 켜는 플러그인이나 설정은 없습니다.
+
+| 필드 | 10.1에서의 의미 |
+| --- | --- |
+| 작업 또는 링크의 `active` | `false`이면 해당 항목이 비활성 상태가 됩니다. Gantt는 비활성 스타일을 적용하고, 해당 항목을 자동 스케줄링과 크리티컬 경로에서 제외하며, 비활성 작업을 활성 요약 부모 작업의 날짜 계산과 자원 부하에서 제외합니다. 작업의 `false`는 하위 작업과 해당 작업에 연결된 링크에도 적용됩니다. |
+| 작업의 `pauses` | `{ at, length }` 형식의 일시 중지 레코드입니다. 분, 시간 또는 일 단위 기간을 사용하는 일반 작업의 경우, Gantt는 종료 날짜를 계산할 때 일시 중지를 고려하여 작업을 배치하고 막대를 세그먼트로 그립니다. |
+| 작업의 `leveling_delay` | 자원 레벨링 지연입니다. 내장 자동 스케줄링 엔진은 작업을 이 값만큼 이동합니다. |
+
+데이터에서 이미 이 이름 중 하나를 다른 용도로 사용하고 있다면, 데이터를 로드하기 전에 필드 이름을 변경하고 저장할 때도 새 이름을 사용하세요. 그렇지 않으면 업그레이드 후 기존 작업과 링크의 모양, 날짜 또는 스케줄링이 변경될 수 있습니다.
+
+~~~js
+data.tasks.forEach(task => {
+    if ("active" in task) {
+        task.enabled = task.active;
+        delete task.active;
+    }
+});
+gantt.parse(data);
+~~~
+
+[비활성 작업 및 링크](guides/inactive-tasks-links.md)와
+[자원 레벨링 및 일시 중지된 작업](guides/resource-leveling.md)을 참조하세요.
+
+### predecessors 또는 successors라는 이름의 컬럼 {#dependency-column-defaults}
+
+이름이 `predecessors` 또는 `successors`인 컬럼은 이제 해당 속성을 생략하면 종속성을 나열하고 인라인 에디터를 갖습니다. 컬럼이 이전에 커스텀 작업 속성을 표시했고 에디터가 없었다면, 두 기본값을 모두 끄면 기존 동작을 유지할 수 있습니다:
+
+~~~js
+{ name: "predecessors", label: "Predecessors", template: null, editor: null }
+~~~
+
+컬럼 이름을 변경하고 템플릿으로 이전 값을 표시할 수도 있습니다. [컬럼 지정하기](guides/specifying-columns.md#dependencycolumns)를 참조하세요.
+
+### 저장된 WBS 코드 사용 시 직렬화 순서 {#wbs-serialization-order}
+
+`wbs` 플러그인을 활성화하면 `gantt.serialize()`는 표시 정렬 이후에도 작업을 표준 트리 순서로 생성합니다. 사용 중인 소비자가 이전의 표시 순서에 의존한다면 명시적으로 요청하세요:
+
+~~~js
+gantt.serialize("json", { order: "display" });
+~~~
+
+WBS가 활성화된 경우 iCal, MS Project, Primavera P6, JSON 내보내기 및 raw가 아닌 PDF/PNG 내보내기의 기본 작업 페이로드도 표준 순서를 사용합니다. 이러한 내보내기는 내부적으로 `serialize()`를 호출합니다.
+위 옵션은 직접 호출한 직렬화에만 적용됩니다. Excel 내보내기는 기본적으로 표시 순서를 명시적으로 사용하며, raw PDF/PNG 내보내기는 렌더링된 차트를 캡처합니다.
+
+[WBS 코드 및 작업 번호 매기기](guides/wbs-and-task-numbering.md)를 참조하세요.
+
+### Gantt 레이아웃의 Tab 순서 {#keyboard-layout-tab-order}
+
+키보드 내비게이션이 활성화되면 Tab 키로 Gantt 내부의 여러 개별 지점에 접근할 수 있습니다. 레이아웃에는 작업 그리드, 커스텀 컨트롤, 자원 그리드, 자원 타임라인이 포함될 수 있습니다. 호스트 페이지가 Tab을 한 번 누르면 차트를 벗어난다고 가정하고 처리한다면, 포커스가 레이아웃의 자연스러운 순서대로 이동하도록 두세요. [키보드 내비게이션](guides/keyboard-navigation.md#focus-on-gantt)을 참조하세요.
+
+### 읽기 전용 작업의 추가 버튼과 단축키 {#readonly-task-add-button}
+
+10.0에서는 `readonly: true`인 작업의 "+" 버튼이 하위 작업을 추가했습니다. Enter, Ctrl+Enter, Shift+Left, Shift+Right도 이러한 작업에 동작했습니다. 10.1에서는 버튼이 그대로 표시되지만 비활성화되며, 읽기 전용 작업에서 이러한 동작은 아무 효과가 없습니다. 애플리케이션에서 사용자가 읽기 전용 작업 아래에 하위 작업을 추가할 수 있어야 한다면 API를 호출하는 별도의 컨트롤을 제공하세요. 비활성화된 버튼을 숨기려면 다음 CSS를 사용하세요:
+
+~~~css
+.gantt_add_disabled {
+    display: none;
+}
+~~~
+
+[읽기 전용 모드](guides/readonly-mode.md#readonlymodeforspecifictaskslinks)를 참조하세요.
+
+### TypeScript 라이트박스 섹션 구성 {#lightbox-section-types}
+
+표준 라이트박스 섹션 설정은 이제 `LightboxSectionEntry[] | LightboxTabSections`를 허용합니다. 배열에는 필드뿐 아니라 행 또는 열 레이아웃도 포함될 수 있습니다. 이 타입은 클래식 라이트박스를 사용하는 애플리케이션에도 적용됩니다. 배열 메서드를 호출하기 전에 값의 타입을 좁히세요.
+
+이전:
+
+~~~ts
+gantt.config.lightbox.sections!.push(section);
+~~~
+
+이후:
+
+~~~ts
+const sections = gantt.config.lightbox.sections;
+if (Array.isArray(sections)) {
+    sections.push(section);
+}
+~~~
+
+배열에서 필드 속성을 읽을 때는 `"name" in entry`를 사용하여 항목을 필드로 좁히세요. 라이트박스 구성에서 커스텀 작업 유형 키를 읽을 때는, 인덱스 시그니처가 불리언과 `undefined`도 허용하므로 섹션 목록으로 다루기 전에 값의 타입을 좁히세요. 레이아웃 예제는 [고급 작업 폼](guides/advanced-task-form.md)을 참조하세요.
+
+## 10.0.3 -> 10.0.4
+
+### React Gantt가 config prop의 자체 사본을 사용합니다 {#react-config-copy}
+
+v10.0.4 이전에는 [React Gantt](integrations/react.md)가 `config` prop의 객체를 직접 사용하고 해당 객체에 값을 기록했습니다. v10.0.4부터 Gantt는 각 `config` 값의 자체 사본을 가져옵니다([구성 및 Props](integrations/react/overview.md#configuration--props) 참조). 애플리케이션이 다음 중 하나에 해당한다면 업데이트하세요:
+
+1. Gantt가 다시 기록하는 값(예: 크기가 조정된 컬럼의 너비)을 자체 config 객체에서 읽는 경우. 대신 Gantt 인스턴스에서 읽거나 관련 이벤트에서 가져오세요:
+
+~~~js
+// before v10.0.4
+const width = config.columns[0].width;
+
+// from v10.0.4
+const width = ganttRef.current.instance.config.columns[0].width;
+// or use the onColumnResizeEnd event
+~~~
+
+2. 전달된 객체를 직접 변경하고 `render()`를 호출하는 경우. 대신 새 `config` 값을 전달하세요:
+
+~~~js
+// before v10.0.4
+config.columns[0].label = "Name";
+ganttRef.current.instance.render();
+
+// from v10.0.4
+setConfig({
+  ...config,
+  columns: config.columns.map((column) =>
+    column.name === "text" ? { ...column, label: "Name" } : column
+  ),
+});
+~~~
+
+3. [serverList()](api/method/serverlist.md) 배열을 `config`에 넣는 경우(예: 라이트박스 섹션 또는 컬럼 에디터의 `options`). [updateCollection()](api/method/updatecollection.md)과 로드된 데이터의 `collections`는 서버 목록을 제자리에서 채우므로, Gantt가 사용하는 사본에는 새 옵션이 반영되지 않습니다. 옵션을 애플리케이션 상태에 보관하고 변경될 때 새 `config` 값을 전달하세요.
+
 ## 9.1 -> 10.0
 
 ### GPL 에디션에서 Community (MIT) 에디션으로의 마이그레이션 {#gpl-to-mit}
@@ -17,7 +163,7 @@ GPL 에디션에서 Community 에디션으로 기존 프로젝트를 이동하�
 - **라이선스 고지를 업데이트하세요** 프로젝트에서 Gantt 라이선스에 참조가 있다면 — 이제 무료 에디션은 GPL이 아니라 MIT입니다.
 - **런타임 시 라이선스 값을 확인하세요** - [`gantt.license`](api/other/license.md) 는 Community 에디션에서 `"mit"`를 반환합니다(이전의 무료 에디션은 `"gpl"`을 반환했습니다).
 - **내보내기 동작을 테스트하세요.** 온라인 내보내기 서비스는 무료 내보내기에 워터마크를 추가합니다; 이는 변경 없이 유지되며 GPL 라이선스와 더 이상 연결되어 있지 않습니다(내보내기 서비스는 별도 제품입니다).
-- **기능 차이점을 검토하세요.** Community 에디션은 예전 GPL 에디션의 엄격한 부분집합이 아닙니다. 프로젝트(요약 작업), 마일스톤, 커스텀 작업 유형, 페이지당 다중 Gantt 인스턴스 지원 등의 기능이 **추가되지만**, 실행 취소/다시 실행, 마커, 다중 선택, 미배치 작업, 새 작업 자리 표시 행, 작업 시간 캘린더, WBS 코드는 **제거**되었습니다. 전체 기능 비교는 [Community vs PRO Library Versions](guides/editions-comparison.md) 를 참조하세요.
+- **기능 차이점을 검토하세요.** Community 에디션은 예전 GPL 에디션의 엄격한 부분집합이 아닙니다. 프로젝트(요약 작업), 마일스톤, 커스텀 작업 유형, 페이지당 다중 Gantt 인스턴스 지원 등의 기능이 **추가되지만**, 실행 취소/다시 실행, 마커, 다중 선택, 미배치 작업, 새 작업 자리 표시 행, 작업 시간 캘린더, WBS 코드는 **제거**되었습니다. 전체 기능 비교는 [커뮤니티 버전 vs PRO 라이브러리 버전](guides/editions-comparison.md) 를 참조하세요.
 
 ### 프레임워크 래퍼의 XSS 보호
 
@@ -72,7 +218,7 @@ v10.0은 재작업된 자동 스케줄링 엔진을 제공합니다. 상당수�
 
 공개 API와 보이는 동작은 동일하게 유지되지만, 이전에 잘못 작동하던 케이스에 한해 영향이 있을 수 있습니다. 기존 코드에 영향을 미칠 수 있는 변경 사항은 아래에 나와 있습니다.
 
-새 엔진은 기본적으로 사용됩니다. 전환 과정에서 이전 엔진으로 되돌려야 하는 경우 아래의 옵트아웃 플래그를 사용하세요:
+v10.0에서는 새 엔진이 기본적으로 사용되었습니다. 전환 과정에서 이전 엔진이 필요한 애플리케이션을 위해 v10.0에서 다음 옵트아웃 플래그를 사용할 수 있었습니다:
 
 ~~~js
 gantt.config.auto_scheduling = {
@@ -82,7 +228,7 @@ gantt.config.auto_scheduling = {
 };
 ~~~
 
-이 플래그들은 이행 과정의 임시 구성으로, v10.1에서 제거될 예정이므로 그 전에 이행 계획을 마련하세요.
+이 플래그들은 [v10.1에서 제거되었습니다](#legacy-scheduling-engine).
 
 #### 동작 변화
 

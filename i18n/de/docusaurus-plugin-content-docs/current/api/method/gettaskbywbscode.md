@@ -29,8 +29,13 @@ const task = gantt.getTaskByWBSCode("1.2");
 ### Related samples
 - [Task-WBS-Codes anzeigen (Outline-Nummern)](https://docs.dhtmlx.com/gantt/samples/07_grid/09_wbs_column.html)
 
+### Details
+
+Diese veraltete Methode sucht eine Nummer in der Anzeigereihenfolge, die von [getWBSCode](api/method/getwbscode.md) zurückgegeben wird. Für eine kanonische Outline-Nummer verwenden Sie [getTaskByOutlineNumber](api/method/gettaskbyoutlinenumber.md).
+
 ### Related API
 - [getWBSCode](api/method/getwbscode.md)
 
 ### Related Guides
 - [Spalten festlegen](guides/specifying-columns.md#wbscode)
+- [WBS-Codes und Aufgabennummerierung](guides/wbs-and-task-numbering.md)

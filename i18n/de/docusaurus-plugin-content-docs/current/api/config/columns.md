@@ -39,6 +39,7 @@ Jedes Objekt im Array spezifiziert eine einzelne Spalte. Ein Objekt kann die fol
 - **max_width?** - (*number*) - setzt die maximale Spaltenbreite im Falle von Resize-Operationen;
 - **min_width?** - (*number*) - setzt die minimale Spaltenbreite im Falle von Resize-Operationen;
 - **name?** - (*string | number*) - definiert die Spalten-ID. Der Name 'add' ermöglicht es, eine Spalte mit dem '+' Zeichen hinzuzufügen;
+- **default_formatter?** - (*boolean*) - formatiert den Wert in einer Spalte mit dem Namen `duration`, wenn die Spalte kein explizites Template hat. Standardmäßig `false`. Der Standard-Formatter fügt in kostenpflichtigen Editionen Einheiten hinzu und zeigt in der Community Edition eine Zahl an;
 - **resize?** - (*boolean*) - ermöglicht es, eine Spalte durch Ziehen der Begrenzung der Spalte zu skalieren (PRO);
 - **sort? (task1, task2): number** - (*boolean | string | Function*) - die Konfiguration der Sortierung nach dem Klicken auf die Spaltenüberschrift. Wenn die Eigenschaft auf *false* gesetzt ist, ist das Sortieren deaktiviert. Man kann auch eine andere Task-Eigenschaft im *string* verwenden, um die Spalte zu sortieren, oder eine benutzerdefinierte Sortierfunktion verwenden.
     - **_task1_** - (*Task*) - ein Objekt der ersten Aufgabe, die sortiert wird.
@@ -56,7 +57,9 @@ Jedes Objekt im Array spezifiziert eine einzelne Spalte. Ein Objekt kann die fol
     - **_min?_** - (*Date | number*) - minimaler Wert für Datums- und Dauer-Typen.
     - **_max?_** - (*Date | number*) - maximaler Wert für Datums- und Dauer-Typen.
     - **_options?_** - (*Array &lt;any&gt;*) - ein Array mit Optionen für die Select-Typen.
-    - **_formatter?_** - (*DurationFormatter | LinkFormatter*) - Formatter für Datum- und Vorgänger-Typen.
+    - **_formatter?_** - (*DurationFormatter | LinkFormatter*) - Formatter für die Editoren duration, predecessor und successor.
+
+Spalten mit den Namen `predecessors` oder `successors` erhalten ein Standard-Template und einen Inline-Editor, wenn das Grid die Spaltenkonfiguration liest. Jeder Standardwert gilt nur, wenn die jeweilige Eigenschaft `undefined` ist. Verwenden Sie `template: null`, um die gleichnamige Aufgabeneigenschaft anzuzeigen, und `editor: null`, um den Standard-Editor zu deaktivieren. Siehe [Predecessor and successor columns](guides/specifying-columns.md#dependencycolumns).
 
 
 

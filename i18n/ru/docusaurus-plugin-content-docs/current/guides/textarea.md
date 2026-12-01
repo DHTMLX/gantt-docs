@@ -1,6 +1,6 @@
 ---
 title: "Textarea Control"
-sidebar_label: "Textarea Control"
+sidebar_label: "Контрол Textarea"
 ---
 
 # Многострочное текстовое поле

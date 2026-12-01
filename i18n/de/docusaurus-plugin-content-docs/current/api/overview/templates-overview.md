@@ -1,12 +1,12 @@
 ---
-sidebar_label: Templates overview
-title: Templates Overview
-description: You can explore a templates overview in the documentation of the DHTMLX JavaScript Gantt library. Browse developer guides and API reference, try out code examples and live demos, and download a free 30-day evaluation version of DHTMLX Gantt.
+sidebar_label: "Übersicht der Vorlagen"
+title: "Übersicht der Vorlagen"
+description: "Übersicht der Vorlagen in der Dokumentation der JavaScript-Bibliothek DHTMLX Gantt. Entdecken Sie Entwicklerhandbücher und API-Referenz, probieren Sie Codebeispiele und Live-Demos aus und laden Sie eine kostenlose 30-Tage-Testversion von DHTMLX Gantt herunter."
 ---
 
-# Templates overview
+# Übersicht der Vorlagen
 
-| Name                                                    | Description                                               |
+| Name | Beschreibung |
 |---------------------------------------------------------|-----------------------------------------------------------|
 | [](../template/baseline_text.md)                       | @getshort(../template/baseline_text.md)            |
 | [](../template/date_grid.md)                               | @getshort(../template/date_grid.md)                |
@@ -26,6 +26,7 @@ description: You can explore a templates overview in the documentation of the DH
 | [](../template/histogram_cell_class.md)         | @getshort(../template/histogram_cell_class.md)     |
 | [](../template/histogram_cell_label.md)         | @getshort(../template/histogram_cell_label.md)     |
 | [](../template/leftside_text.md)                       | @getshort(../template/leftside_text.md)            |
+| [](../template/leveling_delay_text.md)           | @getshort(../template/leveling_delay_text.md)      |
 | [](../template/lightbox_header.md)                   | @getshort(../template/lightbox_header.md)          |
 | [](../template/link_class.md)                             | @getshort(../template/link_class.md)               |
 | [](../template/link_description.md)                 | @getshort(../template/link_description.md)         |
@@ -48,6 +49,7 @@ description: You can explore a templates overview in the documentation of the DH
 | [](../template/task_text.md)                               | @getshort(../template/task_text.md)                |
 | [](../template/task_time.md)                               | @getshort(../template/task_time.md)                |
 | [](../template/task_unscheduled_time.md)       | @getshort(../template/task_unscheduled_time.md)    |
+| [](../template/task_work.md) | @getshort(../template/task_work.md) |
 | [](../template/timeline_cell_class.md)           | @getshort(../template/timeline_cell_class.md)      |
 | [](../template/timeline_cell_content.md)       | @getshort(../template/timeline_cell_content.md)    |
 | [](../template/time_picker.md)                           | @getshort(../template/time_picker.md)              |
@@ -55,4 +57,5 @@ description: You can explore a templates overview in the documentation of the DH
 | [](../template/tooltip_text.md)                         | @getshort(../template/tooltip_text.md)             |
 | [](../template/xml_date.md)                                 | @getshort(../template/xml_date.md)                 |
 | [](../template/xml_format.md)                             | @getshort(../template/xml_format.md)               |
+
 

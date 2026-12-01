@@ -31,11 +31,29 @@ gantt.plugins({
 
 ## Focus 行为在键盘导航过程中 {#jianpandaohangzhongdejiaodianxingwei}
 
-### 甘特图上的焦点
+### 甘特图上的焦点 {#focus-on-gantt}
 
-按下 Tab 键时，甘特图获得的焦点与普通元素相同。之后要在甘特图中导航，可以使用箭头键及其他按键。
+按 **Tab** 键可按布局顺序到达可获得焦点的视图和控件。例如，布局可以先放置任务网格，其后依次为自定义控件、资源网格和资源时间线。
+在 Gantt 内部的最后一个停靠点之后，Tab 会移动到页面上的下一个元素。使用 **Shift+Tab** 可反向移动。
 
-当第二次按下 Tab 键时，焦点离开甘特图并移动到页面上的其他位置。
+### 资源面板
+
+Tab 会分别到达资源网格和资源时间线。Gantt 会跳过没有可聚焦内容的视图。
+
+- 使用箭头键以及 **Home** 或 **End** 在资源网格的行之间或资源时间线的单元格之间移动。将 `keyboard_navigation_cells` 设置为 `true` 可在资源网格的各个单元格之间移动。
+- 在资源网格中，**Ctrl+Left Arrow** 折叠分组，**Ctrl+Right Arrow** 展开分组。
+
+### 拆分的网格视图
+
+当多个网格视图共享同一个 store 时，单元格导航遵循连续的列顺序。
+Left 和 Right Arrow 可以从一个面板跨到下一个面板，Home 和 End 会跳到所有面板中的第一列和最后一列。在网格单元格或表头单元格上，Tab 和 Shift+Tab 可以跳到相邻面板的第一列或最后一列。
+
+### 工具栏和上下文菜单
+
+当[工具栏](guides/toolbar.md)挂载时若键盘导航处于激活状态，Tab 会通过单个停靠点进入工具栏。使用 Left 和 Right Arrow、Home 和 End 在其控件之间移动。
+键盘导航关闭时，Tab 和 Shift+Tab 遵循已启用控件的原生顺序。
+
+在打开的[上下文菜单](guides/context-menu.md)中，使用箭头键在菜单项之间移动，按 Enter 激活菜单项，按 Escape 关闭菜单。若已配置，请使用应用程序的键盘命令打开菜单。
 
 ### 模态窗口上的焦点
 
@@ -49,6 +67,11 @@ gantt.plugins({
 - *Escape* - 关闭且不进行任何更改
 
 如果焦点设置在表单中的某个按钮上，按下 *Space* 或 *Enter* 将调用焦点所在按钮的点击事件，而不是执行该动作。
+
+#### 经典灯箱中的资源分配
+
+在丰富的资源选择器中，Tab 依次经过 **Add Assignment**、可编辑单元格和 **Delete**。使用 Enter 或 Space 激活获得焦点的按钮。Delete 会打开确认对话框。
+在分配网格中，**Ctrl+Enter** 或 **Cmd+Enter** 会将焦点移到 **Save**。从 Save 按 Shift+Tab 可到达 Cancel。为 Start、End 和 Duration 列配置编辑器后，这些列即可编辑。请参阅[资源分配](guides/resource-assignments.md)。
 
 :::note
 你可以在相关的文章 [如何复制粘贴任务](guides/how-to.md#how-to-copy-and-paste-tasks) 中找到通过 **Ctrl+C/Ctrl+V** 组合实现复制/粘贴任务的示例。
@@ -127,7 +150,7 @@ var shortcut_handler = gantt.getShortcutHandler("shift+w","taskRow");
 
 ### 通用键盘快捷键：
 
-- **Tab** - 将焦点设置到甘特图
+- **Tab** - 移动到下一个可聚焦的视图或控件
 - **Alt+Up/Down** - 纵向滚动甘特图
 - **Alt+Left/Right** - 横向滚动甘特图
 - **Ctrl+Enter** - 创建新任务
@@ -152,6 +175,10 @@ var shortcut_handler = gantt.getShortcutHandler("shift+w","taskRow");
 - **Ctrl+Left/Right** - 展开/折叠树
 - **Shift+Left/Right** - 缩进/取消缩进任务
 - **Shift+Down/Up** - 展开/折叠分支
+
+:::note
+Enter、Ctrl+Enter、Shift+Left/Right 和 Delete 对[只读任务](guides/readonly-mode.md#readonlymodeforspecifictaskslinks)不起作用。在只读图表中，Enter 会打开带有 `editable: true` 的任务的灯箱。
+:::
 
 [键盘导航](https://docs.dhtmlx.com/gantt/samples/02_extensions/16_keyboard_navigation.html)
 

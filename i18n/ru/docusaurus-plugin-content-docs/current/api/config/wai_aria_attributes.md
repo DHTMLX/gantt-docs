@@ -20,11 +20,15 @@ gantt.config.wai_aria_attributes = true;
 gantt.init("gantt_here");
 ~~~
 
-**Значение по умолчанию:** true
+**Значение по умолчанию:** undefined. Вывод ARIA включён по умолчанию через
+[`gantt.config.accessibility.aria`](api/config/accessibility.md).
 
 ### Details
 
-добавлено в версии 4.1
+Явное значение `true` или `false` имеет приоритет над `gantt.config.accessibility.aria`. Для новых конфигураций используйте
+`gantt.config.accessibility`.
+
+Добавлено в версии 4.1.
 
 ### Related Guides
 - [Доступность](guides/accessibility.md#wai-aria-attributes)

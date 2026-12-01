@@ -31,7 +31,7 @@ sidebar_label: "dhtmlxGantt 与 dhtmlxConnector"
 **请执行如下操作：**
 
 <ul>
-  <li>如果你还没有下载，请下载 dhtmlxGantt 包 <a href='https://github.com/DHTMLX/connector-php' title='dhtmlxConnector for PHP repository' target='_blank'>此处</a>。</li>
+  <li>如果你还没有下载，请下载 dhtmlxGantt 包 <a href='https://github.com/DHTMLX/connector-php' title='dhtmlxConnector for PHP repository' target='_blank' rel='noopener noreferrer'>此处</a>。</li>
   <li>将包解压到本地 Web 服务器的根目录。解压后的文件将存放在与包文件同名的文件夹中——dhtmlxGantt。</li>
 </ul>
 

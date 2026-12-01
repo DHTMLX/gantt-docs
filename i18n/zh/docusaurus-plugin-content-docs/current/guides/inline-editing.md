@@ -53,7 +53,7 @@ gantt.config.columns = [
 有几种预定义的内联编辑器：
 
 - **text** 编辑器 - 用于编辑文本列，例如任务名称
-- **number** 编辑器 - 用于编辑数字列，例如任务持续时间、顺序等
+- **number** 或 **stepper** 编辑器 - 用于编辑数字。支持 `min`、`max`、`step` 和 `placeholder`。
 - **duration** 编辑器 - 用于编辑持续时间列，即任务持续时间。仅当使用 **map_to: "duration"** 配置且编辑器类型设为 **"duration"** 时才起作用：
 
 ~~~js
@@ -65,9 +65,27 @@ gantt.config.columns = [
 默认使用 [Duration Formatter](guides/formatters-ext.md#durationformatter)。
 除了使用默认的持续时间格式化器，你也可以修改其配置或设置一个 [自定义格式化器](guides/formatters-ext.md#customformatter)。
 
-- **date** 编辑器 - 用于编辑日期列，例如任务的开始和结束日期
-- **select** 编辑器 - 用于从列表中选择一个选项
-- **predecessor** 编辑器 - 用于为当前正在编辑的任务设置前置任务连接。该编辑器会获取任务的 [WBS 编码](guides/specifying-columns.md#wbscode) 来与前置任务建立连接。
+- **date** 或 **datepicker** 编辑器 - 用于通过日历编辑日期。支持 `format`、`min`、`max` 和 `placeholder`。
+- **datetime** 编辑器 - 用于在一个单元格中编辑日期和时间。使用 `format` 设置日期部分，使用 `time_format` 和 `time_step` 设置时间部分。
+- **select** 或 **combo** 编辑器 - 用于从列表中选择一个选项。传入包含带有 `key` 和 `label` 的对象的 `options` 数组。
+- **predecessor** 编辑器 - 用于编辑当前任务的传入依赖关系。
+- **successor** 编辑器 - 用于编辑当前任务的传出依赖关系。
+
+当步进器宽度小于 90 px 时，`number` 和 `stepper` 编辑器会隐藏其增减按钮，输入框仍然可用。若要在更大的宽度下隐藏按钮，请为 `dhx_inline_stepper` 添加容器查询。例如，当输入框需要在按钮旁显示三位数字时，Contrast Black 和 Contrast White 皮肤可以使用更宽的临界值。
+
+~~~css
+@container dhx_inline_stepper (width < 110px) {
+    .dhx_ui_inline_editor .dhx_ui_stepper_btn {
+        display: none;
+    }
+
+    .dhx_ui_inline_editor .dhx_ui_stepper .dhx_ui_input {
+        border: var(--dhx-ui-input-border);
+    }
+}
+~~~
+
+另请参阅[编辑工作量字段](guides/effort-driven-tasks.md#editing-effort-fields)。
 
 ~~~js
 const editors = {
@@ -149,15 +167,30 @@ gantt.templates.grid_date_format = (date, column) =>
 
 有关结束日期格式化的更多细节，请参阅 [Task end date display & Inclusive end dates](guides/loading.md#taskenddatedisplayampinclusiveenddates) 文章。
 
-### Formatting values of the Predecessor editor {#linkformatter}
+### 格式化前置任务和后续任务的值 {#linkformatter}
 
 :::note
-此功能仅在 PRO 版中可用。
+编辑链接类型以及滞后/前导值需要付费版本。Community 版本提供用于编辑依赖引用的基础链接格式化器。
 :::
 
 从 v6.3 开始，Gantt 允许直接在内联编辑器中指定链接类型以及延迟/提前值。
 
-要实现这一点，你需要使用 [Link Formatter](guides/formatters-ext.md#linkformatter) 模块，并将一个 *LinksFormatter* 实例提供给 **predecessor** 编辑器：
+名为 `predecessors` 和 `successors` 的列默认使用对应的编辑器。每个编辑器使用 `map_to: "auto"`，并接受以逗号分隔的引用列表。在编辑器上设置 `delimiter` 可使用其他分隔符。清空该值会删除该方向上的链接。
+
+默认模板使用编辑器中提供的格式化器。若要在受支持的版本中使用大纲编号或行号，请设置[链接格式化器的 reference](guides/formatters-ext.md#task-references)。例如：
+
+~~~js
+{
+    name: "successors",
+    editor: {
+        type: "successor",
+        map_to: "auto",
+        formatter: gantt.ext.formatters.linkFormatter({ reference: "row" })
+    }
+}
+~~~
+
+若要在付费版本中配置链接类型以及滞后/前导格式，请将配置好的 [Link Formatter](guides/formatters-ext.md#linkformatter) 传给编辑器：
 
 ~~~js
 const formatter = gantt.ext.formatters.durationFormatter({
@@ -190,21 +223,36 @@ gantt.config.columns = [
     { name: "start_date", label: "Start", width: 80, align: "center",
         editor: editors.start_date, resize: true },
     { name: "predecessors", label: "Predecessors", width: 80, align: "left",
-        editor: editors.predecessors, resize: true, template: task => {
-            const links = task.$target || [];
-            const labels = links.map(id => {
-                const link = gantt.getLink(id);
-                return linksFormatter.format(link);
-            });
-            return labels.join(", ");
-        }
-    },
+        editor: editors.predecessors, resize: true },
     { name: "add" }
 ];
 ~~~
 
 
 [Inline editing - keyboard navigation mode](https://docs.dhtmlx.com/gantt/samples/07_grid/12_inline_edit_key_nav.html)
+
+### 编辑存储的 WBS 编码
+
+启用 [wbs 扩展](guides/wbs-and-task-numbering.md)后，请使用映射到存储编码字段的文本编辑器。对于默认字段名，该列为：
+
+~~~js
+{ name: "wbs_code", label: "WBS", editor: { type: "text", map_to: "wbs_code" } }
+~~~
+
+使用内联编辑器的 `onBeforeSave` 事件检查已加载任务中的重复编码。当某个编码存在多个匹配项时，查找会抛出异常。
+
+~~~js
+gantt.ext.inlineEditors.attachEvent("onBeforeSave", ({ columnName, newValue, id }) => {
+    if (columnName !== "wbs_code" || !newValue) return true;
+
+    try {
+        const existing = gantt.ext.wbs.getTaskByCode(newValue);
+        return !existing || String(existing.id) === String(id);
+    } catch {
+        return false;
+    }
+});
+~~~
 
 下面的章节为以下自定义编辑器提供代码示例：
 

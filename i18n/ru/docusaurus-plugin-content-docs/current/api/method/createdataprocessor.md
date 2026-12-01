@@ -40,6 +40,7 @@ The method can take one of the following types of parameters:
     - **_url_** - (*string*) - URL сервера
     - **_mode?_** - (*string*) - необязательный режим отправки данных на сервер: "JSON" | "REST-JSON" | "JSON" | "POST" | "GET"
     - **_deleteAfterConfirmation?_** - (*boolean*) - необязательный, определяет, должен ли элемент быть удалён из gantt только после успешного ответа от сервера. Связи зависимостей и подпроекты будут удалены после подтверждения удаления родительской задачи.
+    - **_batch?_** - (*boolean*) - включает [пакетные JSON-запросы](guides/server-side.md#batched-json-requests). По умолчанию `false`. Используйте только с `mode: "JSON"`.
 
 
 ~~~js

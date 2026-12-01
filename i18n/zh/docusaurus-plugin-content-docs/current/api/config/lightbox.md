@@ -26,9 +26,14 @@ gantt.init("gantt_here");
 
 ### Details
 
-lightbox 对象只有 1 个属性：
+使用 lightbox 设置来选择表单并配置其字段。
 
-- **sections** - (*array*) - 指定 lightbox 的 sections
+- **advanced?** - (*boolean*) - 设为 `false` 时，在启用 `task_form` 插件的情况下仍使用经典 lightbox。如果启用了该插件且省略此设置或将其设为 `true`，Gantt 将使用 [高级任务表单](guides/advanced-task-form.md)。未启用该插件时，Gantt 使用经典 lightbox。
+- **sections?**, **project_sections?**, **milestone_sections?** - (*LightboxSectionEntry[] | LightboxTabSections*) - 通用、项目和里程碑的布局。对于自定义任务类型，请使用其名称加上 `_sections`。
+
+在高级表单中，Gantt 按以下顺序选择布局：特定类型的布局、通用的 `sections` 布局、内置布局。单个面板使用数组，标签页布局使用 `{ tabs: [...] }`。条目可以包含字段，也可以包含嵌套的 `cols` 和 `rows` 分组。
+
+当没有配置适用的 sections 时，经典 lightbox 使用其默认 sections。它会按标签页顺序以单列形式显示分组 sections 中的字段，并跳过 `cols` 和 `rows` 分组。如需可编辑的前置任务和后继任务 sections，请使用高级表单。
 
 ~~~js
 // 默认的 lightbox 定义   
@@ -49,6 +54,7 @@ gantt.config.lightbox.sections=[
 - **height?** - (*number*) - 可选，部分的高度。与 [checkbox](guides/checkbox.md) 和 [radio](guides/radio.md) 部分不使用。
 - **focus?** - (*boolean*) - 可选，如果设为 *true*，打开 lightbox 时该部分将获得焦点
 - **formatter?** - (*DurationFormatter | LinkFormatter*) - 可选，为该部分定义格式化器
+- **width?** - (*number | string*) - 高级布局中的宽度。可使用像素、占可用行宽的百分比，或 `"2fr"` 这样的分数单位。
 
 #### Time and Duration controls
 

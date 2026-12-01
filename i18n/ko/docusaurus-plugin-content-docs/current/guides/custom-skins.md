@@ -94,6 +94,33 @@ sidebar_label: "스킨 커스터마이징"
 
 모든 변수는 패키지의 **codebase/sources/less/src/themes/variables.less** 파일에서 확인할 수 있습니다.
 
+### 툴바 테마 변수 {#toolbar-theme-variables}
+
+이 변수를 사용하여 [툴바](guides/toolbar.md)의 스타일을 지정합니다. 색상 기본값은 해당하는 `--dhx-gantt-base-colors-*` 변수를 참조합니다.
+
+| 변수 | 기본값 | Contrast White 및 Contrast Black |
+| --- | --- | --- |
+| `--dhx-gantt-toolbar-height` | 44 px | 44 px |
+| `--dhx-gantt-toolbar-background` | `background` | `background` |
+| `--dhx-gantt-toolbar-border` | `border` | `border` |
+| `--dhx-gantt-toolbar-segmented-background` | `background-alt` | `background` |
+| `--dhx-gantt-toolbar-segmented-border` | `transparent` | `border` |
+| `--dhx-gantt-toolbar-segmented-color` | `text-light` | `text-base` |
+
+테마 전체를 변경하려면 `:root`에 `--dhx-gantt-*` 변수를 설정합니다. contrast 스킨의 경우 `:root[data-gantt-theme="contrast-white"]` 및 `:root[data-gantt-theme="contrast-black"]`에서 값을 재정의합니다. 차트 내부 툴바의 높이를 변경할 때는 [명시적 레이아웃 셀](guides/toolbar.md#add-a-toolbar)에도 동일한 `height`를 지정하세요.
+
+특정 툴바의 세그먼트 컨트롤만 변경하려면 `gantt.config.toolbar.css`로 툴바에 클래스를 지정하고, 해당 클래스에 `--dhx-ui-toolbar-segmented-*` 변수를 설정합니다:
+
+~~~css
+.project-toolbar {
+    --dhx-ui-toolbar-segmented-background: var(--dhx-gantt-base-colors-background);
+    --dhx-ui-toolbar-segmented-border: var(--dhx-gantt-base-colors-border);
+    --dhx-ui-toolbar-segmented-color: var(--dhx-gantt-base-colors-text-base);
+}
+~~~
+
+사전 릴리스 빌드를 기준으로 작성된 사용자 정의 스타일의 경우, 선택된 세그먼트의 현재 선택자는 `.dhx_ui_segmented.dhx_ui_radio_group .dhx_ui_radio_row:has(.dhx_ui_radio:checked)`입니다. 선택 상태 재정의는 Gantt 스타일시트 뒤에 로드하고, 강제 색상 모드에서 시스템 색상이 유지되도록 `@media (forced-colors: none)` 범위로 한정하세요.
+
 ## 스킨 커스터마이징 방법
 
 가장 쉬운 방법은 스타일시트에서 관련 CSS 변수들을 재정의하는 것입니다. 아래는 예시입니다:

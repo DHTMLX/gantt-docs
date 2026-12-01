@@ -250,6 +250,40 @@ Lesen Sie mehr [hier](guides/server-side.md#resources_crud).
 :::
 
 
+### Gebündelte JSON-Anfragen {#batched-json-requests}
+
+Setzen Sie `batch: true` zusammen mit `mode: "JSON"`, um ausstehende Änderungen in einem POST pro Entitätstyp zu senden. Zum Beispiel werden Änderungen an Aufgaben und Änderungen an Links in getrennten Anfragen gesendet. Andere Modi, einschließlich `REST-JSON`, unterstützen diese Option nicht.
+
+~~~js
+gantt.createDataProcessor({
+    url: "/api",
+    mode: "JSON",
+    batch: true
+});
+~~~
+
+Jeder Eintrag enthält die Zeilen-ID, die zugehörige Aktion und die Daten. Zum Beispiel:
+
+~~~json
+{
+    "batch": [
+        { "id": 12, "action": "updated", "data": { "wbs_code": "1.2" } },
+        { "id": 13, "action": "updated", "data": { "wbs_code": "1.3" } }
+    ]
+}
+~~~
+
+Geben Sie ein Ergebnis pro Zeile zurück. Die Antwort kann ein JSON-Array oder ein Objekt mit dem Array unter `batch` sein. Verwenden Sie `sid` für die ursprüngliche Zeilen-ID und `tid`, wenn der Server eine neue ID vergibt. Eine in der Antwort fehlende Zeile bleibt für einen späteren Sendevorgang ausstehend.
+
+~~~json
+[
+    { "sid": 12, "action": "updated" },
+    { "sid": 13, "action": "error" }
+]
+~~~
+
+Das Bündeln reduziert die Anzahl der HTTP-Anfragen. Der Server entscheidet, wie die Änderungen validiert, angewendet und committet werden. Wenn Sie die Eindeutigkeit für [gespeicherte WBS-Codes](guides/wbs-and-task-numbering.md) erzwingen, behandeln Sie das Vertauschen von Codes, indem Sie vor dem Speichern des Batches die endgültige Menge der Aufgabencodes validieren.
+
 ### Request parameters {#requestparams}
 
 Create/Update/Delete-Anfragen enthalten alle öffentlichen Eigenschaften eines clientseitigen Task- oder Link-Objekts:
@@ -747,7 +781,7 @@ gantt.render();
 Standardmäßig löst das Löschen einer Aufgabe eine Kaskadenlöschung ihrer verschachtelten Aufgaben und der zugehörigen Links aus. Gantt sendet für jede entfernte Aufgabe und jeden entfernten Link eine *delete*-Anfrage.
 Daher müssen Sie die Datenintegrität auf dem Backend nicht separat sicherstellen; Gantt übernimmt dies relativ gut.
 
-Auf der anderen Seite kann diese Strategie eine große Anzahl von AJAX-Anfragen an die Backend-API erzeugen, da dhtmlxGantt keine Batch-Request-Unterstützung für AJAX bietet und die Anzahl der Aufgaben und Links nicht begrenzt ist. 
+Diese Strategie kann beim Senden einzelner Datensätze viele Anfragen erzeugen. Wenn der Server [gebündelte JSON-Anfragen](#batched-json-requests) akzeptiert, aktivieren Sie das Bündeln, um ausstehende Änderungen an Aufgaben und Links nach Entitätstyp zu gruppieren.
 
 In diesem Fall kann die kaskadierte Löschung über die cascade_delete-Konfiguration deaktiviert werden. 
 Wenn also ein Projektzweig gelöscht wird, sendet der Client eine Löschanfrage nur für das oberste Element und erwartet, dass das Backend die zugehörigen Links und Unteraufgaben löscht.

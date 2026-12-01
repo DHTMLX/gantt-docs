@@ -8,7 +8,7 @@ description: "Изучите возможности DHTMLX Gantt, версии, 
 import Link from '@docusaurus/Link';
 import { FrameworkIcon } from '@site/src/components/FrameworkIcon';
  
-**DHTMLX Gantt** — наиболее настраиваемая JavaScript Gantt-диаграмма, полностью со спецификациями TypeScript. Она предназначена для создания продвинутых интерфейсов планирования и составления расписаний. Она интегрируется с React, Angular, Vue и другими фронтенд-фреймворками. DHTMLX Gantt также поддерживает разработку с поддержкой ИИ через DHTMLX MCP Server, Agent Skills и структурированный API. 
+[**DHTMLX Gantt**](https://dhtmlx.com/docs/products/dhtmlxGantt/) — наиболее настраиваемая JavaScript Gantt-диаграмма, полностью со спецификациями TypeScript. Она предназначена для создания продвинутых интерфейсов планирования и составления расписаний. Она интегрируется с React, Angular, Vue и другими фронтенд-фреймворками. DHTMLX Gantt также поддерживает разработку с поддержкой ИИ через DHTMLX MCP Server, Agent Skills и структурированный API. 
 
 Её можно использовать в управлении проектами, ERP, строительстве, производстве, выездном обслуживании, SaaS и других бизнес-приложениях, которые требуют настраиваемой визуальной временной шкалы.
 
@@ -78,7 +78,7 @@ React, Angular и Vue поддерживают два подхода к инте
 ## Ресурсы для разработчиков
 
 - [Руководство по установке](guides/installation.md) для процессов установки Community, пробной и PRO версий
-- [Сравнение Community vs PRO](guides/editions-comparison.md) по различиям функционала между редакциями
+- [Сравнение Community и PRO](guides/editions-comparison.md) по различиям функционала между редакциями
 - Публичный [npm-пакет](https://www.npmjs.com/package/dhtmlx-gantt) JavaScript Gantt под Community edition
 - [GitHub-репозиторий](https://github.com/DHTMLX/gantt) исходного кода Community edition и отслеживания проблем
 - [Справка по API](api/api-overview.md) и [образцы](https://docs.dhtmlx.com/gantt/samples/?sample=%2701_initialization/01_basic_init.html%27&filter=%27%27) для деталей реализации

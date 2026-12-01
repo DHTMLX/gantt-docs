@@ -362,6 +362,8 @@ gantt.getResourceAssignments("6");
 
 ### Connecting resources to tasks 
 
+[노력 기반 계산](guides/effort-driven-tasks.md)이 활성화된 경우, 할당의 `value`는 설정된 작업 단위(기본값은 시간/일)로 표현된 하루 전체 근무 시간당 할당량입니다.
+
 The resource relation is defined by the [resource_property](api/config/resource_property.md) configuration option:
 
 ~~~js
@@ -432,6 +434,8 @@ gantt.config.resources = {
 ### Setting the time of the resource assignments {#resourceassignmenttime}
 
 기본적으로 리소스는 작업의 전체 기간 동안 할당된 것으로 간주됩니다.
+
+[일시 중지된 작업](guides/resource-leveling.md#assignments-and-resource-load)에서는 할당의 지연과 고정 기간이 일시 중지를 건너뛰고 작업 시간으로 계산됩니다. 비활성 작업은 리소스 부하 계산에서 제외됩니다. [비활성 작업과 링크](guides/inactive-tasks-links.md#how-gantt-determines-activity)를 참조하십시오.
 
 
 v7.1부터는 리소스 할당 객체가 추가적인 선택적 매개변수를 받아 작업 내에서의 할당 날짜를 지정할 수 있습니다. 
@@ -971,6 +975,8 @@ gantt.config.resource_calendars = {
 
 
 ## Balancing resource load {#balancingresourceload}
+
+과부하를 줄이는 평준화된 일정을 계산하려면 [리소스 평준화를 지원하는 스케줄링 제공자](guides/planning-engine.md#resource-scheduling)를 사용하십시오. 결과로 생성되는 지연과 일시 중지를 Gantt가 저장하고 표시하는 방식은 [리소스 평준화와 일시 중지된 작업](guides/resource-leveling.md)을 참조하십시오.
 
 팀의 리소스 속성을 기준으로 프로젝트를 전체적으로 분해하기 위해 [그룹화 확장 기능](guides/extensions-list.md#grouping)을 사용할 수 있습니다. 
 

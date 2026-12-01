@@ -4,7 +4,7 @@ sidebar_label: TanStack Query + Supabase
 description: 'Узнайте, как добавить синхронизацию в реальном времени между несколькими пользователями для React Gantt, работающего на TanStack Query. Это руководство охватывает подписки Supabase Realtime, паттерн дедупликации pending-operations, batchSave для эффективных CRUD, управление порядком сортировки на стороне сервера и сохранение Undo/Redo с учетом состояния.'
 --- 
 
-# React Gantt - TanStack Query + Supabase Руководство
+# React Gantt: руководство по TanStack Query + Supabase
 
 Это руководство расширяет [Using React Gantt with TanStack Query], заменяя локальный JSON-бэкенд на **Supabase** (PostgreSQL + Realtime) и добавляя синхронизацию в реальном времени между несколькими пользователями. Когда один пользователь создаёт, изменяет или удаляет задачу, изменение мгновенно отражается во всех остальных открытых вкладках — перезагрузка страницы не требуется.
 

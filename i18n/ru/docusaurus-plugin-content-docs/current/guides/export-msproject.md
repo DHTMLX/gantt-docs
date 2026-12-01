@@ -21,6 +21,8 @@ sidebar_label: "MS Project"
 
 ## Ограничения онлайн-сервиса экспорта
 
+Импорт и экспорт MS Project не учитывают [паузы задач](guides/resource-leveling.md).
+
 :::note
 У онлайн-сервиса экспорта есть ограничения по времени и размеру запроса. См. [Ограничения онлайн-сервиса экспорта](guides/export-common.md#service-limits).
 :::
@@ -558,7 +560,7 @@ gantt.importFromMSProject({
 
 **Связанный пример**: [Gantt. Resource calendars settings for export/import in MSProject and Primavera6](https://snippet.dhtmlx.com/10czv54b)
 
-#### Ресурсы и назначения ресурсов
+#### Ресурсы и назначения ресурсов {#resources-and-resource-assignments}
 
 Если в файле есть ресурсы, они попадают в массив **resources** во время импорта. Параметр календаря у свойства 
 **resources** задаёт календарь ресурса:
@@ -592,6 +594,25 @@ gantt.importFromMSProject({
         // другие ресурсы
     ]
 }
+~~~
+
+Чтобы получить дополнительные и пользовательские свойства назначений ресурсов, передайте параметр `assignmentProperties` с массивом нужных полей или со строкой "populated", чтобы получить все поля назначений, имеющие значения. Значения приходят в объекте `$custom_data` каждого назначения. Параметр доступен для файлов MS Project начиная с v10.0.4 и требует версии 2.5.0.0 или выше модуля экспорта:
+
+~~~js
+gantt.importFromMSProject({
+    data: file,
+    assignmentProperties: ["Cost", "Text1"],
+    callback: (project) => {
+        project.data.assignments.forEach((assignment) => {
+            if (assignment.$custom_data) {
+                assignment.cost = assignment.$custom_data["Cost"];
+                assignment.comment = assignment.$custom_data["Text1"];
+                delete assignment.$custom_data;
+            }
+        });
+        gantt.parse(project.data);
+    }
+});
 ~~~
 
 ## Ограничения по размеру запроса и импорт крупных файлов {#limits-on-request-size-and-import-of-large-files}

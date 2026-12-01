@@ -189,6 +189,29 @@ export function MyGanttApp({ initialTasks, initialLinks }: {
 
 更多示例（包括与特定管理器的集成）请参阅 [React 状态作为真相来源](integrations/react/state/state-management-basics.md#reactstateasthesourceoftruth)。
 
+#### tasks 数组的行顺序 {#taskorder}
+
+`syncTaskOrder` prop 控制 `tasks` 数组的行顺序如何传递到图表：
+
+| 值 | 行为 |
+|---|---|
+| `"changes"` | 默认值。当数组本身更改了某个分支的顺序时，该分支采用 `tasks` 数组的顺序。由应用程序添加的任务，或被放到与图表所示不同的父级之下的任务，其位置取自数组。 |
+| `"never"` | React Gantt 不更改行顺序，新任务会放到其所在分支的末尾。 |
+
+~~~tsx
+<ReactGantt tasks={tasks} links={links} syncTaskOrder="never" />
+~~~
+
+使用 `"changes"` 值时，新任务会放在 `tasks` 数组中同一分支的下一个任务之前。在其分支中没有下一个任务的任务会放到该分支的末尾。因此，获得新 id 的任务保持其位置，插入到数组中间的任务会放到该位置，追加到数组末尾的任务会放到其分支的末尾。
+
+当应用程序写回新的父级而不更改数组顺序时，被用户拖到另一个分支的任务，无论采用哪个值，都会停留在用户放置的位置。
+
+请注意以下几点：
+
+- 当 `groupTasks` prop 处于活动状态时，分组决定行顺序。关闭分组后才会应用数组的顺序。
+- 用户在图表中形成、且应用程序未写入其数组的行顺序会一直保留，直到应用程序更改其数组中该分支的顺序。例如，使用 [order_branch](api/config/order_branch.md) 配置进行拖放，或使用 [sort()](api/method/sort.md) 排序，或点击网格列标题。使用 `order_branch` 的拖放在默认值下可正常工作。仅当由图表而非数组决定行顺序时，才使用 `"never"`。
+- React Gantt 使用 [sort()](api/method/sort.md) 应用顺序，因此在顺序更改时会触发 [onAfterSort](api/event/onaftersort.md) 事件。该重新排序不会触发 [onBeforeTaskMove](api/event/onbeforetaskmove.md) 和 [onAfterTaskMove](api/event/onaftertaskmove.md) 事件，不会通过 `data.save` 或 `data.batchSave` 发送，也不会添加到撤销历史中。
+
 ### 将 Gantt 作为真实数据源
 
 在这种方法中，**Gantt 本身** 持有数据的权威副本。你仍然通过 props 或 URL 初始化或加载任务和链接，但一旦图表运行，Gantt 会在内部处理变更并将更新转发到你的后端或自定义处理程序，而不是在每次编辑时通过 React 状态进行。
@@ -219,7 +242,7 @@ export function GanttTransportExample() {
 
 更多细节请参阅 [Gantt 作为真相来源](integrations/react/state/state-management-basics.md#ganttasthesourceoftruth)。
 
-## 配置与 Props
+## 配置与 Props {#configuration--props}
 
 React 封装器接收 `config` prop（映射到 [gantt.config](api/overview/properties-overview.md)）以及 `templates` prop（映射到 [gantt.templates](api/overview/templates-overview.md)）。
 
@@ -254,6 +277,13 @@ React 封装器接收 `config` prop（映射到 [gantt.config](api/overview/prop
   }}
 />
 ~~~
+
+ReactGantt 会为 Gantt 提供每个 `config` 值的独立副本。因此，`config` prop 可以直接来自冻结状态（例如 Valtio 快照，或开发模式下的 Immer 和 Redux Toolkit 状态），并且 Gantt 不会写入你的对象。`config` 中的函数（模板、刻度格式）、类实例、`Date` 值和 React 元素均可照常使用。请注意以下几点：
+
+- 要更改配置，请传入新的 `config` 值。如果就地修改传入的对象并调用 `render()`，更改不会传递到 Gantt。
+- 请从 Gantt 实例而不是 config 对象中读取运行时的值。例如，用户调整列宽后，其宽度位于 `ref.current.instance.config.columns` 中（或随 [onColumnResizeEnd](api/event/oncolumnresizeend.md) 事件一起提供）。传入 `config` 的对象保留应用程序设置的宽度。
+- 当 `config` 更改时，只会应用已更改的值。在运行时更改的值会保留：调整后的列宽、当前缩放级别的刻度，或通过 `ref.current.instance.config` 设置的值。要重置此类值，请在实例上设置它，或传入已更改的值。
+- 布局单元格的 `config` 中被冻结的类实例（例如网格单元格 `config.columns` 中的列编辑器 `formatter`）仍会抛出错误。请将此类列放入 `config.columns`，或不要冻结该实例（在 Valtio 中，使用 `ref()` 包装它）。
 
 ### 在模板中使用 React 组件
 

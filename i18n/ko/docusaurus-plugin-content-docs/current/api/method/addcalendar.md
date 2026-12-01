@@ -91,7 +91,7 @@ The calendar configuration object can contain the following attributes:
     - **_[timespan: string]_** - (*object*) - 해당 시간 구간의 근무 시간 설정을 담고 있는 객체. 이 객체의 이름이 시간 구간의 이름으로 사용됩니다
         - **_from_** - (*Date*) - 시간 구간이 시작될 예정인 날짜
         - **_to_** - (*Date*) - 시간 구간이 완료될 예정인 날짜
-        - **_hours?_** - (*Array&lt;string | number&gt;*) - 선택 사항, 'from'-'to' 쌍으로 된 근무 시간 배열. 'false' 값은 휴일, 'true' (기본값) 은 기본 시간으로 적용(["8:00-17:00"])
+        - **_hours?_** - (*Array&lt;string | number&gt; | boolean*) - 선택 사항, 'from'-'to' 쌍으로 된 근무 시간 배열. 'false' 값은 휴일, 'true' (기본값) 은 기본 시간으로 적용(["8:00-17:00"])
         - **_days?_** - (*WorkDaysTuple* | *object*) - 선택 사항, 아래 중 하나일 수 있습니다:
             -  일주일의 7일 배열로 (0은 일요일, 6은 토요일). 1/true는 근무일, 0/false는 비근무일
             -  또는 주중과 날짜를 포함하는 객체입니다. 아래를 포함할 수 있습니다:

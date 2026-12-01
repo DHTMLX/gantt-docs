@@ -313,7 +313,7 @@ resourcesStore.attachEvent("onParse", () => {
 });
 ~~~
 
-### Ausklappbares Ressourcen-Panel
+### Ausklappbares Ressourcen-Panel {#expanding-resources-panel}
 
 Es ist möglich, das Ressourcen-Panel zu erweitern, um alle dem jeweiligen Resource zugewiesenen Aufgaben anzuzeigen, indem Sie während der Initialisierung des Datenspeichers die Eigenschaft fetchTasks aktivieren:
 
@@ -365,6 +365,8 @@ gantt.getResourceAssignments("6");
 ## Zuordnungen von Ressourcen {#assigningresources}
 
 ### Ressourcen mit Aufgaben verbinden {#connecting-resources-to-tasks}
+
+Wenn [aufwandsgesteuerte Berechnungen](guides/effort-driven-tasks.md) aktiviert sind, ist der `value` einer Zuweisung die Zuteilung pro vollem Arbeitstag in der konfigurierten Arbeitseinheit, standardmäßig Stunden pro Tag.
 
 Die Ressourcenzuordnung wird durch die Konfigurationsoption [resource_property](api/config/resource_property.md) definiert:
 
@@ -438,6 +440,8 @@ Weitere Informationen dazu finden Sie in einem [separaten Artikel](guides/server
 ### Festlegung der Zeiten der Ressourcenzuweisungen {#resourceassignmenttime}
 
 Standardmäßig gilt, dass einer Ressourcenzuweisung die gesamte Dauer einer Aufgabe zugewiesen ist.
+
+Bei einer [pausierten Aufgabe](guides/resource-leveling.md#assignments-and-resource-load) zählen die Verzögerung und die feste Dauer der Zuweisung als Arbeitszeit, wobei Pausen übersprungen werden. Inaktive Aufgaben werden bei der Berechnung der Ressourcenauslastung ausgeschlossen. Siehe [Inactive Tasks and Links](guides/inactive-tasks-links.md#how-gantt-determines-activity).
 
 Ab Version 7.1 kann das Objekt der Ressourcenzuweisung zusätzliche optionale Parameter enthalten, die das Festlegen der Zuweisungsdaten innerhalb der Aufgabe ermöglichen. 
 
@@ -969,6 +973,8 @@ Falls mehreren Ressourcen einem Task zugewiesen werden können, kann Gantt autom
 Siehe dazu den entsprechenden Artikel [Dynamic Resource Calendars](api/config/dynamic_resource_calendars.md) bzw. guides/working-time.md#assigningcalendartoresource.
 
 ## Ausgleichen der Ressourcen-Auslastung {#balancingresourceload}
+
+Um einen ausgeglichenen Zeitplan zu berechnen, der Überlastungen reduziert, verwenden Sie einen [Scheduling-Provider mit Resource Leveling](guides/planning-engine.md#resource-scheduling). Wie Gantt die resultierenden Verzögerungen und Pausen speichert und anzeigt, lesen Sie unter [Resource Leveling and Paused Tasks](guides/resource-leveling.md).
 
 Sie können die [Grouping-Erweiterung](guides/extensions-list.md#grouping) verwenden, um das gesamte Projekt nach der Eigenschaft **resource** aufzuschlüsseln.
 

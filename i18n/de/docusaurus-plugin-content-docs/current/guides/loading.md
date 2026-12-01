@@ -420,6 +420,8 @@ Eine Datenquelle für das Gantt-Diagramm ist ein Objekt, das 2 Arten von Informa
 
 ### Eigenschaften eines Aufgabenobjekts {#task_properties}
 
+Die Eltern-Referenzen der Aufgaben müssen eine azyklische Hierarchie bilden. Ab v10.1 löst eine zyklische Hierarchie außerdem einen Fehler wegen eines ungültigen Baums aus, wenn Sie Aufgaben mit `gantt.parse()` erneut laden.
+
 :::note
 Die vollständige Liste der Eigenschaften eines Aufgabenobjekts ist im Artikel [Task properties](guides/task-properties.md) angegeben.
 :::

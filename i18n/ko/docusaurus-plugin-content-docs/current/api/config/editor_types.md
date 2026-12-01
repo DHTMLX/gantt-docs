@@ -10,7 +10,7 @@ description: "인라인 에디터 정의를 포함하는 객체"
 
 @short: 인라인 에디터 정의를 포함하는 객체
 
-@signature: editor_types: \{ text?: InlineEditor; number?: InlineEditor; duration?: InlineEditor; date?: InlineEditor; select?: InlineEditor; predecessor?: InlineEditor; [customEditorName: string]: InlineEditor | undefined; \}
+@signature: editor_types: \{ text?: InlineEditor; number?: InlineEditor; duration?: InlineEditor; date?: InlineEditor; select?: InlineEditor; predecessor?: InlineEditor; successor?: InlineEditor; combo?: InlineEditor; datepicker?: InlineEditor; stepper?: InlineEditor; [customEditorName: string]: InlineEditor | undefined; \}
 
 ### Example
 
@@ -29,8 +29,12 @@ gantt.config.editor_types.custom_editor = {// custom editor logic}
 - **duration** - (*InlineEditor*) - 지속 시간 열 편집에 사용되는 에디터. 즉 map_to:"duration" 구성에서 사용되고 [에디터 타입](guides/inline-editing.md#types-of-editors)이 **"duration"** 타입으로 설정된 경우에만 작동
 - **date** - (*InlineEditor*) - 날짜 열 편집에 사용되는 에디터. 예: 작업의 시작일과 종료일
 - **select** - (*InlineEditor*) - 목록에서 옵션 하나를 선택하기 위한 에디터
-- **predecessor** - (*InlineEditor*) - 현재 편집 중인 작업의 선행 작업을 설정하기 위한 에디터. 이 에디터는 선행 작업과의 연결을 설정하기 위해 [작업의 WBS 코드](guides/specifying-columns.md#wbscode)를 가져옵니다
+- **predecessor** - (*InlineEditor*) - 현재 작업의 들어오는 종속 관계를 설정하기 위한 에디터
+- **successor** - (*InlineEditor*) - 현재 작업의 나가는 종속 관계를 설정하기 위한 에디터
+- **combo**, **datepicker**, **datetime**, **stepper** - (*InlineEditor*) - 기본 제공 선택, 날짜, 날짜 및 시간, 숫자 에디터. 옵션은 [에디터 타입](guides/inline-editing.md#types-of-editors)을 참조하세요.
 - **[customEditorName: string]** - (*InlineEditor | undefined*) - 커스텀 Inline Editor
+
+선행 및 후행 에디터는 에디터 구성에서 [link formatter](guides/formatters-ext.md#task-references)가 선택한 번호 체계를 사용합니다.
 
 
 편집기는 이 객체에 정의된 것은 간트 차트 열에 연결할 수 있습니다:

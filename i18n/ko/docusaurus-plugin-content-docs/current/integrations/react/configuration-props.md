@@ -37,7 +37,7 @@ description: "Gantt 구성, 템플릿, 이벤트 및 데이터 저장소에 매�
   <tr>
   <td>config</td>
   <td>GanttConfig</td>
-  <td>Merged into [gantt.config](api/overview/properties-overview.md), 예: [scales_config](api/config/scales.md), [columns_config](api/config/columns.md), [autosize_config](api/config/autosize.md).</td>
+  <td>Merged into [gantt.config](api/overview/properties-overview.md), 예: [scales_config](api/config/scales.md), [columns_config](api/config/columns.md), [autosize_config](api/config/autosize.md). Gantt는 각 값의 자체 사본을 사용하므로 이 prop은 고정(frozen)된 상태에서 가져와도 되며, Gantt는 사용자의 객체를 변경하지 않습니다([Configuration & Props](integrations/react/overview.md#configuration--props) 참조).</td>
   </tr>
   <tr>
   <td>calendars</td>
@@ -93,6 +93,11 @@ description: "Gantt 구성, 템플릿, 이벤트 및 데이터 저장소에 매�
   <td>groupTasks</td>
   <td>GroupConfig | boolean | null</td>
   <td>그룹화 구성 객체 또는 그룹화를 비활성화하려면 false/null(참조: [Grouping Tasks ](api/method/groupby.md)).</td>
+  </tr>
+  <tr>
+  <td>syncTaskOrder</td>
+  <td>"changes" | "never"</td>
+  <td><code>tasks</code> 배열의 행 순서가 차트에 반영되는 방식을 제어합니다. <code>"changes"</code>(기본값)는 애플리케이션이 배열의 순서를 변경할 때 그 순서를 적용하고, <code>"never"</code>는 차트의 행 순서를 유지합니다. [Row order of the tasks array](integrations/react/overview.md#taskorder)를 참조하세요.</td>
   </tr>
   <tr>
   <td>filter</td>
@@ -211,6 +216,39 @@ description: "Gantt 구성, 템플릿, 이벤트 및 데이터 저장소에 매�
 - [useZoom](integrations/react/hooks.md#usezoom) - 확대/축소 컨트롤 및 상태
 - [useSelection](integrations/react/hooks.md#useselection) - 작업 선택 추적
 - [useWorkTime](integrations/react/hooks.md#useworktime) - 작업 시간 계산
+
+### 고급 태스크 폼 {#advanced-task-form}
+
+유료 래퍼에서는 `plugins` prop을 통해 `task_form`을 활성화합니다. 마운트하기 전에 `getDefaultTaskFormSections()`를 사용하여 기본 제공 레이아웃을 복사하세요. `useTaskForm` 훅은 폼 상태와 액션을 노출하며, 저장하기 전에 태스크를 검증할 수 있습니다.
+
+~~~tsx
+import { useRef } from "react";
+import ReactGantt, { getDefaultTaskFormSections, useTaskForm } from "@dhx/react-gantt";
+import type { ReactGanttRef } from "@dhx/react-gantt";
+
+const plugins = { task_form: true };
+const config = {
+    lightbox: {
+        sections: getDefaultTaskFormSections("task"),
+        project_sections: getDefaultTaskFormSections("project"),
+        milestone_sections: getDefaultTaskFormSections("milestone")
+    }
+};
+
+function TaskChart() {
+    const ganttRef = useRef<ReactGanttRef>(null);
+    const form = useTaskForm(ganttRef, {
+        validate: task => task.text?.trim() ? null : { description: "Enter a task name" }
+    });
+
+    return <>
+        {form.isOpen && <p>Editing task {form.taskId}</p>}
+        <ReactGantt ref={ganttRef} plugins={plugins} config={config} />
+    </>;
+}
+~~~
+
+섹션 이름을 키로 하는 오류를 반환하거나, 저장을 허용하려면 `null`을 반환합니다. 클래식 라이트박스를 선택하려면 `config.lightbox.advanced`를 `false`로 설정하세요. 레이아웃 옵션과 검증에 대해서는 [Advanced Task Form](guides/advanced-task-form.md)을 참고하십시오.
 
 ### ref를 통한 Gantt 인스턴스에 직접 접근
 

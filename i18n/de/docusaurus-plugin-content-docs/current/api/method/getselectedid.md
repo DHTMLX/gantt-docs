@@ -10,10 +10,10 @@ description: "Gibt die ID der ausgewählten Aufgabe zurück"
 
 @short: Gibt die ID der ausgewählten Aufgabe zurück
 
-@signature: getSelectedId: () =\> string
+@signature: getSelectedId: () =\> string | number | null
 
 ### Returns
-- ` id` - (string) - die ID der ausgewählten Aufgabe oder <i>null</i>, falls keine Aufgaben im Gantt-Diagramm ausgewählt sind
+- ` id` - (string | number | null) - die ID der ausgewählten Aufgabe oder <i>null</i>, falls keine Aufgaben im Gantt-Diagramm ausgewählt sind
 
 ### Example
 

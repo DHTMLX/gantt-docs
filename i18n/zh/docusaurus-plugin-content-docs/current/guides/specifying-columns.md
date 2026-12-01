@@ -31,7 +31,7 @@ gantt.config.columns = [
 1. 任务名称
 2. 开始日期
 3. 持续时间
-4. “+” 列。具有 <code>name="add"</code> 的特殊列，用于显示 “+” 符号，允许用户为任务添加子任务。
+4. “+” 列。具有 <code>name="add"</code> 的特殊列，用于显示 “+” 符号，允许用户为任务添加子任务。对于只读任务以及在只读图表中，该按钮会以禁用状态显示，并带有 `gantt_add_disabled` 类（参见[只读模式](guides/readonly-mode.md)）。
 
 :::note
 备注：在网格中显示默认列时，无需指定 [columns](api/config/columns.md) 参数。
@@ -184,6 +184,32 @@ gantt.init("gantt_here");
 ~~~
 
 
+### 前置任务和后继任务列 {#dependencycolumns}
+
+添加名为 `predecessors` 和 `successors` 的列，以文本形式显示传入和传出的依赖关系。
+
+~~~js
+gantt.config.columns = [
+    { name: "text", tree: true, width: "*" },
+    { name: "predecessors", width: 130 },
+    { name: "successors", width: 130 }
+];
+~~~
+
+Gantt 为每一列提供了显示模板和[内联编辑器](guides/inline-editing.md#linkformatter)。如果你配置的编辑器带有自己的链接格式化器，则默认模板会使用该格式化器。你可以设置自定义模板并保留内置编辑器，也可以设置自定义编辑器并保留内置模板。
+
+设置 `template: null` 可显示任务自身的同名字段。设置 `editor: null` 可使该列不带编辑器。
+
+### 工期列格式 {#durationcolumn}
+
+名为 `duration` 的列默认显示存储的数字。设置 `default_formatter: true`，可在该列没有显式模板时使用[默认工期格式化器](guides/formatters-ext.md#durationformatter)。
+
+~~~js
+{ name: "duration", align: "center", default_formatter: true }
+~~~
+
+例如，付费版本可以显示 `5 days` 而不是 `5`。Community 版本只显示不带单位的数字。显式模板的优先级更高。若要在网格读取列定义之后移除默认模板，请提供一个新的列对象。
+
 ## 文字对齐
 
 要设置列中文本的水平对齐，请在相关列对象中使用 [align](api/config/columns.md) 属性：
@@ -200,6 +226,8 @@ gantt.init("gantt_here");
 
 
 ## WBS 码 {#wbscode}
+
+本节使用旧版的按显示顺序生成的 WBS 编号。有关基于层级的编号或随任务保存的编码，请参见 [WBS 码与任务编号](guides/wbs-and-task-numbering.md)。
 
 你可以添加一列，用以显示任务的轮廓编号（它们的 WBS 码）。要实现这一点，需要在列模板中使用 [getWBSCode](api/method/getwbscode.md) 方法。
 
@@ -248,6 +276,20 @@ const task = gantt.getTaskByWBSCode("1.2");
 // => { id: 3, text: "Task #2", start_date: …}
 ~~~
 
+
+### 任务编号列 {#task-number-columns}
+
+使用模板来显示规范的大纲编号或行号。这些值遵循任务层级，在网格排序、筛选或折叠时保持稳定。
+
+~~~js
+gantt.config.columns = [
+    { name: "outline", label: "Outline", template: gantt.getOutlineNumber },
+    { name: "row_number", label: "Row", template: task => gantt.getRowNumber(task) || "" },
+    { name: "text", tree: true, width: "*" }
+];
+~~~
+
+若要在默认 WBS 配置下显示已存储的编码，请添加名为 `wbs_code` 的列。它会读取任务中同名的字段。有关自定义字段名称和更新，请参见 [WBS 码与任务编号](guides/wbs-and-task-numbering.md)。
 
 ## 任务的时间约束 {#timeconstraintsfortasks}
 

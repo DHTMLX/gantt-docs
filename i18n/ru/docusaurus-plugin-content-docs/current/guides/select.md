@@ -1,6 +1,6 @@
 ---
 title: "Select Control"
-sidebar_label: "Select Control"
+sidebar_label: "Контрол Select"
 ---
 
 # Контроль выбора

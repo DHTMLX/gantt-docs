@@ -53,7 +53,7 @@ You can take a look at the video guide that shows how to implement inline editin
 Существует несколько предопределённых встроенных редакторов:
 
 - **text** редактор - для редактирования текстовых столбцов, например названия задачи
-- **number** редактор - для редактирования числовых столбцов, например продолжительности задачи, порядка и т.д.
+- **number** или **stepper** редактор - для редактирования чисел. Поддерживает `min`, `max`, `step` и `placeholder`.
 - **duration** редактор - для редактирования столбцов продолжительности, т.е. длительности задачи. Работает только тогда, когда используется конфигурация с **map_to: "duration"** и тип редактора установлен в
 на **"duration"**:
 
@@ -63,9 +63,27 @@ You can take a look at the video guide that shows how to implement inline editin
 
 Этот тип встроенного редактора полезен, если вам нужно задать продолжительность, которая содержит как число, так и единицу продолжительности (см. [Duration Formatter](guides/formatters-ext.md#durationformatter)). По умолчанию используется [Duration Formatter](guides/formatters-ext.md#durationformatter). Вместо использования стандартного форматтера продолжительности можно изменить его конфигурацию или задать [пользовательский форматтер](guides/formatters-ext.md#customformatter).
 
-- **date** редактор - для редактирования дат, например дат начала и окончания задачи
-- **select** редактор - для выбора варианта из списка
-- **predecessor** редактор - для задания предшественника текущей редактируемой задачи. Этот редактор получает [WBS коды задач](guides/specifying-columns.md#wbscode) для установки соединения с предшествующей задачей.
+- **date** или **datepicker** редактор - для редактирования дат через календарь. Поддерживает `format`, `min`, `max` и `placeholder`.
+- **datetime** редактор - для редактирования даты и времени в одной ячейке. Используйте `format` для части с датой, а `time_format` и `time_step` для части со временем.
+- **select** или **combo** редактор - для выбора варианта из списка. Передайте массив `options` с объектами, содержащими `key` и `label`.
+- **predecessor** редактор - для редактирования входящих зависимостей текущей задачи.
+- **successor** редактор - для редактирования исходящих зависимостей текущей задачи.
+
+Редакторы `number` и `stepper` скрывают кнопки увеличения и уменьшения, если ширина stepper меньше 90 px. Поле ввода при этом остаётся доступным. Чтобы скрывать кнопки при большей ширине, добавьте container query для `dhx_inline_stepper`. Например, скинам Contrast Black и Contrast White может подойти более широкий порог, когда в поле ввода нужно показать три цифры рядом с кнопками.
+
+~~~css
+@container dhx_inline_stepper (width < 110px) {
+    .dhx_ui_inline_editor .dhx_ui_stepper_btn {
+        display: none;
+    }
+
+    .dhx_ui_inline_editor .dhx_ui_stepper .dhx_ui_input {
+        border: var(--dhx-ui-input-border);
+    }
+}
+~~~
+
+См. также [редактирование полей трудозатрат](guides/effort-driven-tasks.md#editing-effort-fields).
 
 ~~~js
 const editors = {
@@ -147,15 +165,30 @@ gantt.templates.grid_date_format = (date, column) =>
 
 Для получения дополнительной информации по форматированию дат окончания смотрите статью [Task end date display & Inclusive end dates](guides/loading.md#taskenddatedisplayampinclusiveenddates).
 
-### Форматирование значений редактора predecessor {#linkformatter}
+### Форматирование значений предшественников и преемников {#linkformatter}
 
 :::note
-Эта функциональность доступна только в версии PRO.
+Редактирование типов связей и значений задержки или опережения требует платной редакции. Community-редакция предоставляет базовый форматтер связей для редактирования ссылок на зависимости.
 :::
 
 Начиная с v6.3 Gantt позволяет задавать типы связей, а также лаг/lead значения напрямую из встроенного редактора.
 
-Для этого необходимо использовать модуль [Link Formatter](guides/formatters-ext.md#linkformatter) и передать экземпляр *LinksFormatter* в редактор **predecessor**:
+Колонки с именами `predecessors` и `successors` получают соответствующий редактор по умолчанию. Каждый редактор использует `map_to: "auto"` и принимает список ссылок через запятую. Задайте `delimiter` в редакторе, чтобы использовать другой разделитель. Очистите значение, чтобы удалить связи в этом направлении.
+
+Шаблон по умолчанию использует форматтер, переданный в редактор. Чтобы использовать номера иерархии или номера строк в поддерживаемой редакции, задайте [reference у форматтера связей](guides/formatters-ext.md#task-references). Например:
+
+~~~js
+{
+    name: "successors",
+    editor: {
+        type: "successor",
+        map_to: "auto",
+        formatter: gantt.ext.formatters.linkFormatter({ reference: "row" })
+    }
+}
+~~~
+
+Чтобы настроить типы связей и форматирование задержки или опережения в платной редакции, передайте в редактор настроенный [Link Formatter](guides/formatters-ext.md#linkformatter):
 
 ~~~js
 const formatter = gantt.ext.formatters.durationFormatter({
@@ -188,20 +221,35 @@ gantt.config.columns = [
     { name: "start_date", label: "Start", width: 80, align: "center",
         editor: editors.start_date, resize: true },
     { name: "predecessors", label: "Predecessors", width: 80, align: "left",
-        editor: editors.predecessors, resize: true, template: task => {
-            const links = task.$target || [];
-            const labels = links.map(id => {
-                const link = gantt.getLink(id);
-                return linksFormatter.format(link);
-            });
-            return labels.join(", ");
-        }
-    },
+        editor: editors.predecessors, resize: true },
     { name: "add" }
 ];
 ~~~
 
 [Inline editing - keyboard navigation mode](https://docs.dhtmlx.com/gantt/samples/07_grid/12_inline_edit_key_nav.html)
+
+### Редактирование хранимых WBS-кодов
+
+При включённом [расширении wbs](guides/wbs-and-task-numbering.md) используйте текстовый редактор, привязанный к полю хранимого кода. Для имён полей по умолчанию колонка выглядит так:
+
+~~~js
+{ name: "wbs_code", label: "WBS", editor: { type: "text", map_to: "wbs_code" } }
+~~~
+
+Используйте событие `onBeforeSave` встроенного редактора, чтобы проверять дубликаты кодов среди загруженных задач. Поиск выбрасывает исключение, если у кода больше одного совпадения.
+
+~~~js
+gantt.ext.inlineEditors.attachEvent("onBeforeSave", ({ columnName, newValue, id }) => {
+    if (columnName !== "wbs_code" || !newValue) return true;
+
+    try {
+        const existing = gantt.ext.wbs.getTaskByCode(newValue);
+        return !existing || String(existing.id) === String(id);
+    } catch {
+        return false;
+    }
+});
+~~~
 
 Раздел ниже предоставляет примеры кода для следующих пользовательских редакторов:
 

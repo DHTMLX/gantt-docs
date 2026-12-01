@@ -29,7 +29,7 @@ sidebar_label: "dhtmlxGantt с dhtmlxConnector"
 **Сделайте следующее:**
 
 <ul>
-  <li>Скачайте пакет dhtmlxGantt <a href='https://github.com/DHTMLX/connector-php' title='dhtmlxConnector for PHP repository' target='_blank'>здесь</a>, если вы еще этого не сделали.</li>
+  <li>Скачайте пакет dhtmlxGantt <a href='https://github.com/DHTMLX/connector-php' title='dhtmlxConnector for PHP repository' target='_blank' rel='noopener noreferrer'>здесь</a>, если вы еще этого не сделали.</li>
   <li>Распакуйте пакет в корневой каталог вашего локального веб-сервера. Распакованные файлы будут сохранены в папку с тем же именем, что и пакетный файл - dhtmlxGantt.</li>
 </ul>
 

@@ -10,7 +10,7 @@ description: "包含内联编辑器定义的对象"
 
 @short: 一个包含内联编辑器定义的对象
 
-@signature: editor_types: \{ text?: InlineEditor; number?: InlineEditor; duration?: InlineEditor; date?: InlineEditor; select?: InlineEditor; predecessor?: InlineEditor; [customEditorName: string]: InlineEditor | undefined; \}
+@signature: editor_types: \{ text?: InlineEditor; number?: InlineEditor; duration?: InlineEditor; date?: InlineEditor; select?: InlineEditor; predecessor?: InlineEditor; successor?: InlineEditor; combo?: InlineEditor; datepicker?: InlineEditor; stepper?: InlineEditor; [customEditorName: string]: InlineEditor | undefined; \}
 
 ### Example
 
@@ -30,8 +30,12 @@ gantt.config.editor_types.custom_editor = {// 自定义编辑器逻辑}
   仅当使用 ***map_to:"duration"*** 配置并且 [the editor type](guides/inline-editing.md#types-of-editors) 设置为 **"duration"** 类型 时才工作
 - **date** - (*InlineEditor*) - 用于编辑日期列，例如任务的开始日期和结束日期
 - **select** - (*InlineEditor*) - 用于从列表中选择一个选项
-- **predecessor** - (*InlineEditor*) - 用于为当前正在编辑的任务设置前置任务。该编辑器获取任务的 [WBS 码](guides/specifying-columns.md#wbscode) 以建立与前置任务的连接
+- **predecessor** - (*InlineEditor*) - 用于设置当前任务的传入依赖关系
+- **successor** - (*InlineEditor*) - 用于设置当前任务的传出依赖关系
+- **combo**, **datepicker**, **datetime**, **stepper** - (*InlineEditor*) - 内置的选择、日期、日期时间和数字编辑器。有关其选项，请参阅 [Types of editors](guides/inline-editing.md#types-of-editors)。
 - **[customEditorName: string]** - (*InlineEditor | undefined*) - 自定义内联编辑器
+
+前置任务和后继任务编辑器使用编辑器配置中的 [link formatter](guides/formatters-ext.md#task-references) 所选定的编号方案。
 
 在此对象中定义的编辑器可以附加到 gantt 列上：
 

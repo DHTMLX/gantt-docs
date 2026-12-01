@@ -42,6 +42,8 @@ const wbs_code = gantt.getWBSCode(gantt.getTask(3)) // -> returns "1.2"
 
 ### Details
 
+Этот устаревший метод следует порядку отображения. Сортировка таблицы может изменить возвращаемый номер. Для номера, основанного на иерархии задач и порядке соседних элементов, используйте [getOutlineNumber](api/method/getoutlinenumber.md).
+
 added in version 4.2
 
 ### Related API
@@ -49,3 +51,4 @@ added in version 4.2
 
 ### Related Guides
 - [Указание столбцов](guides/specifying-columns.md#wbscode)
+- [WBS-коды и нумерация задач](guides/wbs-and-task-numbering.md)

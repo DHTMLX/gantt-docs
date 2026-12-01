@@ -9,6 +9,24 @@ dhtmlxGantt는 표준 동작에 추가 기능을 제공하는 확장 기능 세�
 
 확장 기능을 사용하려면 [gantt.plugins](api/method/plugins.md) 메서드를 통해 플러그인을 활성화해야 합니다.
 
+## 툴바 {#toolbar}
+
+`toolbar`를 활성화하면 차트 위 또는 툴바 레이아웃 셀에 구성 가능한 액션 바를 추가할 수 있습니다.
+기본 액션과 사용자 정의 옵션은 [툴바](guides/toolbar.md)를 참조하십시오.
+
+## 컨텍스트 메뉴 {#context-menu}
+
+`context_menu`를 활성화하면 작업, 링크 및 차트의 빈 영역에 대한 액션을 추가할 수 있습니다. 기본 제공 액션과 사용자 정의 항목은
+[컨텍스트 메뉴](guides/context-menu.md)를 참조하십시오.
+
+## 고급 작업 폼 {#advanced-task-form}
+
+PRO 버전에서 `task_form`을 활성화하면 탭, 필드 레이아웃 및 사용자 정의 액션을 갖춘 작업 편집기를 사용할 수 있습니다. [고급 작업 폼](guides/advanced-task-form.md)을 참조하십시오.
+
+## 저장된 WBS 코드 {#stored-wbs-codes}
+
+`wbs`를 활성화하면 WBS 코드를 생성, 검증 및 저장할 수 있습니다. 이 확장 기능은 유료 에디션에서 사용할 수 있습니다. [WBS 코드 및 작업 번호 매기기](guides/wbs-and-task-numbering.md)를 참조하십시오.
+
 ## 고급 드래그 앤 드롭 {#advanced-drag-n-drop}
 
 드래그 앤 드롭으로 작업을 생성하고 선택할 수 있는 기능을 제공합니다.
@@ -46,6 +64,8 @@ gantt.plugins({
 문서: [자동 스케줄링](guides/auto-scheduling.md)
 
 API: [auto_scheduling](api/config/auto_scheduling.md)
+
+API: [gantt.ext.autoScheduling](api/other/autoscheduling-ext.md)
 
 샘플: [자동 스케줄링 확장 기능](https://docs.dhtmlx.com/gantt/samples/02_extensions/12_auto_scheduling.html)
 

@@ -64,6 +64,7 @@ Gantt 버전이 8.0 미만인 경우 온라인 내보내기 서비스를 활성�
 - **durationUnit** - 예상 기간 단위를 설정합니다 ("minute", "hour", "day", "week", "month", "year")
 - **projectProperties** - 응답에 포함되어야 하는 프로젝트 속성의 배열을 지정합니다
 - **taskProperties** - 가져올 추가 작업 속성의 배열을 지정합니다
+- **assignmentProperties** - 가져올 추가 리소스 할당 속성의 배열 또는 값이 있는 모든 할당 속성을 가져오는 "populated" 문자열을 지정합니다. 이 매개변수는 v10.0.4에서 추가되었으며 export 모듈 버전 2.5.0.0 이상이 필요합니다.
 
 가져오기 설정에 대한 자세한 설명은 관련 섹션(guides/export-msproject.md#import-settings)에서 확인하십시오.
 

@@ -245,6 +245,32 @@ Verwenden Sie `groupTasks`, `calendars` und `markers` für erweiterte Timeline-S
 
 Der Wrapper bietet kein eigenständiges Angular-spezifisches `inlineEditors`-Input. Verwenden Sie die Kern-Gantt-Inline-Bearbeitungskonfiguration in `config.columns[].editor` (und andere Kern-APIs für Inline-Bearbeitung), wenn Sie Tabellenbearbeitung benötigen.
 
+## Aufwandsgesteuerte Aufgaben {#effort-driven-tasks}
+
+Verwenden Sie die Eingaben `[config]`, `[tasks]` und `[resources]`, um [aufwandsgesteuerte Aufgabenberechnungen zu aktivieren und mit Daten zu füllen](guides/effort-driven-tasks.md). Speichern Sie die Gantt-Instanz aus der Ausgabe `(ready)`. Um den Aufwand (work) einer vorhandenen Aufgabe zu bearbeiten, aktualisieren Sie ihr Feld `work` und rufen Sie `updateTask()` auf dieser Instanz auf.
+
+~~~ts
+import type { GanttStatic } from "@dhx/angular-gantt";
+
+export class EffortChart {
+    private ganttInstance?: GanttStatic;
+
+    onReady({ instance }: { instance: GanttStatic }): void {
+        this.ganttInstance = instance;
+    }
+
+    setReviewWork(): void {
+        const gantt = this.ganttInstance;
+        if (!gantt || !gantt.isTaskExists(1)) return;
+
+        gantt.getTask(1).work = 40;
+        gantt.updateTask(1);
+    }
+}
+~~~
+
+Dieses Beispiel geht davon aus, dass Aufgabe `1` Stunden als Einheit für den Aufwand verwendet.
+
 ## Öffentliche Beispiel-Szenarienkarte
 
 Die öffentlichen Angular-Beispiele decken diese Wrapper-Szenarien ab:

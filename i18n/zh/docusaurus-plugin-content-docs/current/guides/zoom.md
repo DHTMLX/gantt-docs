@@ -7,7 +7,7 @@ sidebar_label: "Zoom 扩展"
 
 你可以在 [Zooming](guides/zooming.md) 文章中阅读关于 Zoom 扩展的详细信息。本文提供 `zoom` 对象的 API 参考：
 
-## 缩放级别
+## 缩放级别 {#zoom-levels}
 
 Zoom 扩展使用一组缩放设置，并允许在它们之间快速切换。
 

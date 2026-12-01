@@ -1,6 +1,6 @@
 ---
 title: "Overlay Extension"
-sidebar_label: "Overlay Extension"
+sidebar_label: "Расширение Overlay"
 ---
 
 # Расширение оверлей

@@ -55,6 +55,11 @@ gantt.config.links.start_to_start = "start2start";
   <th>Имя</th><th>Тип</th><th>Описание</th>
   </tr>
   <tr>
+  <td><b class="subproperty">active</b></td>
+  <td><i>boolean</i></td>
+  <td>Установите <i>false</i>, чтобы сделать связь [неактивной](guides/inactive-tasks-links.md). Связь также неактивна, если неактивна задача на любом из её концов.</td>
+  </tr>
+  <tr>
   <td><b class="subproperty">lag</b></td>
   <td><i>number</i></td>
   <td>[задержка задачи](guides/auto-scheduling.md#settinglagandleadtimesbetweentasks)</td>

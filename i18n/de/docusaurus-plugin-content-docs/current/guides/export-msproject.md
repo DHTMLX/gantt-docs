@@ -16,6 +16,8 @@ Beachten Sie, dass Exportdienste nicht im Gantt-Paket enthalten sind; lesen Sie 
 
 ## Einschränkungen des Online-Exportdienstes
 
+Der Import und Export von MS Project lässt [Aufgabenpausen](guides/resource-leveling.md) aus.
+
 :::note
 Der Online-Exportdienst hat Zeit- und Größenlimits. Siehe [Limits des Online-Exportdienstes](guides/export-common.md#service-limits).
 :::
@@ -592,7 +594,7 @@ gantt.importFromMSProject({
 
 **Zugehöriges Beispiel**: [Gantt. Resource calendars settings for export/import in MSProject and Primavera6](https://snippet.dhtmlx.com/10czv54b)
 
-#### Ressourcen und Ressourcen-Zuweisungen
+#### Ressourcen und Ressourcen-Zuweisungen {#resources-and-resource-assignments}
 
 Wenn es Ressourcen in der Datei gibt, kommen sie im Array **resources** während des Imports vor. Der Parameter *calendar* des 
 Eigenschaftsblocks **resources** gibt den Ressourcen-Kalender an:
@@ -633,6 +635,25 @@ Wenn es Ressourcen-Zuweisungen gibt, werden diese im Array **assignments** impor
         // weitere Ressourcen
     ]
 }
+~~~
+
+Um zusätzliche und benutzerdefinierte Eigenschaften von Ressourcen-Zuweisungen zu erhalten, senden Sie die Eingabe `assignmentProperties` mit einem Array der erforderlichen Felder oder mit dem String "populated", um alle Zuweisungsfelder mit Werten zu erhalten. Die Werte kommen im Objekt `$custom_data` jeder Zuweisung an. Die Eingabe ist für MS-Project-Dateien ab v10.0.4 verfügbar und erfordert Version 2.5.0.0 oder höher des Exportmoduls:
+
+~~~js
+gantt.importFromMSProject({
+    data: file,
+    assignmentProperties: ["Cost", "Text1"],
+    callback: (project) => {
+        project.data.assignments.forEach((assignment) => {
+            if (assignment.$custom_data) {
+                assignment.cost = assignment.$custom_data["Cost"];
+                assignment.comment = assignment.$custom_data["Text1"];
+                delete assignment.$custom_data;
+            }
+        });
+        gantt.parse(project.data);
+    }
+});
 ~~~
 
 ## Grenzen der Anfragesgröße und Import von großen Dateien {#limits-on-request-size-and-import-of-large-files}

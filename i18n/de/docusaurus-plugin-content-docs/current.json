@@ -158,5 +158,105 @@
   "sidebar.docs.category.React Gantt": {
     "message": "React Gantt",
     "description": "Das Label für die Kategorie 'React Gantt' in der Sidebar-Dokumentation"
+  },
+  "sidebar.docs.category.What's New & Migration": {
+    "message": "Neuigkeiten und Migration",
+    "description": "The label for category 'What's New & Migration' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.What's New & Migration.link.generated-index.title": {
+    "message": "Neuigkeiten und Migration",
+    "description": "The generated-index page title for category 'What's New & Migration' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Getting Started": {
+    "message": "Erste Schritte",
+    "description": "The label for category 'Getting Started' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Integrations": {
+    "message": "Integrationen",
+    "description": "The label for category 'Integrations' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.React": {
+    "message": "React",
+    "description": "The label for category 'React' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Data & State Management": {
+    "message": "Daten- und Zustandsverwaltung",
+    "description": "The label for category 'Data & State Management' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Framework Integrations": {
+    "message": "Framework-Integrationen",
+    "description": "The label for category 'Framework Integrations' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Framework Integrations.link.generated-index.title": {
+    "message": "React Gantt - Framework-Integrationen",
+    "description": "The generated-index page title for category 'Framework Integrations' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Using JS Gantt in React": {
+    "message": "JS Gantt in React verwenden",
+    "description": "The label for category 'Using JS Gantt in React' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Using JS Gantt in React.link.generated-index.title": {
+    "message": "dhtmlxGantt JS in React verwenden",
+    "description": "The generated-index page title for category 'Using JS Gantt in React' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Vue": {
+    "message": "Vue",
+    "description": "The label for category 'Vue' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.vue-data-&-state": {
+    "message": "Daten- und Zustandsverwaltung",
+    "description": "The label for category 'Data & State Management' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Using JS Gantt in Vue": {
+    "message": "JS Gantt in Vue verwenden",
+    "description": "The label for category 'Using JS Gantt in Vue' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Using JS Gantt in Vue.link.generated-index.title": {
+    "message": "dhtmlxGantt JS in Vue verwenden",
+    "description": "The generated-index page title for category 'Using JS Gantt in Vue' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Angular": {
+    "message": "Angular",
+    "description": "The label for category 'Angular' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.angular-data-&-state": {
+    "message": "Daten- und Zustandsverwaltung",
+    "description": "The label for category 'Data & State Management' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Using JS Gantt in Angular": {
+    "message": "JS Gantt in Angular verwenden",
+    "description": "The label for category 'Using JS Gantt in Angular' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Using JS Gantt in Angular.link.generated-index.title": {
+    "message": "dhtmlxGantt JS in Angular verwenden",
+    "description": "The generated-index page title for category 'Using JS Gantt in Angular' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.AI Tools": {
+    "message": "KI-Tools",
+    "description": "The label for category 'AI Tools' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Backends": {
+    "message": "Backends",
+    "description": "The label for category 'Backends' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Backends.link.generated-index.title": {
+    "message": "Backend-Integrationen",
+    "description": "The generated-index page title for category 'Backends' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Templates of the Gantt Chart": {
+    "message": "Vorlagen des Gantt-Diagramms",
+    "description": "The label for category 'Templates of the Gantt Chart' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Migrating": {
+    "message": "Migration",
+    "description": "The label for category 'Migrating' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Accessibility": {
+    "message": "Barrierefreiheit",
+    "description": "The label for category 'Accessibility' in sidebar 'docs'"
+  },
+  "sidebar.docs.link.Overview": {
+    "message": "Übersicht",
+    "description": "The label for link 'Overview' in sidebar 'docs', linking to '/guides/accessibility/'"
   }
 }

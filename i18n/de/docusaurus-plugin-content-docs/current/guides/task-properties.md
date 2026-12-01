@@ -80,9 +80,39 @@ Diese Eigenschaften können definiert sein oder auch nicht. Die Standardlogik un
   <th>Name</th><th>Typ</th><th>Beschreibung</th>
   </tr>
   <tr>
+  <td><b class="subproperty">active</b></td>
+  <td><i>boolean</i></td>
+  <td>Auf <i>false</i> setzen, um die Aufgabe und ihre untergeordneten Aufgaben [inaktiv](guides/inactive-tasks-links.md) zu machen.</td>
+  </tr>
+  <tr>
   <td><b class="subproperty">auto_scheduling</b></td>
   <td><i>boolean</i></td>
   <td>Bestimmt, ob Gantt die automatische Terminplanung der Aufgabe durchführt (<i>true</i> oder nicht angegeben) oder nicht (<i>false</i>)</td>
+  </tr>
+  <tr>
+  <td><b class="subproperty">work</b></td>
+  <td><i>number</i></td>
+  <td>Der Arbeitsaufwand der Aufgabe in der konfigurierten [Arbeitseinheit für Aufwand](guides/effort-driven-tasks.md). Standardeinheit sind Stunden.</td>
+  </tr>
+  <tr>
+  <td><b class="subproperty">scheduling_mode</b></td>
+  <td><i>string</i></td>
+  <td>Der [Aufwand-Planungsmodus](guides/effort-driven-tasks.md) der Aufgabe: <i>fixed_duration</i>, <i>fixed_units</i> oder <i>fixed_work</i>. Standardmäßig der konfigurierte Aufwandsmodus, wenn die Funktion aktiviert ist.</td>
+  </tr>
+  <tr>
+  <td><b class="subproperty">effort_driven</b></td>
+  <td><i>boolean</i></td>
+  <td>Steuert, wie sich das Hinzufügen oder Entfernen von Zuweisungen auf eine Aufgabe im Modus "Feste Dauer" oder "Feste Einheiten" auswirkt. Standardmäßig die konfigurierte [Aufwandseinstellung](guides/effort-driven-tasks.md), wenn die Funktion aktiviert ist.</td>
+  </tr>
+  <tr>
+  <td><b class="subproperty">leveling_delay</b></td>
+  <td><i>number</i></td>
+  <td>Eine endliche, nicht negative [Verzögerung durch Ressourcenausgleich](guides/resource-leveling.md) in verstrichenen <b>duration_unit</b>-Einheiten. Numerische Strings werden beim Laden von Daten akzeptiert. Die Konfiguration [leveling_delays](api/config/leveling_delays.md) zeigt sie in der Timeline an.</td>
+  </tr>
+  <tr>
+  <td><b class="subproperty">pauses</b></td>
+  <td><i>TaskPause[]</i></td>
+  <td>Geordnete, sich nicht überlappende [Aufgabenpausen](guides/resource-leveling.md) mit einem verstrichenen Offset <b>at</b>, einer positiven verstrichenen <b>length</b> und einer optionalen Markierung <b>by</b> mit dem Wert <i>leveling</i>. Beide Zahlen verwenden <b>duration_unit</b>. Beim Laden von Daten wird auch ein JSON-String akzeptiert, der das Array enthält.</td>
   </tr>
   <tr>
   <td><b class="subproperty">bar_height</b></td>

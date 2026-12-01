@@ -8,7 +8,7 @@ description: "DHTMLX Gantt의 기능, 에디션, 설치 옵션, 프레임워크 
 import Link from '@docusaurus/Link';
 import { FrameworkIcon } from '@site/src/components/FrameworkIcon';
  
-**DHTMLX Gantt**은 가장 구성 가능한 JavaScript 차트로, TypeScript 정의를 포함합니다. 고급 계획 및 일정 인터페이스 구축을 위해 설계되었습니다. React, Angular, Vue 및 기타 프런트엔드 프레임워크와의 통합을 지원합니다. DHTMLX Gantt은 또한 DHTMLX MCP Server, Agent Skills, 그리고 구조화된 API를 통한 AI 지원 개발을 제공합니다. 
+[**DHTMLX Gantt**](https://dhtmlx.com/docs/products/dhtmlxGantt/)은 가장 구성 가능한 JavaScript 차트로, TypeScript 정의를 포함합니다. 고급 계획 및 일정 인터페이스 구축을 위해 설계되었습니다. React, Angular, Vue 및 기타 프런트엔드 프레임워크와의 통합을 지원합니다. DHTMLX Gantt은 또한 DHTMLX MCP Server, Agent Skills, 그리고 구조화된 API를 통한 AI 지원 개발을 제공합니다. 
 
 다음과 같은 비즈니스 애플리케이션에서 구성 가능한 시각적 타임라인이 필요할 때 사용할 수 있습니다: 프로젝트 관리, ERP, 건설, 제조, 현장 서비스, SaaS 등.
 

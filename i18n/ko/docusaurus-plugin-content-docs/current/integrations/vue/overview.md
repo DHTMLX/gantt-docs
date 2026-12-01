@@ -188,6 +188,54 @@ const modals = {
 
 태스크 필터링에는 `filter`, 자원 패널 필터링에는 `resourceFilter`를 사용합니다.
 
+## 노력 기반 태스크 {#effort-driven-tasks}
+
+`config` prop을 통해 [노력 기반 태스크 계산](guides/effort-driven-tasks.md)을 구성하고 태스크 할당과 리소스를 제공합니다. 작업량, 스케줄링 모드, 노력 기반 플래그를 읽고 편집하려면 `useEffortDriven(ganttRef)`를 사용하세요. 이 컴포저블은 computed 값을 반환하므로 스크립트에서는 `.value`를 통해 헬퍼에 접근합니다.
+
+~~~vue
+<script setup lang="ts">
+import { ref } from "vue";
+import VueGantt, {
+    defineGanttConfig,
+    useEffortDriven,
+    type SerializedTask,
+    type VueGanttRef
+} from "@dhx/vue-gantt";
+
+const config = defineGanttConfig({
+    date_format: "%Y-%m-%d",
+    work_time: true,
+    effort: {
+        enabled: true,
+        mode: "fixed_work",
+        effort_driven: false,
+        work_unit: "hour",
+        hours_per_day: 8
+    }
+});
+const resources = [{ id: 2, text: "Maya" }];
+const tasks = ref<SerializedTask[]>([{
+    id: 1,
+    text: "Review design",
+    start_date: "2027-04-05",
+    duration: 3,
+    owner_id: [{ resource_id: 2, value: 8 }]
+}]);
+
+const ganttRef = ref<VueGanttRef | null>(null);
+const effort = useEffortDriven(ganttRef);
+
+function setReviewWork() {
+    effort.value.setWork(1, 40);
+}
+</script>
+
+<template>
+    <button @click="setReviewWork">Set work to 40 hours</button>
+    <VueGantt ref="ganttRef" :config="config" :tasks="tasks" :resources="resources" />
+</template>
+~~~
+
 ## 공개 샘플 시나리오 맵
 
 이 래퍼 기능은 공개 샘플 경로에서 다루어집니다. GitHub의 [`vue-gantt-examples`](https://github.com/DHTMLX/vue-gantt-examples)에서 로컬로 실행하거나 [라이브 데모](https://dhtmlx.github.io/vue-gantt-examples/)를 시도해 보세요.

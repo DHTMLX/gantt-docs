@@ -243,6 +243,32 @@ resetFilter(): void {
 
 Обертка не предоставляет отдельный вход Angular-only `inlineEditors`. Используйте конфигурацию встроенного редактирования Gantt в `config.columns[].editor` (и другие API встроенного редактирования) когда вам нужно редактирование в гриде.
 
+## Задачи, управляемые трудозатратами {#effort-driven-tasks}
+
+Используйте входные параметры `[config]`, `[tasks]` и `[resources]`, чтобы [включить и заполнить расчёты задач, управляемых трудозатратами](guides/effort-driven-tasks.md). Сохраните экземпляр Gantt из выходного события `(ready)`. Чтобы изменить трудозатраты существующей задачи, обновите её поле `work` и вызовите `updateTask()` у этого экземпляра.
+
+~~~ts
+import type { GanttStatic } from "@dhx/angular-gantt";
+
+export class EffortChart {
+    private ganttInstance?: GanttStatic;
+
+    onReady({ instance }: { instance: GanttStatic }): void {
+        this.ganttInstance = instance;
+    }
+
+    setReviewWork(): void {
+        const gantt = this.ganttInstance;
+        if (!gantt || !gantt.isTaskExists(1)) return;
+
+        gantt.getTask(1).work = 40;
+        gantt.updateTask(1);
+    }
+}
+~~~
+
+В этом примере предполагается, что для задачи `1` единица трудозатрат - часы.
+
 ## Публичная карта образцов сценариев
 
 Публичные образцы Angular охватывают следующие сценарии обёртки:

@@ -1,6 +1,6 @@
 ---
 sidebar_label: root_id
-title: root_id-Konfiguration
+title: root_id Konfiguration
 description: "legt die ID des virtuellen Wurzelelements fest"
 ---
 
@@ -32,14 +32,14 @@ gantt.parse(tasks);
 ~~~
 
 
-**Default value:** "0"
+**Standardwert:** "0"
 
 ### Details
 
-**root_id** refers to the virtual root node of the task tree.
-If the value of the *parent* property of a task is set to the value of the **root_id** config, such task will be displayed at the top level of the gantt tree.
+**root_id** verweist auf den virtuellen Wurzelknoten des Aufgabenbaums.
+Wenn der Wert der Eigenschaft *parent* einer Aufgabe auf den Wert der Konfiguration **root_id** gesetzt ist, wird diese Aufgabe auf der obersten Ebene des Gantt-Baums angezeigt.
 
-- Die [parent](guides/loading.md#dataproperties) Eigenschaft eines Tasks sollte die ID des Elternteils im Aufgabenbaum enthalten.
-- Tasks, deren parent-Wert die ID eines bestehenden Tasks enthält, erscheinen als Unteraufgaben der referenzierten Elemente.
-- Tasks, deren parent-Wert dem Wert der **root_id**-Konfiguration entspricht oder undefiniert ist, befinden sich auf der oberen Ebene des Aufgabenbaums.
-- Tasks, deren parent eine [nicht existente Task-ID](api/method/istaskexists.md) enthält und nicht strikt gleich dem **root_id** ist, werden nicht im Aufgabenbaum angezeigt.
+- Die [parent](guides/loading.md#dataproperties)-Eigenschaft einer Aufgabe sollte die ID der übergeordneten Aufgabe im Aufgabenbaum enthalten.
+- Aufgaben, deren parent-Wert die ID einer [bestehenden Aufgabe](api/method/istaskexists.md) enthält, erscheinen als Unteraufgaben der referenzierten Elemente.
+- Aufgaben, deren parent-Wert *gantt.config.root_id* entspricht (standardmäßig die Zahl 0) oder undefiniert ist, befinden sich auf der oberen Ebene des Aufgabenbaums.
+- Aufgaben, deren parent eine [nicht existierende Aufgaben-ID](api/method/istaskexists.md) enthält und [nicht strikt gleich](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality) **root_id** ist, werden nicht im Aufgabenbaum angezeigt.

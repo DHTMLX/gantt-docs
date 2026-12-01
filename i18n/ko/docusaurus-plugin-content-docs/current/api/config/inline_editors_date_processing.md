@@ -1,6 +1,6 @@
 ---
 sidebar_label: inline_editors_date_processing
-title: inline_editors_date_processing config
+title: inline_editors_date_processing 설정
 description: "작업의 시작/종료를 편집하는 동안 작업 기간이 변경되지 않도록 유지"
 ---
 
@@ -22,35 +22,35 @@ gantt.config.inline_editors_date_processing = "keepDuration";
 
 ### Details
 
-Affects the behavior of inline editors for start and end dates of tasks.
-When the config is undefined (default):
+작업의 시작일과 종료일에 대한 인라인 에디터의 동작에 영향을 줍니다.
+설정이 undefined(기본값)인 경우:
 
-- When a user changes the start date of a task, task duration will remain unchanged and the whole task will be rescheduled to the specified time.
-- When a user changes the end date of a task, task start date will remain unchanged, task duration will be updated in order to reflect the change.
+- 사용자가 작업의 시작일을 변경하면 작업 기간은 변경되지 않고 전체 작업이 지정한 시간으로 다시 예약됩니다.
+- 사용자가 작업의 종료일을 변경하면 작업 시작일은 변경되지 않고 작업 기간이 변경 사항을 반영하도록 업데이트됩니다.
 
-This is different from the default logic in versions before 6.2.
+이는 6.2 이전 버전의 기본 로직과 다릅니다.
 
-In order to revert to v6.1 behavior, use the **"keepDuration"** value:
+v6.1의 동작으로 되돌리려면 **"keepDuration"** 값을 사용하십시오.
 
 ~~~js
 gantt.config.inline_editors_date_processing = "keepDuration";
 ~~~
 
-Which will have the following effect:
+이 경우 다음과 같이 동작합니다.
 
-- When a user changes the start date of a task, task duration will remain unchanged and the whole task will be rescheduled to the specified time.
-- When a user changes the end date of a task, task duration will remain unchanged and the whole task will be rescheduled to end at the specified time.
+- 사용자가 작업의 시작일을 변경하면 작업 기간은 변경되지 않고 전체 작업이 지정한 시간으로 다시 예약됩니다.
+- 사용자가 작업의 종료일을 변경하면 작업 기간은 변경되지 않고 전체 작업이 지정한 시간에 끝나도록 다시 예약됩니다.
 
-An alternative value is **"keepDates"**:
+다른 값으로 **"keepDates"**가 있습니다.
 
 ~~~js
 gantt.config.inline_editors_date_processing = "keepDates";
 ~~~
 
-It has the following effect:
+이 경우 다음과 같이 동작합니다.
 
-- When a user changes the start date of a task, end_date will remain unchanged, task duration will be updated in order to reflect the change.
-- When a user changes the end date of a task, start_date will remain unchanged, task duration will be updated in order to reflect the change.
+- 사용자가 작업의 시작일을 변경하면 작업의 end_date는 변경되지 않고 작업 기간이 변경 사항을 반영하도록 업데이트됩니다.
+- 사용자가 작업의 종료일을 변경하면 작업의 start_date는 변경되지 않고 작업 기간이 변경 사항을 반영하도록 업데이트됩니다.
 
 ### Change log
-- added in v6.2 for compatibility with previous versions
+- 이전 버전과의 호환성을 위해 v6.2에서 추가됨

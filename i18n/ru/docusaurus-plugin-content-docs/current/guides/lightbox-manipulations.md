@@ -17,6 +17,8 @@ var value = gantt.getLightboxSection('description').getValue();
 gantt.getLightboxSection('description').setValue('abc');
 ~~~
 
+Для расширенной формы задачи используйте [`gantt.ext.taskForm`](guides/advanced-task-form.md#api), чтобы получить доступ к смонтированному контролу или найти поле в её layout.
+
 ## Проверка того, открыт ли Lightbox
 
 Чтобы проверить, открыт ли lightbox в данный момент или закрыт, используйте свойство **lightbox** объекта состояния, возвращаемого методом [getState](api/method/getstate.md).

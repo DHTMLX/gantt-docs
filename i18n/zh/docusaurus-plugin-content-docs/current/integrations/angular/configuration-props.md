@@ -300,6 +300,49 @@ dataConfig = {
 - 丢弃 `create` 与 `delete` 的配对，
 - 从载荷中剥离内部的 `!nativeeditor_status`。
 
+## 高级任务表单 {#advanced-task-form}
+
+在付费封装中，通过 `[plugins]` 传入 `task_form: true`。在挂载前使用 `getDefaultTaskFormSections()` 复制内置布局。在组件上提供 `GanttTaskFormService`，并在封装触发 `ready` 时连接它。该服务以信号（signals）形式公开表单状态，并可在保存前验证任务。
+
+~~~ts
+import { Component, inject } from "@angular/core";
+import {
+    DhxGanttComponent,
+    GanttTaskFormService,
+    getDefaultTaskFormSections,
+    type GanttStatic
+} from "@dhx/angular-gantt";
+
+@Component({
+    selector: "app-task-chart",
+    standalone: true,
+    imports: [DhxGanttComponent],
+    providers: [GanttTaskFormService],
+    template: `
+        <dhx-gantt [plugins]="plugins" [config]="config" (ready)="onReady($event)"></dhx-gantt>
+    `
+})
+export class TaskChartComponent {
+    readonly form = inject(GanttTaskFormService);
+    readonly plugins = { task_form: true };
+    readonly config = {
+        lightbox: {
+            sections: getDefaultTaskFormSections("task"),
+            project_sections: getDefaultTaskFormSections("project"),
+            milestone_sections: getDefaultTaskFormSections("milestone")
+        }
+    };
+
+    onReady({ instance }: { instance: GanttStatic }) {
+        this.form.connect(instance, {
+            validate: task => task.text?.trim() ? null : { description: "Enter a task name" }
+        });
+    }
+}
+~~~
+
+通过 `form.isOpen()` 检查表单是否打开。返回以区段名称为键的错误，或返回 `null` 以允许保存。若要选择经典 lightbox，请将 `config.lightbox.advanced` 设置为 `false`。有关布局选项和验证，请参阅[高级任务表单](guides/advanced-task-form.md)。
+
 ## `customLightbox` 输入
 
 使用 `customLightbox` 将内置的 Gantt lightbox 替换为 Angular 组件。
@@ -420,6 +463,9 @@ resetFilter(): void {
 - `GanttStatic`
 - `CustomLightboxConfig`
 - `Calendar`, `Marker`
+- `WBSConfig`, `WBSRequest`, `WBSResult`, `WBSOperationPlan` 及相关 WBS 类型
+
+要使用[已存储的 WBS 编码](guides/wbs-and-task-numbering.md)，请传入 `[plugins]="{ wbs: true }"`，并在就绪的 Gantt 实例上调用 `instance.ext.wbs`。
 
 ### `SerializedTask` vs `Task`
 

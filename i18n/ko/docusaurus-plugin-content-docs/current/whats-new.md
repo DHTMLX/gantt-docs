@@ -9,6 +9,127 @@ sidebar_label: "새로운 기능"
 이전 버전에서 업데이트 중이신가요? 필요한 변경 사항과 업데이트 절차는 [Migration notes](migration.md)를 확인하십시오.
 :::
 
+## 10.1
+
+<span class='release_date'>2026년 11월 25일. 마이너 업데이트</span>
+
+이번 업데이트는 Gantt 패키지의 구조와 기능 동작에 몇 가지 변경을 도입합니다. 안전하게 확인하시려면 [Migration notes](migration.md#100---101)를 확인하십시오.
+
+
+### 새로운 기능
+
+- 스크린 리더 안내, 그리드 시맨틱, Terrace 스킨의 텍스트 대비 향상, 색상 외 시각 단서를 위한 [접근성 설정](api/config/accessibility.md)이 추가되었습니다.
+- 자원 패널과 클래식 라이트박스 자원 할당을 위한 [키보드 내비게이션](guides/keyboard-navigation.md)이 추가되었습니다. 작업 행, 종속성 셀, 자원 부하에 대한 스크린 리더 설명이 개선되었습니다.
+- 일정 해결, 변경 집합 미리보기, 슬랙 및 크리티컬 경로 분석, 편집 적용을 위한 [스케줄링 메서드](api/other/autoscheduling-ext.md)가 추가되었습니다.
+- 대화 상자와, 선택지를 확인하거나 사용자 지정 결정을 제공하는 이벤트를 포함한 [제약 조건 충돌 해결](guides/auto-scheduling.md#resolving-constraint-conflicts)이 추가되었습니다.
+- 자원 레벨링, 후보 평가, 인력 배치를 위한 선택적 PlanningEngine 통합을 포함한 [스케줄링 엔진 선택](guides/planning-engine.md)이 추가되었습니다.
+- 작업 데이터 모델과 타임라인에 [자원 레벨링 조정 및 작업 일시 중지](guides/resource-leveling.md)가 추가되었습니다.
+- 타임라인에 레벨링 지연을 표시하는 [leveling_delays](api/config/leveling_delays.md) 구성과 [leveling_delay_text](api/template/leveling_delay_text.md) 템플릿이 추가되었습니다.
+- Fixed duration, Fixed units, Fixed work 모드를 지원하는 [노력 기반 작업](guides/effort-driven-tasks.md)이 추가되었습니다.
+- 작업을 계속 표시하면서 스케줄링에서 제외하는 [비활성 작업 및 링크](guides/inactive-tasks-links.md)가 추가되었습니다.
+- WBS 마스크, 잠금, 일괄 생성, 새로운 종속성 참조 모드를 포함한 [저장된 WBS 코드, 표준 개요 번호 및 행 번호](guides/wbs-and-task-numbering.md)가 추가되었습니다.
+- [일괄 JSON DataProcessor 요청](api/other/dataprocessor.md)과 [serialize](api/method/serialize.md)의 직렬화 순서 옵션이 추가되었습니다.
+- 구성된 `predecessors` 및 `successors` 컬럼을 위한 [기본 템플릿 및 에디터](guides/specifying-columns.md#dependencycolumns), `successor` 인라인 에디터, 선택적 [기간 컬럼 형식 지정](api/config/columns.md)이 추가되었습니다.
+- 구성 가능한 [툴바](guides/toolbar.md)와 [컨텍스트 메뉴](guides/context-menu.md)가 추가되었습니다. 유료 패키지에는 기본 프리셋이 적용된 툴바 샘플이 포함됩니다.
+- 구성 가능한 탭과 필드, 작업 및 링크 목록, 자원 할당 편집을 갖춘 [고급 작업 폼](guides/advanced-task-form.md)이 추가되었습니다.
+
+### 업데이트
+
+- Terrace(라이트) 및 Dark 테마가 [WCAG 2.2 AA](api/config/accessibility.md)를 준수합니다.
+- v1 스케줄링 및 분석 엔진과 해당 폴백 설정이 제거되었습니다. [10.0에서의 마이그레이션](migration.md#legacy-scheduling-engine)을 참조하세요.
+- 모든 차트에서 `active`, `pauses`, `leveling_delay` 데이터 필드를 읽습니다. 데이터에서 이미 이 필드를 다른 값에 사용하고 있다면 필드 이름을 변경하세요. [10.0에서의 마이그레이션](migration.md#new-task-fields)을 참조하세요.
+- 다크 테마의 텍스트 대비를 개선하고 강제 색상 및 동작 줄이기 지원을 보완했습니다. [접근성 가이드](guides/accessibility.md)를 참조하세요.
+
+### 수정 사항
+
+- 부모 관계가 변경될 때 [parse](api/method/parse.md)로 작업을 다시 로드하면 페이지가 멈출 수 있던 문제를 수정했습니다. 순환하는 작업 계층 구조는 이제 다시 로드 시 잘못된 트리 오류를 보고합니다.
+- 작업 업데이트 중 불필요한 자원 패널 다시 그리기와 자원 셀 템플릿 호출을 수정했습니다.
+- 키보드 내비게이션 사용 시 Enter, Ctrl+Enter, Shift+Right, Shift+Left가 [읽기 전용 작업](guides/readonly-mode.md)을 변경하던 문제를 수정했습니다(Stepan Kuntso님께 감사드립니다). [10.0에서의 마이그레이션](migration.md#readonly-task-add-button)을 참조하세요.
+- 같은 작업을 두 번 이상 업데이트하는 동작(예: 작업을 다시 스케줄링하는 작업 폼 저장)의 [실행 취소](guides/undo-ext.md) 문제를 수정했습니다. 이제 한 번의 실행 취소로 첫 번째 업데이트 이전의 상태가 복원됩니다.
+
+## 10.0.4
+
+<span class='release_date'>2026년 11월 19일. 버그 수정 릴리스</span>
+
+### 업데이트
+
+- [React Gantt](integrations/react/overview.md#taskorder)에 `tasks` 배열의 행 순서를 차트에 적용하는 `syncTaskOrder` prop이 추가되었습니다
+- 뷰포트에 [분할 작업](guides/split-tasks.md)이 많은 상태에서 타임라인 스크롤 성능이 개선되었습니다 - 이미 렌더링된 분할 작업 막대는 그대로 유지되고, 뷰포트에 들어오거나 나가는 막대만 추가 또는 제거됩니다
+- [importFromMSProject()](api/method/importfrommsproject.md)에 MS Project 파일에서 [자원 할당](guides/export-msproject.md#resources-and-resource-assignments)의 추가 및 커스텀 속성을 가져오는 `assignmentProperties` 매개변수가 추가되었습니다(내보내기 모듈 버전 2.5.0.0 이상 필요)
+
+### 수정 사항
+
+- `tasks` 배열의 순서만 변경되었을 때 React Gantt가 행 순서를 변경하지 않던 문제를 수정했습니다
+- 작업이 새 id를 받았을 때 React Gantt에서 작업이 해당 브랜치의 끝으로 이동하던 문제를 수정했습니다
+- [silent()](api/method/silent.md) 내부에서 작업을 이동하면 작업 이동 이벤트가 발생하고, 이동이 실행 취소 기록에 추가되며, 서버로 전송되던 문제를 수정했습니다. 이는 애플리케이션이 데이터에서 작업의 부모를 변경할 때 React Gantt, Vue Gantt, Angular Gantt에도 영향을 주었습니다
+- `config` prop이 고정된 상태(Valtio 스냅샷, 또는 개발 모드의 Immer 및 Redux Toolkit 상태)에서 왔을 때 React Gantt가 충돌하던 문제와, 변경 가능한 `config` prop의 객체를 변경하던 문제를 수정했습니다 - [마이그레이션 노트](migration.md#1003---1004)를 참조하세요
+- `config` prop이 새로운 객체지만 동일한 값을 받았을 때(예: JSX에 인라인으로 작성된 `config` 객체) React Gantt가 조정된 컬럼 너비를 초기화하던 문제를 수정했습니다
+- 레이아웃 셀의 `config`가 두 번 변경된 후 React Gantt가 오류를 발생시키던 문제를 수정했습니다
+- `config` prop의 `editor_types`가 변경된 후 React Gantt의 `inlineEditors` prop 에디터가 열리지 않던 문제를 수정했습니다
+- 컴포넌트가 콜백 ref를 받았을 때 React Gantt의 모든 템플릿이 빈 문자열을 반환하던 문제와, 인스턴스를 상태에 저장하는 인라인 콜백 ref가 무한 업데이트 루프를 일으키던 문제를 수정했습니다
+- 작업 id가 숫자일 때 UI에서 생성된 작업과 링크가 `parent`, `source`, `target` 속성에 문자열 id를 저장하던 문제를 수정했습니다. [locate()](api/method/locate.md), [getSelectedId()](api/method/getselectedid.md) 및 다중 선택 메서드도 이제 작업이 가진 타입의 id를 반환합니다
+- 삭제된 항목의 id로 다시 추가된 항목에 대해 DataProcessor가 삭제 요청을 보내지 않던 문제를 수정했습니다(예: 상태 관리자를 사용하는 React Gantt에서 실행 취소 후)
+- [calendar](api/method/addcalendar.md)의 `customWeeks` 기간이 `hours: false`이고 [duration_unit](api/config/duration_unit.md) 구성이 "minute"로 설정되었을 때 발생하던 오류를 수정했습니다
+- 한 달 전체가 비근무일이고 첫날이 일요일일 때 `dir: "past"`를 사용한 [getClosestWorkTime()](api/method/getclosestworktime.md)이 루프에 빠져 오류를 발생시키던 문제를 수정했습니다
+- 작업을 드래그하는 동안과 이후에 [확장된 자원 패널](guides/resource-management.md#expanding-resources-panel)의 작업 행이 다시 그려지지 않던 문제를 수정했습니다
+- 스크린 리더가 기준선 기간을 포함한 라이트박스의 기간 필드에 대해 현재 값 대신 0을 안내하던 문제를 수정했습니다(Stepan Kuntso님께 감사드립니다)
+- [calendars](api/method/addcalendar.md)의 `customWeeks` 기간 날짜가 사용자의 시간대에 따라 이동된 채 MS Project로 내보내지던 문제를 수정했습니다
+- 자동 스케줄링이 활성화되어 있고 작업에 진행률은 있지만 할당된 자원이 없을 때 [MS Project로 내보내기](api/method/exporttomsproject.md)가 파일 대신 오류를 반환하던 문제를 수정했습니다(내보내기 모듈 버전 2.5.0.0 이상 필요)
+
+## 10.0.3
+
+<span class='release_date'>2026년 9월 3일. 버그 수정 릴리스</span>
+
+### 업데이트
+
+- 작업 로딩 성능이 개선되었습니다 - 대용량 데이터셋을 파싱할 때 같은 레벨의 작업 수가 늘어나도 더 이상 제곱 단위로 느려지지 않으므로, 평면적이거나 폭이 넓은 구조에서 이득이 가장 크고 레벨당 작업이 적은 깊은 트리에서는 최소입니다
+- [parse()](api/method/parse.md)로 데이터를 다시 로드하는 성능이 개선되었습니다
+- 프로젝트 작업이 많은 차트에서 [Auto Scheduling](guides/auto-scheduling.md) 성능이 개선되었습니다 - [autoSchedule()](api/method/autoschedule.md)과 [parse()](api/method/parse.md) 모두 훨씬 빨라졌으며 더 이상 작업 수의 제곱에 비례하는 시간이 걸리지 않습니다
+- [Auto Scheduling](guides/auto-scheduling.md) 결과를 적용하는 성능이 개선되었습니다 - 소요 시간이 더 이상 차트의 링크 수에 비례하지 않고 실제로 이동한 작업 수에 비례합니다
+- [batchUpdate()](api/method/batchupdate.md) 내부에서 적용되는 일괄 변경의 성능이 개선되었습니다
+- 대용량 데이터셋에서 작업 선택, 작업 편집, 차트 렌더링의 성능이 개선되었습니다
+
+### 수정 사항
+
+- 형제 하위 작업이 자체 수신 링크를 가지고 있을 때 [Auto Scheduling](guides/auto-scheduling.md)이 링크되지 않은 하위 작업을 프로젝트의 시작 위치로 이동시키던 문제를 수정했습니다
+- 한 하위 작업의 자체 링크가 프로젝트 링크가 도달한 날짜를 넘어 그 하위 작업을 이동시킬 때 프로젝트의 하위 작업들이 상대적 위치를 잃던 문제를 수정했습니다
+- 프로젝트를 앞으로 드래그할 때 하위 작업 간 간격이 유지되지 않고 늘어나던 문제를 수정했습니다
+- 프로젝트를 뒤로 드래그할 때 링크를 위반하는 이동을 거부하지 않고 하위 작업이 압축되거나 겹칠 수 있던 문제를 수정했습니다
+- 단일 작업에 대해 [autoSchedule()](api/method/autoschedule.md)을 호출하면 스케줄링 범위 밖 작업으로의 기존 링크가 깨질 수 있던 문제를 수정했습니다
+- 프로젝트를 드래그할 때 그 앞에 있는 작업들의 보호된 슬랙이 줄어들 수 있던 문제를 수정했습니다
+- 타임라인이 숨겨진([show_chart](api/config/show_chart.md): false) 상태에서 라이트박스를 저장하거나 닫을 때 오류가 발생하고, 이로 인해 라이트박스를 닫을 수 없던 문제를 수정했습니다
+- silent 데이터스토어에서 [clearAll()](api/method/clearall.md)을 호출하면 내부 캐시가 갱신되지 않아 getItems(), eachItem() 같은 메서드가 방금 제거된 작업을 계속 반환하던 문제를 수정했습니다
+
+## 10.0.2
+
+<span class='release_date'>2026년 8월 20일. 버그 수정 릴리스</span>
+
+### 수정 사항
+
+- [그룹화](guides/grouping.md)를 적용하거나 초기화한 후 작업이 로딩 순서를 유지하지 않고 id 순으로 정렬되던 문제를 수정했습니다 - 이는 [React Gantt](integrations/react.md), [Angular Gantt](integrations/angular.md), [Vue Gantt](integrations/vue.md)에도 영향을 주어, 데이터 컬렉션을 교체하거나 작업을 추가하면 나머지 작업이 id 순으로 다시 정렬되었습니다
+- [smart_scales](api/config/smart_scales.md) 구성이 비활성화된 상태에서 [zoom](guides/zoom.md) 수준을 변경하거나 타임라인을 스크롤한 후 타임라인 스케일 셀이 비어 렌더링되던 문제를 수정했습니다
+- [내보낸](guides/export.md) PDF/PNG 차트에서 보이는 타임라인 영역의 왼쪽에 위치한 셀의 스케일 레이블이 사라지던 문제를 수정했습니다
+- 하위 작업을 드래그한 후 [Auto Scheduling](guides/auto-scheduling.md)이 중첩된 하위 프로젝트 간 링크에 잘못된 lag을 추가하고, [autoSchedule()](api/method/autoschedule.md)을 반복 호출해도 이를 제거할 수 없던 문제를 수정했습니다
+
+## 10.0.1
+
+<span class='release_date'>2026년 8월 4일. 버그 수정 릴리스</span>
+
+### 수정 사항
+
+- [React Gantt](integrations/react.md), [Vue Gantt](integrations/vue.md), [Angular Gantt](integrations/angular.md)에서 `config.zoom` 속성의 [줌 수준](guides/zoom.md#zoom-levels)(React의 [useZoom](integrations/react/hooks.md#usezoom) 훅 포함)이 초기 렌더링 이후 변경되었을 때 차트에 적용되지 않던 문제를 수정했습니다
+- [React Gantt](integrations/react.md)에서 내보낸 `ZoomLevel` 타입이 `config.zoom` 속성이 기대하는 타입과 일치하지 않던 문제를 수정했습니다
+- [Vue Gantt](integrations/vue.md)에서 `baselines` prop이 런타임에 업데이트될 때 모든 기준선 막대가 사라지던 문제를 수정했습니다 - prop으로 전달된 [기준선](guides/inbuilt-baselines.md)은 이제 초기 로드와 모든 업데이트에서 해당 작업에 연결됩니다
+- [Angular Gantt](integrations/angular.md)에서 내부 `@dhx/gantt` 의존성이 배포된 패키지에 나열되어, `@dhx/gantt`가 설치되지 않으면 래퍼를 사용하는 애플리케이션의 빌드가 실패하던 문제를 수정했습니다
+- Gantt에 아직 추가되지 않은 링크에 대해 [isCircularLink](api/method/iscircularlink.md)가 항상 `false`를 반환하여, 링크를 생성하기 전에 순환 종속성을 감지할 수 없던 문제를 수정했습니다
+- [zoom-to-fit](guides/zoom.md#zoom-to-fit) 모드가 활성화된 상태에서 작업을 보이는 날짜 범위 밖으로 드래그하면 차트에서 작업이 사라지던 문제를 수정했습니다
+- [편집 폼](guides/edit-form.md)이 열린 후에도 [인라인 에디터](guides/inline-editing.md)가 열린 채로 남고, 해당 작업이 삭제된 후에도 화면에 남아 있던 문제를 수정했습니다
+- [exportToExcel](api/method/exporttoexcel.md) 메서드의 `date_format` 속성이 무시되어 날짜가 기본 형식으로 내보내지던 문제를 수정했습니다
+- `visual: true` 옵션을 사용하고 데이터에 마일스톤이 포함된 경우 [exportToExcel](api/method/exporttoexcel.md)에서 발생하던 오류를 수정했습니다
+- [start_date](api/config/start_date.md) 및 [end_date](api/config/end_date.md) 구성으로 설정한 날짜 범위 밖의 작업이 [show_tasks_outside_timescale](api/config/show_tasks_outside_timescale.md) 구성과 관계없이 Excel로 내보내지던 문제를 수정했습니다
+- 내보낸 날짜 범위를 제한하는 대신 오류를 발생시키던 [exportToExcel](api/method/exporttoexcel.md) 메서드의 `start` 및 `end` 속성을 수정했습니다
+- [RTL 모드](guides/rtl-mode.md)가 활성화되었을 때 내보낸 Excel 파일에서 작업 막대가 잘못된 날짜에 배치되고 일부가 누락되던 문제를 수정했습니다
+
 ## 10.0
 
 <span class='release_date'>2026년 6월 11일. 주요 릴리스</span>

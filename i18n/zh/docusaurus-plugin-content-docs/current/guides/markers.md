@@ -10,7 +10,7 @@ sidebar_label: "添加垂直标记"
 <div style="text-align:center;">![today_marker](/img/today_marker.png)</div>
 
 :::note
-To start using the extension, enable the **marker** plugin using the [gantt.plugins](api/method/plugins.md) method.
+要开始使用该扩展，请使用 [gantt.plugins](api/method/plugins.md) 方法启用 **marker** 插件。
 :::
 
 ~~~js
@@ -50,7 +50,7 @@ var markerId = gantt.addMarker({
 
 
 :::note
-Note, as the value of the 'text' property, the method can take any HTML
+请注意，该方法可以接受任意 HTML 作为 'text' 属性的值。
 :::
 
 

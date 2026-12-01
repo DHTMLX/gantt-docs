@@ -93,13 +93,17 @@ gantt.init("gantt_here");
 <tr><td>베트남어</td><td>vi</td><td>full</td></tr>
 </table>
 
-## 커스텀 로케일 만들기
+## 커스텀 로케일 만들기 {#creating-a-custom-locale}
 
 :::note
 [gantt.i18n](api/other/i18n.md) 객체는 v7.0에서 추가되었습니다. 이전 버전에서는 [gantt.locale](api/other/locale.md) 객체가 사용되었습니다. 자세한 내용은 마이그레이션 문서를 참조하십시오.
 :::
 
 가장 쉽게 커스텀 로케일을 만드는 방법은 아래 샘플의 기본(영어) 로케일을 복사하고 필요한 언어로 모든 문자열을 번역하는 것입니다.
+
+스크린 리더가 사용하는 레이블은 [접근성](guides/accessibility.md#translatable-screen-reader-names)을 참조하십시오.
+
+[툴바](guides/toolbar.md)와 스킨 선택기에는 `ui_toolbar_*` 및 `ui_theme_*` 레이블을, 기본 제공 [컨텍스트 메뉴](guides/context-menu.md)에는 `ui_menu_*` 레이블을 사용하십시오. 예를 들어 `gantt.locale.labels.ui_menu_add_task = "Create task"`와 같이 설정합니다. 일부 번들 로케일은 영어 툴바 및 테마 레이블을 사용합니다. 툴바 메뉴 버튼은 `ui_toolbar_more`("More")를 사용하며, 축소된 형태에서는 `ui_toolbar_menu`("Menu")를 사용합니다.
 
 커스텀 로케일은 Gantt 차트에 두 가지 방법으로 적용할 수 있습니다:
 

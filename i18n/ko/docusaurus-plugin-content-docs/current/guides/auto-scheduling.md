@@ -182,6 +182,61 @@ gantt.config.columns = [
 독립 작업은 다른 작업과 연결 고리나 후속 작업이 없는 작업을 의미합니다. 즉, 다른 작업과 연결되거나 부모와 연결되는 링크가 없는 작업들입니다.
 :::
 
+## 제약 조건 충돌 해결 {#resolving-constraint-conflicts}
+
+의존성이 작업의 제약 조건을 벗어나는 날짜를 요구할 수 있습니다. Gantt는 제약 조건을 유지하거나, 조정하거나, 새로운 충돌을 해결하는 방법을 사용자에게 물어볼 수 있습니다. 대화 상자를 켜려면 자동 스케줄링과 `apply_constraints`를 활성화하세요. 자세한 내용은 [auto_scheduling 구성](api/config/auto_scheduling.md#resolve_constraint_conflicts)을 참조하세요.
+
+~~~js
+gantt.plugins({ auto_scheduling: true, undo: true });
+gantt.config.auto_scheduling = {
+    enabled: true,
+    apply_constraints: true,
+    resolve_constraint_conflicts: "prompt"
+};
+gantt.init("gantt_here");
+~~~
+
+| 모드 | 동작 |
+| --- | --- |
+| `"keep"` (기본값) | 의존성이 충족되지 않더라도 제약 조건을 유지합니다. |
+| `"adjust"` | 제약 조건 날짜를 자동으로 이동하고 제약 조건 유형은 유지합니다. |
+| `"prompt"` | 충돌을 표시하고 사용자에게 해결 방법을 선택하도록 요청합니다. |
+
+Gantt는 작업 이동, 크기 조정, 라이트박스 저장 및 인라인 편집 후에 새로운 충돌을 확인합니다. 사용자 편집으로 명시적으로 실행되는 프로그래밍 방식 편집도 확인합니다. 파싱, 링크 추가 또는 삭제, `gantt.autoSchedule()` 호출은 이 대화 상자를 열지 않습니다. 순환을 만드는 링크를 그리면 별도의 [순환 링크 알림](api/event/oncircularlinkerror.md)이 표시될 수 있습니다.
+
+프롬프트에는 영향을 받는 작업과 날짜가 표시됩니다. 사용자가 해결 방법을 선택하면 Apply를 사용할 수 있습니다. 선택은 프롬프트의 모든 충돌에 적용됩니다.
+
+- **Move constraint date**는 제약 조건 유형을 유지합니다.
+- **Deactivate dependency**는 링크를 프로젝트에 유지하고 [비활성으로 표시](guides/inactive-tasks-links.md#how-gantt-determines-activity)합니다. 알려진 의존성을 비활성화하여 모든 새로운 충돌을 해결할 수 있는 경우 Gantt가 이 선택지를 제공합니다.
+- **Remove constraint**는 제약 조건 날짜를 지우고 전방 스케줄링에서는 ASAP, 후방 스케줄링에서는 ALAP으로 복원합니다.
+- **Keep constraint**는 의존성을 충족되지 않은 상태로 둡니다.
+
+Cancel, Escape 또는 대화 상자 바깥 클릭은 편집을 되돌립니다. Undo 플러그인을 활성화하면 수락된 편집과 그 해결을 하나의 실행 취소 단계로 묶을 수 있습니다. `"adjust"` 및 `"prompt"` 모드에서 충족되지 않은 것으로 알려진 링크는 `gantt_link_conflict` 클래스를 사용하며 기본적으로 빨간색 점선으로 표시됩니다. 기여한 링크 ID를 생략하는 공급자는 해당 표시를 제공하거나 충돌에 대한 의존성 비활성화를 제안할 수 없습니다.
+
+### 사용자 정의 양식 저장 {#saving-a-custom-form}
+
+사용자 정의 양식이 기존 작업을 편집하고 `updateTask()`를 호출하는 경우 [asUserEdit](api/other/autoscheduling-ext.md)를 사용하세요. 콜백을 동기적으로 전달하고 그 안에서 지정된 작업을 업데이트합니다.
+
+~~~js
+function saveTask(id, text, startDate) {
+    return gantt.ext.autoScheduling.asUserEdit(id, () => {
+        const task = gantt.getTask(id);
+        task.text = text;
+        task.start_date = startDate;
+        task.end_date = gantt.calculateEndDate({
+            start_date: startDate,
+            duration: task.duration,
+            task
+        });
+        gantt.updateTask(id);
+    });
+}
+~~~
+
+변경 집합으로 설명되는 작업 업데이트에는 `apply(changes, { interactive: true })`를 사용하세요. 두 메서드 중 하나가 `resolution: "pending"`을 반환하면 [onAfterAutoScheduleConflictResolve](api/event/onafterautoscheduleconflictresolve.md)를 기다려 최종 결과를 처리하세요.
+
+자체 대화 상자를 표시하려면 [onBeforeAutoScheduleConflictResolve](api/event/onbeforeautoscheduleconflictresolve.md)에서 `false`를 반환하고 `resolutions` 배열을 사용자에게 보여줄 옵션으로 사용하세요. 선택한 옵션 또는 `"cancel"`로 제공된 `resolve` 콜백을 호출합니다. 기본 제공 텍스트를 변경하려면 [gantt.locale.labels](guides/localization.md#creating-a-custom-locale)의 `as_conflict_*` 키를 재정의하세요.
+
 ## 작업 간의 지연(lag) 및 선행(lead) 시간 설정 {#settinglagandleadtimesbetweentasks}
 
 지연(lag) 및 선행(lead) 시간은 작업 간의 복잡한 관계를 만들 때 사용하는 특별한 값들입니다.
@@ -211,6 +266,8 @@ Gantt는 링크의 지연이나 다른 속성을 편집하기 위한 내장 UI�
 (관련 샘플 참조: [Edit-lag Popup](https://snippet.dhtmlx.com/2208ic0t)).
 
 ## 특정 작업에 대해 자동 스케줄링 비활성화 {#disabling-auto-scheduling-for-specific-tasks}
+
+작업, 프로젝트 브랜치 또는 의존성을 차트에 표시한 채로 스케줄링에서 제외하려면 [비활성 작업 및 링크](guides/inactive-tasks-links.md#how-gantt-determines-activity)를 사용하세요.
 
 특정 작업에 대해 자동 스케줄링을 비활성화하고 수동으로 스케줄링되도록 하려면 작업 객체의 **auto_scheduling** 속성을 *false*로 설정합니다:
 
@@ -258,6 +315,7 @@ API 페이지에서 자세한 내용을 확인할 수 있습니다: [API 페이�
 - [findCycles](api/method/findcycles.md)
 - [isCircularLink](api/method/iscircularlink.md)
 - [getConnectedGroup](api/method/getconnectedgroup.md)
+- [gantt.ext.autoScheduling](api/other/autoscheduling-ext.md)
 
 ### 활성화
 
@@ -355,6 +413,127 @@ gantt.getConnectedGroup(18);
 // => {links:["16", "17", "18"], tasks:[18, 17, 19, 20]}
 ~~~
 
+## 스케줄링 API {#scheduling-api}
+
+`auto_scheduling` 플러그인과 함께 [gantt.ext.autoScheduling](api/other/autoscheduling-ext.md)을 사용하면 스케줄을 데이터로 검사하고, 변경 사항을 미리 보거나 적용할 수 있습니다. `enabled` 설정은 자동 스케줄링을 제어합니다. 애플리케이션에서 실행 시점을 제어하는 경우 스케줄링 메서드를 명시적으로 호출하세요.
+
+| 메서드 | 차트를 변경하는가? | 용도 |
+| --- | --- | --- |
+| `preview()` | 아니요 | 제안된 편집의 스케줄링 효과를 미리 봅니다. |
+| `analyze()` | 아니요 | 수락된 차트의 잉여 시간, 크리티컬 경로 및 순환을 읽습니다. |
+| `solve()` | 예 | `gantt.autoSchedule()`처럼 재계산하고 결과를 반환합니다. |
+| `apply()` | 예 | 변경 집합을 기록한 다음 선택적으로 차트를 스케줄링합니다. |
+
+레벨링, 부하 보고, 후보 비교 및 인력 배치에는 [해당 기능을 지원하는 스케줄링 공급자](guides/planning-engine.md)를 사용하세요.
+
+### 재계산 및 결과 읽기
+
+`solve()` 메서드는 날짜, 충돌 및 순환을 반환합니다. 실행이 취소되었거나 스케줄링이 이미 진행 중이면 `null`을 반환합니다.
+
+~~~js
+const result = gantt.ext.autoScheduling.solve({ subtree: { task: 5 } });
+if (result) {
+    for (const update of result.updates) {
+        console.log(update.id, update.start_date, update.end_date);
+    }
+}
+~~~
+
+### 변경 사항 미리 보기 {#previewing-a-change}
+
+편집 내용을 [변경 집합](api/other/autoscheduling-ext.md#scheduling-changes)으로 설명하세요. 미리 보기는 해당 편집으로 인해 발생하는 스케줄 변경을 보고합니다. 입력한 편집 자체는 `updates`에 변경으로 나타나지 않습니다.
+
+~~~js
+const changes = {
+    tasks: { update: [{ id: 5, start_date: new Date(2027, 3, 5) }] },
+    links: { add: [{ source: 2, target: 7, type: gantt.config.links.finish_to_start }] }
+};
+const preview = gantt.ext.autoScheduling.preview(changes, {
+    analytics: { criticalPath: true }
+});
+const newConflicts = preview.conflicts.filter(conflict => conflict.isNew);
+~~~
+
+변경을 적용하기 전에 `preview.cycles`와 `newConflicts`를 확인하세요. `summary.finishBefore`와 `summary.finishAfter`를 사용하여 프로젝트 종료일에 미치는 영향을 표시할 수 있습니다. 편집을 추가하지 않고 현재 차트가 어떻게 스케줄링되는지 보려면 `preview(null)`을 호출하세요.
+
+미리 보기는 호출 시점의 데이터를 기준으로 합니다. 편집을 수락하거나 실행 취소한 후, 데이터를 다시 로드하거나 달력 또는 스케줄링 옵션을 변경한 후에는 다시 실행하세요.
+
+### 잉여 시간 및 크리티컬 경로 읽기
+
+현재 수락된 스케줄을 검사하려면 `analyze()`를 사용하세요. 기본적으로 잉여 시간과 크리티컬 경로를 모두 계산합니다. 순환이 있으면 분석을 사용할 수 없을 수 있습니다.
+
+~~~js
+const { analytics } = gantt.ext.autoScheduling.analyze();
+if (analytics.status === "available") {
+    console.log(analytics.criticalPath?.tasks, analytics.slack);
+}
+~~~
+
+### 변경 집합 적용
+
+수락된 변경 집합은 `apply(changes)`로 기록합니다. 이후 재계산하려면 `{ solve: true }`를 전달하세요. Gantt는 기록 전에 입력을 검증하고, 일반 업데이트 이벤트를 사용하며, Undo 플러그인이 활성화된 경우 변경 사항을 하나의 실행 취소 단계로 묶습니다. 이벤트 핸들러가 기록을 중단할 수 있습니다. `status: "stopped"`를 확인하고 진행 방법을 결정하기 전에 `applied`와 `stoppedAt`을 검사하세요.
+
+~~~js
+const result = gantt.ext.autoScheduling.apply(changes, { solve: true });
+if (result.status === "stopped") {
+    console.log(result.stoppedAt, result.applied);
+}
+~~~
+
+### 작업 드래그 미리 보기
+
+드래그 중에 `preview()`와 `analyze()`는 드래그가 시작되기 전의 스케줄을 읽습니다. 드롭 시 기록될 날짜와 기간을 `{ interactive: true }`와 함께 `preview()`에 전달하세요. 이는 이동 시 적용되는 제약 조건을 포함한 사용자 편집의 동작을 모델링합니다. 여러 작업이 함께 이동하는 경우 영향을 받는 모든 작업을 포함하세요. 업데이트를 스로틀링하거나 애니메이션 프레임당 최대 한 번만 미리 보기를 실행하세요.
+
+### 새 링크 미리 보기 {#previewing-a-new-link}
+
+[onLinkDragStart](api/event/onlinkdragstart.md)로 미리 보기를 설정하고, 포인터가 움직일 때 [onLinkDragMove](api/event/onlinkdragmove.md)로 업데이트하세요. 드래그에 대상 작업이 있는지 확인하고, 두 끝점 플래그에서 링크 유형을 추론한 다음, 후보를 미리 보기 전에 [isLinkAllowed](api/method/islinkallowed.md)를 확인하세요. `link_landing_area`가 false여도 작업 바는 유효한 대상이 될 수 있습니다.
+
+~~~js
+function previewLink(state) {
+    const { link_source_id: source, link_target_id: target } = state;
+    if (target == null || source === target) return null;
+
+    const types = gantt.config.links;
+    const type = state.link_from_start
+        ? (state.link_to_start ? types.start_to_start : types.start_to_finish)
+        : (state.link_to_start ? types.finish_to_start : types.finish_to_finish);
+    const link = { source, target, type };
+    if (!gantt.isLinkAllowed(link)) return null;
+
+    return gantt.ext.autoScheduling.preview({ links: { add: [link] } });
+}
+~~~
+
+스로틀링된 move 핸들러에서 이 함수를 호출하세요. 드롭으로 링크가 생성되지 않는 경우에도 [onLinkDragEnd](api/event/onlinkdragend.md)에서 임시 미리 보기를 지우세요.
+
+### 서버에서 저장 검증
+
+Node 빌드에서 스케줄링 플러그인을 활성화한 Gantt 인스턴스를 만들고 현재 프로젝트를 로드하세요. 제안된 변경 사항을 `preview()`에 전달하면 저장 전에 새로 발생하는 충돌과 순환을 확인할 수 있습니다. Gantt는 프로젝트를 읽고 기록하지 않은 채 제안된 결과를 반환합니다.
+
+~~~js
+const { Gantt } = require("@dhx/gantt-node");
+
+function validateSave(projectData, changes) {
+    const chart = Gantt.getGanttInstance({
+        plugins: { auto_scheduling: true },
+        config: {
+            auto_scheduling: { enabled: true, schedule_on_parse: false },
+            work_time: true
+        },
+        data: projectData
+    });
+    try {
+        const result = chart.ext.autoScheduling.preview(changes);
+        return {
+            conflicts: result.conflicts.filter(conflict => conflict.isNew),
+            cycles: result.cycles.filter(cycle => cycle.isNew)
+        };
+    } finally {
+        chart.destructor();
+    }
+}
+~~~
+
 ## 이벤트 목록
 
 다음과 같은 이벤트를 사용할 수 있습니다:
@@ -365,6 +544,8 @@ gantt.getConnectedGroup(18);
 - [onAfterTaskAutoSchedule](api/event/onaftertaskautoschedule.md)
 - [onCircularLinkError](api/event/oncircularlinkerror.md)
 - [onAutoScheduleCircularLink](api/event/onautoschedulecircularlink.md)
+- [onBeforeAutoScheduleConflictResolve](api/event/onbeforeautoscheduleconflictresolve.md)
+- [onAfterAutoScheduleConflictResolve](api/event/onafterautoscheduleconflictresolve.md)
 
 ~~~js
 // 자동 스케줄링이 시작되기 전에
@@ -425,5 +606,7 @@ gantt.config.auto_scheduling = {
 - [auto_scheduling](api/config/auto_scheduling.md)
 
 ### 변경 로그
+
+- v10.1에서 [gantt.ext.autoScheduling](api/other/autoscheduling-ext.md)과 [제약 조건 충돌 해결](#resolving-constraint-conflicts)이 추가되었습니다.
 
 - v10.0에서 자동 스케줄링 엔진이 재작업되었습니다. 공개 API와 보이는 동작은 동일하게 유지되지만, 이전에 잘못 작동했던 케이스를 제외하고는 동일합니다. 전체 동작 변경 목록은 [migration guide](migration.md#auto-scheduling-v2)를 참고하십시오.

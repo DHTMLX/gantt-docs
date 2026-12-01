@@ -287,6 +287,31 @@ function TaskDetails({ ganttRef }) {
 }
 ~~~
 
+## useWBS
+
+Verwenden Sie `useWBS(ganttRef)`, um [gespeicherte WBS-Codes](guides/wbs-and-task-numbering.md) im React-Wrapper zu lesen und zu bearbeiten. Aktivieren Sie die Erweiterung mit `plugins={{ wbs: true }}`.
+
+~~~tsx
+import { useRef } from "react";
+import ReactGantt, { useWBS, type ReactGanttRef } from "@dhx/react-gantt";
+
+export function ProjectGantt() {
+  const ganttRef = useRef<ReactGanttRef | null>(null);
+  const { available, generate } = useWBS(ganttRef);
+
+  return (
+    <>
+      <button disabled={!available} onClick={() => generate({ mode: "assignMissing" })}>
+        Assign missing codes
+      </button>
+      <ReactGantt ref={ganttRef} plugins={{ wbs: true }} />
+    </>
+  );
+}
+~~~
+
+Der Hook stellt die Operationen für gespeicherte Codes, Nachschlagefunktionen für Gliederungsnummern und `lastOperation` bereit, das aktualisiert wird, wenn eine angewendete WBS-Operation Codes ändert. Verwenden Sie die Gantt-Instanz, um Zeilennummern zu lesen.
+
 ## useWorkTime
 
 Brücke zu den integrierten Arbeitszeitberechnungsfunktionen von Gantt. Verwenden Sie dies, um Nicht-Arbeitszeiten hervorzuheben und Datumsberechnungen zu tätigen, die Arbeitskalender berücksichtigen.
@@ -318,6 +343,42 @@ function GanttWithWeekends() {
   return <ReactGantt ref={ganttRef} templates={templates} tasks={tasks} />;
 }
 ~~~
+
+## useEffortDriven {#useeffortdriven}
+
+Verwenden Sie `useEffortDriven(ganttRef)` mit einem Diagramm, das für [aufwandsgesteuerte Aufgaben](guides/effort-driven-tasks.md) konfiguriert ist. Rufen Sie die zurückgegebenen Helfer aus Callbacks auf, nachdem das Diagramm gemountet wurde.
+
+| Helper | Wirkung |
+| --- | --- |
+| `isEnabled()` | Gibt zurück, ob Aufwandsberechnungen aktiviert sind. |
+| `getTaskWork(id)`, `setWork(id, work)` | Liest oder setzt den Aufwand einer Aufgabe in der konfigurierten Arbeitseinheit. |
+| `getSchedulingMode(id)`, `setSchedulingMode(id, mode)` | Liest oder setzt den `SchedulingMode` einer Aufgabe (`"fixed_duration"`, `"fixed_units"` oder `"fixed_work"`). |
+| `isEffortDriven(id)`, `setEffortDriven(id, enabled)` | Liest oder setzt das Flag "aufwandsgesteuert" der Aufgabe. |
+
+Übergeben Sie die Aufgaben-ID des Diagramms als String oder Zahl. Setter rufen `updateTask()` auf und haben keine Wirkung, wenn das Diagramm oder die Aufgabe nicht verfügbar ist. Das alleinige Ändern von Modus oder Flag berechnet den Aufwand nicht neu. Übergeben Sie an `getTaskWork()` die ID einer vorhandenen Aufgabe.
+
+~~~tsx
+import { useRef } from "react";
+import ReactGantt, {
+    useEffortDriven,
+    type ReactGanttProps,
+    type ReactGanttRef
+} from "@dhx/react-gantt";
+
+function EffortChart({ config, tasks, resources }: Pick<ReactGanttProps, "config" | "tasks" | "resources">) {
+    const ganttRef = useRef<ReactGanttRef>(null);
+    const effort = useEffortDriven(ganttRef);
+
+    return (
+        <>
+            <button onClick={() => effort.setWork(1, 40)}>Set work to 40 hours</button>
+            <ReactGantt ref={ganttRef} config={config} tasks={tasks} resources={resources} />
+        </>
+    );
+}
+~~~
+
+Dieses Beispiel geht davon aus, dass Aufgabe `1` existiert und `config.effort` Aufwandsberechnungen in Stunden aktiviert.
 
 ## Composing hooks
 

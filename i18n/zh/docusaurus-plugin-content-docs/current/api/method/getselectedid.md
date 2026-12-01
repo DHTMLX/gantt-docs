@@ -10,10 +10,10 @@ description: "返回所选任务的 id"
 
 @short: 返回所选任务的 id
 
-@signature: getSelectedId: () => string
+@signature: getSelectedId: () => string | number | null
 
 ### Returns
-- ` id` - (string) - 所选任务的 id，若甘特图中未选中任何任务，则为 <i>null</i>
+- ` id` - (string | number | null) - 所选任务的 id，若甘特图中未选中任何任务，则为 <i>null</i>
 
 ### Example
 

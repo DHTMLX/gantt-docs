@@ -273,6 +273,24 @@ gantt.config.auto_scheduling = {
 
 Если установить в `true`, событие [onAutoScheduleConflict](api/event/onautoscheduleconflict.md) будет срабатывать (с `kind: "calendar-non-working"`) каждый раз, когда планирование перемещает задачу в своё нерабочее время. Дата задачи применяется в обоих режимах — этот параметр только управляет тем, следует ли об этом сообщать, чтобы отобразить это в UI.
 
+#### resolve_constraint_conflicts
+
+**Тип**: `"keep" | "prompt" | "adjust"`
+
+**По умолчанию**: `"keep"`
+
+Определяет, как Gantt разрешает новые конфликты ограничений, возникающие при правках пользователя. Чтобы использовать эту настройку, установите `enabled` и `apply_constraints` в `true`. По умолчанию ограничение сохраняется. Значение `"prompt"` позволяет пользователю выбрать способ решения, а `"adjust"` автоматически сдвигает дату ограничения, сохраняя его тип.
+
+Поддерживаемые правки и поведение диалога описаны в разделе [Resolving constraint conflicts](guides/auto-scheduling.md#resolving-constraint-conflicts).
+
+#### engine
+
+**Тип**: `string`
+
+**По умолчанию**: `"v2"`
+
+Выбирает движок планирования и анализа для диаграммы. При настройке по умолчанию Gantt использует встроенный движок. Чтобы выбрать другой движок, [зарегистрируйте его по имени](api/other/gantt.md#registerschedulingengine) до первого вызова планирования или анализа, а затем задайте `engine` равным зарегистрированному имени. См. [Using PlanningEngine with Gantt](guides/planning-engine.md).
+
 ### Related API
 - [project_start](api/config/project_start.md)
 - [project_end](api/config/project_end.md)
@@ -293,11 +311,15 @@ gantt.config.auto_scheduling = {
 - [onAutoScheduleCircularLink](api/event/onautoschedulecircularlink.md)
 - [onAutoScheduleConflict](api/event/onautoscheduleconflict.md)
 - [onAutoScheduleNoConverge](api/event/onautoschedulenoconverge.md)
+- [onBeforeAutoScheduleConflictResolve](api/event/onbeforeautoscheduleconflictresolve.md)
+- [onAfterAutoScheduleConflictResolve](api/event/onafterautoscheduleconflictresolve.md)
+- [ext.autoScheduling](api/other/autoscheduling-ext.md)
 
 ### Related Guides
 - [Auto Scheduling](guides/auto-scheduling.md)
 
 ### Change log
+- добавлены `resolve_constraint_conflicts` и `engine` в v10.1.
 - опция `strict_calendar` была добавлена в v10.0
 - начиная с v9.1 рекомендуется использование объектной конфигурации для `auto_scheduling`
 - может быть задан как объект начиная с v9.0

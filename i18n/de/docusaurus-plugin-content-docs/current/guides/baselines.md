@@ -168,16 +168,16 @@ Der vollständige Code des betrachteten Beispiels ist im entsprechenden Sample z
 
 Die folgenden Beispiele zeigen Ihnen verschiedene Wege, den [`addTaskLayer()`](api/method/addtasklayer.md)-Weg zu verwenden, um die Timeline des Gantt-Diagramms mit unterschiedlichen benutzerdefinierten Elementen anzureichern:
 
-- <a href="https://snippet.dhtmlx.com/wv23be05" target="_blank">Benutzerdefinierte Baselines</a>
-- <a href="https://snippet.dhtmlx.com/bk5m6his" target="_blank">Zellen mit überfälliger Zeit hervorheben</a>
-- <a href="https://snippet.dhtmlx.com/p74m3du2" target="_blank">Überfällige Aufgaben hervorheben</a>
-- <a href="https://snippet.dhtmlx.com/cuc7d4vn" target="_blank">Verpasstes Enddatum für das gesamte Projekt anzeigen</a>
-- <a href="https://snippet.dhtmlx.com/bpupkrce" target="_blank">Fortschrittswert der Aufgabe anzeigen</a>
-- <a href="https://snippet.dhtmlx.com/quqe9s2o" target="_blank">Benutzerdefinierte Elemente für Aufgaben hinzufügen</a>
-- <a href="https://snippet.dhtmlx.com/pmuy0lj8" target="_blank">Draggable baselines</a>
-- <a href="https://snippet.dhtmlx.com/38h66bni" target="_blank">Baselines mit einem verschiebbaren Fortschrittsknopf</a>
-- <a href="https://snippet.dhtmlx.com/3oy6052q" target="_blank">Benutzerdefinierte Meilensteine</a>
-- <a href="" target="_blank">Wiederkehrende Aufgaben</a>
+- <a href="https://snippet.dhtmlx.com/wv23be05" target="_blank" rel="noopener noreferrer">Benutzerdefinierte Baselines</a>
+- <a href="https://snippet.dhtmlx.com/bk5m6his" target="_blank" rel="noopener noreferrer">Zellen mit überfälliger Zeit hervorheben</a>
+- <a href="https://snippet.dhtmlx.com/p74m3du2" target="_blank" rel="noopener noreferrer">Überfällige Aufgaben hervorheben</a>
+- <a href="https://snippet.dhtmlx.com/cuc7d4vn" target="_blank" rel="noopener noreferrer">Verpasstes Enddatum für das gesamte Projekt anzeigen</a>
+- <a href="https://snippet.dhtmlx.com/bpupkrce" target="_blank" rel="noopener noreferrer">Fortschrittswert der Aufgabe anzeigen</a>
+- <a href="https://snippet.dhtmlx.com/quqe9s2o" target="_blank" rel="noopener noreferrer">Benutzerdefinierte Elemente für Aufgaben hinzufügen</a>
+- <a href="https://snippet.dhtmlx.com/pmuy0lj8" target="_blank" rel="noopener noreferrer">Draggable baselines</a>
+- <a href="https://snippet.dhtmlx.com/38h66bni" target="_blank" rel="noopener noreferrer">Baselines mit einem verschiebbaren Fortschrittsknopf</a>
+- <a href="https://snippet.dhtmlx.com/3oy6052q" target="_blank" rel="noopener noreferrer">Benutzerdefinierte Meilensteine</a>
+- <a href="" target="_blank" rel="noopener noreferrer">Wiederkehrende Aufgaben</a>
 
 ## Drag-and-drop für benutzerdefinierte Elemente
 

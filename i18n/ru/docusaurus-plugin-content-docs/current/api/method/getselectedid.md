@@ -10,10 +10,10 @@ description: "возвращает идентификатор выбранной
 
 @short: Возвращает идентификатор выбранной задачи
 
-@signature: getSelectedId: () =\> string
+@signature: getSelectedId: () =\> string | number | null
 
 ### Returns
-- ` id` - (string) - идентификатор выбранной задачи или <i>null</i>, если в диаграмме Ганта не выбрано ни одной задачи
+- ` id` - (string | number | null) - идентификатор выбранной задачи или <i>null</i>, если в диаграмме Ганта не выбрано ни одной задачи
 
 ### Example
 

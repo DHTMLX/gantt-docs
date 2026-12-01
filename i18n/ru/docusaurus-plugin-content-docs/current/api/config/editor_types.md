@@ -10,7 +10,7 @@ description: "объект, содержащий определения встр
 
 @short: Объект, содержащий определения встроенных редакторов
 
-@signature: editor_types: \{ text?: InlineEditor; number?: InlineEditor; duration?: InlineEditor; date?: InlineEditor; select?: InlineEditor; predecessor?: InlineEditor; [customEditorName: string]: InlineEditor | undefined; \}
+@signature: editor_types: \{ text?: InlineEditor; number?: InlineEditor; duration?: InlineEditor; date?: InlineEditor; select?: InlineEditor; predecessor?: InlineEditor; successor?: InlineEditor; combo?: InlineEditor; datepicker?: InlineEditor; stepper?: InlineEditor; [customEditorName: string]: InlineEditor | undefined; \}
 
 ### Example
 
@@ -29,9 +29,12 @@ gantt.config.editor_types.custom_editor = {// custom editor logic}
 - **duration** - (*InlineEditor*) - для редактирования столбцов продолжительности, т.е. продолжительности задачи. Работает только когда используется конфигурация ***map_to:"duration"*** и [тип редактора](guides/inline-editing.md#types-of-editors) установлен как **"duration"** тип
 - **date** - (*InlineEditor*) - для редактирования дат столбцов, например дат начала и окончания задачи
 - **select** - (*InlineEditor*) - для выбора варианта из списка
-- **predecessor** - (*InlineEditor*) - для установки зависимости задачи для текущей редактируемой задачи. Этот редактор получает [коды WBS задач](guides/specifying-columns.md#wbscode) для установки связи с задачей-предшественником
+- **predecessor** - (*InlineEditor*) - для установки входящих зависимостей текущей задачи
+- **successor** - (*InlineEditor*) - для установки исходящих зависимостей текущей задачи
+- **combo**, **datepicker**, **datetime**, **stepper** - (*InlineEditor*) - встроенные редакторы для выбора значения, даты, даты и времени и числовых значений. Их параметры описаны в разделе [Types of editors](guides/inline-editing.md#types-of-editors).
 - **[customEditorName: string]** - (*InlineEditor | undefined*) - пользовательские inline editors
 
+Редакторы predecessor и successor используют схему нумерации, выбранную [форматтером связей](guides/formatters-ext.md#task-references) в конфигурации редактора.
 
 Редакторы, определённые в этом объекте, можно привязать к колонкам диаграммы Гантта:
 

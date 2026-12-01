@@ -31,7 +31,7 @@ gantt.config.columns = [
 1. 작업 이름
 2. 시작 날짜
 3. 기간 
-4. '+' 열. <code>name="add"</code>가 지정된 특별한 열로, '+' 기호를 표시하여 사용자가 작업에 대한 자식을 추가할 수 있도록 합니다.
+4. '+' 열. <code>name="add"</code>가 지정된 특별한 열로, '+' 기호를 표시하여 사용자가 작업에 대한 자식을 추가할 수 있도록 합니다. 읽기 전용 작업과 읽기 전용 차트에서는 이 버튼이 `gantt_add_disabled` 클래스와 함께 비활성화된 상태로 표시됩니다([읽기 전용 모드](guides/readonly-mode.md) 참조).
 
 :::note
 참고: 기본 열을 그리드에 표시하려면 [columns](api/config/columns.md) 매개변수를 지정할 필요가 없습니다.
@@ -185,6 +185,32 @@ gantt.init("gantt_here");
 ~~~
 
 
+### 선행 작업 및 후행 작업 열 {#dependencycolumns}
+
+`predecessors` 및 `successors` 이름의 열을 추가하면 들어오는 의존 관계와 나가는 의존 관계를 텍스트로 표시할 수 있습니다.
+
+~~~js
+gantt.config.columns = [
+    { name: "text", tree: true, width: "*" },
+    { name: "predecessors", width: 130 },
+    { name: "successors", width: 130 }
+];
+~~~
+
+Gantt는 각 열에 대해 표시 템플릿과 [인라인 에디터](guides/inline-editing.md#linkformatter)를 제공합니다. 자체 링크 포매터를 사용하는 에디터를 구성하면 기본 템플릿이 해당 포매터를 사용합니다. 내장 에디터를 유지하면서 사용자 정의 템플릿을 설정하거나, 내장 템플릿을 유지하면서 사용자 정의 에디터를 설정할 수 있습니다.
+
+`template: null`을 설정하면 같은 이름의 작업 자체 필드가 표시됩니다. `editor: null`을 설정하면 해당 열에 에디터가 없는 상태가 됩니다.
+
+### 기간 열 형식 {#durationcolumn}
+
+`duration` 이름의 열은 기본적으로 저장된 숫자를 표시합니다. 열에 명시적인 템플릿이 없을 때 [기본 기간 포매터](guides/formatters-ext.md#durationformatter)를 사용하려면 `default_formatter: true`를 설정하세요.
+
+~~~js
+{ name: "duration", align: "center", default_formatter: true }
+~~~
+
+예를 들어 유료 에디션에서는 `5` 대신 `5 days`를 표시할 수 있습니다. Community 에디션에서는 단위 없이 숫자만 표시됩니다. 명시적인 템플릿이 우선합니다. 그리드가 정의를 읽은 후 기본 템플릿을 제거하려면 새 열 객체를 제공하세요.
+
 ## 텍스트 정렬 
 
 열의 텍스트를 수평으로 정렬하려면 관련 열 객체의 [align](api/config/columns.md) 속성을 사용하세요:
@@ -201,6 +227,8 @@ gantt.init("gantt_here");
 
 
 ## WBS 코드 {#wbscode}
+
+이 섹션에서는 이전 방식의 표시 순서 기반 WBS 번호를 사용합니다. 계층 구조 기반 번호나 작업과 함께 저장되는 코드에 대해서는 [WBS 코드 및 작업 번호 매기기](guides/wbs-and-task-numbering.md)를 참조하세요.
 
 작업의 개요 번호(WBS 코드)를 표시하는 열을 추가할 수 있습니다. 이를 위해 열 템플릿에서 [getWBSCode](api/method/getwbscode.md) 메서드를 사용해야 합니다.
 
@@ -248,6 +276,20 @@ const task = gantt.getTaskByWBSCode("1.2");
 // => { id: 3, text: "Task #2", start_date: …}
 ~~~
 
+
+### 작업 번호 열 {#task-number-columns}
+
+템플릿을 사용하여 표준 개요 번호 또는 행 번호를 표시할 수 있습니다. 이 값은 작업 계층 구조를 따르며, 그리드를 정렬, 필터링 또는 접어도 안정적으로 유지됩니다.
+
+~~~js
+gantt.config.columns = [
+    { name: "outline", label: "Outline", template: gantt.getOutlineNumber },
+    { name: "row_number", label: "Row", template: task => gantt.getRowNumber(task) || "" },
+    { name: "text", tree: true, width: "*" }
+];
+~~~
+
+기본 WBS 구성으로 저장된 코드를 표시하려면 `wbs_code` 이름의 열을 추가하세요. 이 열은 같은 이름의 작업 필드를 읽습니다. 사용자 정의 필드 이름과 업데이트에 대해서는 [WBS 코드 및 작업 번호 매기기](guides/wbs-and-task-numbering.md)를 참조하세요.
 
 ## 작업의 시간 제약 {#timeconstraintsfortasks}
 

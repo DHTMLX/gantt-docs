@@ -270,6 +270,24 @@ gantt.config.auto_scheduling = {
 
 true로 설정하면, 일정이 작업을 자신의 비근무 시간으로 옮길 때 [onAutoScheduleConflict](api/event/onautoscheduleconflict.md) 이벤트가 (종류가 `calendar-non-working`인 경우) 발생합니다. 두 모드에서 작업 날짜는 적용되며, 이 옵션은 단지 상황이 보고되는지 여부를 제어하므로 UI에서 이를 표시할 수 있습니다.
 
+#### resolve_constraint_conflicts
+
+**타입**: `"keep" | "prompt" | "adjust"`
+
+**기본값**: `"keep"`
+
+사용자 편집으로 발생한 새로운 제약 조건 충돌을 Gantt가 해결하는 방식을 제어합니다. 이 설정을 사용하려면 `enabled`와 `apply_constraints`를 모두 `true`로 설정하세요. 기본값은 제약 조건을 그대로 유지합니다. `"prompt"`를 사용하면 사용자가 해결 방법을 선택할 수 있고, `"adjust"`를 사용하면 제약 조건 유형은 유지한 채 제약 조건 날짜를 자동으로 이동합니다.
+
+지원되는 편집 작업과 대화 상자 동작은 [Resolving constraint conflicts](guides/auto-scheduling.md#resolving-constraint-conflicts)를 참조하세요.
+
+#### engine
+
+**타입**: `string`
+
+**기본값**: `"v2"`
+
+차트에 사용할 스케줄링 및 분석 엔진을 선택합니다. 기본 설정에서는 Gantt의 내장 엔진을 사용합니다. 다른 엔진을 선택하려면 첫 번째 스케줄링 또는 분석 호출 전에 [이름으로 엔진을 등록](api/other/gantt.md#registerschedulingengine)한 다음, `engine`을 등록한 이름으로 설정하세요. [Using PlanningEngine with Gantt](guides/planning-engine.md)를 참조하세요.
+
 ### Related API
 - [project_start](api/config/project_start.md)
 - [project_end](api/config/project_end.md)
@@ -290,11 +308,15 @@ true로 설정하면, 일정이 작업을 자신의 비근무 시간으로 옮�
 - [onAutoScheduleCircularLink](api/event/onautoschedulecircularlink.md)
 - [onAutoScheduleConflict](api/event/onautoscheduleconflict.md)
 - [onAutoScheduleNoConverge](api/event/onautoschedulenoconverge.md)
+- [onBeforeAutoScheduleConflictResolve](api/event/onbeforeautoscheduleconflictresolve.md)
+- [onAfterAutoScheduleConflictResolve](api/event/onafterautoscheduleconflictresolve.md)
+- [ext.autoScheduling](api/other/autoscheduling-ext.md)
 
 ### Related Guides
 - [Auto Scheduling](guides/auto-scheduling.md)
 
 ### Change log
+- 버전 10.1에 `resolve_constraint_conflicts` 및 `engine`이 추가되었습니다.
 - 버전 10.0에 `strict_calendar` 옵션이 추가되었습니다.
 - 버전 9.1부터 `auto_scheduling`에 객체 설정을 사용하는 것이 권장됩니다.
 - 버전 9.0부터 객체로 설정할 수 있습니다.

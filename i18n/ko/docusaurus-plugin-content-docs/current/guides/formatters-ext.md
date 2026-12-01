@@ -6,7 +6,7 @@ sidebar_label: "포맷터 확장"
 # 포맷터 확장
 
 :::note
-이 기능은 PRO 에디션에서만 사용할 수 있습니다.
+지속 시간 단위, 링크 유형 및 지연 또는 선행 값에 대한 예제는 유료 에디션에 적용됩니다. Community 에디션은 숫자 지속 시간 포맷팅과 기본 의존성 참조를 제공합니다.
 :::
 
 **gantt.ext.formatters** 확장은 두 가지 포맷팅 메서드를 제공합니다:
@@ -18,14 +18,16 @@ sidebar_label: "포맷터 확장"
 
 ## Duration Formatter {#durationformatter}
 
-**gantt.ext.formatters.durationFormatter(config)** 메서드는 새로운 *DurationFormatter* 인스턴스를 반환합니다.
+**gantt.ext.formatters.durationFormatter()** 를 호출하면 현재 지속 시간 단위에 대한 공유 기본 포맷터를 사용합니다. 별도의 포맷터를 생성하려면 구성 객체를 전달합니다.
+
+`duration`이라는 이름의 그리드 열에서 [default_formatter: true](guides/specifying-columns.md#durationcolumn)를 설정하면 표시에 이 기본값을 사용합니다. 이 옵션이 꺼져 있으면 원시 지속 시간 값이 기본 표시 값으로 유지됩니다.
 
 ### **구성(Configuration)**
 
 - <span class="submethod">**durationFormatter (config): DurationFormatter**</span> - Duration Formatter를 생성합니다
     - **_config?_** - (*object*) - 선택사항으로, 아래 속성을 포함할 수 있는 구성 객체입니다:
-        - **_enter?_** - (*string*) - **parse** 메서드의 기본 형식을 지정합니다. 단위가 없는 입력 값이 들어올 때 사용됩니다. 기본값: "day".
-        - **_store?_** - (*string*) - gantt에서 지속 시간 값 저장 형식을 지정합니다. 이 속성은 **parse** 메서드의 출력 값에 영향을 줍니다. 기본값: "hour".
+        - **_enter?_** - (*string*) - 입력에 단위가 없을 때 **parse**가 사용하는 단위를 설정합니다. 기본값은 [duration_unit](api/config/duration_unit.md)입니다.
+        - **_store?_** - (*string*) - 저장되는 지속 시간 값과 **parse**의 결과에 사용되는 단위를 설정합니다. 기본값은 [duration_unit](api/config/duration_unit.md)입니다.
         - **_format?_** - (*string | Array &lt;string&gt;*) - 출력 값의 형식을 지정합니다. 지원되는 값: "auto", "minute", "hour", "day", "week", "month", "year", 또는 이 값들 중 하나를 포함하는 배열. "auto" 값은 제공된 값에 따라 적절한 단위를 선택하도록 포맷터가 시도합니다(예: 더 큰 값은 days/months/years로 포맷되고, 더 작은 값은 minutes/hours로 포맷됩니다).
         - **_short?_** - (*boolean*) - 시간 단위의 짧은 레이블(약어)을 설정합니다. 기본값: *false*
         - **_minutesPerHour?_** - (*number*) - 분에서 시로, 시에서 분으로의 변환 방식을 정의합니다. 기본값: 60
@@ -200,12 +202,13 @@ console.log(formatter.parse("1 day"));
 
 ## Link Formatter {#linkformatter}
 
-**gantt.ext.formatters.linkFormatter(config)** 메서드는 새로운 *LinkFormatter* 인스턴스를 반환합니다. 이 인스턴스는 Duration Formatter의 일부 메서드와 구성(configuration)을 재사용합니다.
+**gantt.ext.formatters.linkFormatter()** 를 호출하면 공유 기본 포맷터를 사용합니다. 별도의 포맷터를 생성하려면 구성 객체를 전달합니다. 전체 link formatter는 지연 및 선행 값에 Duration Formatter를 사용합니다.
 
 ### **구성(Configuration)**
 
 - <span class="submethod">**linkFormatter (config): LinkFormatter**</span> - Link Formatter를 생성합니다
     - **_config?_** - (*object*) - 선택사항으로, 아래 속성을 포함할 수 있는 구성 객체입니다:
+        - **_reference?_** - (*string*) - 표시와 구문 분석 모두에 사용할 [작업 참조](#task-references)를 선택합니다. 기본값은 `"legacy"`입니다.
         - **_durationFormatter?_** - (*DurationFormatter*) - **gantt.ext.formatters.durationFormatter()** 로 생성된 *DurationFormatter*의 인스턴스입니다. 링크의 지연(lag) 및 선행(lead) 값을 구문 분석하고 형식화하는 방식에 영향을 줍니다:
         - **_labels?_** - (*object*) - 서로 다른 유형의 링크에 대한 지역화 문자열(레이블)
             - **_finish_to_start?_** - (*string*) - Finish to Start 링크의 레이블
@@ -219,7 +222,7 @@ console.log(formatter.parse("1 day"));
 
 ~~~js
 const formatter = gantt.ext.formatters.linkFormatter();
-// 포맷터 객체의 인스턴스가 팩토리 메서드를 사용해 생성됩니다
+// 공유 기본 link formatter를 사용합니다
 ~~~
 
 
@@ -253,6 +256,18 @@ const formatter = gantt.ext.formatters.linkFormatter({
 });
 ~~~
 
+
+### 작업 참조 {#task-references}
+
+| `reference` | 값 |
+| --- | --- |
+| `"legacy"` | [getWBSCode](api/method/getwbscode.md)가 반환하는 표시 순서 WBS 번호입니다. MIT에서는 기본 포맷터가 작업 ID를 표시하고 숫자 ID를 의존성 참조로 허용합니다. |
+| `"outline"` | [getOutlineNumber](api/method/getoutlinenumber.md)가 반환하는 `2.1`과 같은 점으로 구분된 계층 번호입니다. 유료 에디션에서 제공되는 번호 매기기 API가 필요합니다. |
+| `"row"` | [getRowNumber](api/method/getrownumber.md)가 반환하는 `12`와 같은 양의 정수입니다. 유료 에디션에서 제공되는 번호 매기기 API가 필요합니다. |
+
+의존성 열을 표시하고 편집할 때는 하나의 참조 형식을 일관되게 사용하십시오. `PRJ-A.001`과 같이 저장된 WBS 코드는 작업 필드이므로 링크 참조로 사용할 수 없습니다. [WBS 코드 및 작업 번호 매기기](guides/wbs-and-task-numbering.md)를 참조하십시오.
+
+유료 포맷터는 번호 뒤에 링크 유형과 지연 또는 선행 값을 허용합니다. 예를 들어 `reference`가 `"outline"`일 때 `2.1SS+2 days`는 개요 번호 `2.1`을 가리킵니다.
 
 ### **API**
 
@@ -295,7 +310,7 @@ formatter.parse("1SS+5 days");
 *LinkFormatter*는 두 가지 형식의 링크를 지원합니다:
 
  - **$(WBS)** - 축약 형식
-   - **$(WBS)** - [작업 WBS 코드](api/method/getwbscode.md)
+   - **$(WBS)** - 선택한 [작업 참조 형식](#task-references)의 번호
 
 ~~~js
 const formatter = gantt.ext.formatters.linkFormatter();
@@ -308,7 +323,7 @@ console.log(formatter.format({id:2, type:"0", source: 1, target: 3, lag: 0}));
 ~~~
 
  - **$(WBS)$(TYPE)$(LAG)** - 전체 형식
-   - **$(WBS)** - [작업 WBS 코드](api/method/getwbscode.md)
+   - **$(WBS)** - 선택한 [작업 참조 형식](#task-references)의 번호
    - **$(TYPE)** - [링크 유형](api/config/links.md). 지원 값: 'FF', 'FS', 'SS', 'SF', 또는 *LinkFormatter*의 구성의 **labels** 로 정의된 값
    - **$(LAG)** - [링크 지연(lag)](guides/auto-scheduling.md#settinglagandleadtimesbetweentasks). 값은 양수 또는 음수가 될 수 있습니다 - **+1 day**, **-1 day**. 지원 형식은 생성자에 전달된 **durationFormatter** 매개변수에 의해 정의됩니다.
 
@@ -322,7 +337,7 @@ console.log(formatter.format({id:1, type:"1", source: 2, target: 3, lag: 1}));
 // 1.1SS + 1 day
 ~~~
 
-종료-시작(Finish-To-Start) 링크 중 지연/선도 없이 포맷된 항목은 축약 형식을 사용하여 포맷되고, 다른 링크들은 전체 형식으로 포맷됩니다. 또한, 만약 **parse** 메서드에 작업의 WBS 코드만 제공되면, 포맷터는 Finish-to-Start 유형과 0 지연 시간을 가정합니다.
+종료-시작(Finish-To-Start) 링크 중 지연/선도 없이 포맷된 항목은 축약 형식을 사용하여 포맷되고, 다른 링크들은 전체 형식으로 포맷됩니다. **parse**에 작업 참조만 전달하면 포맷터는 지연이 0인 Finish-to-Start 링크를 사용합니다.
 
 LinkFormatter 메서드에 대한 자세한 내용은 [Inline Editing in Grid](guides/inline-editing.md#linkformatter) 문서를 참조하십시오.
 

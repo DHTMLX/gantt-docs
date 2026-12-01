@@ -243,6 +243,32 @@ resetFilter(): void {
 
 封装不暴露一个单独的 Angular 专用 `inlineEditors` 输入。在需要网格编辑时，请使用核心 Gantt 的行内编辑配置 `config.columns[].editor`（以及其他核心行内编辑 API）。
 
+## 工作量驱动任务 {#effort-driven-tasks}
+
+使用 `[config]`、`[tasks]` 和 `[resources]` 输入来[启用并填充工作量驱动任务计算](guides/effort-driven-tasks.md)。从 `(ready)` 输出中保存 Gantt 实例。要编辑现有任务的工作量，请更新其 `work` 字段，并在该实例上调用 `updateTask()`。
+
+~~~ts
+import type { GanttStatic } from "@dhx/angular-gantt";
+
+export class EffortChart {
+    private ganttInstance?: GanttStatic;
+
+    onReady({ instance }: { instance: GanttStatic }): void {
+        this.ganttInstance = instance;
+    }
+
+    setReviewWork(): void {
+        const gantt = this.ganttInstance;
+        if (!gantt || !gantt.isTaskExists(1)) return;
+
+        gantt.getTask(1).work = 40;
+        gantt.updateTask(1);
+    }
+}
+~~~
+
+此示例假定任务 `1` 以小时作为其工作量单位。
+
 ## 公共示例场景地图
 
 公开的 Angular 示例覆盖了以下封装场景：
