@@ -22,6 +22,15 @@ const json = gantt.serialize();
 }
 ~~~
 
+使用 `serialize()` 的第二个参数可显式设置 JSON 中的任务顺序：
+
+~~~js
+const canonical = gantt.serialize("json", { order: "canonical" });
+const display = gantt.serialize("json", { order: "display" });
+~~~
+
+Canonical 顺序遵循当前任务层级和同级顺序，display 顺序遵循网格中的顺序。当 [存储的 WBS 编码扩展](guides/wbs-and-task-numbering.md) 处于活动状态时，JSON 默认使用 canonical 顺序，否则使用 display 顺序。
+
 
 
 ## XML 格式

@@ -33,6 +33,8 @@ gantt.attachEvent("onContextMenu", function (taskId, linkId, event) {
 
 ### Details
 
+启用[上下文菜单插件](guides/context-menu.md)后，Gantt 会使用此事件检测区域并打开其内置菜单。请使用 [onBeforeContextMenu](api/event/onbeforecontextmenu.md) 来修改或取消已解析的菜单。
+
 在甘特图中的右击会打开默认的浏览器上下文菜单，前提是没有其他条件。 
 在以下示例中，对任务的点击将显示 [DHTMLX context menu](https://docs.dhtmlx.com/menu__index.html) 并隐藏默认的浏览器上下文菜单。
 

@@ -17,7 +17,7 @@ description: "从指定的 HTML 事件中获取任务的 ID"
 - `e` - (必填) *Event* - 原生事件
 
 ### Returns
-- ` id` - (string | number) - 任务 ID
+- ` id` - (string | number) - 任务 ID，类型与任务本身的 ID 类型一致（例如，ID 为 12 的任务返回数字）
 
 ### Example
 

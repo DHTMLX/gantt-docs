@@ -39,6 +39,7 @@ gantt.init("gantt_here");
 - **max_width?** - (*number*) - 在调整大小操作中设置列的最大宽度；
 - **min_width?** - (*number*) - 在调整大小操作中设置列的最小宽度；
 - **name?** - (*string | number*) - 定义列的 id。名称 'add' 允许你使用 '+' 符号来添加列；
+- **default_formatter?** - (*boolean*) - 当名为 `duration` 的列没有显式模板时，对该列的值进行格式化。默认为 `false`。默认格式化器在付费版本中会添加单位，在 Community 版本中则显示数字；
 - **resize?** - (*boolean*) - 通过拖动列边界来调整列宽的可能性（PRO）;
 - **sort? (task1, task2): number** - (*boolean | string | Function*) - 点击列头后的排序配置。若该属性设为 *false*，则禁用排序。你也可以在 *string* 中设置不同的任务属性来排序该列，或使用自定义排序函数。
     - **_task1_** - (*Task*) - 将要排序的首个 Task 对象。
@@ -56,7 +57,9 @@ gantt.init("gantt_here");
     - **_min?_** - (*Date | number*) - 日期与持续时间类型的最小值。
     - **_max?_** - (*Date | number*) - 日期与持续时间类型的最大值。
     - **_options?_** - (*Array &lt;any&gt;*) - 具有选项的数组，用于 select 类型。
-    - **_formatter?_** - (*DurationFormatter | LinkFormatter*) - 日期与前置类型的格式化器。
+    - **_formatter?_** - (*DurationFormatter | LinkFormatter*) - 持续时间、前置任务和后继任务编辑器的格式化器。
+
+名为 `predecessors` 或 `successors` 的列，在网格读取列配置时会获得默认模板和内联编辑器。每个默认值仅在对应属性为 `undefined` 时生效。使用 `template: null` 可显示同名的任务属性，使用 `editor: null` 可禁用默认编辑器。请参阅 [Predecessor and successor columns](guides/specifying-columns.md#dependencycolumns)。
 
 Grid 列的宽度取决于两个属性：列的 **width** 和 [grid_width](api/config/grid_width.md)。如果列宽之和不等于网格宽度，Gantt 将修改其中一个参数。
 

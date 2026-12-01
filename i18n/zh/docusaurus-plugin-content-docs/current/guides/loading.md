@@ -421,6 +421,8 @@ Gantt 图的数据源是一个对象，存储两种信息：
 
 ### 任务对象的属性 {#task_properties}
 
+任务的父级引用必须构成无环的层级结构。从 v10.1 开始，当使用 `gantt.parse()` 重新加载任务时，如果层级结构存在循环，也会触发无效树错误。
+
 :::note
 任务对象的全部属性列表请参阅 [Task properties](guides/task-properties.md) 文章。
 :::

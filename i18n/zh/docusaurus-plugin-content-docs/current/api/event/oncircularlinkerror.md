@@ -45,6 +45,8 @@ gantt.attachEvent("onCircularLinkError",function(link, group){
 该方法需要启用 [auto_scheduling](guides/extensions-list.md#autoscheduling) 插件。
 :::
 
+在 v10.1 及更高版本中，当[约束冲突解决](api/config/auto_scheduling.md#resolve_constraint_conflicts)设置为 `"prompt"` 时，绘制会形成循环的链接将打开循环链接提示。在事件处理函数中返回 `false` 可隐藏该提示。无论是否隐藏，Gantt 都会拒绝该无效链接。
+
 ### Related API
 - [auto_scheduling](api/config/auto_scheduling.md)
 - [auto_scheduling_descendant_links](api/config/auto_scheduling_descendant_links.md)

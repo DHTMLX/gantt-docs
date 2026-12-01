@@ -1,11 +1,15 @@
 --- 
 title: "从 MS Project 导入的属性"
-sidebar_label: "从 MS Project 导入的属性"
+sidebar_label: "导入属性"
 ---
 
 # 从 MS Project 导入的属性
 
-## 项目属性
+本文列出了 Gantt 在导入 MS Project 文件（MPP 和 XML）时支持的项目、任务和资源属性，以及特定格式的限制和需要特殊处理的属性。
+
+## 项目属性 {#project-properties}
+
+以下属性在从 MS Project 文件导入项目级数据时受支持。
 
 <div class="msp-properties">
 | | | | |
@@ -28,7 +32,9 @@ sidebar_label: "从 MS Project 导入的属性"
 | CurrentDate | HonorConstraints | ProjectExternallyEdited | |
 </div>
 
-## Tasks properties
+## 任务属性 {#task-properties}
+
+以下属性在从 MS Project 文件导入任务时受支持。
 
 <div class="msp-properties">
 | | | | |
@@ -101,20 +107,20 @@ There are also the following supported task properties:
 | Text30 | | | | | | | | |
 </div>
 
-### 重要说明
+### 特定格式的属性 {#format-specific-properties}
 
 请注意，某些属性仅从 MPP 文件获取，因为这些属性不会保存在 XML 文件中。
 因此，将 MPP 文件保存为 XML 格式后，再在 MS Project 打开时，相关属性也不会出现。例如，所有 OutlineCode 属性的工作方式如下：尽管可以从列表中选择值，但保存在 MPP 文件中的值在 XML 文件中将为空。
 
 某些属性是基于其他属性计算的，例如 CV% 和 SV%，因此文件中没有这些值。为提高便利性，我们在导出模块端增加了计算。因此，在导入 XML 文件时，所述属性会具有数值，但它们可能与导出文件并在 MS Project 中打开的结果不同。
 
-## 资源属性
+### ConstraintName 属性 {#constraintname-property}
 
-:::info
-一些属性只能从 MPP 文件获取，而其他属性只能从 XML 文件获取。
+*ConstraintName* 是一个合成属性，它在 MS Project 文件中并不存在。文件中实际存储的属性是 *ConstraintType*。导出模块接受数字或字符串形式的 *ConstraintType*，但为了向后兼容，导入时始终返回数字。*ConstraintName* 允许您使用人类易于理解的值来导入约束：如果设置了它而不是 *ConstraintType*，导出模块会识别它并应用相应的约束类型。
 
-一些属性是基于其他属性计算的，因此如果在导入过程中未指定某些必需的属性，它们将具有不同的值。
-:::
+## 资源属性 {#resource-properties}
+
+以下属性在从 MS Project 文件导入资源时受支持。
 
 <div class="msp-properties">
 | | | | |
@@ -160,6 +166,20 @@ There are also the following supported task properties:
 | Baseline6BudgetCost | CostRateD | OvertimeRateUnits | |
 </div>
 
+### 特定格式的属性 {#format-specific-properties-1}
+
+一些属性只能从 MPP 文件获取，而其他属性只能从 XML 文件获取。
+
+一些属性是基于其他属性计算的，因此如果在导入过程中未指定某些必需的属性，它们将具有不同的值。
+
+### 复杂属性 {#complex-properties}
+
+某些属性包含自身的嵌套属性。导入包含此类属性的文件时，将得到对象而不是普通值：
+
+- **Availability** - 对象数组，包含以下属性：*Start*、*End*、*Units*。
+- **CostRateA** 至 **CostRateE** - MS Project 为每个资源最多支持五个成本费率表。每个费率表都是一个对象，包含以下属性：*CostPerUse*、*StandardRate*、*OvertimeRate*、*StartDate*、*EndDate*。
+- **TaskAssignments** - 表示已分配任务的对象数组，每个对象包含以下属性：*task_id*、*start_date*、*end_date*、*uid*、*units*。
+
 还有更多受支持的资源属性：
 
 <div class="msp-ext-properties">
@@ -198,3 +218,4 @@ There are also the following supported task properties:
 | Text30 | | | | | | | | |
 </div>
 
+**相关示例**：[Gantt. Import and export MSP files with additional and extended task and resource properties](https://snippet.dhtmlx.com/rveo6ukz)

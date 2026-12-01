@@ -5,13 +5,155 @@ sidebar_label: "从旧版本迁移"
 
 # 从旧版本迁移
 
+## 10.0 -> 10.1
+
+### 移除旧版排程引擎 {#legacy-scheduling-engine}
+
+Gantt 10.1 移除了 v1 排程引擎和分析引擎及其回退设置。
+如果您设置了 `_engine` 或 `_analysis_engine`，请删除这些键，并保留其他排程选项。
+
+之前：
+
+~~~js
+gantt.config.auto_scheduling = {
+    enabled: true,
+    _engine: "v1",
+    _analysis_engine: "v1"
+};
+~~~
+
+之后：
+
+~~~js
+gantt.config.auto_scheduling = { enabled: true };
+~~~
+
+内置引擎为默认引擎。若要注册并选择额外的提供程序，请参阅 [PlanningEngine](guides/planning-engine.md)。
+
+### 含义发生变化的任务和链接字段 {#new-task-fields}
+
+Gantt 10.1 会在所有图表中读取以下字段。无需任何插件或设置来启用它们。
+
+| 字段 | 在 10.1 中的含义 |
+| --- | --- |
+| 任务或链接上的 `active` | `false` 会使该项变为非活动状态。Gantt 会应用非活动样式，将该项排除在自动排程和关键路径之外，并且不会将非活动任务计入活动父级汇总任务的日期和资源负载。任务的 `false` 同样适用于其所有后代任务以及与其相连的链接。 |
+| 任务上的 `pauses` | 形式为 `{ at, length }` 的暂停记录。对于工期单位为分钟、小时或天的常规任务，Gantt 在计算结束日期时会围绕暂停安排工作，并将任务条分段绘制。 |
+| 任务上的 `leveling_delay` | 资源平衡延迟。内置自动排程引擎会按此数值移动任务。 |
+
+如果您的数据已将其中某个名称用于其他用途，请在加载数据之前重命名该字段，并在保存数据时使用新名称。否则，升级后现有任务和链接的外观、日期或排程可能会发生变化。
+
+~~~js
+data.tasks.forEach(task => {
+    if ("active" in task) {
+        task.enabled = task.active;
+        delete task.active;
+    }
+});
+gantt.parse(data);
+~~~
+
+请参阅 [非活动任务和链接](guides/inactive-tasks-links.md) 以及 [资源平衡和暂停任务](guides/resource-leveling.md)。
+
+### 名为 predecessors 或 successors 的列 {#dependency-column-defaults}
+
+如果省略相应属性，名为 `predecessors` 或 `successors` 的列现在会列出依赖关系，并带有内联编辑器。如果该列之前显示的是自定义任务属性且没有编辑器，可通过关闭这两个默认行为来保持原有表现：
+
+~~~js
+{ name: "predecessors", label: "Predecessors", template: null, editor: null }
+~~~
+
+您也可以重命名该列，并使用模板显示原来的值。请参阅 [指定列](guides/specifying-columns.md#dependencycolumns)。
+
+### 存储 WBS 代码时的序列化顺序 {#wbs-serialization-order}
+
+启用 `wbs` 插件后，即使在显示排序之后，`gantt.serialize()` 也会按规范的树形顺序生成任务。如果使用方依赖之前的显示顺序，请显式指定：
+
+~~~js
+gantt.serialize("json", { order: "display" });
+~~~
+
+启用 WBS 时，iCal、MS Project、Primavera P6、JSON 导出以及非 raw 的 PDF/PNG 导出的默认任务数据也采用规范顺序，因为这些导出在内部调用 `serialize()`。
+上述选项仅适用于您直接调用的序列化。Excel 导出默认显式使用显示顺序，raw PDF/PNG 导出则捕获已渲染的图表。
+
+请参阅 [WBS 代码和任务编号](guides/wbs-and-task-numbering.md)。
+
+### Gantt 布局中的 Tab 顺序 {#keyboard-layout-tab-order}
+
+启用键盘导航后，Tab 键可以在 Gantt 内部到达多个独立的停靠点。布局可以包含任务表格、自定义控件、资源表格和资源时间线。如果您的宿主页面在处理 Tab 键时假定按一次即可离开图表，请让焦点按其自然顺序在布局中移动。请参阅 [键盘导航](guides/keyboard-navigation.md#focus-on-gantt)。
+
+### 只读任务的添加按钮和快捷键 {#readonly-task-add-button}
+
+在 10.0 中，带有 `readonly: true` 的任务上的 "+" 按钮会添加子任务。Enter、Ctrl+Enter、Shift+Left 和 Shift+Right 也会作用于此类任务。在 10.1 中，该按钮仍然保留，但处于禁用状态，这些操作对只读任务不再起作用。如果您的应用允许用户在只读任务下添加子任务，请提供调用 API 的自定义控件。若要隐藏禁用的按钮，请使用以下 CSS：
+
+~~~css
+.gantt_add_disabled {
+    display: none;
+}
+~~~
+
+请参阅 [只读模式](guides/readonly-mode.md#readonlymodeforspecifictaskslinks)。
+
+### TypeScript 弹窗区块配置 {#lightbox-section-types}
+
+标准弹窗（lightbox）区块设置现在接受 `LightboxSectionEntry[] | LightboxTabSections`。数组中除字段外还可以包含行或列布局。此类型同样适用于使用经典 lightbox 的应用。调用数组方法之前，请先缩小该值的类型。
+
+之前：
+
+~~~ts
+gantt.config.lightbox.sections!.push(section);
+~~~
+
+之后：
+
+~~~ts
+const sections = gantt.config.lightbox.sections;
+if (Array.isArray(sections)) {
+    sections.push(section);
+}
+~~~
+
+读取数组中的字段属性时，请使用 `"name" in entry` 将该条目缩小为字段类型。从 lightbox 配置中读取自定义任务类型键时，请先缩小该值的类型，再将其视为区块列表，因为索引签名还允许布尔值和 `undefined`。布局示例请参阅 [高级任务表单](guides/advanced-task-form.md)。
+
+## 10.0.3 -> 10.0.4
+
+### React Gantt 使用自己的 config 属性副本 {#react-config-copy}
+
+在 v10.0.4 之前，[React Gantt](integrations/react.md) 直接使用 `config` 属性的对象并向其中写入数据。从 v10.0.4 起，Gantt 会为每个 `config` 值创建自己的副本（请参阅 [配置与属性](integrations/react/overview.md#configuration--props)）。如果您的应用存在以下情况之一，请进行更新：
+
+1. 从您自己的 config 对象中读取 Gantt 写回的值，例如调整大小后的列宽。请改为从 Gantt 实例读取，或通过相关事件获取：
+
+~~~js
+// before v10.0.4
+const width = config.columns[0].width;
+
+// from v10.0.4
+const width = ganttRef.current.instance.config.columns[0].width;
+// or use the onColumnResizeEnd event
+~~~
+
+2. 就地修改传入的对象并调用 `render()`。请改为传入新的 `config` 值：
+
+~~~js
+// before v10.0.4
+config.columns[0].label = "Name";
+ganttRef.current.instance.render();
+
+// from v10.0.4
+setConfig({
+  ...config,
+  columns: config.columns.map((column) =>
+    column.name === "text" ? { ...column, label: "Name" } : column
+  ),
+});
+~~~
+
+3. 将 [serverList()](api/method/serverlist.md) 数组放入 `config` 中，例如作为 lightbox 区块或列编辑器的 `options`。[updateCollection()](api/method/updatecollection.md) 和已加载数据的 `collections` 会就地填充 server list，因此 Gantt 使用的副本不会获得新的选项。请将选项保存在应用状态中，并在其变化时传入新的 `config` 值。
+
 ## 9.1 -> 10.0
 
-### 從 GPL 版本遷移到社群版 Community (MIT) {#gpl-to-mit}
 ### 从 GPL 版迁移到 Community (MIT) 版 {#gpl-to-mit}
 
-自 v10 起，DHTMLX Gantt 的免费版为 **Community 版**，在 **MIT 许可证**下分发。它取代了同一 `dhtmlx-gantt` 包之前的免费 **GPL** 版本。GPL v2 仍适用于之前的免费版本（v9.x 及更早版本），这些版本仍在 [main GitHub repository](https://github.com/DHTMLX/gantt) 的专门分支中可用，但不再 actively maintained。
-自 v10 起，DHTMLX Gantt 的免费版为 **Community 版**，在 **MIT 许可证**下分发。它取代了同一 `dhtmlx-gantt` 包之前的免费 **GPL** 版本。GPL v2 仍适用于之前的免费版本（v9.x 及更早版本），这些版本仍在 [main GitHub repository](https://github.com/DHTMLX/gantt) 的专门分支中可用，但不再积极维护。
+自 v10 起，DHTMLX Gantt 的免费版为 **Community 版**，在 **MIT 许可证**下分发。它取代了同一 `dhtmlx-gantt` 包之前的免费 **GPL** 版本。GPL v2 仍适用于之前的免费版本（v9.x 及更早版本），这些版本仍在 [main GitHub repository](https://github.com/DHTMLX/gantt) 的专门分支中可用，自 v10 起，DHTMLX Gantt 的免费版为 **Community 版**，在 **MIT 许可证**下分发。它取代了同一 `dhtmlx-gantt` 包之前的免费 **GPL** 版本。GPL v2 仍适用于之前的免费版本（v9.x 及更早版本），这些版本仍在 [main GitHub repository](https://github.com/DHTMLX/gantt) 的专门分支中可用，但不再积极维护。
 
 要将现有项目从 GPL 版迁移到 Community 版：
 
@@ -75,7 +217,7 @@ import { allowRawHTML, escapeHTML } from "@dhx/react-gantt";
 v10.0 内置了经过重新设计的自动排程引擎。它修复了若干长期存在的错误，主要集中在松弛时间（Slack）计算以及在启用 [move_projects](api/config/auto_scheduling.md#move_projects) 时对项目（汇总任务）的排程。
 公共 API 与可见行为保持不变，除了先前工作不正确的情况。可能影响现有代码的变更如下所列。
 
-新引擎默认为默认引擎。如果在过渡期间需要切换回旧的引擎，请使用如下的退出标志：
+在 v10.0 中，新引擎默认启用。对于在过渡期间需要使用旧引擎的应用，v10.0 提供了以下退出标志：
 
 ~~~js
 gantt.config.auto_scheduling = {
@@ -85,7 +227,7 @@ gantt.config.auto_scheduling = {
 };
 ~~~
 
-这些标志是过渡性的，将在 v10.1 中移除，因此请在此之前完成迁移。
+这些标志已在 [v10.1 中移除](#legacy-scheduling-engine)。
 
 #### 行为变更
 

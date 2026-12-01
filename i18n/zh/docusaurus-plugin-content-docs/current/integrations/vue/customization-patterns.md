@@ -318,6 +318,29 @@ const data = {
 
 对于模态样式的替代，优先使用 [`customLightbox`](#替换任务表单-customlightbox)。
 
+## useWBS
+
+使用 `useWBS(ganttRef)` 在 Vue 封装中读取和编辑[已存储的 WBS 编码](guides/wbs-and-task-numbering.md)。通过 `plugins` prop 启用该扩展。
+
+~~~vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { VueGantt, useWBS, type VueGanttRef } from "@dhtmlx/trial-vue-gantt";
+
+const ganttRef = ref<VueGanttRef | null>(null);
+const { available, generate } = useWBS(ganttRef);
+</script>
+
+<template>
+  <button :disabled="!available" @click="generate({ mode: 'assignMissing' })">
+    Assign missing codes
+  </button>
+  <VueGantt ref="ganttRef" :plugins="{ wbs: true }" />
+</template>
+~~~
+
+`available` 和 `lastOperation` 是 Vue ref。当已应用的 WBS 操作更改编码时，`lastOperation` 会更新。该组合式函数还公开大纲编号查找。请使用 Gantt 实例读取行号。
+
 ## 自定义网格内联编辑器
 
 当网格单元需要自定义编辑控件时，使用 `inlineEditors`。

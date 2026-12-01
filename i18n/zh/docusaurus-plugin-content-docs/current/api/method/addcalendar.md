@@ -91,7 +91,7 @@ const calendar = gantt.getCalendar(calendarId);
     - **_[timespan: string]_** - (*object*) - 具有工作时间设置的时间段对象。该对象的名称被用作时间段的名称
         - **_from_** - (*Date*) - 计划开始时间的日期
         - **_to_** - (*Date*) - 计划结束时间的日期
-        - **_hours?_** - (*Array&lt;string | number&gt;*) - 可选，以 'from'-'to' 对表示的工作时段数组。'false' 值表示休息日，'true'（默认值）应用默认工时（["8:00-17:00"]）
+        - **_hours?_** - (*Array&lt;string | number&gt; | boolean*) - 可选，以 'from'-'to' 对表示的工作时段数组。'false' 值表示休息日，'true'（默认值）应用默认工时（["8:00-17:00"]）
         - **_days?_** - (*WorkDaysTuple* | *object*) - 可选，可以是：
             -  既可以是一个包含一周七天的数组（从 0 - 星期日，到 6 - 星期六），其中 1/true 代表工作日，0/false 代表非工作日
             -  也可以是一个包含工作日和日期的对象。它可以包括：

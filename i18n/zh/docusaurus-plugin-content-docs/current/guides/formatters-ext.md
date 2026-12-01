@@ -6,7 +6,7 @@ sidebar_label: "格式化器扩展"
 # 格式化器扩展
 
 :::note
-此功能仅在 PRO 版中可用。
+带有时长单位、链接类型以及滞后/前导值的示例适用于付费版本。Community 版本提供数字时长格式化和基本的依赖引用。
 :::
 
 Gantt 的 **gantt.ext.formatters** 扩展提供两种格式化方法：
@@ -18,14 +18,16 @@ Gantt 的 **gantt.ext.formatters** 扩展提供两种格式化方法：
 
 ## 时长格式化器 {#durationformatter}
 
-**gantt.ext.formatters.durationFormatter(config)** 方法返回一个新的 *DurationFormatter* 实例。
+调用 **gantt.ext.formatters.durationFormatter()** 可使用针对当前时长单位的共享默认格式化器。传入配置对象可创建独立的格式化器。
+
+在名为 `duration` 的网格列中，设置 [default_formatter: true](guides/specifying-columns.md#durationcolumn) 即可使用该默认格式化器进行显示。此选项关闭时，默认显示原始时长值。
 
 ### **配置**
 
 - <span class="submethod">**durationFormatter (config): DurationFormatter**</span> - 创建一个时长格式化器
     - **_config?_** - (*object*) - 可选的配置对象，可以包含以下属性：
-        - **_enter?_** - (*string*) - 指定用于 **parse** 方法的默认格式，当输入值进入时没有单位。默认值： "day"。
-        - **_store?_** - (*string*) - 指定在甘特图中存储时长值的格式。此属性会影响 **parse** 方法的输出值。默认值： "hour"。
+        - **_enter?_** - (*string*) - 设置输入不带单位时 **parse** 所使用的单位。默认为 [duration_unit](api/config/duration_unit.md)。
+        - **_store?_** - (*string*) - 设置存储时长值以及 **parse** 结果所使用的单位。默认为 [duration_unit](api/config/duration_unit.md)。
         - **_format?_** - (*string | Array &lt;string&gt;*) - 指定输出值的格式。支持的值： "auto"、"minute"、"hour"、"day"、"week"、"month"、"year"，以及包含其中任意值的数组。"auto" 表示格式化器将根据提供的数值自动选择合适的单位（例如，较大的数值将格式化为天/月/年，较小的数值将格式化为分钟/小时）。
         - **_short?_** - (*boolean*) - 设置时间单位的短标签（缩写）。默认值：*false*
         - **_minutesPerHour?_** - (*number*) - 定义分钟到小时以及小时到分钟的转换比率。默认值：60
@@ -198,12 +200,13 @@ console.log(formatter.parse("1 day"));
 
 ## 链接格式化器 {#linkformatter}
 
-**gantt.ext.formatters.linkFormatter(config)** 方法返回一个新的 *LinkFormatter* 实例。它复用了部分方法以及 Duration Formatter 的配置。
+调用 **gantt.ext.formatters.linkFormatter()** 可使用共享的默认格式化器。传入配置对象可创建独立的格式化器。完整的链接格式化器使用 Duration Formatter 处理滞后和前导值。
 
 ### **配置**
 
 - <span class="submethod">**linkFormatter (config): LinkFormatter**</span> - 创建一个链接格式化器
     - **_config?_** - (*object*) - 可选的配置对象，可以包含以下属性：
+        - **_reference?_** - (*string*) - 选择用于显示和解析的[任务引用](#task-references)。默认为 `"legacy"`。
         - **_durationFormatter?_** - (*DurationFormatter*) - 通过 *gantt.ext.formatters.durationFormatter()* 创建的 *DurationFormatter* 实例。它会影响链接的滞后/前导值如何被解析和格式化：
         - **_labels?_** - (*object*) - 不同类型链接的区域本地化标签
             - **_finish_to_start?_** - (*string*) - Finish to Start 链接的标签
@@ -217,7 +220,7 @@ console.log(formatter.parse("1 day"));
 
 ~~~js
 const formatter = gantt.ext.formatters.linkFormatter();
-// 通过工厂方法创建格式化器实例
+// 使用共享的默认链接格式化器
 ~~~
 
 - **_short_**：
@@ -249,6 +252,18 @@ const formatter = gantt.ext.formatters.linkFormatter({
 });
 ~~~
 
+
+### 任务引用 {#task-references}
+
+| `reference` | 值 |
+| --- | --- |
+| `"legacy"` | 来自 [getWBSCode](api/method/getwbscode.md) 的按显示顺序的 WBS 编号。在 MIT 版本中，基础格式化器显示任务 ID，并接受数字 ID 作为依赖引用。 |
+| `"outline"` | 来自 [getOutlineNumber](api/method/getoutlinenumber.md) 的点分层级编号，例如 `2.1`。需要付费版本中提供的编号 API。 |
+| `"row"` | 来自 [getRowNumber](api/method/getrownumber.md) 的正整数，例如 `12`。需要付费版本中提供的编号 API。 |
+
+显示和编辑依赖列时请使用同一种引用格式。存储的 WBS 编码（如 `PRJ-A.001`）是任务字段，不能用作链接引用。请参阅 [WBS 编码与任务编号](guides/wbs-and-task-numbering.md)。
+
+付费版格式化器在编号之后接受链接类型以及滞后或前导值。例如，当 `reference` 为 `"outline"` 时，`2.1SS+2 days` 指的是大纲编号 `2.1`。
 
 ### **API**
 
@@ -291,7 +306,7 @@ formatter.parse("1SS+5 days");
 *LinkFormatter* 支持两种链接格式：
 
  - **$(WBS)** - 短格式
-   - **$(WBS)** - [task WBS code](api/method/getwbscode.md)
+   - **$(WBS)** - 所选[任务引用格式](#task-references)中的编号
 
 ~~~js
 const formatter = gantt.ext.formatters.linkFormatter();
@@ -304,7 +319,7 @@ console.log(formatter.format({id:2, type:"0", source: 1, target: 3, lag: 0}));
 ~~~
 
  - **$(WBS)$(TYPE)$(LAG)** - 完整格式
-   - **$(WBS)** - [task WBS code](api/method/getwbscode.md)
+   - **$(WBS)** - 所选[任务引用格式](#task-references)中的编号
    - **$(TYPE)** - [link type](api/config/links.md). **支持的取值：** 'FF', 'FS', 'SS', 'SF', 或由 *LinkFormatter* 的 **labels** 配置定义。
    - **$(LAG)** - [link lag](guides/auto-scheduling.md#settinglagandleadtimesbetweentasks). 它的取值可以是正数或负数 - **+1 day**, **-1 day**。受支持的格式由构造 *LinkFormatter* 构造方法时提供的 **durationFormatter** 参数决定。
 
@@ -318,7 +333,7 @@ console.log(formatter.format({id:1, type:"1", source: 2, target: 3, lag: 1}));
 // 1.1SS + 1 day
 ~~~
 
-结对 Finish-To-Start 链接若没有滞后/前导，将使用短格式进行格式化；而其他链接将使用完整格式进行格式化。同样地，如果在 **parse** 方法中只提供了任务的 WBS 代码，格式化器将假定 Finish-to-Start 类型并且滞后时间为零。
+结对 Finish-To-Start 链接若没有滞后/前导，将使用短格式进行格式化；而其他链接将使用完整格式进行格式化。如果只向 **parse** 传入任务引用，格式化器将使用滞后为零的 Finish-to-Start 链接。
 
 有关 linkFormatter 方法的详细信息，请参阅 [Inline Editing in Grid](guides/inline-editing.md#linkformatter) 文章。
 

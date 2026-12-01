@@ -165,17 +165,16 @@ gantt.locale.labels.section_baseline = "Planned";
 
 下列示例演示了将 [`addTaskLayer()`](api/method/addtasklayer.md) 方法应用于时间线的不同自定义元素，以丰富 Gantt 图的时间线：
 
-- [自定义基线](https://snippet.dhtmlx.com/wv23be05)
-- [高亮显示超时的单元格](https://snippet.dhtmlx.com/bk5m6his) 
-- [高亮显示逾期任务](https://snippet.dhtmlx.com/p74m3du2)
-- [显示整个项目错过的截止日期](https://snippet.dhtmlx.com/cuc7d4vn)
-- [显示任务进度值](https://snippet.dhtmlx.com/bpupkrce)
-- [为任务添加自定义元素](https://snippet.dhtmlx.com/quqe9s2o)
-- [可拖拽的基线](https://snippet.dhtmlx.com/pmuy0lj8)
-- [带有可拖拽进度旋钮的基线](https://snippet.dhtmlx.com/38h66bni)
-- [自定义里程碑](https://snippet.dhtmlx.com/70kqo4do)
-- [周期性任务](https://snippet.dhtmlx.com/5/7faa7b03a) 
-
+- <a href="https://snippet.dhtmlx.com/wv23be05" target="_blank" rel="noopener noreferrer">自定义基线</a>
+- <a href="https://snippet.dhtmlx.com/bk5m6his" target="_blank" rel="noopener noreferrer">高亮显示超时的单元格</a>
+- <a href="https://snippet.dhtmlx.com/p74m3du2" target="_blank" rel="noopener noreferrer">高亮显示逾期任务</a>
+- <a href="https://snippet.dhtmlx.com/cuc7d4vn" target="_blank" rel="noopener noreferrer">显示整个项目错过的截止日期</a>
+- <a href="https://snippet.dhtmlx.com/bpupkrce" target="_blank" rel="noopener noreferrer">显示任务进度值</a>
+- <a href="https://snippet.dhtmlx.com/quqe9s2o" target="_blank" rel="noopener noreferrer">为任务添加自定义元素</a>
+- <a href="https://snippet.dhtmlx.com/pmuy0lj8" target="_blank" rel="noopener noreferrer">可拖拽的基线</a>
+- <a href="https://snippet.dhtmlx.com/38h66bni" target="_blank" rel="noopener noreferrer">带有可拖拽进度旋钮的基线</a>
+- <a href="https://snippet.dhtmlx.com/70kqo4do" target="_blank" rel="noopener noreferrer">自定义里程碑</a>
+- <a href="https://snippet.dhtmlx.com/5/7faa7b03a" target="_blank" rel="noopener noreferrer">周期性任务</a>
 
 ## 自定义元素的拖放
 

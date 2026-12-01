@@ -120,6 +120,10 @@ gantt.locale.labels.section_resource_selector = "Resources";
 
 ## 在 lightbox 中配置资源网格列 {#configuring-resource-grid-columns-in-the-lightbox}
 
+Hours/Day 列默认宽度为 90 px，Delete 列默认宽度为 60 px。当步进器宽度小于 90 px 时，Hours/Day 编辑器保留数字输入框，并去除其递增和递减按钮。
+
+启用 [效率驱动排程](guides/effort-driven-tasks.md) 后，分配的 `value` 表示每个完整工作日的工作量单位（默认为每天小时数）。有关延迟和暂停如何影响分配的工作时间，请参阅 [分配与资源负载](guides/resource-leveling.md#assignments-and-resource-load)。
+
 资源表在 lightbox 中的默认列配置如下所示：
 
 ~~~js
@@ -146,7 +150,7 @@ const defaultResourceLightboxConfig = {
             }
         },
         {
-            name: "hours/Day", label: "Hours/Day", align: "center", width: 70,
+            name: "hours/Day", label: "Hours/Day", align: "center", width: 90,
             editor: numberEditor, template: function (assignment) {
             return assignment.value ? +assignment.value : ``;
             }
@@ -174,7 +178,7 @@ const defaultResourceLightboxConfig = {
             }
         },
         {
-            name: "delete", label: "Delete", align: "center", width: 80, 
+            name: "delete", label: "Delete", align: "center", width: 60, 
             template: function (assignment) {
                 return `<div
                     data-assignment-id='${assignment.id}'

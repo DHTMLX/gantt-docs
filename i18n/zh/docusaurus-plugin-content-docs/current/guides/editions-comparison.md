@@ -48,6 +48,31 @@ PRO 版包含 Community 版的所有功能，并且还包含其他有用的特�
   <td style="text-align:center;">✔️</td>
   </tr>
   <tr>
+  <td>[高级任务表单](guides/advanced-task-form.md)</td>
+  <td style="text-align:center;">❌</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
+  <td>[内置工具栏](guides/toolbar.md)和[上下文菜单](guides/context-menu.md)</td>
+  <td style="text-align:center;">✔️</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
+  <td>[基于资源分配的工作量驱动任务调度](guides/effort-driven-tasks.md)</td>
+  <td style="text-align:center;">❌</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
+  <td>[非活动任务和链接](guides/inactive-tasks-links.md)</td>
+  <td style="text-align:center;">✔️</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
+  <td>[存储的 WBS 编码、大纲编号和行号](guides/wbs-and-task-numbering.md)</td>
+  <td style="text-align:center;">❌</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
   <td>[将日历分配给项目](guides/working-time.md#assigningcalendartoproject)</td>
   <td style="text-align:center;">❌</td>
   <td style="text-align:center;">✔️</td>

@@ -12,21 +12,21 @@ description: "逐步指南，演示在一个 Vue 3 + Vite 应用中渲染官方 
 [如何开始使用 Vue](integrations/vue/js-gantt-vue.md)。
 :::
 
-The **Vue Gantt** 组件是 **DHTMLX Gantt** 的官方封装。 
+**Vue Gantt** 组件是 **DHTMLX Gantt** 的官方封装。 
 本指南将带你创建一个小型的 Vue 3 + Vite 应用，并使用试用包渲染一个基本的甘特图。
 
-If you're new to Vue, start with the official [Vue documentation](https://vuejs.org/guide/introduction.html). 
+如果您刚接触 Vue，请先阅读官方 [Vue 文档](https://vuejs.org/guide/introduction.html)。 
 
-Check [a complete working project that follows this tutorial on GitHub](https://github.com/DHTMLX/vue-gantt-quick-start).
+请查看 [GitHub 上遵循本教程的完整可运行项目](https://github.com/DHTMLX/vue-gantt-quick-start)。
 
-## Prerequisites
+## Prerequisites {#prerequisites}
 
 - Node.js 已安装
 - npm 或 Yarn
 - Vue 3 项目（本页演示如何用 Vite 创建一个）
 - Vue Gantt 包访问（评估版或专业版）
 
-## 1. Create A Vue 3 Project
+## 1. 创建 Vue 3 项目 {#1-create-a-vue-3-project}
 
 ~~~bash
 npm create vite@latest vue-gantt-quick-start -- --template vue-ts
@@ -34,29 +34,29 @@ cd vue-gantt-quick-start
 npm install
 ~~~
 
-If you prefer Yarn, replace the install step with `yarn`.
+如果您更习惯使用 Yarn，请将安装步骤替换为 `yarn`。
 
-## 2. Install Vue Gantt
+## 2. 安装 Vue Gantt {#2-install-vue-gantt}
 
-Install Vue Gantt as described in the [Vue Gantt installation guide](integrations/vue/installation.md).
+请按照 [Vue Gantt 安装指南](integrations/vue/installation.md)安装 Vue Gantt。
 
-In this tutorial we use the evaluation package:
+本教程使用评估版软件包：
 
 ~~~bash
 npm install @dhtmlx/trial-vue-gantt
 ~~~
 
-or
+或
 
 ~~~bash
 yarn add @dhtmlx/trial-vue-gantt
 ~~~
 
-If you already use the Professional package, replace `@dhtmlx/trial-vue-gantt` with `@dhx/vue-gantt` in the commands and imports.
+如果您已在使用专业版软件包，请在命令和导入中将 `@dhtmlx/trial-vue-gantt` 替换为 `@dhx/vue-gantt`。
 
-## 3. Add Demo Data
+## 3. 添加演示数据 {#3-add-demo-data}
 
-Create `src/demoData.ts` (for externally-owned data in Vue state, prefer `SerializedTask` / `SerializedLink`):
+创建 `src/demoData.ts`（对于由外部拥有、保存在 Vue 状态中的数据，建议使用 `SerializedTask` / `SerializedLink`）：
 
 ~~~ts title="src/demoData.ts"
 import type { SerializedLink, SerializedTask } from "@dhtmlx/trial-vue-gantt";
@@ -85,9 +85,9 @@ export const tasks: SerializedTask[] = [
 export const links: SerializedLink[] = [{ id: 1, source: 1, target: 2, type: "0" }];
 ~~~
 
-## 4. Create A Gantt Component
+## 4. 创建 Gantt 组件 {#4-create-a-gantt-component}
 
-Create `src/components/GanttChart.vue`:
+创建 `src/components/GanttChart.vue`：
 
 ~~~vue title="src/components/GanttChart.vue"
 <script setup lang="ts">
@@ -118,14 +118,14 @@ const data: VueGanttDataConfig = {
 </template>
 ~~~
 
-If you use the professional package, replace both imports:
+如果您使用专业版软件包，请替换这两处导入：
 
 - `@dhtmlx/trial-vue-gantt` -> `@dhx/vue-gantt`
 - `@dhtmlx/trial-vue-gantt/dist/vue-gantt.css` -> `@dhx/vue-gantt/dist/vue-gantt.css`
 
-## 5. Render Gantt In The App Shell
+## 5. 在应用外壳中渲染 Gantt {#5-render-gantt-in-the-app-shell}
 
-Replace `src/App.vue`:
+替换 `src/App.vue`：
 
 ~~~vue title="src/App.vue"
 <script setup lang="ts">
@@ -139,19 +139,19 @@ import GanttChart from "./components/GanttChart.vue";
 </template>
 ~~~
 
-## 6. Start The App
+## 6. 启动应用 {#6-start-the-app}
 
 ~~~bash
 npm run dev
 ~~~
 
-Open the local Vite URL. You should see a working Gantt chart and console logs when you edit tasks or links.
+打开本地 Vite URL。您应该能看到一个正常工作的甘特图，并且在编辑任务或链接时会在控制台看到日志。
 
-If you are adding Gantt to an existing app, keep your current `App.vue` layout and render `<GanttChart />` in the target page/component. Make sure the parent layout provides a height to the Gantt area.
+如果您是将 Gantt 添加到现有应用中，请保留当前的 `App.vue` 布局，并在目标页面/组件中渲染 `<GanttChart />`。请确保父级布局为 Gantt 区域提供高度。
 
-## 7. (Optional) Replace Logging With Local Save Handling
+## 7. （可选）用本地保存处理替换日志输出 {#7-optional-replace-logging-with-local-save-handling}
 
-Use this when you want Vue state to stay in sync with chart edits before adding a backend or store. Update `src/components/GanttChart.vue`.
+当您希望在添加后端或存储之前，让 Vue 状态与图表编辑保持同步时，请使用此方法。更新 `src/components/GanttChart.vue`。
 
 ~~~ts
 const data: VueGanttDataConfig = {
@@ -171,23 +171,23 @@ const data: VueGanttDataConfig = {
 };
 ~~~
 
-For multi-change operations (for example auto-scheduling), prefer `data.batchSave`.
+对于涉及多项变更的操作（例如自动排程），建议使用 `data.batchSave`。
 
-## Result
+## 结果 {#result}
 
-You now have a Vue 3 app rendering the official Vue Gantt wrapper with:
+现在您已有一个 Vue 3 应用，它渲染了官方 Vue Gantt 封装，并具备：
 
-- reactive `tasks` and `links` props
-- wrapper CSS imported
-- `data.save` callback wiring for user edits
+- 响应式的 `tasks` 和 `links` 属性
+- 已导入的封装 CSS
+- 用于处理用户编辑的 `data.save` 回调
 
-This is the same minimal example used in the [GitHub demo project](https://github.com/DHTMLX/vue-gantt-quick-start).
+这与 [GitHub 演示项目](https://github.com/DHTMLX/vue-gantt-quick-start)中使用的最小示例相同。
 
-## GitHub demo repository
+## GitHub 演示仓库 {#github-demo-repository}
 
-A complete working project that follows this tutorial is [provided on GitHub](https://github.com/DHTMLX/vue-gantt-quick-start).
+遵循本教程的完整可运行项目已[发布在 GitHub 上](https://github.com/DHTMLX/vue-gantt-quick-start)。
 
-## What To Read Next
+## 后续阅读 {#what-to-read-next}
 
 - [Vue Gantt Overview](integrations/vue/overview.md)
 - [Configuration Reference](integrations/vue/configuration-props.md)

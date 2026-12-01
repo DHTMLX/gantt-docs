@@ -21,6 +21,8 @@ dhtmlxGantt 库允许将甘特图中的数据导出到 MS Project。你也可以
 
 ## 在线导出服务的限制
 
+MS Project 的导入和导出不包含[任务暂停](guides/resource-leveling.md)。
+
 :::note
 在线导出服务对时间和请求大小有限制。请参阅[在线导出服务的限制](guides/export-common.md#service-limits)。
 :::
@@ -559,7 +561,7 @@ gantt.importFromMSProject({
 
 **相关示例**： [Gantt. Resource calendars settings for export/import in MSProject and Primavera6](https://snippet.dhtmlx.com/10czv54b)
 
-#### 资源与资源分配
+#### 资源与资源分配 {#resources-and-resource-assignments}
 
 如果文件中有资源，它们在导入时会进入 resources 数组。 resources 属性的 calendar 参数指定资源日历：
 
@@ -591,6 +593,25 @@ gantt.importFromMSProject({
         // 更多资源
     ]
 }
+~~~
+
+要获取资源分配的其他属性和自定义属性，请发送 `assignmentProperties` 输入，其值为所需字段的数组，或使用 "populated" 字符串以获取所有有值的分配字段。这些值位于每个分配的 `$custom_data` 对象中。该输入适用于 v10.0.4 及更高版本的 MS Project 文件，并要求导出模块版本为 2.5.0.0 或更高：
+
+~~~js
+gantt.importFromMSProject({
+    data: file,
+    assignmentProperties: ["Cost", "Text1"],
+    callback: (project) => {
+        project.data.assignments.forEach((assignment) => {
+            if (assignment.$custom_data) {
+                assignment.cost = assignment.$custom_data["Cost"];
+                assignment.comment = assignment.$custom_data["Text1"];
+                delete assignment.$custom_data;
+            }
+        });
+        gantt.parse(project.data);
+    }
+});
 ~~~
 
 ## 对请求大小和大文件导入的限制 {#limits-on-request-size-and-import-of-large-files}

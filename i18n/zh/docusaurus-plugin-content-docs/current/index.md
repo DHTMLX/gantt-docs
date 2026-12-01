@@ -8,7 +8,7 @@ description: "探索 DHTMLX Gantt 的功能、版本、安装选项、框架集�
 import Link from '@docusaurus/Link';
 import { FrameworkIcon } from '@site/src/components/FrameworkIcon';
  
-**DHTMLX Gantt** 是可配置性最高的 JavaScript 甘特图，具备完整的 TypeScript 定义。它旨在构建高级的计划与排程界面。它可与 React、Angular、Vue 以及其他前端框架集成。DHTMLX Gantt 还通过 DHTMLX MCP Server、Agent Skills，以及结构化 API，支持 AI 辅助开发。  
+[**DHTMLX Gantt**](https://dhtmlx.com/docs/products/dhtmlxGantt/) 是可配置性最高的 JavaScript 甘特图，具备完整的 TypeScript 定义。它旨在构建高级的计划与排程界面。它可与 React、Angular、Vue 以及其他前端框架集成。DHTMLX Gantt 还通过 DHTMLX MCP Server、Agent Skills，以及结构化 API，支持 AI 辅助开发。  
 
 您可以将其用于项目管理、ERP、建筑、制造、现场服务、SaaS 以及其它需要可配置可视时间线的商业应用场景。
 

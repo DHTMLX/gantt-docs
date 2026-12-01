@@ -29,5 +29,9 @@ gantt.silent(function () {
 gantt.render();
 ~~~
 
+### Details
+
+在 `silent()` 内移动任务（例如使用 [moveTask()](api/method/movetask.md) 或更改其父级），不会触发 [onBeforeTaskMove](api/event/onbeforetaskmove.md) 和 [onAfterTaskMove](api/event/onaftertaskmove.md) 事件，不会被添加到撤销历史中，也不会发送到服务器。
+
 ### Related Guides
 - [服务端集成](guides/server-side.md#error-handling)

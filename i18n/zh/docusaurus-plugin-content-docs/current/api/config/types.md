@@ -29,15 +29,15 @@ var type1 = gantt.config.types.task;
 此功能仅在 PRO 版本中可用。 
 :::
 
-The 'types' object consists of the **"type programmatic name"**: **"type identifier"** pairs:
+types 对象由 **"类型程序名称"**: **"类型标识符"** 键值对组成：
 
-  The type programmatic name doesn't affect anything. The only purpose of it is to make the work with types more readable.
-  The type identifier is stored in the database. It must be unique within the types' object. If required, the type identifier can be changed to any desirable value:
+  类型程序名称不会影响任何功能，其唯一作用是让类型相关的操作更易读。
+  类型标识符存储在数据库中，在 types 对象内必须唯一。如有需要，可以将类型标识符更改为任意所需的值：
 ~~~js
 {"task":0,"project":1,"milestone":2}
 ~~~
 
-The expected types are:
+预期的类型如下：
 
 - **task** - (*string | number*) - 任务类型的名称。
 - **project** - (*string | number*) - 项目类型的名称。
