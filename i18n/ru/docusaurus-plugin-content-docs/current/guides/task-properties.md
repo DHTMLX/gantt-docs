@@ -81,9 +81,39 @@ interface Task {
   <th>Имя</th><th>Тип</th><th>Описание</th>
   </tr>
   <tr>
+  <td><b class="subproperty">active</b></td>
+  <td><i>boolean</i></td>
+  <td>Установите <i>false</i>, чтобы сделать задачу и её потомков [неактивными](guides/inactive-tasks-links.md).</td>
+  </tr>
+  <tr>
   <td><b class="subproperty">auto_scheduling</b></td>
   <td><i>boolean</i></td>
   <td>Определяет, следует ли Gantt выполнять авто-планирование задачи (<i>true</i> или не указано) или нет (<i>false</i>)</td>
+  </tr>
+  <tr>
+  <td><b class="subproperty">work</b></td>
+  <td><i>number</i></td>
+  <td>Объём работы задачи в настроенной [единице работы](guides/effort-driven-tasks.md). По умолчанию единица - часы.</td>
+  </tr>
+  <tr>
+  <td><b class="subproperty">scheduling_mode</b></td>
+  <td><i>string</i></td>
+  <td>[Режим планирования по трудозатратам](guides/effort-driven-tasks.md) задачи: <i>fixed_duration</i>, <i>fixed_units</i> или <i>fixed_work</i>. По умолчанию используется настроенный режим, если функция включена.</td>
+  </tr>
+  <tr>
+  <td><b class="subproperty">effort_driven</b></td>
+  <td><i>boolean</i></td>
+  <td>Определяет, как добавление или удаление назначений влияет на задачу в режиме Fixed duration или Fixed units. По умолчанию используется настроенная [опция трудозатрат](guides/effort-driven-tasks.md), если функция включена.</td>
+  </tr>
+  <tr>
+  <td><b class="subproperty">leveling_delay</b></td>
+  <td><i>number</i></td>
+  <td>Конечная неотрицательная [задержка выравнивания ресурсов](guides/resource-leveling.md) в прошедших единицах <b>duration_unit</b>. При загрузке данных допускаются числовые строки. Конфигурация [leveling_delays](api/config/leveling_delays.md) отображает её на временной шкале.</td>
+  </tr>
+  <tr>
+  <td><b class="subproperty">pauses</b></td>
+  <td><i>TaskPause[]</i></td>
+  <td>Упорядоченные непересекающиеся [паузы задачи](guides/resource-leveling.md) со смещением <b>at</b>, положительной длиной <b>length</b> и необязательным маркером <b>by</b> со значением <i>leveling</i>. Оба числа заданы в единицах <b>duration_unit</b>. При загрузке данных также допускается JSON-строка с этим массивом.</td>
   </tr>
   <tr>
   <td><b class="subproperty">bar_height</b></td>

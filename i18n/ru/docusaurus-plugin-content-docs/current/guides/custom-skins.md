@@ -95,6 +95,33 @@ sidebar_label: "Настройка скинов"
 
 Все переменные можно найти в файле **codebase/sources/less/src/themes/variables.less** пакета.
 
+### Переменные темы панели инструментов {#toolbar-theme-variables}
+
+Используйте эти переменные для стилизации [панели инструментов](guides/toolbar.md). Значения цветов по умолчанию ссылаются на соответствующие переменные `--dhx-gantt-base-colors-*`.
+
+| Переменная | По умолчанию | Contrast White и Contrast Black |
+| --- | --- | --- |
+| `--dhx-gantt-toolbar-height` | 44 px | 44 px |
+| `--dhx-gantt-toolbar-background` | `background` | `background` |
+| `--dhx-gantt-toolbar-border` | `border` | `border` |
+| `--dhx-gantt-toolbar-segmented-background` | `background-alt` | `background` |
+| `--dhx-gantt-toolbar-segmented-border` | `transparent` | `border` |
+| `--dhx-gantt-toolbar-segmented-color` | `text-light` | `text-base` |
+
+Задайте переменные `--dhx-gantt-*` в `:root`, чтобы изменить тему целиком. Для контрастных скинов переопределите их значения в `:root[data-gantt-theme="contrast-white"]` и `:root[data-gantt-theme="contrast-black"]`. При изменении высоты панели инструментов внутри диаграммы задайте её [явной ячейке макета](guides/toolbar.md#add-a-toolbar) соответствующее значение `height`.
+
+Чтобы изменить сегментированный элемент управления одной панели инструментов, задайте панели класс через `gantt.config.toolbar.css` и установите переменные `--dhx-ui-toolbar-segmented-*` для этого класса:
+
+~~~css
+.project-toolbar {
+    --dhx-ui-toolbar-segmented-background: var(--dhx-gantt-base-colors-background);
+    --dhx-ui-toolbar-segmented-border: var(--dhx-gantt-base-colors-border);
+    --dhx-ui-toolbar-segmented-color: var(--dhx-gantt-base-colors-text-base);
+}
+~~~
+
+Для пользовательских стилей, написанных под предварительную сборку, актуальный селектор выбранного сегмента: `.dhx_ui_segmented.dhx_ui_radio_group .dhx_ui_radio_row:has(.dhx_ui_radio:checked)`. Загружайте любые переопределения выбранного состояния после таблицы стилей Gantt и ограничивайте их областью `@media (forced-colors: none)`, чтобы сохранить системные цвета в режиме forced-colors.
+
 ## Как настроить скины
 
 Самый простой способ настроить внешний вид Gantt — переопределить соответствующие CSS-переменные в вашем стилевом файле. Ниже приведён пример:

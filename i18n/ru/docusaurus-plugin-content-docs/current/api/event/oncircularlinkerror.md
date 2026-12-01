@@ -45,6 +45,8 @@ The **group** parameter presents an object which includes a group of tasks and l
 Метод требует, чтобы плагин [auto_scheduling](guides/extensions-list.md#autoscheduling) был активирован. 
 :::
 
+В версии 10.1 и новее, когда [разрешение конфликтов ограничений](api/config/auto_scheduling.md#resolve_constraint_conflicts) установлено в `"prompt"`, при попытке провести связь, которая создаст цикл, открывается уведомление о циклической связи. Верните `false` из обработчика события, чтобы скрыть уведомление. В любом случае Gantt отклоняет недопустимую связь.
+
 ### Related API
 - [auto_scheduling](api/config/auto_scheduling.md)
 - [auto_scheduling_descendant_links](api/config/auto_scheduling_descendant_links.md)

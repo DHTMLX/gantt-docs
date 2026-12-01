@@ -1,6 +1,6 @@
 ---
 sidebar_label: resource_calendars
-title: resource_calendars config
+title: resource_calendars конфигурация
 description: "определяет набор рабочих календарей, которые можно назначить конкретному ресурсу, например пользователю"
 ---
 
@@ -35,12 +35,12 @@ gantt.config.resource_calendars = {
 
 ### Details
 
-- **[resourceId: string | number]** - (*string | number | \{[resourceId: string | number]: string | number | undefined \} | undefined \} | undefined \*) - сопоставление календаря ресурса
+- **[resourceId: string | number]** - (*string | number | \{[resourceId: string | number]: string | number | undefined \} | undefined*) - сопоставление календаря ресурса
 
 
-Before version 7.0, dhtmlxGantt used a slightly different format of **resource_calendars**.
+До версии 7.0 dhtmlxGantt использовал несколько иной формат **resource_calendars**.
 
-The new way of assigning a working calendar to a user described above is easier and more convenient to use but the old configuration of the **resource_calendars** property will also work:
+Новый способ назначения рабочего календаря пользователю, описанный выше, проще и удобнее в использовании, но старая конфигурация свойства **resource_calendars** также продолжит работать:
 
 ~~~js
 // adding a working calendar

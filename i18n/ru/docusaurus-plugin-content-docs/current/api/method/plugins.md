@@ -31,6 +31,9 @@ gantt.plugins({
 
 ### Related Guides
 - [Полный список расширений](guides/extensions-list.md)
+- [Панель инструментов](guides/toolbar.md) (`toolbar`)
+- [Контекстное меню](guides/context-menu.md) (`context_menu`)
+- [Расширенная форма задачи](guides/advanced-task-form.md) (`task_form`)
 
 ### Change log
 - Плагин **export_api** был включён в список плагинов в версии v8.0. Чтобы активировать сервис экспорта в более ранних версиях, добавьте на страницу файл `https://export.dhtmlx.com/gantt/api.js`. Ознакомьтесь с статьёй [Миграция](migration.md#71---80).

@@ -188,6 +188,54 @@ const modals = {
 
 Используйте `filter` для фильтрации задач и `resourceFilter` для фильтрации панели ресурсов.
 
+## Задачи, управляемые трудозатратами {#effort-driven-tasks}
+
+Настройте [расчёты задач, управляемых трудозатратами](guides/effort-driven-tasks.md), через проп `config` и передайте назначения задач и ресурсы. Используйте `useEffortDriven(ganttRef)`, чтобы читать и редактировать трудозатраты, режимы планирования и флаг effort-driven. Он возвращает вычисляемое значение, поэтому обращайтесь к помощникам в скрипте через `.value`.
+
+~~~vue
+<script setup lang="ts">
+import { ref } from "vue";
+import VueGantt, {
+    defineGanttConfig,
+    useEffortDriven,
+    type SerializedTask,
+    type VueGanttRef
+} from "@dhx/vue-gantt";
+
+const config = defineGanttConfig({
+    date_format: "%Y-%m-%d",
+    work_time: true,
+    effort: {
+        enabled: true,
+        mode: "fixed_work",
+        effort_driven: false,
+        work_unit: "hour",
+        hours_per_day: 8
+    }
+});
+const resources = [{ id: 2, text: "Maya" }];
+const tasks = ref<SerializedTask[]>([{
+    id: 1,
+    text: "Review design",
+    start_date: "2027-04-05",
+    duration: 3,
+    owner_id: [{ resource_id: 2, value: 8 }]
+}]);
+
+const ganttRef = ref<VueGanttRef | null>(null);
+const effort = useEffortDriven(ganttRef);
+
+function setReviewWork() {
+    effort.value.setWork(1, 40);
+}
+</script>
+
+<template>
+    <button @click="setReviewWork">Set work to 40 hours</button>
+    <VueGantt ref="ganttRef" :config="config" :tasks="tasks" :resources="resources" />
+</template>
+~~~
+
 ## Связанные статьи
 
 - [Справочник по конфигурации](integrations/vue/configuration-props.md)

@@ -37,5 +37,7 @@ gantt.autoSchedule(taskId);
 Метод требует подключения плагина [auto_scheduling](guides/extensions-list.md#autoscheduling) к странице.
 :::
 
+Чтобы пересчитать расписание и получить обновления и конфликты, используйте [ext.autoScheduling.solve()](api/other/autoscheduling-ext.md).
+
 ### Related Guides
 - [Автоматическое планирование](guides/auto-scheduling.md)

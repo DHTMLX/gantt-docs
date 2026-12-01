@@ -34,9 +34,9 @@ gantt.getTaskNode(10);//-><div task_id=​"2" class=​"gantt_task_line" ​…�
 
 ### Details
 
-Please note that when a task is repainted, the old DOM element will be discarded and replaced by a new element. This means that any changes you make to the element will be reset after the next repaint.
+Обратите внимание, что при перерисовке задачи старый DOM-элемент отбрасывается и заменяется новым. Это означает, что любые изменения, внесённые в элемент, будут сброшены после следующей перерисовки.
 
-If you need to modify the appearance of an element, we recommend using templates as they are the preferred method for customizing the look of Gantt elements.
+Если нужно изменить внешний вид элемента, рекомендуется использовать шаблоны, так как это предпочтительный способ настройки внешнего вида элементов Gantt.
 
 ### Related API
 - [getTaskRowNode](api/method/gettaskrownode.md)

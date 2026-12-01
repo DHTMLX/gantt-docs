@@ -406,7 +406,7 @@ const templates = defineGanttTemplates({
 
 ### Композаблы
 
-Обёртка предоставляет пять композаблов, которые оборачивают общие вызовы со стороны экземпляра в форме с учетом рефов и безопасного жизненного цикла. Каждый требует `Ref<VueGanttRef | null>`, чтобы можно было дождаться доступности экземпляра.
+Обёртка предоставляет композаблы, которые оборачивают общие вызовы со стороны экземпляра. Каждый требует `Ref<VueGanttRef | null>`, чтобы можно было дождаться доступности экземпляра.
 
 #### `useGanttActions(ganttRef)`
 
@@ -511,6 +511,39 @@ const { detach } = useGanttEvent(ganttRef, "onTaskDblClick", id => {
 ~~~
 
 Используйте это, когда одноразовые слушатели не помещаются в карту `events` (например, слушатели, которые нужно обновлять или отписываться на основе локального состояния).
+
+### Расширенная форма задачи {#advanced-task-form}
+
+В платной обёртке передайте `task_form: true` через `:plugins`. Используйте `getDefaultTaskFormSections()`, чтобы скопировать встроенный макет перед монтированием. Используйте `useTaskForm`, чтобы получить состояние формы в виде рефов и проверять задачи перед сохранением.
+
+~~~vue
+<script setup lang="ts">
+import { ref } from "vue";
+import VueGantt, { getDefaultTaskFormSections, useTaskForm } from "@dhx/vue-gantt";
+import type { VueGanttRef } from "@dhx/vue-gantt";
+
+const ganttRef = ref<VueGanttRef | null>(null);
+const { isOpen, taskId } = useTaskForm(ganttRef, {
+    validate: task => task.text?.trim() ? null : { description: "Enter a task name" }
+});
+
+const plugins = { task_form: true };
+const config = {
+    lightbox: {
+        sections: getDefaultTaskFormSections("task"),
+        project_sections: getDefaultTaskFormSections("project"),
+        milestone_sections: getDefaultTaskFormSections("milestone")
+    }
+};
+</script>
+
+<template>
+    <p v-if="isOpen">Editing task {{ taskId }}</p>
+    <VueGantt ref="ganttRef" :plugins="plugins" :config="config" />
+</template>
+~~~
+
+Возвращайте ошибки по именам секций или `null`, чтобы разрешить сохранение. Чтобы выбрать классический lightbox, установите `config.lightbox.advanced` в `false`. Параметры макета и проверку см. в статье [Advanced Task Form](guides/advanced-task-form.md).
 
 ## Что читать дальше
 

@@ -44,8 +44,9 @@ gantt.calculateEndDate(task);
 Если включена опция [work_time](api/config/work_time.md), метод учитывает duration как рабочее время.
 :::
 
-- Метод будет использовать глобальный календарь рабочего времени [global work time calendar](guides/working-time.md#multipleworktimecalendars) если задача не указана.
-- Кроме того, метод можно вызывать напрямую для [calendar object](api/other/calendar.md).
+- Если рабочее время включено, метод использует календарь задачи, когда передан параметр `task`. В противном случае используется явно указанный `calendar` или [глобальный календарь рабочего времени](guides/working-time.md#multipleworktimecalendars).
+- В JavaScript используйте `gantt.calculateEndDate({ start_date, duration, calendar })`. В TypeScript-объявлении метода Gantt параметр `calendar` отсутствует. В типизированном коде вызывайте `calendar.calculateEndDate({ start_date, duration })` для [объекта calendar](api/other/calendar.md).
+- Для задачи с [паузами](guides/resource-leveling.md) передайте саму задачу или включите её как `task`. Если запрошенная продолжительность положительна, а единица и шаг совпадают с настройками продолжительности диаграммы, Gantt планирует работу с учётом пауз, принимая переданную дату начала за их точку отсчёта.
 
 Вы также можете вычислить начальную дату, используя метод **calculateEndDate**:
 
@@ -65,6 +66,7 @@ task.start_date = gantt.calculateEndDate({
 - **duration** - (*number*) продолжительность задачи
 - * **unit** - (*string*) optional, единица времени продолжительности: "minute", "hour", "day", "week", "month", "year"
 - * **task** - (*object*) optional, объект задачи, для которого должна быть рассчитана продолжительность
+* **calendar** - (*object*) необязательный, календарь рабочего времени, используемый в форме JavaScript-объекта, когда задача не указана
 
 ### Related API
 - [calculateDuration](api/method/calculateduration.md)

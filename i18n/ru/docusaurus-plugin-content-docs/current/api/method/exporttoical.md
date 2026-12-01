@@ -14,7 +14,7 @@ description: "экспортирует данные из диаграммы Га
 
 ### Parameters
 
-- `export`	- object - optional, an object with export settings (see the details)
+- `export`	- (необязательный) *object* - объект с настройками экспорта (см. подробности)
 
 ### Example
 
@@ -35,10 +35,10 @@ gantt.exportToICal({
 ~~~
 :::
 
-The **exportToICal()** method takes as a parameter an object with the following properties (optional):
+Метод **exportToICal()** принимает в качестве параметра объект со следующими (необязательными) свойствами:
 
-- **server** - (*string*) sets the API endpoint for the request. Can be used with the local install of the export service. The default value is `https://export.dhtmlx.com/gantt`;
-- **name** - (*string*) allows specifying custom name and extension for the file but the file will still be exported in the iCal format. [Check the example](https://snippet.dhtmlx.com/atbhz9vq).
+- **server** - (*string*) задаёт конечную точку API для запроса. Может использоваться с локальной установкой сервиса экспорта. Значение по умолчанию: `https://export.dhtmlx.com/gantt`;
+- **name** - (*string*) позволяет указать произвольное имя и расширение файла, но файл всё равно будет экспортирован в формате iCal. [Посмотреть пример](https://snippet.dhtmlx.com/atbhz9vq).
 
 ### Related API
 

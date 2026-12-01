@@ -1,6 +1,6 @@
 ---
 sidebar_label: getClosestWorkTime
-title: getClosestWorkTime method
+title: метод getClosestWorkTime
 description: "возвращает ближайшее рабочее время"
 ---
 
@@ -34,11 +34,11 @@ gantt.getClosestWorkTime({ date: new Date(2019,04,26), task:task });
 ### Details
 
 :::note
-If the [work_time](api/config/work_time.md) option is disabled, the method returns the date unchanged. 
+Если опция [work_time](api/config/work_time.md) отключена, метод возвращает дату без изменений. 
 :::
 
-- The method will use the [global work time calendar](guides/working-time.md#getting-calendars) if no task is specified. 
-- Besides, the method can be called directly from a [calendar object](api/other/calendar.md).
+- Если задача не указана, метод будет использовать [глобальный календарь рабочего времени](guides/working-time.md#getting-calendars). 
+- Кроме того, метод можно вызвать непосредственно из [объекта календаря](api/other/calendar.md).
 
 
 ## Свойства конфигурационного объекта {#configuration-object-properties}
@@ -75,7 +75,7 @@ gantt.getClosestWorkTime({
 	</tr>
   <tr>
 		<td rowspan="2" style="text-align:center"><b id="dir">dir</b></td>
-  <td> (<i>'future'</i> or <i>'past'</i>) указывает направление ближайшего времени</td>
+  <td> (<i>'future'</i> или <i>'past'</i>) указывает направление ближайшего времени</td>
   </tr>
   <tr>
 		<td colspan="2" style="text-align:left !important; ">
@@ -134,7 +134,7 @@ gantt.getClosestWorkTime({
 
 
   dir
-  ('future' or 'past') указывает направление ближайшего времени
+  ('future' или 'past') указывает направление ближайшего времени
   
   
 ~~~js

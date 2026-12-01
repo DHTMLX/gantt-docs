@@ -1,6 +1,6 @@
 ---
 sidebar_label: mergeCalendars
-title: mergeCalendars method
+title: метод mergeCalendars
 description: "объединяет несколько рабочих календарей в один"
 ---
 
@@ -42,7 +42,7 @@ const joinedCalendar = gantt.mergeCalendars([
 
 ### Details
 
-You can also specify a set of [objects of calendars](api/other/calendar.md) as parameters of the **mergeCalendars** method:
+Вы также можете передать набор [объектов календарей](api/other/calendar.md) в качестве параметров метода **mergeCalendars**:
 
 ~~~js
 // pass calendars as arguments
@@ -52,9 +52,9 @@ const joinedCalendar = gantt.mergeCalendars(
 );
 ~~~
 
-## Logic for merging calendars
+## Логика объединения календарей {#logic-for-merging-calendars}
 
-When merging calendars, the following logic applies - the day of the week in the new calendar will be considered a working day (1/true) only if it is a working day in all merged calendars (Logical AND (&&)):
+При объединении календарей применяется следующая логика: день недели в новом календаре считается рабочим (1/true) только если он является рабочим во всех объединяемых календарях (логическое И (&&)):
 
 ~~~html
 // calendar 1 + calendar 2 = merged calendar;
@@ -69,9 +69,9 @@ When merging calendars, the following logic applies - the day of the week in the
 // non-working day (0/false) + non-working day (0/false) = non-working day (0/false);
 ~~~
 
-So, if we have two calendars:
+Итак, если у нас есть два календаря:
 
-- the first one with working days: Monday and Wednesday:
+- первый с рабочими днями: понедельник и среда:
 
 ~~~js
 const calendar1Id = gantt.addCalendar({
@@ -82,7 +82,7 @@ const calendar1Id = gantt.addCalendar({
 });
 ~~~
 
-- the second one with working days: Monday, Tuesday and Thursday:
+- второй с рабочими днями: понедельник, вторник и четверг:
 
 ~~~js
 const calendar2Id = gantt.addCalendar({
@@ -93,7 +93,7 @@ const calendar2Id = gantt.addCalendar({
 });
 ~~~
 
-When the calendars merge:
+При объединении календарей:
 
 ~~~js
 const joinedCalendar = gantt.mergeCalendars([
@@ -102,7 +102,7 @@ const joinedCalendar = gantt.mergeCalendars([
 ]);
 ~~~
 
-we get a new calendar with working days only on Mondays:
+мы получаем новый календарь с рабочими днями только по понедельникам:
 
 ~~~html
 // days: [ 0, 1, 0, 1, 0, 0, 0 ]
@@ -116,7 +116,7 @@ we get a new calendar with working days only on Mondays:
 // days: [ 0, 1, 0, 0, 0, 0, 0 ]
 ~~~
 
-**Related sample:** [Gantt. Merge work calendars (via mergeCalendars() method)](https://snippet.dhtmlx.com/56vubu7a)
+**Связанный пример:** [Gantt. Merge work calendars (via mergeCalendars() method)](https://snippet.dhtmlx.com/56vubu7a)
 
 :::note
 Логика не учитывает [customWeeks](api/method/addcalendar.md). 

@@ -287,6 +287,31 @@ function TaskDetails({ ganttRef }) {
 }
 ~~~
 
+## useWBS
+
+Используйте `useWBS(ganttRef)`, чтобы читать и редактировать [сохранённые коды WBS](guides/wbs-and-task-numbering.md) в обёртке React. Включите расширение через `plugins={{ wbs: true }}`.
+
+~~~tsx
+import { useRef } from "react";
+import ReactGantt, { useWBS, type ReactGanttRef } from "@dhx/react-gantt";
+
+export function ProjectGantt() {
+  const ganttRef = useRef<ReactGanttRef | null>(null);
+  const { available, generate } = useWBS(ganttRef);
+
+  return (
+    <>
+      <button disabled={!available} onClick={() => generate({ mode: "assignMissing" })}>
+        Assign missing codes
+      </button>
+      <ReactGantt ref={ganttRef} plugins={{ wbs: true }} />
+    </>
+  );
+}
+~~~
+
+Хук предоставляет операции с сохранёнными кодами, получение номеров структуры (outline) и `lastOperation`, который обновляется, когда применённая операция WBS изменяет коды. Чтобы прочитать номера строк, используйте экземпляр Gantt.
+
 ## useWorkTime
 
 Мост к встроенным функциям расчета рабочего времени в Gantt. Используйте это для подсветки нерабочего времени и для арифметики дат, учитывающей рабочие календари.
@@ -318,6 +343,42 @@ function GanttWithWeekends() {
   return <ReactGantt ref={ganttRef} templates={templates} tasks={tasks} />;
 }
 ~~~
+
+## useEffortDriven {#useeffortdriven}
+
+Используйте `useEffortDriven(ganttRef)` с диаграммой, настроенной для [задач, управляемых трудозатратами](guides/effort-driven-tasks.md). Вызывайте возвращаемые помощники из колбэков после монтирования диаграммы.
+
+| Помощник | Действие |
+| --- | --- |
+| `isEnabled()` | Возвращает, включены ли расчёты трудозатрат. |
+| `getTaskWork(id)`, `setWork(id, work)` | Читает или задаёт трудозатраты задачи в настроенной единице работы. |
+| `getSchedulingMode(id)`, `setSchedulingMode(id, mode)` | Читает или задаёт `SchedulingMode` задачи (`"fixed_duration"`, `"fixed_units"` или `"fixed_work"`). |
+| `isEffortDriven(id)`, `setEffortDriven(id, enabled)` | Читает или задаёт флаг effort-driven задачи. |
+
+Передавайте ID задачи диаграммы в виде строки или числа. Сеттеры вызывают `updateTask()` и ничего не делают, если диаграмма или задача недоступна. Изменение только режима или флага не пересчитывает трудозатраты. В `getTaskWork()` передавайте ID существующей задачи.
+
+~~~tsx
+import { useRef } from "react";
+import ReactGantt, {
+    useEffortDriven,
+    type ReactGanttProps,
+    type ReactGanttRef
+} from "@dhx/react-gantt";
+
+function EffortChart({ config, tasks, resources }: Pick<ReactGanttProps, "config" | "tasks" | "resources">) {
+    const ganttRef = useRef<ReactGanttRef>(null);
+    const effort = useEffortDriven(ganttRef);
+
+    return (
+        <>
+            <button onClick={() => effort.setWork(1, 40)}>Set work to 40 hours</button>
+            <ReactGantt ref={ganttRef} config={config} tasks={tasks} resources={resources} />
+        </>
+    );
+}
+~~~
+
+В этом примере предполагается, что задача `1` существует, а `config.effort` включает расчёты трудозатрат в часах.
 
 ## Composing hooks
 

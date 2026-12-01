@@ -164,16 +164,16 @@ gantt.locale.labels.section_baseline = "Planned";
 
 Ниже приведены примеры, демонстрирующие различные способы применения метода [`addTaskLayer()`](api/method/addtasklayer.md) для обогащения временной шкалы диаграммы Ганта различными пользовательскими элементами:
 
-- <a href="https://snippet.dhtmlx.com/wv23be05" target="_blank">Пользовательские базовые линии</a>
-- <a href="https://snippet.dhtmlx.com/bk5m6his" target="_blank">Выделение ячеек с просроченным временем</a>
-- <a href="https://snippet.dhtmlx.com/p74m3du2" target="_blank">Выделение просроченных задач</a>
-- <a href="https://snippet.dhtmlx.com/cuc7d4vn" target="_blank">Показ пропущенного дедлайна для всего проекта</a>
-- <a href="https://snippet.dhtmlx.com/bpupkrce" target="_blank">Отображение значения прогресса выполнения задачи</a>
-- <a href="https://snippet.dhtmlx.com/quqe9s2o" target="_blank">Добавление пользовательских элементов для задач</a>
-- <a href="https://snippet.dhtmlx.com/pmuy0lj8" target="_blank">Перетаскиваемые базовые линии</a>
-- <a href="https://snippet.dhtmlx.com/38h66bni" target="_blank">Базовые линии с перетаскиваемой ручкой прогресса</a>
-- <a href="https://snippet.dhtmlx.com/3oy6052q" target="_blank">Пользовательские вехи</a>
-- <a href="" target="_blank">Повторяющиеся задачи</a>
+- <a href="https://snippet.dhtmlx.com/wv23be05" target="_blank" rel="noopener noreferrer">Пользовательские базовые линии</a>
+- <a href="https://snippet.dhtmlx.com/bk5m6his" target="_blank" rel="noopener noreferrer">Выделение ячеек с просроченным временем</a>
+- <a href="https://snippet.dhtmlx.com/p74m3du2" target="_blank" rel="noopener noreferrer">Выделение просроченных задач</a>
+- <a href="https://snippet.dhtmlx.com/cuc7d4vn" target="_blank" rel="noopener noreferrer">Показ пропущенного дедлайна для всего проекта</a>
+- <a href="https://snippet.dhtmlx.com/bpupkrce" target="_blank" rel="noopener noreferrer">Отображение значения прогресса выполнения задачи</a>
+- <a href="https://snippet.dhtmlx.com/quqe9s2o" target="_blank" rel="noopener noreferrer">Добавление пользовательских элементов для задач</a>
+- <a href="https://snippet.dhtmlx.com/pmuy0lj8" target="_blank" rel="noopener noreferrer">Перетаскиваемые базовые линии</a>
+- <a href="https://snippet.dhtmlx.com/38h66bni" target="_blank" rel="noopener noreferrer">Базовые линии с перетаскиваемой ручкой прогресса</a>
+- <a href="https://snippet.dhtmlx.com/3oy6052q" target="_blank" rel="noopener noreferrer">Пользовательские вехи</a>
+- <a href="" target="_blank" rel="noopener noreferrer">Повторяющиеся задачи</a>
 
 ## Перетаскивание для пользовательских элементов
 

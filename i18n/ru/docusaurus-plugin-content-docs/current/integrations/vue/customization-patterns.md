@@ -317,6 +317,29 @@ const data = {
 
 Для замены в модальном стиле предпочтительнее [`customLightbox`](#replace-the-task-form-customlightbox).
 
+## useWBS
+
+Используйте `useWBS(ganttRef)`, чтобы читать и редактировать [сохранённые коды WBS](guides/wbs-and-task-numbering.md) в обёртке Vue. Включите расширение через проп `plugins`.
+
+~~~vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { VueGantt, useWBS, type VueGanttRef } from "@dhtmlx/trial-vue-gantt";
+
+const ganttRef = ref<VueGanttRef | null>(null);
+const { available, generate } = useWBS(ganttRef);
+</script>
+
+<template>
+  <button :disabled="!available" @click="generate({ mode: 'assignMissing' })">
+    Assign missing codes
+  </button>
+  <VueGantt ref="ganttRef" :plugins="{ wbs: true }" />
+</template>
+~~~
+
+`available` и `lastOperation` - это Vue-рефы. `lastOperation` обновляется, когда применённая операция WBS изменяет коды. Композабл также предоставляет получение номеров структуры (outline). Чтобы прочитать номера строк, используйте экземпляр Gantt.
+
 ## Пользовательские встроенные редакторы грида
 
 Используйте `inlineEditors`, когда пользователям нужны собственные редакторы ячеек грида.

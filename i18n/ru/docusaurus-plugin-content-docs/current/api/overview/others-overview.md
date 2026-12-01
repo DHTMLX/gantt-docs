@@ -9,7 +9,7 @@ description: You can explore Others overview in the documentation of the DHTMLX 
 | Name                                                   | Description                                   |
 |------------------------------------------------------- |-----------------------------------------------|
 | [](../other/click.md)                 | @getshort(../other/click.md)           |
-| [](../other/gantt.md)           | @getshort(../other/gantt.md)            |
+| [](../other/gantt.md)           		| @getshort(../other/gantt.md)            |
 | [](../other/ajax.md)                        | @getshort(../other/ajax.md)             |
 | [](../other/calendar.md)                | @getshort(../other/calendar.md)         |
 | [](../other/config.md)                    | @getshort(../other/config.md)           |
@@ -19,8 +19,9 @@ description: You can explore Others overview in the documentation of the DHTMLX 
 | [](../other/date.md)                        | @getshort(../other/date.md)             |
 | [](../other/env.md)                          | @getshort(../other/env.md)              |
 | [](../other/ext.md)                          | @getshort(../other/ext.md)              |
+| [](../other/autoscheduling-ext.md) | @getshort(../other/autoscheduling-ext.md) |
 | [](../other/form_blocks.md)          | @getshort(../other/form_blocks.md)      |
-| [](../other/i18n.md)                     | @getshort(../other/i18n.md)             |
+| [](api/other/i18n.md)                     | @getshort(../other/i18n.md)             |
 | [](../other/ignore_time.md)          | @getshort(../other/ignore_time.md)      |
 | [](../other/json.md)                        | @getshort(../other/json.md)             |
 | [](../other/keys.md)                        | @getshort(../other/keys.md)             |
@@ -34,4 +35,5 @@ description: You can explore Others overview in the documentation of the DHTMLX 
 | [](../other/utils.md)                      | @getshort(../other/utils.md)            |
 | [](../other/version.md)                  | @getshort(../other/version.md)          |
 | [](../other/xml.md)                          | @getshort(../other/xml.md)              |
+
 

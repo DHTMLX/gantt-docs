@@ -48,6 +48,31 @@ PRO-издание включает все функциональные возм
   <td style="text-align:center;">✔️</td>
   </tr>
   <tr>
+  <td>[Расширенная форма задачи](guides/advanced-task-form.md)</td>
+  <td style="text-align:center;">❌</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
+  <td>[Встроенная панель инструментов](guides/toolbar.md) и [контекстное меню](guides/context-menu.md)</td>
+  <td style="text-align:center;">✔️</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
+  <td>[Планирование задач, зависящих от трудозатрат, с назначением ресурсов](guides/effort-driven-tasks.md)</td>
+  <td style="text-align:center;">❌</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
+  <td>[Неактивные задачи и связи](guides/inactive-tasks-links.md)</td>
+  <td style="text-align:center;">✔️</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
+  <td>[Сохраняемые WBS-коды, номера структуры и номера строк](guides/wbs-and-task-numbering.md)</td>
+  <td style="text-align:center;">❌</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
   <td>[Назначение календаря проекту](guides/working-time.md#assigning-calendar-to-project)</td>
   <td style="text-align:center;">❌</td>
   <td style="text-align:center;">✔️</td>

@@ -7,6 +7,8 @@ sidebar_label: "Настройка элементов лайтбокса"
 
 Лайтбокс — это форма редактирования, используемая для изменения сведений о задаче.
 
+Используйте [расширенную форму задачи](guides/advanced-task-form.md) для вкладок, строк и столбцов или встроенного редактирования зависимостей.
+
 По умолчанию лайтбокс отображается на изображении ниже.
 
 ![лайтбокс](/img/lightbox.png)
@@ -21,10 +23,11 @@ sidebar_label: "Настройка элементов лайтбокса"
 
 Общая структура типов выглядит следующим образом:
 
-- <span class="subproperty">**sections?**</span> - (*LightboxSection[]*) - опционально, массив разделов лайтбокса для обычных задач
-- <span class="subproperty">**project_sections?**</span> - (*LightboxSection[]*) - опционально, массив разделов лайтбокса для задач проекта
-- <span class="subproperty">**milestone_sections?**</span> - (*LightboxSection[]*) - опционально, массив разделов лайтбокса для вех
-- <span class="subproperty">**[lightboxType: string]**</span> - (*LightboxSection[] | undefined*) - массив разделов лайтбокса для настраиваемого типа
+- <span class="subproperty">**advanced?**</span> - (*boolean*) - управляет режимом формы, когда включен плагин `task_form`
+- <span class="subproperty">**sections?**</span> - (*LightboxSectionEntry[] | LightboxTabSections*) - разделы для обычных задач и общая раскладка в расширенной форме
+- <span class="subproperty">**project_sections?**</span> - (*LightboxSectionEntry[] | LightboxTabSections*) - разделы для задач проекта
+- <span class="subproperty">**milestone_sections?**</span> - (*LightboxSectionEntry[] | LightboxTabSections*) - разделы для вех
+- <span class="subproperty">**`<type>_sections`**</span> - (*LightboxSectionEntry[] | LightboxTabSections*) - разделы для настраиваемого типа задачи
 
 
 :::note
@@ -45,7 +48,7 @@ gantt.config.lightbox.sections = [
 ];
 ~~~
 
-Каждый элемент в массиве **sections** является объектом, который определяет один раздел в лайтбоксе.
+Каждый элемент в этом классическом массиве **sections** определяет один раздел в лайтбоксе.
 См. [конфигурацию лайтбокса](api/config/lightbox.md) для доступных свойств раздела.
 
 ### Элементы управления секциями {#lightboxcontrols}
@@ -53,6 +56,13 @@ gantt.config.lightbox.sections = [
 Каждый раздел лайтбокса основан на некотором элементе управления. Следующие типы элементов управления доступны для использования в лайтбоксе:
 
 - [Textarea](guides/textarea.md) - многострочное текстовое поле
+- `text` - однострочное текстовое поле
+- `combo` - список вариантов с поиском
+- `datepicker` - поле для ввода одной даты
+- `stepper` - числовое поле с кнопками увеличения и уменьшения
+- `switch` - логический переключатель
+- `progress` - поле для ввода процента, сохраняющее долю
+- `calendar` - выбор календаря задачи
 - [Time](guides/time.md) - пара селекторов для задания продолжительности задачи путем указания даты начала и окончания
 - [Duration](guides/duration.md) - набор селекторов для задания продолжительности задачи путем указания даты начала задачи и количества дней
 - [Select](guides/select.md) - простое выпадающее меню
@@ -65,6 +75,8 @@ gantt.config.lightbox.sections = [
 - [Resource Assignments](guides/resource-assignments.md) - расширенный контрол для назначения ресурсов задаче
 - [Constraint](guides/constraint.md) - сложный контрол для задания ограничений задачи
 - [Baselines](guides/baseline.md) - сложный контрол для задания базовых линий задачи
+
+Список полей расширенной формы с разделами зависимостей смотрите в [перечне полей](guides/advanced-task-form.md#fields), а элементы управления трудозатратами и режимом планирования описаны в [руководстве по полям трудозатрат](guides/effort-driven-tasks.md#editing-effort-fields).
 
 ~~~js
 const opts = [

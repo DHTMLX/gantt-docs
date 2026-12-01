@@ -37,7 +37,7 @@ description: "Полное руководство по пропсам-оберт
   <tr>
   <td>config</td>
   <td>GanttConfig</td>
-  <td>Объединён в [gantt.config](api/overview/properties-overview.md), например: [scales_config](api/config/scales.md), [columns_config](api/config/columns.md), [autosize_config](api/config/autosize.md).</td>
+  <td>Объединён в [gantt.config](api/overview/properties-overview.md), например: [scales_config](api/config/scales.md), [columns_config](api/config/columns.md), [autosize_config](api/config/autosize.md). Gantt получает собственную копию каждого значения, поэтому проп может приходить из замороженного состояния, а Gantt не изменяет ваши объекты (см. [Configuration & Props](integrations/react/overview.md#configuration--props)).</td>
   </tr>
   <tr>
   <td>calendars</td>
@@ -93,6 +93,11 @@ description: "Полное руководство по пропсам-оберт
   <td>groupTasks</td>
   <td>GroupConfig | boolean | null</td>
   <td>Объект конфигурации группировки или false/null для отключения группировки (см. [Группировка задач](api/method/groupby.md)).</td>
+  </tr>
+  <tr>
+  <td>syncTaskOrder</td>
+  <td>"changes" | "never"</td>
+  <td>Определяет, как порядок строк массива <code>tasks</code> попадает в диаграмму. <code>"changes"</code> (по умолчанию) применяет порядок массива, когда приложение его изменяет; <code>"never"</code> сохраняет порядок строк диаграммы. См. [Порядок строк массива tasks](integrations/react/overview.md#taskorder).</td>
   </tr>
   <tr>
   <td>filter</td>
@@ -211,6 +216,39 @@ description: "Полное руководство по пропсам-оберт
 - [useZoom](integrations/react/hooks.md#usezoom) — управление зумом и состояние
 - [useSelection](integrations/react/hooks.md#useselection) — трекинг выбора задач
 - [useWorkTime](integrations/react/hooks.md#useworktime) — расчёты рабочего времени
+
+### Расширенная форма задачи {#advanced-task-form}
+
+В платной обёртке включите `task_form` через проп `plugins`. Используйте `getDefaultTaskFormSections()`, чтобы скопировать встроенный макет перед монтированием. Хук `useTaskForm` предоставляет состояние и действия формы и может проверять задачи перед сохранением.
+
+~~~tsx
+import { useRef } from "react";
+import ReactGantt, { getDefaultTaskFormSections, useTaskForm } from "@dhx/react-gantt";
+import type { ReactGanttRef } from "@dhx/react-gantt";
+
+const plugins = { task_form: true };
+const config = {
+    lightbox: {
+        sections: getDefaultTaskFormSections("task"),
+        project_sections: getDefaultTaskFormSections("project"),
+        milestone_sections: getDefaultTaskFormSections("milestone")
+    }
+};
+
+function TaskChart() {
+    const ganttRef = useRef<ReactGanttRef>(null);
+    const form = useTaskForm(ganttRef, {
+        validate: task => task.text?.trim() ? null : { description: "Enter a task name" }
+    });
+
+    return <>
+        {form.isOpen && <p>Editing task {form.taskId}</p>}
+        <ReactGantt ref={ganttRef} plugins={plugins} config={config} />
+    </>;
+}
+~~~
+
+Возвращайте ошибки по именам секций или `null`, чтобы разрешить сохранение. Чтобы выбрать классический lightbox, установите `config.lightbox.advanced` в `false`. Параметры макета и проверку см. в статье [Advanced Task Form](guides/advanced-task-form.md).
 
 ### Прямой доступ к экземпляру Gantt через ref
 

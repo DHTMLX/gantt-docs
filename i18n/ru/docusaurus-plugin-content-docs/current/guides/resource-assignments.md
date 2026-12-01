@@ -120,6 +120,10 @@ gantt.locale.labels.section_resource_selector = "Resources";
 
 ## Конфигурация столбцов грида ресурсов во lightbox {#configuring-resource-grid-columns-in-the-lightbox}
 
+Столбец Hours/Day по умолчанию имеет ширину 90 px, а столбец Delete 60 px. Редактор Hours/Day сохраняет числовое поле ввода и убирает кнопки увеличения и уменьшения, если ширина степпера меньше 90 px.
+
+При включённом [планировании на основе трудозатрат](guides/effort-driven-tasks.md) значение `value` назначения выражает единицы работы на полный рабочий день (по умолчанию часы в день). О влиянии задержки и пауз на рабочее время назначения читайте в разделе [Назначения и загрузка ресурсов](guides/resource-leveling.md#assignments-and-resource-load).
+
 По умолчанию конфигурация столбцов таблицы ресурсов во lightbox приведена ниже:
 
 ~~~js
@@ -146,7 +150,7 @@ const defaultResourceLightboxConfig = {
             }
         },
         {
-            name: "hours/Day", label: "Hours/Day", align: "center", width: 70,
+            name: "hours/Day", label: "Hours/Day", align: "center", width: 90,
             editor: numberEditor, template: function (assignment) {
             return assignment.value ? +assignment.value : ``;
             }
@@ -174,7 +178,7 @@ const defaultResourceLightboxConfig = {
             }
         },
         {
-            name: "delete", label: "Delete", align: "center", width: 80, 
+            name: "delete", label: "Delete", align: "center", width: 60, 
             template: function (assignment) {
                 return `<div
                     data-assignment-id='${assignment.id}'

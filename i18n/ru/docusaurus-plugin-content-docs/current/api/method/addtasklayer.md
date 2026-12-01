@@ -7,8 +7,8 @@ description: "отображает дополнительный слой с на
 # addTaskLayer
 
 :::info
-This functionality is available in the PRO edition only. 
-::: 
+Эта функциональность доступна только в редакции PRO.
+:::
 
 ### Description
 
@@ -18,10 +18,10 @@ This functionality is available in the PRO edition only.
 
 ### Parameters
 
-- `func` - (required) *TaskLayerRender | TaskLayerConfig* -        a render function or a config object
+- `func` - (required) *TaskLayerRender | TaskLayerConfig* -        функция отрисовки или объект конфигурации
 
 ### Returns
-- ` layerId` - (string) - a DOM element that will be displayed in the layer
+- ` layerId` - (string) - DOM-элемент, который будет отображён в слое
 
 ### Example
 
@@ -46,75 +46,75 @@ gantt.addTaskLayer((task) => {
 
 ### Details
 
-The argument can have these types:
+Аргумент может иметь следующие типы:
 
 
-- **taskLayerRender (task, timeline, config, viewport): HTMLElement|boolean|void** - a function takes a task's object as a parameter and must return a DOM element that will be displayed in the layer.
-    - **_task_** - (*Task*) - the task object
-    - **_timeline?_** - (*any*) - the timeline view
-    - **_config?_** - (*GanttConfigOptions*) - the Gantt configuration object
-    - **_viewport?_** - (*LayerViewport*) - the viewport object
+- **taskLayerRender (task, timeline, config, viewport): HTMLElement|boolean|void** - функция принимает объект задачи в качестве параметра и должна возвращать DOM-элемент, который будет отображён в слое.
+    - **_task_** - (*Task*) - объект задачи
+    - **_timeline?_** - (*any*) - представление временной шкалы
+    - **_config?_** - (*GanttConfigOptions*) - объект конфигурации Gantt
+    - **_viewport?_** - (*LayerViewport*) - объект области просмотра
 
-- **taskLayerConfig** - (*object*) - the configuration object for the additional task layer. Has the following properties:
-    - **_id?_** - (*string | number*) - optional, the layer ID
-    - **_renderer_** - (*object*) - mandatory, a function that answers for rendering the layer's elements
-        - **_render_** - (*TaskLayerRender*) - the function that returns HTML element that should be rendered
-        - **_update?_** - (*Function*): void - optional, a function where you can update the rendered HTML elements
-            - **_task_** - (*Task*) - the task object
-            - **_node_** - (*HTMLElement*) - the container of the rendered node
-            - **_timeline?_** - (*any*) - the timeline view
-            - **_config?_** - (*GanttConfigOptions*) - the Gantt configuration object
-            - **_viewport?_** - (*LayerViewport*) - the viewport object
-        - **_onrender?_** - (*Function*): void - optional, this function is called after rendering is complete. You can use it to render native components (for example, using the `ReactDOM.render` method)
-            - **_task_** - (*Task*) - the task object
-            - **_node_** - (*HTMLElement*) - the container of the rendered node
-            - **_view?_** - (*any*) - the layout cell where the layer is added (timeline, by default)
-        - **_getRectangle?_** - (*Function*): \{ left: number, top: number, height: number, width: number \} | void - optional, a function that returns the coordinates of the viewport rectangle
-            - **_task_** - (*Task*) - the task object
-            - **_view?_** - (*any*) - the layout cell where the layer is added (timeline, by default)
-            - **_config?_** - (*GanttConfigOptions*) - the Gantt configuration object
-            - **_gantt?_** - (*GanttStatic*) - the Gantt object
-        - **_getVisibleRange_** - (*Function*): \{start: number, end: number\} | undefined | void - a function that returns the object with of the visible range
-            - **_gantt?_** - (*GanttStatic*) - the Gantt object
-            - **_view?_** - (*any*) - the layout cell where the layer is added (timeline, by default)
-            - **_config?_** - (*GanttConfigOptions*) - the Gantt configuration object
-            - **_datastore?_** - (*any*) - the task datastore object
-            - **_viewport?_** - (*LayerViewport*) - the viewport object
-    - **_container?_** - (*HTMLElement*) - optional, a layer's container
-    - **_topmost?_** - (*boolean*) - optional, if true, the element will be displayed over the task
-    - **_filter?_** - (*Function*): boolean - optional, a function that takes a task object as a parameter. If returns 'false', the 'renderer' function won't be called for a task
-        - **_task_** - (*Task*) - the task object
+- **taskLayerConfig** - (*object*) - объект конфигурации дополнительного слоя задач. Имеет следующие свойства:
+    - **_id?_** - (*string | number*) - необязательный, идентификатор слоя
+    - **_renderer_** - (*object*) - обязательный, объект, отвечающий за отрисовку элементов слоя
+        - **_render_** - (*TaskLayerRender*) - функция, возвращающая HTML-элемент, который должен быть отрисован
+        - **_update?_** - (*Function*): void - необязательный, функция, в которой можно обновлять отрисованные HTML-элементы
+            - **_task_** - (*Task*) - объект задачи
+            - **_node_** - (*HTMLElement*) - контейнер отрисованного узла
+            - **_timeline?_** - (*any*) - представление временной шкалы
+            - **_config?_** - (*GanttConfigOptions*) - объект конфигурации Gantt
+            - **_viewport?_** - (*LayerViewport*) - объект области просмотра
+        - **_onrender?_** - (*Function*): void - необязательный, эта функция вызывается после завершения отрисовки. С её помощью можно отрисовывать нативные компоненты (например, с помощью метода `ReactDOM.render`)
+            - **_task_** - (*Task*) - объект задачи
+            - **_node_** - (*HTMLElement*) - контейнер отрисованного узла
+            - **_view?_** - (*any*) - ячейка layout, в которую добавлен слой (по умолчанию timeline)
+        - **_getRectangle?_** - (*Function*): \{ left: number, top: number, height: number, width: number \} | void - необязательный, функция, возвращающая координаты прямоугольника области просмотра
+            - **_task_** - (*Task*) - объект задачи
+            - **_view?_** - (*any*) - ячейка layout, в которую добавлен слой (по умолчанию timeline)
+            - **_config?_** - (*GanttConfigOptions*) - объект конфигурации Gantt
+            - **_gantt?_** - (*GanttStatic*) - объект Gantt
+        - **_getVisibleRange_** - (*Function*): \{start: number, end: number\} | undefined | void - функция, возвращающая объект с видимым диапазоном
+            - **_gantt?_** - (*GanttStatic*) - объект Gantt
+            - **_view?_** - (*any*) - ячейка layout, в которую добавлен слой (по умолчанию timeline)
+            - **_config?_** - (*GanttConfigOptions*) - объект конфигурации Gantt
+            - **_datastore?_** - (*any*) - объект хранилища данных задач
+            - **_viewport?_** - (*LayerViewport*) - объект области просмотра
+    - **_container?_** - (*HTMLElement*) - необязательный, контейнер слоя
+    - **_topmost?_** - (*boolean*) - необязательный, если true, элемент будет отображаться поверх задачи
+    - **_filter?_** - (*Function*): boolean - необязательный, функция, принимающая объект задачи в качестве параметра. Если она возвращает 'false', функция 'renderer' не будет вызвана для этой задачи
+        - **_task_** - (*Task*) - объект задачи
 
   
-The layer viewport has these properties:
+Область просмотра слоя имеет следующие свойства:
 
-- **viewport** -  (*object*) - the layer viewport object
-    - **_x_** - (*number*) - the left rectangle position
-    - **_x_end_** - (*number*) - the right rectangle position
-    - **_y_** - (*number*) - the top rectangle position
-    - **_y_end_** - (*number*) - the bottom rectangle position
-    - **_width_** - (*number*) - the rectangle width
-    - **_height_** - (*number*) - the rectangle height
-
-
-- Beware, custom layers will be reset after the next call of gantt.init
-- Calling the [gantt.resetLayout()](api/method/resetlayout.md) method will also reset custom layers. In order for custom layers to be displayed on a page, you need to redefine the **gantt.addTaskLayer**  method after calling [](api/method/resetlayout.md).
-
-## Smart rendering for custom layers
-
-[Smart rendering](guides/performance.md#smart-rendering) tries to display only those HTML elements that are currently visible to the user and not hidden under horizontal and vertical scroll bars.
-
-However, in the case of [custom layers](guides/baselines.md), Gantt doesn't know where custom elements are located, since it's completely up to the implementation of the custom rendering function.
-
-As a solution, smart rendering assumes that a custom element is located in the same row where its related task is. Custom elements are added to the page markup when rows of their related tasks are rendered on the screen. In this mode Gantt doesn't take the position of horizontal scrollbar into consideration, a custom element will be rendered in the markup but won't be visible on the page because of the horizontal scroll.
-
-Most of the time it's good enough, but if you have many layers, you may want to optimize the rendering a bit further by providing Gantt with information on position of custom elements.
+- **viewport** -  (*object*) - объект области просмотра слоя
+    - **_x_** - (*number*) - позиция левой границы прямоугольника
+    - **_x_end_** - (*number*) - позиция правой границы прямоугольника
+    - **_y_** - (*number*) - позиция верхней границы прямоугольника
+    - **_y_end_** - (*number*) - позиция нижней границы прямоугольника
+    - **_width_** - (*number*) - ширина прямоугольника
+    - **_height_** - (*number*) - высота прямоугольника
 
 
-To do that, you need to use the *object* parameter of the *addTaskLayer()* method, and provide the **renderer** object with the following methods:
+- Обратите внимание: пользовательские слои будут сброшены после следующего вызова gantt.init
+- Вызов метода [gantt.resetLayout()](api/method/resetlayout.md) также сбрасывает пользовательские слои. Чтобы пользовательские слои отображались на странице, нужно повторно вызвать метод **gantt.addTaskLayer** после вызова [](api/method/resetlayout.md).
 
-- **render** - a rendering function
-- **getRectangle** - a function that returns an object with the coordinates of custom elements
+## Умная отрисовка для пользовательских слоёв {#smart-rendering-for-custom-layers}
+
+[Умная отрисовка](guides/performance.md#smart-rendering) старается отображать только те HTML-элементы, которые в данный момент видны пользователю и не скрыты за горизонтальной и вертикальной полосами прокрутки.
+
+Однако в случае [пользовательских слоёв](guides/baselines.md) Gantt не знает, где расположены пользовательские элементы, так как это полностью зависит от реализации пользовательской функции отрисовки.
+
+В качестве решения умная отрисовка предполагает, что пользовательский элемент находится в той же строке, что и связанная с ним задача. Пользовательские элементы добавляются в разметку страницы, когда строки связанных задач отрисовываются на экране. В этом режиме Gantt не учитывает положение горизонтальной полосы прокрутки: пользовательский элемент будет отрисован в разметке, но не будет виден на странице из-за горизонтальной прокрутки.
+
+В большинстве случаев этого достаточно, но если у вас много слоёв, можно дополнительно оптимизировать отрисовку, передав Gantt информацию о положении пользовательских элементов.
+
+
+Для этого нужно использовать параметр-*объект* метода *addTaskLayer()* и добавить в объект **renderer** следующие методы:
+
+- **render** - функция отрисовки
+- **getRectangle** - функция, возвращающая объект с координатами пользовательских элементов
 
 ~~~js
 gantt.addTaskLayer({
@@ -131,12 +131,12 @@ gantt.addTaskLayer({
 });
 ~~~
 
-The logic of rendering custom elements is the following:
+Логика отрисовки пользовательских элементов следующая:
 
-1\. When the position of horizontal scroll is changed, the smart render gets new coordinates of the area visible on the screen at the moment. 
-2\. dhtmlxGantt calls the **getRectangle** function for each task/link to get the exact coordinates of a custom element. 
-3\. If the **getRectangle** function returns null value, the **render** function won't be called and the custom element won't be displayed.
-4\. If the **getRectangle** function returns an object with the coordinates of a task/link and the received coordinates fall in the current viewport, then the **render** function will be called to display a task/link.
+1\. При изменении положения горизонтальной прокрутки умная отрисовка получает новые координаты области, видимой на экране в данный момент. 
+2\. dhtmlxGantt вызывает функцию **getRectangle** для каждой задачи/связи, чтобы получить точные координаты пользовательского элемента. 
+3\. Если функция **getRectangle** возвращает значение null, функция **render** не будет вызвана, а пользовательский элемент не будет отображён.
+4\. Если функция **getRectangle** возвращает объект с координатами задачи/связи, и полученные координаты попадают в текущую область просмотра, то будет вызвана функция **render** для отображения задачи/связи.
 
 ~~~js
 gantt.addTaskLayer({
@@ -168,9 +168,9 @@ gantt.addTaskLayer({
 });
 ~~~
 
-### Rendering visible parts of custom elements
+### Отрисовка видимых частей пользовательских элементов {#rendering-visible-parts-of-custom-elements}
 
-The **renderer** object of the *addTaskLayer()* method provides a possibility to update the node markup of a custom element and display the visible content in the current viewport via the **update** method:
+Объект **renderer** метода *addTaskLayer()* позволяет обновлять разметку узла пользовательского элемента и отображать видимое содержимое в текущей области просмотра с помощью метода **update**:
 
 ~~~js
 gantt.addTaskLayer({
@@ -191,13 +191,13 @@ gantt.addTaskLayer({
 });
 ~~~
 
-- **update** - allows updating an inner html of a custom element, i.e. hiding cells that are not visible and displaying the visible ones
+- **update** - позволяет обновлять внутренний html пользовательского элемента, то есть скрывать невидимые ячейки и отображать видимые
 
-The **update** method is called after the [onGanttScroll](api/event/onganttscroll.md) event is fired. It provides a task node (created by the **render** method initially) and a current viewport.
+Метод **update** вызывается после срабатывания события [onGanttScroll](api/event/onganttscroll.md). Он получает узел задачи (изначально созданный методом **render**) и текущую область просмотра.
 
-## Rendering visible tasks rows
+## Отрисовка видимых строк задач {#rendering-visible-tasks-rows}
 
-Since v7.1.8 the **renderer** object of the *addTaskLayer()* method allows getting a visible range of tasks rows with the **getVisibleRange** function: 
+Начиная с v7.1.8 объект **renderer** метода *addTaskLayer()* позволяет получать видимый диапазон строк задач с помощью функции **getVisibleRange**: 
 
 ~~~js
 gantt.addTaskLayer({
@@ -217,14 +217,14 @@ gantt.addTaskLayer({
 });     
 ~~~
 
-- **getVisibleRange** - a function that returns an object with the start and end indexes of visible tasks rows. 
-If a task is out of the specified range, an additional layer is not rendered for it. 
+- **getVisibleRange** - функция, возвращающая объект с начальным и конечным индексами видимых строк задач. 
+Если задача находится вне указанного диапазона, дополнительный слой для неё не отрисовывается. 
 
-If the **getVisibleRange** function returns *false* instead of an object, Gantt supposes that all the range of tasks is used and an additional layer will be rendered even if a task is not visible on the screen.
+Если функция **getVisibleRange** возвращает *false* вместо объекта, Gantt считает, что используется весь диапазон задач, и дополнительный слой будет отрисован, даже если задача не видна на экране.
 
-## Element render callback
+## Колбэк отрисовки элемента {#element-render-callback}
 
-The **renderer** object of the *addTaskLayer()* method provides the **onrender** callback:
+Объект **renderer** метода *addTaskLayer()* предоставляет колбэк **onrender**:
 
 ~~~js
 gantt.addTaskLayer({
@@ -240,9 +240,9 @@ gantt.addTaskLayer({
 });
 ~~~
 
-The **onrender** function is called whenever the data item of the layer is rendered to DOM. The arguments give you access to the data item that has been rendered, the result DOM element and the view object which called the render (grid or timeline). 
+Функция **onrender** вызывается каждый раз, когда элемент данных слоя отрисовывается в DOM. Аргументы дают доступ к отрисованному элементу данных, результирующему DOM-элементу и объекту представления, вызвавшему отрисовку (таблица или временная шкала). 
 
-The callback can be used either to modify DOM elements after they are rendered to DOM, or to initialize the 3rd party widgets inside the rendered elements.
+Колбэк можно использовать как для изменения DOM-элементов после их отрисовки, так и для инициализации сторонних виджетов внутри отрисованных элементов.
 
 ### Related API
 - [](api/method/gettaskposition.md)
@@ -250,5 +250,5 @@ The callback can be used either to modify DOM elements after they are rendered t
 - [](api/config/layer_attribute.md)
 
 ### Related Guides
-- [Custom Elements in Timeline Area](guides/baselines.md)
-- [How-tos (read how to vertically reorder tasks in the timeline)](guides/how-to.md#how-to-vertically-reorder-tasks-in-the-timeline)
+- [Пользовательские элементы в области временной шкалы](guides/baselines.md)
+- [How-tos (как вертикально переупорядочить задачи на временной шкале)](guides/how-to.md#how-to-vertically-reorder-tasks-in-the-timeline)
