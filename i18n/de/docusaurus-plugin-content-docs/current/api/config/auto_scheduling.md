@@ -277,6 +277,24 @@ gantt.config.auto_scheduling = {
 
 Wenn auf `true` gesetzt, wird das Ereignis [onAutoScheduleConflict](api/event/onautoscheduleconflict.md) ausgelöst (mit `kind: "calendar-non-working"`) wann immer das Scheduling eine Aufgabe in ihre eigene Nicht-Arbeitszeit verschiebt. Das Aufgabendatum wird in beiden Modi angewendet – diese Option steuert nur, ob die Situation gemeldet wird, damit Sie sie in der UI darstellen können.
 
+#### resolve_constraint_conflicts
+
+**Typ**: `"keep" | "prompt" | "adjust"`
+
+**Standardwert**: `"keep"`
+
+Steuert, wie Gantt neue Constraint-Konflikte behandelt, die durch Benutzeränderungen entstehen. Setzen Sie sowohl `enabled` als auch `apply_constraints` auf `true`, um diese Einstellung zu verwenden. Standardmäßig bleibt der Constraint erhalten. Mit `"prompt"` kann der Benutzer eine Lösung auswählen, mit `"adjust"` verschiebt Gantt das Constraint-Datum automatisch und behält dabei den Constraint-Typ bei.
+
+Unterstützte Änderungen und das Verhalten des Dialogs finden Sie unter [Resolving constraint conflicts](guides/auto-scheduling.md#resolving-constraint-conflicts).
+
+#### engine
+
+**Typ**: `string`
+
+**Standardwert**: `"v2"`
+
+Wählt die Scheduling- und Analyse-Engine für das Diagramm aus. Mit der Standardeinstellung verwendet Gantt seine integrierte Engine. Um eine andere Engine zu verwenden, [registrieren Sie sie unter einem Namen](api/other/gantt.md#registerschedulingengine) vor dem ersten Scheduling- oder Analyse-Aufruf und setzen Sie dann `engine` auf den registrierten Namen. Siehe [Using PlanningEngine with Gantt](guides/planning-engine.md).
+
 ### Related API
 - [project_start](api/config/project_start.md)
 - [project_end](api/config/project_end.md)
@@ -297,11 +315,15 @@ Wenn auf `true` gesetzt, wird das Ereignis [onAutoScheduleConflict](api/event/on
 - [onAutoScheduleCircularLink](api/event/onautoschedulecircularlink.md)
 - [onAutoScheduleConflict](api/event/onautoscheduleconflict.md)
 - [onAutoScheduleNoConverge](api/event/onautoschedulenoconverge.md)
+- [onBeforeAutoScheduleConflictResolve](api/event/onbeforeautoscheduleconflictresolve.md)
+- [onAfterAutoScheduleConflictResolve](api/event/onafterautoscheduleconflictresolve.md)
+- [ext.autoScheduling](api/other/autoscheduling-ext.md)
 
 ### Related Guides
 - [Auto Scheduling](guides/auto-scheduling.md)
 
 ### Change log
+- `resolve_constraint_conflicts` und `engine` wurden in v10.1 hinzugefügt
 - die `strict_calendar`-Option wurde in v10.0 hinzugefügt
 - seit v9.1 ist die Verwendung der Objekt-Konfiguration für `auto_scheduling` der empfohlene Ansatz
 - Kann seit v9.0 als Objekt gesetzt werden

@@ -40,6 +40,7 @@ var dp = gantt.createDataProcessor({
     - **_url_** - (*string*) - 指向服务器端的 URL
     - **_mode?_** - (*string*) - 可选，向服务器发送数据的模式： "JSON" | "REST-JSON" | "JSON" | "POST" | "GET"
     - **_deleteAfterConfirmation?_** - (*boolean*) - 可选，定义是否仅在服务器返回成功响应后才从 gantt 中删除任务。依赖关系链接和子任务将在确认删除父任务后被删除。
+    - **_batch?_** - (*boolean*) - 启用[批量 JSON 请求](guides/server-side.md#batched-json-requests)。默认值为 `false`。仅可与 `mode: "JSON"` 一起使用。
 
 
 ~~~js

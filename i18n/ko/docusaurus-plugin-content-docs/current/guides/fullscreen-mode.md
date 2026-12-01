@@ -136,7 +136,7 @@ gantt.ext.fullscreen.getFullscreenElement();
 ~~~
 
 :::note
-기본적으로 이 메서드는 Gantt 차트의 HTML 컨테이너를 반환합니다. 이는 Gantt만 전체 화면으로 확장된다는 것을 의미합니다.
+기본적으로 이 메서드는 Gantt 차트 컨테이너를 반환하며, Gantt 레이아웃에 [기본 제공 툴바](guides/toolbar.md)가 포함된 경우 해당 툴바도 이 컨테이너에 포함됩니다. 툴바의 `fullscreen` 항목을 사용하려면 `fullscreen` 플러그인이 필요합니다.
 :::
 
 전체 화면 모드에서 헤더나 툴바와 같은 추가 요소를 함께 표시하려면, 페이지에 커스텀 컨테이너를 추가해야 합니다. 예는 다음과 같습니다:

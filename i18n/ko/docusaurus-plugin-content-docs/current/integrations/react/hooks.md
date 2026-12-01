@@ -287,6 +287,31 @@ function TaskDetails({ ganttRef }) {
 }
 ~~~
 
+## useWBS
+
+React 래퍼에서 [저장된 WBS 코드](guides/wbs-and-task-numbering.md)를 읽고 편집하려면 `useWBS(ganttRef)`를 사용합니다. 확장 기능은 `plugins={{ wbs: true }}`로 활성화하세요.
+
+~~~tsx
+import { useRef } from "react";
+import ReactGantt, { useWBS, type ReactGanttRef } from "@dhx/react-gantt";
+
+export function ProjectGantt() {
+  const ganttRef = useRef<ReactGanttRef | null>(null);
+  const { available, generate } = useWBS(ganttRef);
+
+  return (
+    <>
+      <button disabled={!available} onClick={() => generate({ mode: "assignMissing" })}>
+        Assign missing codes
+      </button>
+      <ReactGantt ref={ganttRef} plugins={{ wbs: true }} />
+    </>
+  );
+}
+~~~
+
+이 훅은 저장된 코드 작업, 개요 번호 조회, 그리고 적용된 WBS 작업이 코드를 변경할 때 업데이트되는 `lastOperation`을 노출합니다. 행 번호를 읽으려면 Gantt 인스턴스를 사용하세요.
+
 ## useWorkTime
 
 Gantt의 내장 작업 시간 계산 기능에 연결합니다. 비작업 시간 하이라이트 및 작업 달력에 맞춘 날짜 연산에 사용합니다.
@@ -318,6 +343,42 @@ function GanttWithWeekends() {
   return <ReactGantt ref={ganttRef} templates={templates} tasks={tasks} />;
 }
 ~~~
+
+## useEffortDriven {#useeffortdriven}
+
+[노력 기반 태스크](guides/effort-driven-tasks.md)로 구성된 차트에서 `useEffortDriven(ganttRef)`를 사용합니다. 차트가 마운트된 후 콜백에서 반환된 헬퍼를 호출하세요.
+
+| Helper | Effect |
+| --- | --- |
+| `isEnabled()` | 노력 계산이 활성화되어 있는지 반환합니다. |
+| `getTaskWork(id)`, `setWork(id, work)` | 구성된 작업 단위로 태스크의 작업량을 읽거나 설정합니다. |
+| `getSchedulingMode(id)`, `setSchedulingMode(id, mode)` | 태스크의 `SchedulingMode`(`"fixed_duration"`, `"fixed_units"` 또는 `"fixed_work"`)를 읽거나 설정합니다. |
+| `isEffortDriven(id)`, `setEffortDriven(id, enabled)` | 태스크의 노력 기반 플래그를 읽거나 설정합니다. |
+
+차트의 태스크 ID를 문자열 또는 숫자로 전달합니다. setter는 `updateTask()`를 호출하며, 차트나 태스크를 사용할 수 없는 경우에는 아무 동작도 하지 않습니다. 모드나 플래그만 변경해서는 작업량이 다시 계산되지 않습니다. `getTaskWork()`에는 존재하는 태스크 ID를 전달하세요.
+
+~~~tsx
+import { useRef } from "react";
+import ReactGantt, {
+    useEffortDriven,
+    type ReactGanttProps,
+    type ReactGanttRef
+} from "@dhx/react-gantt";
+
+function EffortChart({ config, tasks, resources }: Pick<ReactGanttProps, "config" | "tasks" | "resources">) {
+    const ganttRef = useRef<ReactGanttRef>(null);
+    const effort = useEffortDriven(ganttRef);
+
+    return (
+        <>
+            <button onClick={() => effort.setWork(1, 40)}>Set work to 40 hours</button>
+            <ReactGantt ref={ganttRef} config={config} tasks={tasks} resources={resources} />
+        </>
+    );
+}
+~~~
+
+이 예제는 태스크 `1`이 존재하며 `config.effort`가 시간 단위의 노력 계산을 활성화한다고 가정합니다.
 
 ## Composing hooks
 

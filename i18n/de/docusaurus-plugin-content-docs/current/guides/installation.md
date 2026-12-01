@@ -147,7 +147,7 @@ Es gibt Schritt-für-Schritt-Anleitungen für beide Varianten:
 3. Wechseln Sie in Ihr Projektverzeichnis.
 4. Führen Sie `npm link dhtmlx-gantt` aus.
 
-Um den Unterschied zwischen der Community- und PRO-Version der dhtmlxGantt-Bibliothek zu sehen, lesen Sie den entsprechenden Artikel [Community vs PRO Library Versions](guides/editions-comparison.md).
+Um den Unterschied zwischen der Community- und PRO-Version der dhtmlxGantt-Bibliothek zu sehen, lesen Sie den entsprechenden Artikel [Community- und PRO-Bibliotheksversionen](guides/editions-comparison.md).
 
 ### **Trial-Version deinstallieren** {#uninstall-trial-version}
 

@@ -243,6 +243,32 @@ resetFilter(): void {
 
 래퍼는 Angular 전용의 `inlineEditors` 입력을 별도로 노출하지 않습니다. 그리드 편집이 필요할 때는 `config.columns[].editor`의 코어 Gantt 인라인 편집 구성(및 다른 코어 인라인 편집 API)을 사용하세요.
 
+## 노력 기반 태스크 {#effort-driven-tasks}
+
+`[config]`, `[tasks]`, `[resources]` 입력을 사용하여 [노력 기반 태스크 계산을 활성화하고 데이터를 채웁니다](guides/effort-driven-tasks.md). `(ready)` 출력에서 Gantt 인스턴스를 저장하세요. 기존 태스크의 작업량을 편집하려면 해당 태스크의 `work` 필드를 업데이트하고 그 인스턴스에서 `updateTask()`를 호출합니다.
+
+~~~ts
+import type { GanttStatic } from "@dhx/angular-gantt";
+
+export class EffortChart {
+    private ganttInstance?: GanttStatic;
+
+    onReady({ instance }: { instance: GanttStatic }): void {
+        this.ganttInstance = instance;
+    }
+
+    setReviewWork(): void {
+        const gantt = this.ganttInstance;
+        if (!gantt || !gantt.isTaskExists(1)) return;
+
+        gantt.getTask(1).work = 40;
+        gantt.updateTask(1);
+    }
+}
+~~~
+
+이 예제는 태스크 `1`이 작업 단위로 시간(hour)을 사용한다고 가정합니다.
+
 ## 공개 샘플 시나리오 맵
 
 공개된 Angular 샘플은 아래 래퍼 시나리오를 다룹니다:

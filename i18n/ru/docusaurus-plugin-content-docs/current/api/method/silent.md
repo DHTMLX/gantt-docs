@@ -29,5 +29,9 @@ gantt.silent(function () {
 gantt.render();
 ~~~
 
+### Details
+
+Задача, перемещённая внутри `silent()`, например с помощью [moveTask()](api/method/movetask.md) или изменением родителя, не вызывает события [onBeforeTaskMove](api/event/onbeforetaskmove.md) и [onAfterTaskMove](api/event/onaftertaskmove.md), не добавляется в историю отмены и не отправляется на сервер.
+
 ### Related Guides
 - [Интеграция на стороне сервера](guides/server-side.md#error-handling)

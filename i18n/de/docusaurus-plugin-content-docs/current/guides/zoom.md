@@ -7,7 +7,7 @@ sidebar_label: "Zoom-Erweiterung"
 
 Sie können Details zur Zoom-Erweiterung im Artikel [Zooming](guides/zooming.md) lesen. Der aktuelle Artikel bietet die API-Referenz des `zoom`-Objekts:
 
-## Zoom-Stufen
+## Zoom-Stufen {#zoom-levels}
 
 Die Zoom-Erweiterung verwendet eine Reihe von Skaleneinstellungen und ermöglicht ein schnelles Umschalten zwischen ihnen.
 

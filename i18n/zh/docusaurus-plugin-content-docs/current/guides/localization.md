@@ -94,13 +94,17 @@ gantt.init("gantt_here");
 <tr><td>越南语</td><td>vi</td><td>完整</td></tr>
 </table>
 
-## 创建自定义语言环境
+## 创建自定义语言环境 {#creating-a-custom-locale}
 
 :::note
 [gantt.i18n](api/other/i18n.md) 对象是在 v7.0 中添加的。在早期版本中，使用的是 [gantt.locale](api/other/locale.md) 对象。更多信息，请参阅 [迁移文章](migration.md#63---70)。
 :::
 
 创建自定义语言环境的最简单方法是从下面的示例中复制默认（英语）语言环境，然后将其中的所有字符串翻译为所需语言。
+
+屏幕阅读器使用的标签请参阅 [无障碍](guides/accessibility.md#translatable-screen-reader-names)。
+
+[工具栏](guides/toolbar.md) 和皮肤选择器使用 `ui_toolbar_*` 与 `ui_theme_*` 标签，内置的 [上下文菜单](guides/context-menu.md) 使用 `ui_menu_*` 标签。例如，设置 `gantt.locale.labels.ui_menu_add_task = "Create task"`。部分内置语言环境的工具栏和主题标签仍为英文。工具栏菜单按钮使用 `ui_toolbar_more`（"More"），在折叠形式下使用 `ui_toolbar_menu`（"Menu"）。
 
 自定义语言环境可以通过两种方式应用到 Gantt 图表：
 

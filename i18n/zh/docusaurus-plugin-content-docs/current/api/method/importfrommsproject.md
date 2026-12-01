@@ -61,6 +61,7 @@ gantt.importFromMSProject({
 - **durationUnit** - 指定预期的持续时间单位（"minute"、"hour"、"day"、"week"、"month"、"year"）。
 - **projectProperties** - 一个数组，列出要包含在响应中的项目属性。
 - **taskProperties** - 一个数组，列出要导入的额外任务属性。
+- **assignmentProperties** - 一个数组，列出要导入的额外资源分配属性，或使用 "populated" 字符串导入所有有值的分配属性。该参数自 v10.0.4 起添加，并要求导出模块版本为 2.5.0.0 或更高。
 
 有关导入设置的详细说明，请参阅[相关部分](guides/export-msproject.md#import-settings)。
 

@@ -1,6 +1,6 @@
 --- 
 sidebar_label: buttons_left
-title: buttons_left config
+title: buttons_left конфигурация
 description: "Хранит коллекцию кнопок, размещённых в левом нижнем углу lightbox"
 ---
 

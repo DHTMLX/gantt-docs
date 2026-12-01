@@ -178,3 +178,4 @@ Undo/Redo 관련 이벤트 목록이 있습니다:
 - [onAfterRedo](api/event/onafterredo.md) - [redo](api/method/redo.md) 메서드가 호출된 후 실행
 - [onBeforeRedoStack](api/event/onbeforeredostack.md) - redo 스택에 액션이 추가되기 전 실행
 - [onBeforeUndoStack](api/event/onbeforeundostack.md) - Undo 스택에 액션이 추가되기 전 실행
+- [onAfterUndoStackChange](api/event/onafterundostackchange.md) - 두 스택 중 하나가 변경된 후 현재 Undo 및 Redo 스택의 크기를 보고

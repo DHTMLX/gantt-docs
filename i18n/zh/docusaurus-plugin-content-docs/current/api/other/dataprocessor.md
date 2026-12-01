@@ -125,6 +125,7 @@ dp.setTransactionMode("POST", true);
 	<li><b><i>mode</i></b> - (<i>string</i>) - 数据发送模式，"GET", "POST", "REST", "JSON", "REST-JSON"</li>
 	<li><b><i>headers</i></b> - (<i>object</i>) - 一组头信息，呈现为 <code>"key":"value"</code> 对，应随请求一起发送</li>
 	<li><b><i>payload</i></b> - (<i>object</i>) - 额外数据，以 <code>"key":"value"</code> 对的形式设置，应该与 headers 一起发送到服务器</li>
+	<li><b><i>batch</i></b> - (<i>boolean</i>) - 在 JSON 模式下以批量请求的方式发送待处理的更改。默认为 <code>false</code>。</li>
 </ul>
 ~~~js
 dp.setTransactionMode({
@@ -138,7 +139,13 @@ dp.setTransactionMode({
 	}
 }, true);
 ~~~
+
+~~~js
+dp.setTransactionMode({ mode: "JSON", batch: true });
+~~~
 </ul>
+
+有关请求和响应格式，请参阅 [Batched JSON requests](guides/server-side.md#batched-json-requests)。
 
 <ul id="setUpdated">
 	<li>

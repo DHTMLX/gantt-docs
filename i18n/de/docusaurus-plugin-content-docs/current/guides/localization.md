@@ -94,13 +94,17 @@ Das Set der gebündelten Lokalisierungen wurde deutlich erweitert und die Übers
 <tr><td>Vietnamesisch</td><td>vi</td><td>vollständig</td></tr>
 </table>
 
-## Erstellung einer benutzerdefinierten Lokalisierung 
+## Erstellung einer benutzerdefinierten Lokalisierung {#creating-a-custom-locale}
 
 :::note
 Das [gantt.i18n](api/other/i18n.md) Objekt wird in v7.0 hinzugefügt. In früheren Versionen wurde das [gantt.locale](api/other/locale.md) Objekt verwendet. Für weitere Informationen lesen Sie den [Migration-Artikel](migration.md#63---70).
 :::
 
 Der einfachste Weg, eine benutzerdefinierte Lokalisierung zu erstellen, besteht darin, eine Kopie der Standard-(Englisch) Lokalisierung aus dem untenstehenden Muster zu erstellen und alle Zeichenfolgen daraus in die gewünschte Sprache zu übersetzen.
+
+Informationen zu den Beschriftungen, die Screenreader verwenden, finden Sie unter [Accessibility](guides/accessibility.md#translatable-screen-reader-names).
+
+Verwenden Sie die Labels `ui_toolbar_*` und `ui_theme_*` für die [Toolbar](guides/toolbar.md) und die Skin-Auswahl sowie die Labels `ui_menu_*` für das integrierte [Kontextmenü](guides/context-menu.md). Setzen Sie zum Beispiel `gantt.locale.labels.ui_menu_add_task = "Create task"`. Einige mitgelieferte Lokalisierungen verwenden englische Toolbar- und Theme-Labels. Die Menüschaltfläche der Toolbar verwendet `ui_toolbar_more` ("More") und in der eingeklappten Form `ui_toolbar_menu` ("Menu").
 
 Die benutzerdefinierte Lokalisierung kann dem Gantt-Diagramm auf zwei Arten angewendet werden:
 

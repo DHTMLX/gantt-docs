@@ -13,7 +13,7 @@ React Gantt доступен в двух дистрибутивах:
 
 Обе упаковки содержат один и тот же API.
 
-## Установка Оценочной версии (публичный npm)
+## Установка оценочной версии (публичный npm)
 
 Оценочная сборка доступна в npm как [@dhtmlx/trial-react-gantt](https://www.npmjs.com/package/@dhtmlx/trial-react-gantt):
 

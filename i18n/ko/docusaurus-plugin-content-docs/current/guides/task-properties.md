@@ -54,9 +54,39 @@ sidebar_label: "작업 속성"
   <th>이름</th><th>형식</th><th>설명</th>
   </tr>
   <tr>
+  <td><b class="subproperty">active</b></td>
+  <td><i>boolean</i></td>
+  <td>작업과 그 하위 작업을 [비활성](guides/inactive-tasks-links.md) 상태로 만들려면 <i>false</i>로 설정합니다.</td>
+  </tr>
+  <tr>
   <td><b class="subproperty">auto_scheduling</b></td>
   <td><i>boolean</i></td>
   <td>작업의 자동 스케줄링을 수행할지 여부를 정의합니다(<i>true</i>이거나 명시되지 않음) 또는 수행하지 않음(<i>false</i>)</td>
+  </tr>
+  <tr>
+  <td><b class="subproperty">work</b></td>
+  <td><i>number</i></td>
+  <td>구성된 [작업량 단위](guides/effort-driven-tasks.md)로 표시한 작업의 작업량입니다. 기본 단위는 시간입니다.</td>
+  </tr>
+  <tr>
+  <td><b class="subproperty">scheduling_mode</b></td>
+  <td><i>string</i></td>
+  <td>작업의 [작업량 스케줄링 모드](guides/effort-driven-tasks.md): <i>fixed_duration</i>, <i>fixed_units</i> 또는 <i>fixed_work</i>. 기능이 활성화되면 기본값은 구성된 작업량 모드입니다.</td>
+  </tr>
+  <tr>
+  <td><b class="subproperty">effort_driven</b></td>
+  <td><i>boolean</i></td>
+  <td>Fixed duration 또는 Fixed units 모드의 작업에서 할당을 추가하거나 제거할 때의 동작을 제어합니다. 기능이 활성화되면 기본값은 구성된 [작업량 설정](guides/effort-driven-tasks.md)입니다.</td>
+  </tr>
+  <tr>
+  <td><b class="subproperty">leveling_delay</b></td>
+  <td><i>number</i></td>
+  <td><b>duration_unit</b> 단위의 경과 시간으로 표현한, 유한하고 음수가 아닌 [리소스 평준화 지연](guides/resource-leveling.md)입니다. 데이터를 로드할 때 숫자 문자열도 허용됩니다. [leveling_delays](api/config/leveling_delays.md) 구성은 이를 타임라인에 표시합니다.</td>
+  </tr>
+  <tr>
+  <td><b class="subproperty">pauses</b></td>
+  <td><i>TaskPause[]</i></td>
+  <td>경과 오프셋 <b>at</b>, 양수인 경과 길이 <b>length</b>, 선택적 마커 <b>by</b>(값: <i>leveling</i>)를 가진, 순서가 있고 겹치지 않는 [작업 일시 중지](guides/resource-leveling.md)입니다. 두 숫자 모두 <b>duration_unit</b>을 사용합니다. 데이터를 로드할 때 배열을 담은 JSON 문자열도 허용됩니다.</td>
   </tr>
   <tr>
   <td><b class="subproperty">bar_height</b></td>

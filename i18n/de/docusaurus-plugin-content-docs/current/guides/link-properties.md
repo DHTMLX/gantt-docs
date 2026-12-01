@@ -56,6 +56,11 @@ Hinweis: Diese Werte beeinflussen nur die Art und Weise, wie der Abhängigkeitst
   <th>Name</th><th>Typ</th><th>Beschreibung</th>
   </tr>
   <tr>
+  <td><b class="subproperty">active</b></td>
+  <td><i>boolean</i></td>
+  <td>Setzen Sie den Wert auf <i>false</i>, um den Link [inaktiv](guides/inactive-tasks-links.md) zu machen. Ein Link ist auch dann inaktiv, wenn eine der beiden Endpunkt-Aufgaben inaktiv ist.</td>
+  </tr>
+  <tr>
   <td><b class="subproperty">lag</b></td>
   <td><i>number</i></td>
   <td>[die Verzögerung der Aufgabe](guides/auto-scheduling.md#settinglagandleadtimesbetweentasks)</td>

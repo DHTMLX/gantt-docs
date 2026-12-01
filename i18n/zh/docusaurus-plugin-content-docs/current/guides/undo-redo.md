@@ -183,3 +183,4 @@ gantt.config.undo_types = {
 - [onAfterRedo](api/event/onafterredo.md) - 在调用 [redo] 方法之后触发
 - [onBeforeRedoStack](api/event/onbeforeredostack.md) - 在一个操作被添加到重做栈之前触发
 - [onBeforeUndoStack](api/event/onbeforeundostack.md) - 在一个操作被添加到撤销栈之前触发
+- [onAfterUndoStackChange](api/event/onafterundostackchange.md) - 在撤销栈或重做栈发生变化后，报告两个栈的当前大小

@@ -9,6 +9,24 @@ dhtmlxGantt 包含一组扩展，用于在标准行为的基础上添加额外�
 
 要使用扩展，应通过 [gantt.plugins](api/method/plugins.md) 方法来激活插件。
 
+## 工具栏
+
+启用 `toolbar` 可在图表上方或工具栏布局单元格中添加可配置的操作栏。
+默认操作和自定义选项请参阅[工具栏](guides/toolbar.md)。
+
+## 上下文菜单
+
+启用 `context_menu` 可为任务、链接和图表空白区域添加操作。内置操作和自定义项请参阅
+[上下文菜单](guides/context-menu.md)。
+
+## 高级任务表单
+
+在 PRO 版本中，启用 `task_form` 可使用带有标签页、字段布局和自定义操作的任务编辑器。请参阅[高级任务表单](guides/advanced-task-form.md)。
+
+## 存储的 WBS 编码
+
+启用 `wbs` 可生成、验证并存储 WBS 编码。此扩展在付费版本中可用。请参阅 [WBS 编码与任务编号](guides/wbs-and-task-numbering.md)。
+
 ## 高级拖拽 {#advanced-drag-n-drop}
 
 提供通过拖拽创建和选择任务的功能。
@@ -46,6 +64,8 @@ gantt.plugins({
 文章：[Auto Scheduling](guides/auto-scheduling.md)
 
 API： [auto_scheduling](api/config/auto_scheduling.md)
+
+API： [gantt.ext.autoScheduling](api/other/autoscheduling-ext.md)
 
 示例：[Auto Scheduling extension](https://docs.dhtmlx.com/gantt/samples/02_extensions/12_auto_scheduling.html)
 

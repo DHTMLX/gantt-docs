@@ -45,6 +45,8 @@ Der **group** Parameter repräsentiert ein Objekt, das eine Gruppe von Aufgaben 
 Die Methode setzt das [auto_scheduling](guides/extensions-list.md#autoscheduling) Plugin voraus, das aktiviert sein muss. 
 :::
 
+Ab v10.1 gilt: Wenn die [Konfliktlösung bei Constraints](api/config/auto_scheduling.md#resolve_constraint_conflicts) auf `"prompt"` gesetzt ist, öffnet das Zeichnen eines Links, der einen Zyklus erzeugen würde, einen Hinweis auf zirkuläre Links. Geben Sie `false` aus dem Event-Handler zurück, um den Hinweis auszublenden. Gantt lehnt den ungültigen Link in beiden Fällen ab.
+
 ### Related API
 - [auto_scheduling](api/config/auto_scheduling.md)
 - [auto_scheduling_descendant_links](api/config/auto_scheduling_descendant_links.md)

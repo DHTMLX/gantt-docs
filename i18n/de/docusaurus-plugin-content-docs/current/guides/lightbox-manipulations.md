@@ -17,6 +17,8 @@ var value = gantt.getLightboxSection('description').getValue();
 gantt.getLightboxSection('description').setValue('abc');
 ~~~
 
+Für das erweiterte Aufgabenformular verwenden Sie [`gantt.ext.taskForm`](guides/advanced-task-form.md#api), um auf ein eingebundenes Steuerelement zuzugreifen oder ein Feld in dessen Layout zu finden.
+
 ## Prüfen, ob das Lightbox geöffnet ist
 
 Um zu prüfen, ob das Lightbox aktuell geöffnet oder geschlossen ist, verwenden Sie die **lightbox**-Eigenschaft des Statusobjekts, das von der [getState](api/method/getstate.md) Methode zurückgegeben wird.

@@ -40,7 +40,7 @@ description: "Speichert eine Sammlung von Buttons, die sich in der rechten unter
 </script>
 ~~~
 
-**Default value:** ["gantt_delete_btn"]
+**Standardwert:** ["gantt_delete_btn"]
 
 ### Related samples
 - [Custom button in the lightbox](https://docs.dhtmlx.com/gantt/samples/05_lightbox/06_custom_button.html)
@@ -50,11 +50,11 @@ description: "Speichert eine Sammlung von Buttons, die sich in der rechten unter
 :::note
 Bitte beachten Sie, dass bei Verwendung des [Material skin](guides/skins.md#materialskin) die Buttons-Konfiguration neu definiert wird. 
 Um dies zu verhindern, müssen Sie die Konfiguration der Buttons im Ereignishandler [onGanttReady](api/event/onganttready.md) festlegen.
-::: 
+:::
 
 ![property_buttons_left](/img/property_buttons_left.png)
 
-You can redefine labels of the right button by using the following syntax before initialization of Gantt:
+Sie können die Bezeichner der rechten Buttons mit der folgenden Syntax vor der Initialisierung von Gantt neu definieren:
 
 ~~~js
 gantt.locale.labels.icon_delete= "New Label";
@@ -70,7 +70,7 @@ gantt.attachEvent("onGanttReady", function(){
 });
 ~~~
 
-From version 7.0, the labels also can be changed by using the [i18n](api/other/i18n.md) object:
+Ab Version 7.0 können die Bezeichner auch über das [i18n](api/other/i18n.md)-Objekt geändert werden:
 
 ~~~js
 gantt.i18n.setLocale({

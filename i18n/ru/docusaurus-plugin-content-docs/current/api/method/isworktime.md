@@ -1,6 +1,6 @@
 ---
 sidebar_label: isWorkTime
-title: isWorkTime method
+title: метод isWorkTime
 description: "проверяет, является ли указанная дата рабочей или нет"
 ---
 
@@ -34,19 +34,19 @@ gantt.isWorkTime({date: new Date(2023,3,5), task: task});
 ### Details
 
 :::note
-If the [work_time](api/config/work_time.md) option is disabled, the method always returns `true`. 
+Если опция [work_time](api/config/work_time.md) отключена, метод всегда возвращает `true`. 
 :::
 
-- The method will use the [global work time calendar](guides/working-time.md#multipleworktimecalendars) if no task is specified. 
-- Besides, the method can be called directly from a [calendar object](api/other/calendar.md).
+- Если задача не указана, метод будет использовать [глобальный календарь рабочего времени](guides/working-time.md#multipleworktimecalendars). 
+- Кроме того, метод можно вызвать непосредственно из [объекта календаря](api/other/calendar.md).
 
 
-Let's assume that you set the following working time for the chart:
+Предположим, что для диаграммы задано следующее рабочее время:
 
-- **Working days**: Monday - Friday
-- **Working hours**: 6:00 - 15:00
+- **Рабочие дни**: понедельник - пятница
+- **Рабочие часы**: 6:00 - 15:00
 
-Then, if you check Monday April,3 2023 as in, you will get: 
+Тогда, если проверить понедельник, 3 апреля 2023 года, как в примере ниже, вы получите: 
 
 ~~~js
 gantt.isWorkTime({date: new Date(2023,3,3,17,00), unit: "hour"}); 
@@ -56,13 +56,13 @@ gantt.isWorkTime({date: new Date(2023,3,3,17,00), unit:  "day"});
 //-> true, потому что понедельник является рабочим днем
 ~~~
 
-## Configuration object properties
+## Свойства конфигурационного объекта {#configuration-object-properties}
 
-The configuration object can contain the following properties:
+Конфигурационный объект может содержать следующие свойства:
 
 - **date** - (*Date*) дата для проверки 
-* **unit** - (string)    optional, единица времени: "minute", "hour", "day", "week", "month", "year"
-- **task** - (*object*)    optional, объект задачи, длительность которой должна быть рассчитана
+* **unit** - (string)    необязательный, единица времени: "minute", "hour", "day", "week", "month", "year"
+* **task** - (*object*)    необязательный, объект задачи, длительность которой должна быть рассчитана
 
 ~~~js
 if (gantt.isWorkTime({date: date, task: task})){

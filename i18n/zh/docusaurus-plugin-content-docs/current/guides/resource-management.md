@@ -368,6 +368,8 @@ gantt.getResourceAssignments("6");
 
 ### 将资源连接到任务 {#connecting-resources-to-tasks}
 
+启用 [效率驱动计算](guides/effort-driven-tasks.md) 后，分配的 `value` 是以所配置的工作单位（默认为每天小时数）表示的每个完整工作日的分配量。
+
 资源关系由 [resource_property](api/config/resource_property.md) 配置选项定义：
 
 ~~~js
@@ -438,6 +440,8 @@ gantt.config.resources = {
 ### 设置资源分配的时间 {#resourceassignmenttime}
 
 默认情况下，资源被认为是在整个任务持续时间内分配。
+
+在 [暂停的任务](guides/resource-leveling.md#assignments-and-resource-load) 上，分配的延迟和固定工期按工作时间计算，并跳过暂停时段。非活动任务不计入资源负载计算。请参阅 [非活动任务和链接](guides/inactive-tasks-links.md#how-gantt-determines-activity)。
 
 自 v7.1 起，资源分配对象可以接受额外的可选参数，允许在任务内指定分配的日期。
 
@@ -981,6 +985,8 @@ gantt.config.resource_calendars = {
 
 
 ## 平衡资源负载 {#balancingresourceload}
+
+若要计算可减少过载的平衡排程，请使用 [带资源平衡的排程提供程序](guides/planning-engine.md#resource-scheduling)。有关 Gantt 如何存储和显示由此产生的延迟和暂停，请参阅 [资源平衡与暂停任务](guides/resource-leveling.md)。
 
 你可以使用 [grouping 扩展](guides/extensions-list.md#grouping) 将整个项目按 **resource（资源）** 属性拆解。
 

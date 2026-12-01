@@ -47,8 +47,9 @@ gantt.calculateDuration(new Date(2013,02,15), new Date(2013,02,25)); //->6
 Wenn die [work_time](api/config/work_time.md) Option aktiviert ist, berechnet die Methode die Dauer der Aufgabe in der Arbeitszeit. 
 :::
 
-- Die Methode wird den globalen Arbeitszeitkalender verwenden, wenn keine Aufgabe angegeben wird. 
-- Außerdem kann die Methode direkt für ein [Kalender-Objekt](api/other/calendar.md) aufgerufen werden.
+- Bei aktivierter Arbeitszeit verwendet die Methode den Kalender der Aufgabe, wenn Sie `task` übergeben. Andernfalls verwendet sie einen expliziten `calendar` oder den [globalen Arbeitszeitkalender](guides/working-time.md#getting-calendars).
+- Verwenden Sie in JavaScript `gantt.calculateDuration({ start_date, end_date, calendar })`. Die TypeScript-Deklaration der Gantt-Methode enthält `calendar` nicht. Rufen Sie in typisiertem Code `calendar.calculateDuration({ start_date, end_date })` für das [Kalender-Objekt](api/other/calendar.md) auf.
+- Übergeben Sie die Aufgabe oder geben Sie sie als `task` an, um die Arbeit unter Berücksichtigung ihrer [Pausen](guides/resource-leveling.md) zu messen. Gantt berücksichtigt Pausen, wenn das Ende auf den Start folgt und Einheit und Schritt mit den Dauer-Einstellungen des Diagramms übereinstimmen. Beim direkten Aufruf des Kalenders wird die Arbeitsspanne ohne Abzug der Pausen gemessen.
 
 ## Eigenschaften des Konfigurationsobjekts {#configuration-object-properties}
 
@@ -57,6 +58,7 @@ Das Konfigurationsobjekt kann die folgenden Eigenschaften enthalten:
 - **start_date** - (*Date*) das Datum, an dem eine Aufgabe voraussichtlich beginnt
 - **end_date** - (*Date*) das Datum, an dem eine Aufgabe voraussichtlich abgeschlossen wird
 * **task** - (*object*) optional, das Objekt der Aufgabe, dessen Dauer berechnet werden soll
+* **calendar** - (*object*) optional, der Arbeitszeitkalender, der in der JavaScript-Objektform verwendet wird, wenn keine Aufgabe angegeben ist
 
 ### Verwandte API
 - [calculateEndDate](api/method/calculateenddate.md)

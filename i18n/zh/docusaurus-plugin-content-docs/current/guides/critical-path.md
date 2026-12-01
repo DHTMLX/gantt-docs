@@ -276,6 +276,8 @@ gantt.init("gantt_here");
 
 启用该配置后，已完成的任务将被排除在关键路径和自动调度之外。
 
+Gantt 还会在这些计算中排除[非活动任务和链接](guides/inactive-tasks-links.md)。
+
 您可以在 [API 页面](api/config/auto_scheduling_use_progress.md) 上找到更多详细信息。
 
 ## v10.0 的关键路径与松弛时间 {#v2-analysis}
@@ -287,15 +289,6 @@ gantt.init("gantt_here");
 - 当总松弛时间不大于零时，任务被视为关键任务。已完成的任务（当 [use_progress](api/config/auto_scheduling_use_progress.md) 启用时）以及属于依赖循环的任务永远不是关键任务。
 - `getTotalSlack` 与 `getFreeSlack` 在从计算中排除的任务（处于依赖循环中的任务，以及在启用 `use_progress` 时的已完成任务）上返回 `0`（而不是 `undefined`）。
 
-### 切换回先前的计算
+### 选择调度引擎 {#switching-back-to-the-previous-calculation}
 
-以前的计算仍通过一个过渡性退出标志可用。该标志将在 v10.1 中移除，因此仅在过渡阶段使用：
-
-~~~js
-gantt.config.auto_scheduling = {
-    enabled: true,
-    _analysis_engine: "v1"  // previous slack / critical path calculation
-};
-~~~
-
-有关行为变化的完整列表，请参阅迁移指南 [migration guide](migration.md#auto-scheduling-v2)。
+从 v10.1 开始，`engine` 选项用于选择调度和分析所使用的引擎。默认使用内置引擎。有关提供程序的选择，请参见 [PlanningEngine](guides/planning-engine.md)；有关 v10.0 回退选项的移除，请参见[迁移指南](migration.md#legacy-scheduling-engine)。

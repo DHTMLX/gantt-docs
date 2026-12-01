@@ -40,6 +40,8 @@ time.setValue(null,{
 
 ### Details
 
+В рантайме метод возвращает `null`, если секция отсутствует или была пропущена. Проверяйте результат перед обращением к секции, зависящей от необязательной функции.
+
 The section object contains the following members:
 
 ## Properties

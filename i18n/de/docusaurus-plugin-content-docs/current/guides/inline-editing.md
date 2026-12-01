@@ -55,7 +55,7 @@ Die Inline-Editoren werden im Konfigurationsobjekt [editor_types](api/config/edi
 Es gibt mehrere vordefinierte Inline-Editoren:
 
 - **text** Editor – zum Bearbeiten von Textspalten, z. B. dem Aufgabenamen
-- **number** Editor – zum Bearbeiten von Zahlen-Spalten, z. B. Aufgaben-Dauer, Reihenfolge usw.
+- **number** oder **stepper** Editor – zum Bearbeiten von Zahlen. Unterstützt `min`, `max`, `step` und `placeholder`.
 - **duration** Editor – zum Bearbeiten von Dauer-Spalten, d. h. der Aufgaben-Dauer. Funktioniert nur, wenn die Konfiguration **map_to: "duration"** verwendet wird und der Editor-Typ auf **"duration"** gesetzt ist:
 
 ~~~js
@@ -67,9 +67,27 @@ Zum Beispiel: `5 days`.
 Verwendet standardmäßig den [Duration Formatter](guides/formatters-ext.md#durationformatter).
 Anstelle des Standard-Dauer-Formatters können Sie auch dessen Konfiguration ändern oder einen [benutzerdefinierten Formatter](guides/formatters-ext.md#customformatter) festlegen.
 
-- **date** Editor – zum Bearbeiten von Datumsspalten, z. B. Start- und Enddaten der Aufgabe
-- **select** Editor – zur Auswahl einer Option aus einer Liste
-- **predecessor** Editor – zum Festlegen des Vorgängers der aktuell bearbeiteten Aufgabe. Dieser Editor erhält die [WBS-Codes der Aufgaben](guides/specifying-columns.md#wbscode), um die Verbindung zum Vorgänger herzustellen.
+- **date** oder **datepicker** Editor – zum Bearbeiten von Datumsangaben über einen Kalender. Unterstützt `format`, `min`, `max` und `placeholder`.
+- **datetime** Editor – zum Bearbeiten von Datum und Uhrzeit in einer Zelle. Verwenden Sie `format` für den Datumsteil sowie `time_format` und `time_step` für den Zeitteil.
+- **select** oder **combo** Editor – zur Auswahl einer Option aus einer Liste. Übergeben Sie ein `options`-Array mit Objekten, die `key` und `label` enthalten.
+- **predecessor** Editor – zum Bearbeiten der eingehenden Abhängigkeiten der aktuellen Aufgabe.
+- **successor** Editor – zum Bearbeiten der ausgehenden Abhängigkeiten der aktuellen Aufgabe.
+
+Die Editoren `number` und `stepper` blenden ihre Buttons zum Erhöhen und Verringern aus, wenn der Stepper schmaler als 90 px ist. Das Eingabefeld bleibt verfügbar. Um die Buttons bei einer größeren Breite auszublenden, fügen Sie eine Container Query für `dhx_inline_stepper` hinzu. Beispielsweise können die Skins Contrast Black und Contrast White von einem größeren Grenzwert profitieren, wenn das Eingabefeld neben den Buttons drei Ziffern anzeigen soll.
+
+~~~css
+@container dhx_inline_stepper (width < 110px) {
+    .dhx_ui_inline_editor .dhx_ui_stepper_btn {
+        display: none;
+    }
+
+    .dhx_ui_inline_editor .dhx_ui_stepper .dhx_ui_input {
+        border: var(--dhx-ui-input-border);
+    }
+}
+~~~
+
+Siehe auch [Bearbeiten von Aufwandsfeldern](guides/effort-driven-tasks.md#editing-effort-fields).
 
 ~~~js
 const editors = {
@@ -152,15 +170,30 @@ gantt.templates.grid_date_format = (date, column) =>
 
 Für weitere Details zur Formatierung von Enddaten siehe den Artikel [Task end date display & Inclusive end dates](guides/loading.md#taskenddatedisplayampinclusiveenddates).
 
-### Formatieren der Werte des Predecessor-Editors {#linkformatter}
+### Formatieren der Werte von Vorgängern und Nachfolgern {#linkformatter}
 
 :::note
-Diese Funktionalität ist nur in der PRO-Edition verfügbar.
+Das Bearbeiten von Link-Typen sowie Lag- oder Lead-Werten erfordert eine kostenpflichtige Edition. Die Community-Edition bietet einen einfachen Link-Formatter zum Bearbeiten von Abhängigkeitsreferenzen.
 :::
 
 Ab Version 6.3 ermöglicht Gantt das direkte Spezifizieren von Link-Typen sowie Lag/Lead-Werten direkt aus dem Inline-Editor.
 
-Dazu müssen Sie das [Link Formatter](guides/formatters-ext.md#linkformatter) Modul verwenden und eine Instanz des *LinksFormatter* in den **predecessor**-Editor einbinden:
+Spalten mit den Namen `predecessors` und `successors` erhalten standardmäßig den passenden Editor. Jeder Editor verwendet `map_to: "auto"` und akzeptiert eine kommagetrennte Liste von Referenzen. Setzen Sie `delimiter` im Editor, um ein anderes Trennzeichen zu verwenden. Leeren Sie den Wert, um die Links in dieser Richtung zu entfernen.
+
+Das Standard-Template verwendet den im Editor angegebenen Formatter. Um in einer unterstützten Edition Gliederungs- oder Zeilennummern zu verwenden, legen Sie die [Referenz des Link-Formatters](guides/formatters-ext.md#task-references) fest. Zum Beispiel:
+
+~~~js
+{
+    name: "successors",
+    editor: {
+        type: "successor",
+        map_to: "auto",
+        formatter: gantt.ext.formatters.linkFormatter({ reference: "row" })
+    }
+}
+~~~
+
+Um Link-Typen sowie die Formatierung von Lag- oder Lead-Werten in einer kostenpflichtigen Edition zu konfigurieren, übergeben Sie dem Editor einen konfigurierten [Link Formatter](guides/formatters-ext.md#linkformatter):
 
 ~~~js
 const formatter = gantt.ext.formatters.durationFormatter({
@@ -193,21 +226,36 @@ gantt.config.columns = [
     { name: "start_date", label: "Start", width: 80, align: "center",
         editor: editors.start_date, resize: true },
     { name: "predecessors", label: "Predecessors", width: 80, align: "left",
-        editor: editors.predecessors, resize: true, template: task => {
-            const links = task.$target || [];
-            const labels = links.map(id => {
-                const link = gantt.getLink(id);
-                return linksFormatter.format(link);
-            });
-            return labels.join(", ");
-        }
-    },
+        editor: editors.predecessors, resize: true },
     { name: "add" }
 ];
 ~~~
 
 
 [Inline editing - keyboard navigation mode](https://docs.dhtmlx.com/gantt/samples/07_grid/12_inline_edit_key_nav.html)
+
+### Bearbeiten gespeicherter WBS-Codes
+
+Wenn die [wbs-Erweiterung](guides/wbs-and-task-numbering.md) aktiviert ist, verwenden Sie einen Text-Editor, der dem gespeicherten Codefeld zugeordnet ist. Bei den Standard-Feldnamen lautet die Spalte:
+
+~~~js
+{ name: "wbs_code", label: "WBS", editor: { type: "text", map_to: "wbs_code" } }
+~~~
+
+Verwenden Sie das Ereignis `onBeforeSave` des Inline-Editors, um geladene Aufgaben auf doppelte Codes zu prüfen. Die Suche wirft eine Ausnahme, wenn ein Code bereits mehr als einen Treffer hat.
+
+~~~js
+gantt.ext.inlineEditors.attachEvent("onBeforeSave", ({ columnName, newValue, id }) => {
+    if (columnName !== "wbs_code" || !newValue) return true;
+
+    try {
+        const existing = gantt.ext.wbs.getTaskByCode(newValue);
+        return !existing || String(existing.id) === String(id);
+    } catch {
+        return false;
+    }
+});
+~~~
 
 
 Die folgende Sektion bietet Ihnen Code-Beispiele für die folgenden benutzerdefinierten Editoren:

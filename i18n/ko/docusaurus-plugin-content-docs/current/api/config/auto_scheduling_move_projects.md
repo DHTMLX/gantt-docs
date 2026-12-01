@@ -1,6 +1,6 @@
 ---
 sidebar_label: auto_scheduling_move_projects
-title: auto_scheduling_move_projects 구성
+title: auto_scheduling_move_projects 설정
 description: "전체 프로젝트가 이동될지 여부를 정의합니다(아래 세부 정보를 참조하십시오)"
 ---
 
@@ -11,7 +11,7 @@ description: "전체 프로젝트가 이동될지 여부를 정의합니다(아�
 :::
 
 :::warning
-The property has been deprecated in v9.1, use the `move_projects` property of [gantt.config.auto_scheduling](api/config/auto_scheduling.md#move_projects) instead.
+이 속성은 v9.1에서 더 이상 사용되지 않습니다. 대신 [gantt.config.auto_scheduling](api/config/auto_scheduling.md#move_projects)의 `move_projects` 속성을 사용하십시오.
 :::
 
 ### Description
@@ -40,16 +40,16 @@ gantt.init("gantt_here");
 이 설정은 **auto_scheduling** 확장에서 정의되므로 [auto_scheduling](guides/extensions-list.md#autoscheduling) 플러그인을 활성화해야 합니다. 자세한 내용은 [Auto Scheduling](guides/auto-scheduling.md) 문서를 참조하십시오. 
 :::
 
-By default (when the property is set to *true*), the whole project is moved during auto scheduling. It means that all tasks in the project remain on their places relative to each other and the beginning of the project.
+기본적으로(속성이 *true*로 설정된 경우) 자동 스케줄링 중에 전체 프로젝트가 이동합니다. 즉, 프로젝트의 모든 작업이 서로에 대한 상대 위치와 프로젝트 시작 지점에 대한 상대 위치를 그대로 유지합니다.
 
 ![moving_project_true](/img/moving_project_true.png)
 
-If the *auto_scheduling_move_projects* is set to *false*, auto scheduling will move separate tasks inside of the project. Thus, some tasks will be moved, others will remain on their places.
+*auto_scheduling_move_projects*가 *false*로 설정되면 자동 스케줄링은 프로젝트 내부의 개별 작업을 이동합니다. 따라서 일부 작업은 이동하고 다른 작업은 제자리에 남습니다.
 
 ![moving_project_false](/img/moving_project_false.png)
 
 :::note
-if you use constraint scheduling (*gantt.config.auto_scheduling_compatibility = false*), the *auto_scheduling_move_projects* config will be active only when the strict mode is disabled:
+제약 조건 스케줄링(*gantt.config.auto_scheduling_compatibility = false*)을 사용하는 경우 *auto_scheduling_move_projects* 설정은 strict 모드가 비활성화된 경우에만 활성화됩니다.
 :::
 
 ~~~js

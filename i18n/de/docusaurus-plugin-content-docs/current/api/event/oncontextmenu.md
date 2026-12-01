@@ -33,6 +33,8 @@ gantt.attachEvent("onContextMenu", function (taskId, linkId, event) {
 
 ### Details
 
+Wenn das [Kontextmenü-Plugin](guides/context-menu.md) aktiviert ist, verwendet Gantt dieses Event, um die Zone zu erkennen und das integrierte Menü zu öffnen. Verwenden Sie [onBeforeContextMenu](api/event/onbeforecontextmenu.md), um das ermittelte Menü zu ändern oder abzubrechen.
+
 Rechtsklicks im Gantt-Diagramm öffnen standardmäßig das Kontextmenü des Browsers, sofern keine weiteren Bedingungen vorliegen. 
 Im folgenden Beispiel zeigt ein Klick auf eine Aufgabe ein [DHTMLX-Kontextmenü](https://docs.dhtmlx.com/menu__index.html) an und blendet das Standard-Browser-Kontextmenü aus.
 

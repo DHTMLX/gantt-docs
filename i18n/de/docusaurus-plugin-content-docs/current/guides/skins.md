@@ -54,6 +54,8 @@ Um das Standard-Skin anzuwenden, fügen Sie die Standard-CSS-Datei ein:
 
 [Standard-Skin](https://docs.dhtmlx.com/gantt/samples/06_skins/01_default.html)
 
+Verwenden Sie [`accessibility.increase_contrast`](api/config/accessibility.md), um den Textkontrast zu erhöhen und dabei das Terrace-Skin beizubehalten.
+
 
 ## 'Dark' skin {#darkskin}
 
@@ -68,6 +70,8 @@ gantt.skin = "dark";
 ~~~
 
 ![gantt_dark_skin](/img/gantt_dark_skin.png)
+
+Der [Accessibility Conformance Report](guides/accessibility-conformance-report.md) bezieht das Dark-Skin in die Bewertung des minimalen Textkontrasts ein.
 
 
 [Dark skin](https://docs.dhtmlx.com/gantt/samples/06_skins/10_dark.html)

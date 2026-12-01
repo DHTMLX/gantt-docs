@@ -1,15 +1,15 @@
 ---
-sidebar_label: Others overview
-title: Others Overview
-description: You can explore Others overview in the documentation of the DHTMLX JavaScript Gantt library. Browse developer guides and .. reference, try out code examples and live demos, and download a free 30-day evaluation version of DHTMLX Gantt.
+sidebar_label: "기타 API 개요"
+title: "기타 API 개요"
+description: "DHTMLX JavaScript Gantt 라이브러리 문서의 기타 API 개요입니다. 개발자 가이드와 API 레퍼런스를 살펴보고, 코드 예제와 라이브 데모를 사용해 보고, DHTMLX Gantt 30일 무료 평가판을 다운로드하세요."
 ---
 
-# Others overview
+# 기타 API 개요
 
-| Name                                                   | Description                                   |
+| 이름 | 설명 |
 |------------------------------------------------------- |-----------------------------------------------|
 | [](../other/click.md)                 | @getshort(../other/click.md)           |
-| [](../other/gantt.md)           | @getshort(../other/gantt.md)            |
+| [](../other/gantt.md)           		| @getshort(../other/gantt.md)            |
 | [](../other/ajax.md)                        | @getshort(../other/ajax.md)             |
 | [](../other/calendar.md)                | @getshort(../other/calendar.md)         |
 | [](../other/config.md)                    | @getshort(../other/config.md)           |
@@ -19,8 +19,9 @@ description: You can explore Others overview in the documentation of the DHTMLX 
 | [](../other/date.md)                        | @getshort(../other/date.md)             |
 | [](../other/env.md)                          | @getshort(../other/env.md)              |
 | [](../other/ext.md)                          | @getshort(../other/ext.md)              |
+| [](../other/autoscheduling-ext.md) | @getshort(../other/autoscheduling-ext.md) |
 | [](../other/form_blocks.md)          | @getshort(../other/form_blocks.md)      |
-| [](../other/i18n.md)                     | @getshort(../other/i18n.md)             |
+| [](api/other/i18n.md)                     | @getshort(../other/i18n.md)             |
 | [](../other/ignore_time.md)          | @getshort(../other/ignore_time.md)      |
 | [](../other/json.md)                        | @getshort(../other/json.md)             |
 | [](../other/keys.md)                        | @getshort(../other/keys.md)             |
@@ -34,4 +35,5 @@ description: You can explore Others overview in the documentation of the DHTMLX 
 | [](../other/utils.md)                      | @getshort(../other/utils.md)            |
 | [](../other/version.md)                  | @getshort(../other/version.md)          |
 | [](../other/xml.md)                          | @getshort(../other/xml.md)              |
+
 

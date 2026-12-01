@@ -187,6 +187,29 @@ export function MyGanttApp({ initialTasks, initialLinks }: {
 
 더 많은 예제(특정 관리 도구와의 통합 포함)는 [React 상태를 진실의 원천으로](integrations/react/state/state-management-basics.md#reactstateasthesourceoftruth)를 참고하십시오.
 
+#### tasks 배열의 행 순서 {#taskorder}
+
+`syncTaskOrder` prop은 `tasks` 배열의 행 순서가 차트에 반영되는 방식을 제어합니다.
+
+| 값 | 동작 |
+|---|---|
+| `"changes"` | 기본값입니다. 배열 자체가 해당 브랜치의 순서를 변경한 경우, 브랜치는 `tasks` 배열의 순서를 따릅니다. 애플리케이션이 추가하거나 차트가 표시하는 것과 다른 부모 아래에 배치한 태스크는 배열에서 위치를 가져옵니다. |
+| `"never"` | React Gantt는 행 순서를 변경하지 않으며, 새 태스크는 해당 브랜치의 끝에 추가됩니다. |
+
+~~~tsx
+<ReactGantt tasks={tasks} links={links} syncTaskOrder="never" />
+~~~
+
+`"changes"` 값에서는 새 태스크가 `tasks` 배열에서 같은 브랜치의 다음 태스크 앞에 배치됩니다. 브랜치에 다음 태스크가 없는 태스크는 브랜치의 끝에 배치됩니다. 따라서 새 id를 받은 태스크는 위치를 유지하고, 배열 중간에 삽입된 태스크는 그 위치로 이동하며, 배열 끝에 추가된 태스크는 해당 브랜치의 끝으로 이동합니다.
+
+사용자가 다른 브랜치로 드래그한 태스크는, 애플리케이션이 배열의 순서를 변경하지 않고 새 부모만 다시 기록하는 경우 두 값 모두에서 사용자가 놓은 위치에 그대로 남습니다.
+
+다음 사항에 유의하세요.
+
+- `groupTasks` prop이 활성화된 동안에는 그룹화가 행 순서를 결정합니다. 배열의 순서는 그룹화를 해제할 때 적용됩니다.
+- 사용자가 차트에서 만든 행 순서가 애플리케이션의 배열에 반영되지 않은 경우, 애플리케이션이 배열에서 해당 브랜치의 순서를 변경할 때까지 유지됩니다. 예를 들어 [order_branch](api/config/order_branch.md) config를 사용한 드래그 앤 드롭, [sort()](api/method/sort.md)를 사용한 정렬, 또는 그리드 열 헤더 클릭이 이에 해당합니다. `order_branch`를 사용한 드래그 앤 드롭은 기본값에서도 동작합니다. 배열이 아니라 차트가 행 순서를 결정해야 하는 경우에만 `"never"`를 사용하세요.
+- React Gantt는 [sort()](api/method/sort.md)로 순서를 적용하므로, 순서가 변경되면 [onAfterSort](api/event/onaftersort.md) 이벤트가 발생합니다. 이 재정렬은 [onBeforeTaskMove](api/event/onbeforetaskmove.md) 및 [onAfterTaskMove](api/event/onaftertaskmove.md) 이벤트를 발생시키지 않고, `data.save` 또는 `data.batchSave`를 통해 전송되지 않으며, 실행 취소 기록에 추가되지 않습니다.
+
 ### Gantt를 진실의 원천으로
 이 접근 방식에서 **Gantt 자체**가 데이터의 권위 있는 사본을 보유합니다. 여전히 prop나 URL을 통해 작업과 연결을 초기화하거나 로드하지만, 차트가 실행 중일 때 변경 사항은 내부적으로 처리되어 백엔드나 커스텀 핸들러로 업데이트가 전달되며 매 편집마다 React 상태를 거치지 않습니다.
 
@@ -216,7 +239,7 @@ export function GanttTransportExample() {
 
 자세한 내용은 [Gantt를 진실의 원천으로](integrations/react/state/state-management-basics.md#ganttasthesourceoftruth)를 참조하십시오.
 
-## 구성 및 속성
+## 구성 및 속성 {#configuration--props}
 
 React 래퍼는 `config` 속성(gantt.config에 매핑)과 `templates` 속성(gantt.templates에 매핑)을 받습니다.
 
@@ -251,6 +274,13 @@ React 래퍼는 `config` 속성(gantt.config에 매핑)과 `templates` 속성(ga
   }}
 />
 ~~~
+
+ReactGantt는 각 `config` 값의 자체 사본을 Gantt에 제공합니다. 따라서 `config` prop은 고정(frozen)된 상태(예: Valtio 스냅샷, 개발 모드의 Immer 및 Redux Toolkit 상태)에서 그대로 가져올 수 있으며, Gantt는 사용자의 객체에 값을 쓰지 않습니다. `config` 안의 함수(템플릿, 스케일 포맷), 클래스 인스턴스, `Date` 값, React 요소는 평소처럼 동작합니다. 다음 사항에 유의하세요.
+
+- 구성을 변경하려면 새 `config` 값을 전달하세요. 전달한 객체를 직접 변경하고 `render()`를 호출해도 변경 사항은 Gantt에 반영되지 않습니다.
+- 런타임 값은 config 객체가 아니라 Gantt 인스턴스에서 읽으세요. 예를 들어 사용자가 열 크기를 조정한 후 그 너비는 `ref.current.instance.config.columns`에 있습니다(또는 [onColumnResizeEnd](api/event/oncolumnresizeend.md) 이벤트와 함께 전달됩니다). `config`로 전달한 객체는 애플리케이션이 설정한 너비를 유지합니다.
+- `config`가 변경되면 변경된 값만 적용됩니다. 런타임에 변경된 값(조정된 열 너비, 현재 줌 레벨의 스케일, 또는 `ref.current.instance.config`를 통해 설정한 값)은 유지됩니다. 이러한 값을 초기화하려면 인스턴스에 직접 설정하거나 변경된 값을 전달하세요.
+- 레이아웃 셀의 `config`(예: 그리드 셀의 `config.columns`에 있는 열 에디터 `formatter`)에 고정된 클래스 인스턴스가 있으면 여전히 오류가 발생합니다. 해당 열을 `config.columns`에 넣거나, 인스턴스를 고정하지 마세요(Valtio에서는 `ref()`로 감쌉니다).
 
 ### React 컴포넌트를 템플릿에서 사용하기
 

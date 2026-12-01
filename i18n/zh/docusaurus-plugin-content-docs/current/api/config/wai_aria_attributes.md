@@ -20,11 +20,13 @@ gantt.config.wai_aria_attributes = true;
 gantt.init("gantt_here");
 ~~~
 
-**默认值：** true
+**默认值：** undefined。ARIA 输出默认通过 [`gantt.config.accessibility.aria`](api/config/accessibility.md) 启用。
 
 ### Details
 
-在版本 4.1 中新增
+显式设置的 `true` 或 `false` 优先于 `gantt.config.accessibility.aria`。新的配置请使用 `gantt.config.accessibility`。
+
+在版本 4.1 中新增。
 
 ### Related Guides
 - [无障碍访问](guides/accessibility.md#wai-aria-attributes)

@@ -251,6 +251,40 @@ URL 的格式规则如下：
 :::
 
 
+### 批量 JSON 请求 {#batched-json-requests}
+
+将 `batch: true` 与 `mode: "JSON"` 一起设置，可为每种实体类型通过一个 POST 发送待处理的更改。例如，任务更改和链接更改会分别在不同的请求中发送。其他模式（包括 `REST-JSON`）不支持此选项。
+
+~~~js
+gantt.createDataProcessor({
+    url: "/api",
+    mode: "JSON",
+    batch: true
+});
+~~~
+
+每个条目包含行 ID、其操作和数据。例如：
+
+~~~json
+{
+    "batch": [
+        { "id": 12, "action": "updated", "data": { "wbs_code": "1.2" } },
+        { "id": 13, "action": "updated", "data": { "wbs_code": "1.3" } }
+    ]
+}
+~~~
+
+每行返回一个结果。响应可以是 JSON 数组，也可以是在 `batch` 下包含该数组的对象。使用 `sid` 表示原始行 ID，如果服务器分配了新的 ID，则使用 `tid`。响应中省略的行仍处于待处理状态，留待之后再次发送。
+
+~~~json
+[
+    { "sid": 12, "action": "updated" },
+    { "sid": 13, "action": "error" }
+]
+~~~
+
+批处理可减少 HTTP 请求的数量。服务器自行决定如何验证、应用和提交这些更改。为 [存储的 WBS 编码](guides/wbs-and-task-numbering.md) 强制唯一性时，请在保存批次之前验证任务编码的最终集合，以处理编码互换的情况。
+
 ### 请求参数 {#requestparams}
 
 创建/更新/删除请求将包含客户端任务或链接对象的所有公共属性：
@@ -744,7 +778,7 @@ gantt.render();
 
 默认情况下，删除任务会触发其嵌套任务及相关链接的级联删除。Gantt 会为每个被删除的任务和链接发送一个 *delete* 请求。 因此，您不需要在后端维护数据一致性，Gantt 处理得相当妥当。
 
-另一方面，这种策略可能会向后端 API 产生大量的 AJAX 调用，因为 dhtmlxGantt 不支持 AJAX 的批量请求，且任务和链接的数量没有上限。 
+逐条发送记录时，这种策略可能会产生大量请求。如果服务器接受 [批量 JSON 请求](#batched-json-requests)，可启用批处理，按实体类型对待处理的任务和链接更改进行分组。
 
 在这种情况下，可以通过配置 [cascade_delete](api/config/cascade_delete.md) 禁用级联删除。 因此，当一个项目分支被删除时，客户端将仅为顶层项发送删除请求，并期望后端删除相关的链接和子任务。
 

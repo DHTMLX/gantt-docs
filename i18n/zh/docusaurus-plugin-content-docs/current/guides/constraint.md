@@ -27,6 +27,8 @@ gantt.config.lightbox.sections = [
 
 ## 初始化
 
+当灯箱保存引入新的依赖冲突时，可使用[约束冲突解决](guides/auto-scheduling.md#resolving-constraint-conflicts)来显示可选方案。
+
 要将 **constraint** 控件添加到灯箱，请按照下列步骤执行：
 
 1. 在灯箱配置中添加一个 section：

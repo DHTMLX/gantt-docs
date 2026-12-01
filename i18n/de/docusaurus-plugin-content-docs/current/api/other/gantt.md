@@ -44,3 +44,17 @@ const myGantt = Gantt.getGanttInstance();
 ...
 myGantt.destructor();
 ~~~
+
+### registerSchedulingEngine {#registerschedulingengine}
+
+`Gantt.registerSchedulingEngine(name: string, createEngine: () => SchedulingEngine): void` registriert einen benannten Scheduling-Provider. Die Factory muss für jedes Diagramm einen neuen Provider zurückgeben. Der integrierte Name `"v2"` ist reserviert. Wird ein anderer Name erneut registriert, aktualisiert dies die Factory, die für spätere Engine-Instanzen verwendet wird.
+
+Legen Sie [auto_scheduling.engine](api/config/auto_scheduling.md#engine) fest, um die registrierte Engine für ein Diagramm auszuwählen, das das PRO-Plugin für die automatische Planung verwendet.
+
+### createPlanningEngine {#createplanningengine}
+
+`Gantt.createPlanningEngine(plen: PlanningEngineModule): SchedulingEngine` erstellt einen Gantt-Adapter für ein separat geladenes, initialisiertes PlanningEngine-Modul. Das Modul muss einen kompatiblen `Project`-Konstruktor bereitstellen, der eine optionale Einstellung `{ dates?: "string" | "date" }` akzeptiert.
+
+Verwenden Sie diese Methode in der Factory-Funktion, die Sie an `registerSchedulingEngine()` übergeben. Sie ist in PRO-Browser- und Node.js-Bundles verfügbar, die den Adapter bereitstellen. Ein Beispiel finden Sie unter [Using PlanningEngine with Gantt](guides/planning-engine.md).
+
+Beide Methoden zur Einbindung von Scheduling-Providern wurden in v10.1 hinzugefügt.

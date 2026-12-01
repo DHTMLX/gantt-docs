@@ -86,6 +86,7 @@ var cycles = gantt.findCycles();
 
 ### Related Guides
 - [자동 스케줄링](guides/auto-scheduling.md)
+- [순환, 여유 시간 및 크리티컬 패스 분석](api/other/autoscheduling-ext.md)
 
 ### Change log
 - 버전 4.1 에 추가됨

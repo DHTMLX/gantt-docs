@@ -30,7 +30,7 @@ sidebar_label: "dhtmlxGantt와 dhtmlxConnector"
 다음 내용을 수행하십시오:
 
 <ul>
-  <li>아직 받지 않았다면 dhtmlxGantt 패키지 <a href='https://github.com/DHTMLX/connector-php' title='dhtmlxConnector for PHP repository' target='_blank'>여기</a>에서 다운로드하십시오. </li>
+  <li>아직 받지 않았다면 dhtmlxGantt 패키지 <a href='https://github.com/DHTMLX/connector-php' title='dhtmlxConnector for PHP repository' target='_blank' rel='noopener noreferrer'>여기</a>에서 다운로드하십시오. </li>
   <li>패키지를 로컬 웹 서버의 루트 디렉터리에 추출합니다. 추출된 파일은 패키지 파일과 같은 이름의 폴더 - dhtmlxGantt에 저장됩니다.</li>
 </ul>
 

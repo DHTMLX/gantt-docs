@@ -8,7 +8,7 @@ description: "хранит коллекцию кнопок, размещённы
 
 ### Description
 
-@short: Stores a collection of buttons resided in the right bottom corner of the lightbox
+@short: Хранит коллекцию кнопок, размещённых в правом нижнем углу lightbox
 
 @signature: buttons_right: string[]
 

@@ -22,6 +22,15 @@ const json = gantt.serialize();
 }
 ~~~
 
+`serialize()`의 두 번째 인자로 JSON 작업 순서를 명시적으로 지정할 수 있습니다:
+
+~~~js
+const canonical = gantt.serialize("json", { order: "canonical" });
+const display = gantt.serialize("json", { order: "display" });
+~~~
+
+canonical 순서는 현재 작업 계층 구조와 형제 순서를 따릅니다. display 순서는 그리드를 따릅니다. JSON은 [저장된 WBS 코드 확장 기능](guides/wbs-and-task-numbering.md)이 활성화되어 있으면 기본적으로 canonical 순서를 사용하고, 그렇지 않으면 display 순서를 사용합니다.
+
 ## XML 형식
 
 간트 차트의 데이터를 XML 문자열로 직렬화하려면 [serialize](api/method/serialize.md) 메서드를 아래와 같이 사용합니다:

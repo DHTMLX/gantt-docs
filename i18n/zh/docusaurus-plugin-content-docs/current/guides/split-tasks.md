@@ -5,6 +5,8 @@ sidebar_label: "拆分任务"
 
 # 拆分任务
 
+拆分任务使用独立的子记录。若要在单个任务记录内表示工作中断，请使用[任务暂停](guides/resource-leveling.md)。
+
 :::note
 此功能仅在 PRO 版中提供。
 :::

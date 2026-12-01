@@ -22,6 +22,15 @@ const json = gantt.serialize();
 }
 ~~~
 
+Порядок задач в JSON можно задать явно вторым аргументом `serialize()`:
+
+~~~js
+const canonical = gantt.serialize("json", { order: "canonical" });
+const display = gantt.serialize("json", { order: "display" });
+~~~
+
+Канонический порядок следует текущей иерархии задач и порядку соседних элементов. Порядок отображения следует гриду. JSON по умолчанию использует канонический порядок, когда активно [расширение сохранённых кодов WBS](guides/wbs-and-task-numbering.md), и порядок отображения в остальных случаях.
+
 ## Формат XML
 
 Чтобы сериализовать данные из Gantt-графика в XML-строку, используйте метод [serialize](api/method/serialize.md) как показано:

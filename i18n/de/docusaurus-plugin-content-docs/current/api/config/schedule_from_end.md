@@ -6,7 +6,7 @@ description: "Aktiviert die Rückwärtsplanung"
 
 # schedule_from_end
 :::info
-This functionality is available in the PRO edition only. 
+Diese Funktion ist nur in der PRO-Edition verfügbar. 
 :::
 
 :::warning

@@ -19,6 +19,9 @@ lesen Sie den [entsprechenden Artikel](https://dhtmlx.com/docs/products/dhtmlxGa
 
 ## Einschränkungen des Online-Exportdienstes
 
+Der PDF- und PNG-Exportdienst rendert eine [pausierte Aufgabe](guides/resource-leveling.md) als einen einzelnen
+Balken über ihren Datumsbereich.
+
 :::note
 Der Online-Exportdienst hat Zeit- und Größenlimits. Siehe [Limits des Online-Exportdienstes](guides/export-common.md#service-limits).
 :::

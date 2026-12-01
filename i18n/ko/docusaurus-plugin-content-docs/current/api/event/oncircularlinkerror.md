@@ -45,6 +45,8 @@ gantt.attachEvent("onCircularLinkError",function(link, group){
 메서드는 활성화된 상태에서 [auto_scheduling](guides/extensions-list.md#autoscheduling) 플러그인이 필요합니다. 
 :::
 
+v10.1 이상에서 [제약 조건 충돌 해결](api/config/auto_scheduling.md#resolve_constraint_conflicts)이 `"prompt"`로 설정된 경우, 순환을 만드는 링크를 그리면 순환 링크 알림이 열립니다. 알림을 숨기려면 이벤트 핸들러에서 `false`를 반환하세요. 어느 쪽이든 Gantt는 잘못된 링크를 거부합니다.
+
 ### Related API
 - [auto_scheduling](api/config/auto_scheduling.md)
 - [auto_scheduling_descendant_links](api/config/auto_scheduling_descendant_links.md)

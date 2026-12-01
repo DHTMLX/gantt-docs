@@ -61,6 +61,8 @@ var task = gantt.getTask(id).editable = true;
 gantt.config.editable_property = "property_name";
 ~~~
 
+在只读图表中，网格表头的 "+" 以及每一行的 "+" 都显示为禁用状态。设置了 `editable: true` 的任务所在行除外。使用键盘导航时，按 Enter 会像双击一样打开这些任务。带有自身 `readonly: true` 的网格视图表现相同。
+
 ## 特定任务/链接的只读模式 {#readonlymodeforspecifictaskslinks}
 
 要让特定的任务或链接变为只读，请向数据对象中添加 readonly 属性并将其设为 true：
@@ -77,6 +79,16 @@ gantt.getLink(id).readonly = true;
 :::
 
 当任务/链接处于只读时，它不会对点击、双击做出反应，也不可拖动或以任何方式进行编辑。
+
+网格添加列（`name: "add"`）中，只读任务的 "+" 按钮仍然保留，但显示为禁用状态，点击它不会有任何效果。禁用的按钮带有 `gantt_add_disabled` 类。启用无障碍属性后，它还带有 `aria-disabled="true"`。默认情况下，它显示为变暗，使用默认光标，且没有悬停高亮。若要隐藏禁用的按钮，请使用以下 CSS：
+
+~~~css
+.gantt_add_disabled {
+    display: none;
+}
+~~~
+
+使用键盘导航时，在只读任务上按 Enter、Ctrl+Enter、Shift+Left 和 Shift+Right 均无效，Delete 也无效。由 `gantt.groupBy()` 创建的分组行会保留其 "+" 按钮和 Ctrl+Enter（用于向分组中添加任务），除非 `gantt.config.readonly` 设置为 `true`。
 
 如果您想为只读任务显示灯箱，可以通过以下方式手动调用 [gantt.showLightbox(id)](api/method/showlightbox.md)：
 

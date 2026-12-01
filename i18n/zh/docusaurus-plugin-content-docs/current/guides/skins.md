@@ -55,6 +55,8 @@ gantt.setSkin("dark");
 
 [默认皮肤](https://docs.dhtmlx.com/gantt/samples/06_skins/01_default.html)
 
+使用 [`accessibility.increase_contrast`](api/config/accessibility.md) 可在保持 Terrace 皮肤的同时提高文本对比度。
+
 
 ## 'Dark' skin {#darkskin}
 
@@ -69,6 +71,8 @@ gantt.skin = "dark";
 ~~~
 
 ![gantt_dark_skin](/img/gantt_dark_skin.png)
+
+[无障碍合规报告](guides/accessibility-conformance-report.md) 在评估最小文本对比度时包含了深色皮肤。
 
 
 [Dark skin](https://docs.dhtmlx.com/gantt/samples/06_skins/10_dark.html)

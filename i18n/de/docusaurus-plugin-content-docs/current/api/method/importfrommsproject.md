@@ -62,6 +62,7 @@ Die Methode nimmt als Parameter ein Objekt mit Konfigurationseigenschaften einer
 - **durationUnit** - legt eine erwartete Dauer-Einheit fest ("minute", "hour", "day", "week", "month", "year").
 - **projectProperties** - gibt ein Array von Projekt-Eigenschaften an, die in der Antwort enthalten sein sollen.
 - **taskProperties** - gibt ein Array zusätzlicher Task-Eigenschaften an, die importiert werden sollen.
+- **assignmentProperties** - gibt ein Array zusätzlicher Eigenschaften von Ressourcenzuweisungen an, die importiert werden sollen, oder den String "populated", um alle Zuweisungseigenschaften mit Werten zu importieren. Der Parameter wurde in v10.0.4 hinzugefügt und erfordert Version 2.5.0.0 oder höher des Export-Moduls.
 
 Überprüfen Sie die detaillierten Beschreibungen der Import-Einstellungen im [zugehörigen Abschnitt](guides/export-msproject.md#import-settings).
 

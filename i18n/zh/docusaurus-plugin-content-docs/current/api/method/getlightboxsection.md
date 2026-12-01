@@ -40,6 +40,8 @@ time.setValue(null,{
 
 ### Details
 
+如果 section 不存在或已被跳过，该方法在运行时返回 `null`。访问依赖可选功能的 section 之前，请先检查返回结果。
+
 该 section 对象包含以下成员:
 
 ## Properties

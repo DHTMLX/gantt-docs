@@ -407,7 +407,7 @@ const templates = defineGanttTemplates({
 
 ### 组合式
 
-包装器暴露五个组合式函数，以在可引用的引用对象和生命周期安全的形式中包装常见的实例端调用。每一个都需要一个 `Ref<VueGanttRef | null>`，以便等待实例变为可用。
+包装器暴露的组合式函数用于包装常见的实例端调用。每一个都需要一个 `Ref<VueGanttRef | null>`，以便等待实例变为可用。
 
 #### `useGanttActions(ganttRef)`
 
@@ -512,6 +512,39 @@ const { detach } = useGanttEvent(ganttRef, "onTaskDblClick", id => {
 ~~~
 
 在一个一次性监听器无法很好适应 `events` 映射（例如需要根据本地状态更新或取消订阅的监听器）时，请使用它。
+
+### 高级任务表单 {#advanced-task-form}
+
+在付费封装中，通过 `:plugins` 传入 `task_form: true`。在挂载前使用 `getDefaultTaskFormSections()` 复制内置布局。使用 `useTaskForm` 以 ref 形式访问表单状态，并在保存前验证任务。
+
+~~~vue
+<script setup lang="ts">
+import { ref } from "vue";
+import VueGantt, { getDefaultTaskFormSections, useTaskForm } from "@dhx/vue-gantt";
+import type { VueGanttRef } from "@dhx/vue-gantt";
+
+const ganttRef = ref<VueGanttRef | null>(null);
+const { isOpen, taskId } = useTaskForm(ganttRef, {
+    validate: task => task.text?.trim() ? null : { description: "Enter a task name" }
+});
+
+const plugins = { task_form: true };
+const config = {
+    lightbox: {
+        sections: getDefaultTaskFormSections("task"),
+        project_sections: getDefaultTaskFormSections("project"),
+        milestone_sections: getDefaultTaskFormSections("milestone")
+    }
+};
+</script>
+
+<template>
+    <p v-if="isOpen">Editing task {{ taskId }}</p>
+    <VueGantt ref="ganttRef" :plugins="plugins" :config="config" />
+</template>
+~~~
+
+返回以区段名称为键的错误，或返回 `null` 以允许保存。若要选择经典 lightbox，请将 `config.lightbox.advanced` 设置为 `false`。有关布局选项和验证，请参阅[高级任务表单](guides/advanced-task-form.md)。
 
 ## 下一步阅读
 

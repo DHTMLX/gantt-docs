@@ -17,6 +17,8 @@ dhtmlxGantt 提供一个在线导出服务，允许您将甘特图导出为 [PDF
 
 ## 在线导出服务的限制
 
+PDF 和 PNG 导出服务会将[暂停的任务](guides/resource-leveling.md)渲染为跨越其日期范围的单个条形。
+
 :::note
 在线导出服务对时间和请求大小有限制。请参阅[在线导出服务的限制](guides/export-common.md#service-limits)。
 :::

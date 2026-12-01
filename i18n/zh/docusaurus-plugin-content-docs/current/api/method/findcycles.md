@@ -86,6 +86,7 @@ The *gantt.findCycles* 方法将返回以下值：
 
 ### Related Guides
 - [Auto Scheduling](guides/auto-scheduling.md)
+- [Analyze cycles, slack and the critical path](api/other/autoscheduling-ext.md)
 
 ### Change log
 - 4.1版本新增

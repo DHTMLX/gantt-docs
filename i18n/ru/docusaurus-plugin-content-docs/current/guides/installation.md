@@ -145,7 +145,7 @@ npm install dhtmlx-gantt
 3. Перейдите в каталог вашего проекта.
 4. Выполните `npm link dhtmlx-gantt`.
 
-Чтобы увидеть разницу между Community и PRO версиями библиотеки dhtmlxGantt, смотрите соответствующую статью [Community vs PRO Library Versions](guides/editions-comparison.md).
+Чтобы увидеть разницу между Community и PRO версиями библиотеки dhtmlxGantt, смотрите соответствующую статью [Версии библиотеки Community и PRO](guides/editions-comparison.md).
 
 ### **Удаление пробной версии** {#uninstall-trial-version}
 

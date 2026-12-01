@@ -1,9 +1,9 @@
 ---
-title: "Сообщество против PRO-версий библиотеки"
-sidebar_label: "Сообщество против PRO-версий библиотеки"
+title: "Версии библиотеки Community и PRO"
+sidebar_label: "Версии библиотеки Community и PRO"
 ---
 
-# Сообщество против PRO-версий библиотеки
+# Версии библиотеки Community и PRO
 
 Если вам нужно узнать различия между бесплатной Community edition и PRO-версией библиотеки dhtmlxGantt и какие преимущества вы получаете в PRO-издании, это руководство как раз для вас.
 
@@ -45,6 +45,31 @@ PRO-издание включает все функциональные возм
   <tr>
   <td>[Доступность](guides/accessibility.md)</td>
   <td style="text-align:center;">✔️</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
+  <td>[Расширенная форма задачи](guides/advanced-task-form.md)</td>
+  <td style="text-align:center;">❌</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
+  <td>[Встроенная панель инструментов](guides/toolbar.md) и [контекстное меню](guides/context-menu.md)</td>
+  <td style="text-align:center;">✔️</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
+  <td>[Планирование задач, зависящих от трудозатрат, с назначением ресурсов](guides/effort-driven-tasks.md)</td>
+  <td style="text-align:center;">❌</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
+  <td>[Неактивные задачи и связи](guides/inactive-tasks-links.md)</td>
+  <td style="text-align:center;">✔️</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
+  <td>[Сохраняемые WBS-коды, номера структуры и номера строк](guides/wbs-and-task-numbering.md)</td>
+  <td style="text-align:center;">❌</td>
   <td style="text-align:center;">✔️</td>
   </tr>
   <tr>

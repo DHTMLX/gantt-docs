@@ -33,6 +33,8 @@ gantt.attachEvent("onContextMenu", function (taskId, linkId, event) {
 
 ### Details
 
+Если включён [плагин context menu](guides/context-menu.md), Gantt использует это событие, чтобы определить зону и открыть встроенное меню. Чтобы изменить или отменить определённое меню, используйте [onBeforeContextMenu](api/event/onbeforecontextmenu.md).
+
 Правые клики в диаграмме Ганта открывают меню контекстного меню браузера по умолчанию, если не выполняются другие условия.
 В следующем примере клик по задаче вызывает отображение [контекстного меню DHTMLX](https://docs.dhtmlx.com/menu__index.html) и скрывает стандартное контекстное меню браузера.
 

@@ -184,3 +184,4 @@ Es gibt eine Reihe hilfreicher Undo-/Redo-bezogener Ereignisse:
 - [onAfterRedo](api/event/onafterredo.md) - wird ausgelöst, nachdem die [redo](api/method/redo.md) Methode aufgerufen wurde
 - [onBeforeRedoStack](api/event/onbeforeredostack.md) - wird ausgelöst, bevor eine Aktion in den Redo-Stack eingefügt wird
 - [onBeforeUndoStack](api/event/onbeforeundostack.md) - wird ausgelöst, bevor eine Aktion in den Undo-Stack eingefügt wird
+- [onAfterUndoStackChange](api/event/onafterundostackchange.md) - meldet die aktuellen Größen des Undo- und des Redo-Stacks, nachdem sich einer der beiden Stacks geändert hat

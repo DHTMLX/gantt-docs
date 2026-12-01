@@ -135,7 +135,7 @@ gantt.ext.fullscreen.getFullscreenElement();
 ~~~
 
 :::note
-默认情况下，此方法返回 Gantt 图的 HTML 容器。这意味着只有 Gantt 将被扩展到全屏。
+默认情况下，此方法返回 Gantt 图容器；当[内置工具栏](guides/toolbar.md)属于 Gantt 布局时，该容器包含它。工具栏的 `fullscreen` 项需要 `fullscreen` 插件。
 :::
 
 如果您希望在全屏中显示带有附加元素（如头部或工具栏）的 gantt，需要在页面上添加一个自定义容器，如下所示：

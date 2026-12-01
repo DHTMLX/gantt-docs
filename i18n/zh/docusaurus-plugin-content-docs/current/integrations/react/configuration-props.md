@@ -37,7 +37,7 @@ description: "包装属性对 Gantt 配置、模板、事件和数据存储的�
   <tr>
   <td>config</td>
   <td>GanttConfig</td>
-  <td>合并到 [gantt.config](api/overview/properties-overview.md)，例如：[scales_config](api/config/scales.md)、[columns_config](api/config/columns.md)、[autosize_config](api/config/autosize.md)。</td>
+  <td>合并到 [gantt.config](api/overview/properties-overview.md)，例如：[scales_config](api/config/scales.md)、[columns_config](api/config/columns.md)、[autosize_config](api/config/autosize.md)。Gantt 会获得每个值的独立副本，因此该 prop 可以来自冻结状态，并且 Gantt 不会更改你的对象（参见 [Configuration & Props](integrations/react/overview.md#configuration--props)）。</td>
   </tr>
   <tr>
   <td>calendars</td>
@@ -93,6 +93,11 @@ description: "包装属性对 Gantt 配置、模板、事件和数据存储的�
   <td>groupTasks</td>
   <td>GroupConfig | boolean | null</td>
   <td>分组配置对象，或设为 false/null 以禁用分组（参见 [Grouping Tasks ](api/method/groupby.md)。）。</td>
+  </tr>
+  <tr>
+  <td>syncTaskOrder</td>
+  <td>"changes" | "never"</td>
+  <td>控制 <code>tasks</code> 数组的行顺序如何传递到图表。<code>"changes"</code>（默认值）在应用程序更改数组顺序时应用该数组的顺序；<code>"never"</code> 保持图表的行顺序。参见 [tasks 数组的行顺序](integrations/react/overview.md#taskorder)。</td>
   </tr>
   <tr>
   <td>filter</td>
@@ -213,6 +218,39 @@ description: "包装属性对 Gantt 配置、模板、事件和数据存储的�
 - [useZoom](integrations/react/hooks.md#usezoom) - 缩放控制和状态
 - [useSelection](integrations/react/hooks.md#useselection) - 任务选择跟踪
 - [useWorkTime](integrations/react/hooks.md#useworktime) - 工作时间计算
+
+### 高级任务表单 {#advanced-task-form}
+
+在付费封装中，通过 `plugins` prop 启用 `task_form`。在挂载前使用 `getDefaultTaskFormSections()` 复制内置布局。`useTaskForm` 钩子公开表单状态和操作，并可在保存前验证任务。
+
+~~~tsx
+import { useRef } from "react";
+import ReactGantt, { getDefaultTaskFormSections, useTaskForm } from "@dhx/react-gantt";
+import type { ReactGanttRef } from "@dhx/react-gantt";
+
+const plugins = { task_form: true };
+const config = {
+    lightbox: {
+        sections: getDefaultTaskFormSections("task"),
+        project_sections: getDefaultTaskFormSections("project"),
+        milestone_sections: getDefaultTaskFormSections("milestone")
+    }
+};
+
+function TaskChart() {
+    const ganttRef = useRef<ReactGanttRef>(null);
+    const form = useTaskForm(ganttRef, {
+        validate: task => task.text?.trim() ? null : { description: "Enter a task name" }
+    });
+
+    return <>
+        {form.isOpen && <p>Editing task {form.taskId}</p>}
+        <ReactGantt ref={ganttRef} plugins={plugins} config={config} />
+    </>;
+}
+~~~
+
+返回以区段名称为键的错误，或返回 `null` 以允许保存。若要选择经典 lightbox，请将 `config.lightbox.advanced` 设置为 `false`。有关布局选项和验证，请参阅[高级任务表单](guides/advanced-task-form.md)。
 
 ### 使用 ref 直接访问 Gantt 实例
 

@@ -158,5 +158,105 @@
   "sidebar.docs.category.React Gantt": {
     "message": "React 甘特图",
     "description": "侧边栏文档中类别 React 甘特图的标签"
+  },
+  "sidebar.docs.category.What's New & Migration": {
+    "message": "更新日志与迁移",
+    "description": "The label for category 'What's New & Migration' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.What's New & Migration.link.generated-index.title": {
+    "message": "更新日志与迁移",
+    "description": "The generated-index page title for category 'What's New & Migration' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Getting Started": {
+    "message": "快速入门",
+    "description": "The label for category 'Getting Started' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Integrations": {
+    "message": "集成",
+    "description": "The label for category 'Integrations' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.React": {
+    "message": "React",
+    "description": "The label for category 'React' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Data & State Management": {
+    "message": "数据与状态管理",
+    "description": "The label for category 'Data & State Management' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Framework Integrations": {
+    "message": "框架集成",
+    "description": "The label for category 'Framework Integrations' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Framework Integrations.link.generated-index.title": {
+    "message": "React Gantt - 框架集成",
+    "description": "The generated-index page title for category 'Framework Integrations' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Using JS Gantt in React": {
+    "message": "在 React 中使用 JS Gantt",
+    "description": "The label for category 'Using JS Gantt in React' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Using JS Gantt in React.link.generated-index.title": {
+    "message": "在 React 中使用 dhtmlxGantt JS",
+    "description": "The generated-index page title for category 'Using JS Gantt in React' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Vue": {
+    "message": "Vue",
+    "description": "The label for category 'Vue' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.vue-data-&-state": {
+    "message": "数据与状态管理",
+    "description": "The label for category 'Data & State Management' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Using JS Gantt in Vue": {
+    "message": "在 Vue 中使用 JS Gantt",
+    "description": "The label for category 'Using JS Gantt in Vue' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Using JS Gantt in Vue.link.generated-index.title": {
+    "message": "在 Vue 中使用 dhtmlxGantt JS",
+    "description": "The generated-index page title for category 'Using JS Gantt in Vue' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Angular": {
+    "message": "Angular",
+    "description": "The label for category 'Angular' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.angular-data-&-state": {
+    "message": "数据与状态管理",
+    "description": "The label for category 'Data & State Management' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Using JS Gantt in Angular": {
+    "message": "在 Angular 中使用 JS Gantt",
+    "description": "The label for category 'Using JS Gantt in Angular' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Using JS Gantt in Angular.link.generated-index.title": {
+    "message": "在 Angular 中使用 dhtmlxGantt JS",
+    "description": "The generated-index page title for category 'Using JS Gantt in Angular' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.AI Tools": {
+    "message": "AI 工具",
+    "description": "The label for category 'AI Tools' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Backends": {
+    "message": "后端",
+    "description": "The label for category 'Backends' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Backends.link.generated-index.title": {
+    "message": "后端集成",
+    "description": "The generated-index page title for category 'Backends' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Templates of the Gantt Chart": {
+    "message": "甘特图模板",
+    "description": "The label for category 'Templates of the Gantt Chart' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Migrating": {
+    "message": "迁移",
+    "description": "The label for category 'Migrating' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Accessibility": {
+    "message": "无障碍",
+    "description": "The label for category 'Accessibility' in sidebar 'docs'"
+  },
+  "sidebar.docs.link.Overview": {
+    "message": "概述",
+    "description": "The label for link 'Overview' in sidebar 'docs', linking to '/guides/accessibility/'"
   }
 }

@@ -1,6 +1,6 @@
 ---
 sidebar_label: static_background_cells
-title: static_background_cells 구성
+title: static_background_cells 설정
 description: "static_background 모드에서 강조 표시된 셀의 렌더링을 활성화합니다"
 ---
 
@@ -24,29 +24,29 @@ gantt.config.static_background_cells = false;
 
 ### Details
 
-This config is used in conjunction with the [static_background](api/config/static_background.md) config.
-When both **static background** and **static_background_cells** are enabled, 
-gantt.config.static_background_cells = true(default), gantt will render both PNG grid and highlighted cells (ones that have CSS class assigned to them from timeline_cell_class template)
+이 설정은 [static_background](api/config/static_background.md) 설정과 함께 사용됩니다.
+**static background**와 **static_background_cells**가 모두 활성화된 경우, 즉
+gantt.config.static_background_cells = true(기본값)인 경우 Gantt는 PNG 그리드와 강조 표시된 셀(timeline_cell_class 템플릿에서 CSS 클래스가 할당된 셀)을 모두 렌더링합니다.
 
 ~~~js
 gantt.config.static_background = true;
 gantt.config.static_background_cells = true;// enabled by default
 ~~~
 
-If **static_background** is enabled and **static_background_cells** is disabled, gantt will render only PNG grid, as it worked in versions before 6.2.
+**static_background**가 활성화되고 **static_background_cells**가 비활성화된 경우 Gantt는 6.2 이전 버전과 같이 PNG 그리드만 렌더링합니다.
 
 ~~~js
 gantt.config.static_background = true;
 gantt.config.static_background_cells = false;
 ~~~
 
-If **static_background** is disabled, **static_background_cells** has no effect at all.
+**static_background**가 비활성화된 경우 **static_background_cells**는 전혀 영향을 주지 않습니다.
 
 ~~~js
 gantt.config.static_background = false;
 ~~~
 
-This config can be used to revert **static_background** to v6.1.
+이 설정을 사용하여 **static_background**를 v6.1의 동작으로 되돌릴 수 있습니다.
 
 ### Related API
 - [static_background](api/config/static_background.md)

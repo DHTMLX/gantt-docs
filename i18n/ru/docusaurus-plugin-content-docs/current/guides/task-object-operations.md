@@ -1,6 +1,6 @@
 ---
 title: "Task Object/Id"
-sidebar_label: "Task Object/Id"
+sidebar_label: "Объект и ID задачи"
 ---
 
 # Объект задачи/ID

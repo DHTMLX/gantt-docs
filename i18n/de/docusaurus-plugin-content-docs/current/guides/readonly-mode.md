@@ -62,6 +62,8 @@ Standardmäßig ist das beschriebene Verhalten an die Eigenschaft 'editable' ein
 gantt.config.editable_property = "property_name";
 ~~~
 
+In einem schreibgeschützten Diagramm werden das "+" im Kopf des Grids und das "+" jeder Zeile deaktiviert dargestellt. Ausgenommen sind Zeilen von Aufgaben mit `editable: true`. Bei der Tastaturnavigation öffnet die Eingabetaste diese Aufgaben wie ein Doppelklick. Eine Grid-Ansicht mit eigener Einstellung `readonly: true` verhält sich genauso.
+
 
 ## Nur-Lesemodus für spezifische Aufgaben/Verknüpfungen {#readonlymodeforspecifictaskslinks}
 
@@ -79,6 +81,16 @@ Standardmäßig prüft der Gantt, ob eine Aufgabe/Verknüpfung diese Eigenschaft
 :::
 
 Wenn die Aufgabe/Verknüpfung schreibgeschützt ist, reagiert sie nicht auf Klicks, Doppelklicks, ist weder verschiebbar noch irgendwie bearbeitbar.
+
+Die "+"-Schaltfläche einer schreibgeschützten Aufgabe in der Add-Spalte des Grids (`name: "add"`) bleibt an ihrer Stelle, wird aber deaktiviert dargestellt, und ein Klick darauf bewirkt nichts. Die deaktivierte Schaltfläche hat die Klasse `gantt_add_disabled`. Wenn Accessibility-Attribute aktiviert sind, hat sie außerdem `aria-disabled="true"`. Standardmäßig wird sie abgedunkelt dargestellt, mit dem Standard-Cursor und ohne Hover-Hervorhebung. Um deaktivierte Schaltflächen auszublenden, verwenden Sie dieses CSS:
+
+~~~css
+.gantt_add_disabled {
+    display: none;
+}
+~~~
+
+Bei der Tastaturnavigation bewirken Enter, Strg+Enter, Umschalt+Links und Umschalt+Rechts bei einer schreibgeschützten Aufgabe nichts. Auch Entf bewirkt nichts. Gruppenzeilen, die mit `gantt.groupBy()` erstellt wurden, behalten ihre "+"-Schaltfläche und Strg+Enter, mit denen eine Aufgabe in die Gruppe eingefügt wird, sofern `gantt.config.readonly` nicht auf `true` gesetzt ist.
 
 Falls Sie das Lightbox-Fenster für schreibgeschützte Aufgaben anzeigen möchten, können Sie sie manuell mit [gantt.showLightbox(id)](api/method/showlightbox.md) aufrufen:
 

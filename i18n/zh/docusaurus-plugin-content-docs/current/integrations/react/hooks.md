@@ -287,6 +287,31 @@ function TaskDetails({ ganttRef }) {
 }
 ~~~
 
+## useWBS
+
+使用 `useWBS(ganttRef)` 在 React 封装中读取和编辑[已存储的 WBS 编码](guides/wbs-and-task-numbering.md)。通过 `plugins={{ wbs: true }}` 启用该扩展。
+
+~~~tsx
+import { useRef } from "react";
+import ReactGantt, { useWBS, type ReactGanttRef } from "@dhx/react-gantt";
+
+export function ProjectGantt() {
+  const ganttRef = useRef<ReactGanttRef | null>(null);
+  const { available, generate } = useWBS(ganttRef);
+
+  return (
+    <>
+      <button disabled={!available} onClick={() => generate({ mode: "assignMissing" })}>
+        Assign missing codes
+      </button>
+      <ReactGantt ref={ganttRef} plugins={{ wbs: true }} />
+    </>
+  );
+}
+~~~
+
+该钩子公开已存储编码的操作、大纲编号查找以及 `lastOperation`，当已应用的 WBS 操作更改编码时，`lastOperation` 会更新。请使用 Gantt 实例读取行号。
+
 ## useWorkTime
 
 桥接 Gantt 内置的工作时间计算函数。用于高亮非工作时间以及进行符合工作日历的日期运算。
@@ -318,6 +343,42 @@ function GanttWithWeekends() {
   return <ReactGantt ref={ganttRef} templates={templates} tasks={tasks} />;
 }
 ~~~
+
+## useEffortDriven {#useeffortdriven}
+
+将 `useEffortDriven(ganttRef)` 与已配置[工作量驱动任务](guides/effort-driven-tasks.md)的图表一起使用。在图表挂载后，从回调中调用返回的辅助函数。
+
+| 辅助函数 | 作用 |
+| --- | --- |
+| `isEnabled()` | 返回是否启用了工作量计算。 |
+| `getTaskWork(id)`, `setWork(id, work)` | 以配置的工作量单位读取或设置任务工作量。 |
+| `getSchedulingMode(id)`, `setSchedulingMode(id, mode)` | 读取或设置任务的 `SchedulingMode`（`"fixed_duration"`、`"fixed_units"` 或 `"fixed_work"`）。 |
+| `isEffortDriven(id)`, `setEffortDriven(id, enabled)` | 读取或设置任务的工作量驱动标志。 |
+
+将图表的任务 ID 以字符串或数字形式传入。设置函数会调用 `updateTask()`，如果图表或任务不可用则不起作用。仅更改模式或标志不会重新计算工作量。请向 `getTaskWork()` 传入现有任务的 ID。
+
+~~~tsx
+import { useRef } from "react";
+import ReactGantt, {
+    useEffortDriven,
+    type ReactGanttProps,
+    type ReactGanttRef
+} from "@dhx/react-gantt";
+
+function EffortChart({ config, tasks, resources }: Pick<ReactGanttProps, "config" | "tasks" | "resources">) {
+    const ganttRef = useRef<ReactGanttRef>(null);
+    const effort = useEffortDriven(ganttRef);
+
+    return (
+        <>
+            <button onClick={() => effort.setWork(1, 40)}>Set work to 40 hours</button>
+            <ReactGantt ref={ganttRef} config={config} tasks={tasks} resources={resources} />
+        </>
+    );
+}
+~~~
+
+此示例假定任务 `1` 存在，并且 `config.effort` 以小时为单位启用了工作量计算。
 
 ## Composing hooks
 

@@ -170,7 +170,7 @@ showToday(): void {
 
 Используйте [Основы связывания данных и управления состоянием](integrations/angular/state/state-management-basics.md) для рассмотрения компромиссов моделей.
 
-## Конфигурация, Шаблоны, Плагины, Тема, Локализация
+## Конфигурация, шаблоны, плагины, тема, локализация
 
 Используйте эти входы для декларативной настройки диаграммы вместо императивных вызовов `instance`.
 
@@ -298,6 +298,49 @@ dataConfig = {
 - удаление пар `create` + `delete`,
 - удаление внутреннего `!nativeeditor_status` из полезной нагрузки.
 
+## Расширенная форма задачи {#advanced-task-form}
+
+В платной обёртке передайте `task_form: true` через `[plugins]`. Используйте `getDefaultTaskFormSections()`, чтобы скопировать встроенный макет перед монтированием. Подключите `GanttTaskFormService` в `providers` компонента и вызовите его `connect`, когда обёртка сгенерирует событие `ready`. Сервис предоставляет состояние формы в виде сигналов и может проверять задачи перед сохранением.
+
+~~~ts
+import { Component, inject } from "@angular/core";
+import {
+    DhxGanttComponent,
+    GanttTaskFormService,
+    getDefaultTaskFormSections,
+    type GanttStatic
+} from "@dhx/angular-gantt";
+
+@Component({
+    selector: "app-task-chart",
+    standalone: true,
+    imports: [DhxGanttComponent],
+    providers: [GanttTaskFormService],
+    template: `
+        <dhx-gantt [plugins]="plugins" [config]="config" (ready)="onReady($event)"></dhx-gantt>
+    `
+})
+export class TaskChartComponent {
+    readonly form = inject(GanttTaskFormService);
+    readonly plugins = { task_form: true };
+    readonly config = {
+        lightbox: {
+            sections: getDefaultTaskFormSections("task"),
+            project_sections: getDefaultTaskFormSections("project"),
+            milestone_sections: getDefaultTaskFormSections("milestone")
+        }
+    };
+
+    onReady({ instance }: { instance: GanttStatic }) {
+        this.form.connect(instance, {
+            validate: task => task.text?.trim() ? null : { description: "Enter a task name" }
+        });
+    }
+}
+~~~
+
+Читайте `form.isOpen()`, чтобы узнать, открыта ли форма. Возвращайте ошибки по именам секций или `null`, чтобы разрешить сохранение. Чтобы выбрать классический lightbox, установите `config.lightbox.advanced` в `false`. Параметры макета и проверку см. в статье [Advanced Task Form](guides/advanced-task-form.md).
+
 ## Ввод `customLightbox`
 
 Используйте `customLightbox` для замены встроенного lightbox Gantt на компонент Angular.
@@ -418,6 +461,9 @@ resetFilter(): void {
 - `GanttStatic`
 - `CustomLightboxConfig`
 - `Calendar`, `Marker`
+- `WBSConfig`, `WBSRequest`, `WBSResult`, `WBSOperationPlan` и связанные типы WBS
+
+Чтобы работать с [сохранёнными кодами WBS](guides/wbs-and-task-numbering.md), передайте `[plugins]="{ wbs: true }"` и вызывайте `instance.ext.wbs` у готового экземпляра Gantt.
 
 ### `SerializedTask` vs `Task`
 

@@ -56,6 +56,8 @@ gantt.setSkin("dark");
 
 [Скин по умолчанию](https://docs.dhtmlx.com/gantt/samples/06_skins/01_default.html)
 
+Используйте [`accessibility.increase_contrast`](api/config/accessibility.md), чтобы повысить контрастность текста, сохраняя скин Terrace.
+
 
 ## 'Dark' skin {#darkskin}
 
@@ -70,6 +72,8 @@ gantt.skin = "dark";
 ~~~
 
 ![gantt_dark_skin](/img/gantt_dark_skin.png)
+
+[Отчёт о соответствии требованиям доступности](guides/accessibility-conformance-report.md) включает тёмный скин в оценку минимальной контрастности текста.
 
 
 [Темный скин](https://docs.dhtmlx.com/gantt/samples/06_skins/10_dark.html)

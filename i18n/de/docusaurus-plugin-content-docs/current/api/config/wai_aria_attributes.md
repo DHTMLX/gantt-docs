@@ -20,11 +20,15 @@ gantt.config.wai_aria_attributes = true;
 gantt.init("gantt_here");
 ~~~
 
-**Standardwert:** true
+**Standardwert:** undefined. Die ARIA-Ausgabe ist standardmäßig über
+[`gantt.config.accessibility.aria`](api/config/accessibility.md) aktiviert.
 
 ### Details
 
-Hinzugefügt in Version 4.1
+Ein expliziter Wert `true` oder `false` hat Vorrang vor `gantt.config.accessibility.aria`. Verwenden Sie
+`gantt.config.accessibility` für neue Konfigurationen.
+
+Hinzugefügt in Version 4.1.
 
 ### Related Guides
 - [Accessibility](guides/accessibility.md#wai-aria-attributes)

@@ -94,6 +94,33 @@ sidebar_label: "皮肤自定义"
 
 所有变量都可以在包的 codebase/sources/less/src/themes/variables.less 文件中找到。
 
+### 工具栏主题变量 {#toolbar-theme-variables}
+
+使用这些变量来设置[工具栏](guides/toolbar.md)的样式。颜色默认值引用相应的 `--dhx-gantt-base-colors-*` 变量。
+
+| 变量 | 默认值 | Contrast White 和 Contrast Black |
+| --- | --- | --- |
+| `--dhx-gantt-toolbar-height` | 44 px | 44 px |
+| `--dhx-gantt-toolbar-background` | `background` | `background` |
+| `--dhx-gantt-toolbar-border` | `border` | `border` |
+| `--dhx-gantt-toolbar-segmented-background` | `background-alt` | `background` |
+| `--dhx-gantt-toolbar-segmented-border` | `transparent` | `border` |
+| `--dhx-gantt-toolbar-segmented-color` | `text-light` | `text-base` |
+
+在 `:root` 上设置 `--dhx-gantt-*` 变量可对整个主题生效。对于对比度皮肤，请在 `:root[data-gantt-theme="contrast-white"]` 和 `:root[data-gantt-theme="contrast-black"]` 上覆盖它们的值。更改图表内工具栏的高度时，请为其[显式布局单元格](guides/toolbar.md#add-a-toolbar)设置相匹配的 `height`。
+
+要更改某个工具栏的分段控件，请通过 `gantt.config.toolbar.css` 为该工具栏指定一个类，并在该类上设置 `--dhx-ui-toolbar-segmented-*` 变量：
+
+~~~css
+.project-toolbar {
+    --dhx-ui-toolbar-segmented-background: var(--dhx-gantt-base-colors-background);
+    --dhx-ui-toolbar-segmented-border: var(--dhx-gantt-base-colors-border);
+    --dhx-ui-toolbar-segmented-color: var(--dhx-gantt-base-colors-text-base);
+}
+~~~
+
+对于针对预发布版本编写的自定义样式，当前选中分段的选择器为 `.dhx_ui_segmented.dhx_ui_radio_group .dhx_ui_radio_row:has(.dhx_ui_radio:checked)`。请在 Gantt 样式表之后加载所有选中状态的覆盖样式，并将其限定在 `@media (forced-colors: none)` 内，以便在强制颜色模式下保留系统颜色。
+
 ## 如何自定义皮肤
 
 最简单的自定义 Gantt 外观的方法是通过在您的样式表中覆盖相关的 CSS 变量。以下是一个示例：

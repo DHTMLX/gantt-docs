@@ -124,6 +124,7 @@ dp.setTransactionMode("POST", true);
 	<li><b><i>mode</i></b> - (<i>string</i>) - режим отправки данных, "GET", "POST", "REST", "JSON", "REST-JSON"</li>
 	<li><b><i>headers</i></b> - (<i>object</i>) - набор заголовков, заданных как пары <code>"key":"value"</code>, которые должны быть отправлены с запросом</li>
 	<li><b><i>payload</i></b> - (<i>object</i>) - дополнительные данные, заданные как пары <code>"key":"value"</code>, которые следует отправить на сервер вместе с заголовками</li>
+	<li><b><i>batch</i></b> - (<i>boolean</i>) - отправляет накопленные изменения пакетными запросами в режиме JSON. По умолчанию <code>false</code>.</li>
 </ul>
 ~~~js
 dp.setTransactionMode({
@@ -137,7 +138,13 @@ dp.setTransactionMode({
 	}
 }, true);
 ~~~
+
+~~~js
+dp.setTransactionMode({ mode: "JSON", batch: true });
+~~~
 </ul>
+
+Формат запроса и ответа описан в разделе [Batched JSON requests](guides/server-side.md#batched-json-requests).
 
 <ul id="setUpdated">
 	<li>

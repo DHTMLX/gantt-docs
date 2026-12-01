@@ -37,5 +37,7 @@ gantt.autoSchedule(taskId);
 此方法需要在页面上引入 [auto_scheduling](guides/extensions-list.md#autoscheduling) 插件。
 :::
 
+如需重新计算排程并读取更新和冲突，请使用 [ext.autoScheduling.solve()](api/other/autoscheduling-ext.md)。
+
 ### Related Guides
 - [自动排程](guides/auto-scheduling.md)

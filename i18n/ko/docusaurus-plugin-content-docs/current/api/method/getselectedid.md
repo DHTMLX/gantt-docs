@@ -10,10 +10,10 @@ description: "선택된 작업의 ID를 반환합니다"
 
 @short: 선택된 작업의 ID를 반환합니다
 
-@signature: getSelectedId: () =\> string
+@signature: getSelectedId: () =\> string | number | null
 
 ### Returns
-- ` id` - (string) - 선택된 작업의 ID 또는 Gantt 차트에서 작업이 하나도 선택되지 않은 경우 <i>null</i>를 반환합니다
+- ` id` - (string | number | null) - 선택된 작업의 ID 또는 Gantt 차트에서 작업이 하나도 선택되지 않은 경우 <i>null</i>를 반환합니다
 
 ### Example
 

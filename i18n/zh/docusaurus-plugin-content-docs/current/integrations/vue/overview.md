@@ -188,6 +188,54 @@ const modals = {
 
 使用 `filter` 进行任务筛选，使用 `resourceFilter` 进行资源面板筛选。
 
+## 工作量驱动任务 {#effort-driven-tasks}
+
+通过 `config` prop 配置[工作量驱动任务计算](guides/effort-driven-tasks.md)，并提供任务分配和资源。使用 `useEffortDriven(ganttRef)` 读取和编辑工作量、调度模式以及工作量驱动标志。它返回一个计算值，因此在脚本中请通过 `.value` 访问这些辅助函数。
+
+~~~vue
+<script setup lang="ts">
+import { ref } from "vue";
+import VueGantt, {
+    defineGanttConfig,
+    useEffortDriven,
+    type SerializedTask,
+    type VueGanttRef
+} from "@dhx/vue-gantt";
+
+const config = defineGanttConfig({
+    date_format: "%Y-%m-%d",
+    work_time: true,
+    effort: {
+        enabled: true,
+        mode: "fixed_work",
+        effort_driven: false,
+        work_unit: "hour",
+        hours_per_day: 8
+    }
+});
+const resources = [{ id: 2, text: "Maya" }];
+const tasks = ref<SerializedTask[]>([{
+    id: 1,
+    text: "Review design",
+    start_date: "2027-04-05",
+    duration: 3,
+    owner_id: [{ resource_id: 2, value: 8 }]
+}]);
+
+const ganttRef = ref<VueGanttRef | null>(null);
+const effort = useEffortDriven(ganttRef);
+
+function setReviewWork() {
+    effort.value.setWork(1, 40);
+}
+</script>
+
+<template>
+    <button @click="setReviewWork">Set work to 40 hours</button>
+    <VueGantt ref="ganttRef" :config="config" :tasks="tasks" :resources="resources" />
+</template>
+~~~
+
 ## 公共示例场景映射
 
 这些封装特性在公开示例路由中有所覆盖。可以从 GitHub 上的 [`vue-gantt-examples`](https://github.com/DHTMLX/vue-gantt-examples) 本地运行，或尝试 [在线演示](https://dhtmlx.github.io/vue-gantt-examples/)。

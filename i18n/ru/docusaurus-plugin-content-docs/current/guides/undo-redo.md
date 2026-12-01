@@ -185,3 +185,4 @@ gantt.config.undo_types = {
 - [onAfterRedo](api/event/onafterredo.md) - срабатывает после вызова метода [redo](api/method/redo.md)
 - [onBeforeRedoStack](api/event/onbeforeredostack.md) - срабатывает перед добавлением действия в стек redo
 - [onBeforeUndoStack](api/event/onbeforeundostack.md) - срабатывает перед добавлением действия в стек undo
+- [onAfterUndoStackChange](api/event/onafterundostackchange.md) - сообщает текущие размеры стеков undo и redo после изменения любого из них

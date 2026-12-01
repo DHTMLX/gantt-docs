@@ -19,6 +19,8 @@ dhtmlxGantt 라이브러리는 Gantt 차트의 데이터를 MS Project로 내보
 
 ## 온라인 내보내기 서비스 제한
 
+MS Project 가져오기 및 내보내기에서는 [작업 일시 중지](guides/resource-leveling.md)가 생략됩니다.
+
 :::note
 온라인 내보내기 서비스에는 시간 제한과 요청 크기 제한이 있습니다. [온라인 내보내기 서비스 제한](guides/export-common.md#service-limits)을 참조하십시오.
 :::
@@ -574,7 +576,7 @@ gantt.importFromMSProject({
 
 **관련 샘플**: [Gantt. Resource calendars settings for export/import in MSProject and Primavera6](https://snippet.dhtmlx.com/10czv54b)
 
-#### 리소스 및 리소스 할당
+#### 리소스 및 리소스 할당 {#resources-and-resource-assignments}
 
 파일 내 리소스가 있는 경우 가져오기 시 resources 배열에 포함됩니다. resources 속성의 calendar 매개변수는 리소스 달력을 지정합니다:
 
@@ -614,6 +616,25 @@ gantt.importFromMSProject({
         // 더 많은 리소스
     ]
 }
+~~~
+
+리소스 할당의 추가 속성 및 사용자 정의 속성을 가져오려면 필요한 필드의 배열 또는 값이 있는 모든 할당 필드를 가져오는 "populated" 문자열을 `assignmentProperties` 입력으로 전달합니다. 값은 각 할당의 `$custom_data` 객체에 담겨 반환됩니다. 이 입력은 v10.0.4부터 MS Project 파일에서 사용할 수 있으며 export 모듈 버전 2.5.0.0 이상이 필요합니다:
+
+~~~js
+gantt.importFromMSProject({
+    data: file,
+    assignmentProperties: ["Cost", "Text1"],
+    callback: (project) => {
+        project.data.assignments.forEach((assignment) => {
+            if (assignment.$custom_data) {
+                assignment.cost = assignment.$custom_data["Cost"];
+                assignment.comment = assignment.$custom_data["Text1"];
+                delete assignment.$custom_data;
+            }
+        });
+        gantt.parse(project.data);
+    }
+});
 ~~~
 
 ## 대용량 파일의 요청 크기 제한 및 가져오기 {#limits-on-request-size-and-import-of-large-files}

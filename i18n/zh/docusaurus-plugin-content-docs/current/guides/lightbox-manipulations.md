@@ -17,6 +17,8 @@ var value = gantt.getLightboxSection('description').getValue();
 gantt.getLightboxSection('description').setValue('abc');
 ~~~
 
+对于高级任务表单，请使用 [`gantt.ext.taskForm`](guides/advanced-task-form.md#api) 访问已挂载的控件，或在其布局中定位字段。
+
 
 ## 检查 lightbox 是否打开
 

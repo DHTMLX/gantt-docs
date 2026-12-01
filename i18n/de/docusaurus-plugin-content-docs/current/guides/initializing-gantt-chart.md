@@ -1,6 +1,6 @@
 ---
 title: "dhtmlxGantt in Plain JS/HTML"
-sidebar_label: "Quick Start"
+sidebar_label: "Schnellstart"
 ---
 
 import { FrameworkIcon } from '@site/src/components/FrameworkIcon';

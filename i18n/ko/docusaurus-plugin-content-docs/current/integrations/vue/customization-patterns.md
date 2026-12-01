@@ -318,6 +318,29 @@ const data = {
 
 모달 스타일의 대체의 경우 [`customLightbox`](#replace-the-task-form-customlightbox)을 선호하세요.
 
+## useWBS
+
+Vue 래퍼에서 [저장된 WBS 코드](guides/wbs-and-task-numbering.md)를 읽고 편집하려면 `useWBS(ganttRef)`를 사용합니다. 확장 기능은 `plugins` prop으로 활성화하세요.
+
+~~~vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { VueGantt, useWBS, type VueGanttRef } from "@dhtmlx/trial-vue-gantt";
+
+const ganttRef = ref<VueGanttRef | null>(null);
+const { available, generate } = useWBS(ganttRef);
+</script>
+
+<template>
+  <button :disabled="!available" @click="generate({ mode: 'assignMissing' })">
+    Assign missing codes
+  </button>
+  <VueGantt ref="ganttRef" :plugins="{ wbs: true }" />
+</template>
+~~~
+
+`available`과 `lastOperation`은 Vue ref입니다. `lastOperation`은 적용된 WBS 작업이 코드를 변경할 때 업데이트됩니다. 이 컴포저블은 개요 번호 조회도 노출합니다. 행 번호를 읽으려면 Gantt 인스턴스를 사용하세요.
+
 ## 커스텀 그리드 인라인 편집기
 
 그리드 셀에 맞춤 편집 위젯이 필요할 때 `inlineEditors`를 사용합니다.

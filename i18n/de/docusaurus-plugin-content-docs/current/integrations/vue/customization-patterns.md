@@ -319,6 +319,29 @@ Verwenden Sie dies anstelle von `customLightbox`, wenn:
 
 Für eine Modal-ähnliche Ersetzung bevorzugen Sie [`customLightbox`](#replace-the-task-form-customlightbox).
 
+## useWBS
+
+Verwenden Sie `useWBS(ganttRef)`, um [gespeicherte WBS-Codes](guides/wbs-and-task-numbering.md) im Vue-Wrapper zu lesen und zu bearbeiten. Aktivieren Sie die Erweiterung mit der Prop `plugins`.
+
+~~~vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { VueGantt, useWBS, type VueGanttRef } from "@dhtmlx/trial-vue-gantt";
+
+const ganttRef = ref<VueGanttRef | null>(null);
+const { available, generate } = useWBS(ganttRef);
+</script>
+
+<template>
+  <button :disabled="!available" @click="generate({ mode: 'assignMissing' })">
+    Assign missing codes
+  </button>
+  <VueGantt ref="ganttRef" :plugins="{ wbs: true }" />
+</template>
+~~~
+
+`available` und `lastOperation` sind Vue-Refs. `lastOperation` wird aktualisiert, wenn eine angewendete WBS-Operation Codes ändert. Das Composable stellt außerdem Nachschlagefunktionen für Gliederungsnummern bereit. Verwenden Sie die Gantt-Instanz, um Zeilennummern zu lesen.
+
 ## Custom Grid Inline Editors
 
 Verwenden Sie `inlineEditors`, wenn Benutzer benutzerdefinierte Bearbeitungs-Widgets für Rasterzellen benötigen.

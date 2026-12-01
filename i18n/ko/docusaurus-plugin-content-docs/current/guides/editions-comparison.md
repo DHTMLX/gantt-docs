@@ -48,6 +48,31 @@ DHTMLX Gantt v10부터 무료 에디션은 **Community edition**이며 **MIT 라
   <td style="text-align:center;">✔️</td>
   </tr>
   <tr>
+  <td>[고급 작업 양식](guides/advanced-task-form.md)</td>
+  <td style="text-align:center;">❌</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
+  <td>[기본 제공 툴바](guides/toolbar.md) 및 [컨텍스트 메뉴](guides/context-menu.md)</td>
+  <td style="text-align:center;">✔️</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
+  <td>[리소스 할당을 통한 작업량 기반 작업 스케줄링](guides/effort-driven-tasks.md)</td>
+  <td style="text-align:center;">❌</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
+  <td>[비활성 작업 및 링크](guides/inactive-tasks-links.md)</td>
+  <td style="text-align:center;">✔️</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
+  <td>[저장된 WBS 코드, 개요 번호 및 행 번호](guides/wbs-and-task-numbering.md)</td>
+  <td style="text-align:center;">❌</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
   <td>[프로젝트에 달력 할당](guides/working-time.md#assigning-calendar-to-project)</td>
   <td style="text-align:center;">❌</td>
   <td style="text-align:center;">✔️</td>

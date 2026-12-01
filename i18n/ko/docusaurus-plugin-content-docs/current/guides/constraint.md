@@ -26,6 +26,8 @@ gantt.config.lightbox.sections = [
 
 ## Initialization
 
+새로운 의존성 충돌이 라이트박스 저장 시 발생할 때 선택지를 표시하려면 [제약 조건 충돌 해결](guides/auto-scheduling.md#resolving-constraint-conflicts)을 사용하세요.
+
 To add the **constraint** control to the lightbox, follow the steps below:
 
 다음 단계에 따라 lightbox에 **constraint** 컨트롤을 추가합니다:

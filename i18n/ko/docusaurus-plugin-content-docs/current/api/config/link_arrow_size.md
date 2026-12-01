@@ -19,12 +19,12 @@ gantt.config.link_arrow_size = 8;
 gantt.init("gantt_here");
 ~~~
 
-**기본값:** 6
+**Default value:** 6
 
 ### Details
 
-The property specifies the size of the HTML element and does not change the actual size of the link arrow.
-To change it, you need to use CSS.
+이 속성은 HTML 요소의 크기를 지정하며 링크 화살표의 실제 크기는 변경하지 않습니다.
+화살표 크기를 변경하려면 CSS를 사용해야 합니다.
 
 다양한 스킨에 대한 스타일을 찾으려면 예제를 확인하세요:
 

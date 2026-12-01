@@ -55,6 +55,11 @@ gantt.config.links.start_to_start = "start2start";
   <th>이름</th><th>유형</th><th>설명</th>
   </tr>
   <tr>
+  <td><b class="subproperty">active</b></td>
+  <td><i>boolean</i></td>
+  <td>링크를 [비활성](guides/inactive-tasks-links.md)으로 만들려면 <i>false</i>로 설정합니다. 링크의 양쪽 끝 작업 중 하나라도 비활성이면 해당 링크도 비활성입니다.</td>
+  </tr>
+  <tr>
   <td><b class="subproperty">lag</b></td>
   <td><i>number</i></td>
   <td>[작업의 지연](guides/auto-scheduling.md#settinglagandleadtimesbetweentasks)</td>

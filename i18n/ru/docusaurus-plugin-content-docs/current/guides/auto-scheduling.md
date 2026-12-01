@@ -181,6 +181,61 @@ gantt.config.columns = [
 Под независимыми задачами здесь мы подразумеваем задачи, у которых нет ни successors, ни predecessors. Иными словами, это задачи, у которых нет связей/зависимостей с другими задачами или их родителями.
 :::
 
+## Разрешение конфликтов ограничений {#resolving-constraint-conflicts}
+
+Зависимость может требовать дату, которая выходит за рамки ограничения задачи. Gantt может сохранить ограничение, скорректировать его или спросить пользователя, как разрешить новый конфликт. Чтобы включить диалог, включите авто-распределение и `apply_constraints` в [конфигурации auto_scheduling](api/config/auto_scheduling.md#resolve_constraint_conflicts).
+
+~~~js
+gantt.plugins({ auto_scheduling: true, undo: true });
+gantt.config.auto_scheduling = {
+    enabled: true,
+    apply_constraints: true,
+    resolve_constraint_conflicts: "prompt"
+};
+gantt.init("gantt_here");
+~~~
+
+| Режим | Поведение |
+| --- | --- |
+| `"keep"` (по умолчанию) | Сохраняет ограничение, даже если зависимость остаётся невыполненной. |
+| `"adjust"` | Автоматически сдвигает дату ограничения и сохраняет тип ограничения. |
+| `"prompt"` | Показывает конфликты и просит пользователя выбрать способ разрешения. |
+
+Gantt проверяет новые конфликты после перемещения и изменения размера задач, сохранения в lightbox и редактирования в ячейках. Также проверяются программные изменения, явно выполняемые как пользовательские. Разбор данных, добавление или удаление связи и вызов `gantt.autoSchedule()` этот диалог не открывают. Создание связи, которая приведёт к циклу, может показать отдельное [уведомление о циклической связи](api/event/oncircularlinkerror.md).
+
+В диалоге описаны затронутые задачи и даты. Кнопка Apply становится доступной, когда пользователь выбирает способ разрешения. Выбор применяется ко всем конфликтам в диалоге.
+
+- **Move constraint date** сохраняет тип ограничения.
+- **Deactivate dependency** оставляет связи в проекте и [помечает их неактивными](guides/inactive-tasks-links.md#how-gantt-determines-activity). Gantt предлагает этот вариант, когда известные зависимости можно деактивировать, чтобы разрешить все новые конфликты.
+- **Remove constraint** очищает дату ограничения и восстанавливает ASAP при прямом планировании или ALAP при обратном.
+- **Keep constraint** оставляет зависимость невыполненной.
+
+Cancel, Escape или щелчок за пределами диалога отменяют изменение. Включите плагин Undo, чтобы принятое изменение и его разрешение объединялись в один шаг отмены. В режимах `"adjust"` и `"prompt"` известные невыполненные связи получают класс `gantt_link_conflict` и по умолчанию отображаются красным пунктиром. Провайдер, который не передаёт идентификаторы связей, вызвавших конфликт, не может обеспечить эту отметку и предложить деактивацию зависимости для такого конфликта.
+
+### Сохранение пользовательской формы {#saving-a-custom-form}
+
+Используйте [asUserEdit](api/other/autoscheduling-ext.md), когда пользовательская форма редактирует существующую задачу и вызывает `updateTask()`. Передайте колбэк синхронно и обновите в нём указанную задачу.
+
+~~~js
+function saveTask(id, text, startDate) {
+    return gantt.ext.autoScheduling.asUserEdit(id, () => {
+        const task = gantt.getTask(id);
+        task.text = text;
+        task.start_date = startDate;
+        task.end_date = gantt.calculateEndDate({
+            start_date: startDate,
+            duration: task.duration,
+            task
+        });
+        gantt.updateTask(id);
+    });
+}
+~~~
+
+Для обновлений задач, описанных в виде набора изменений, используйте `apply(changes, { interactive: true })`. Если любой из методов возвращает `resolution: "pending"`, дождитесь [onAfterAutoScheduleConflictResolve](api/event/onafterautoscheduleconflictresolve.md), чтобы обработать итоговый результат.
+
+Чтобы показать собственный диалог, верните `false` из [onBeforeAutoScheduleConflictResolve](api/event/onbeforeautoscheduleconflictresolve.md) и используйте его массив `resolutions` как варианты выбора для пользователя. Вызовите переданный колбэк `resolve` с выбранным вариантом или `"cancel"`. Чтобы изменить встроенный текст, переопределите ключи `as_conflict_*` в [gantt.locale.labels](guides/localization.md#creating-a-custom-locale).
+
 ## Установка задержек (lag) и опережения (lead) между задачами {#settinglagandleadtimesbetweentasks}
 
 Lag и lead — это специальные значения, используемые для создания сложных отношений между задачами.
@@ -212,6 +267,8 @@ Gantt не предоставляет встроенного UI для реда�
 **Связанный пример**  [Edit-lag Popup]
 
 ## Отключение авто-распределения для конкретных задач {#disabling-auto-scheduling-for-specific-tasks}
+
+Чтобы исключить задачу, ветку проекта или зависимость из планирования, оставив их на диаграмме, используйте [неактивные задачи и связи](guides/inactive-tasks-links.md#how-gantt-determines-activity).
 
 Чтобы отключить авто-распределение для конкретной задачи и сделать её ручной, задайте свойство **auto_scheduling** объекта задачи значением *false*:
 
@@ -259,6 +316,7 @@ gantt.init("gantt_here");
 - [findCycles](api/method/findcycles.md)
 - [isCircularLink](api/method/iscircularlink.md)
 - [getConnectedGroup](api/method/getconnectedgroup.md)
+- [gantt.ext.autoScheduling](api/other/autoscheduling-ext.md)
 
 ### Активация
 
@@ -355,6 +413,127 @@ gantt.getConnectedGroup(18);
 // => {links:["16", "17", "18"], tasks:[18, 17, 19, 20]}
 ~~~
 
+## Scheduling API {#scheduling-api}
+
+Используйте [gantt.ext.autoScheduling](api/other/autoscheduling-ext.md) вместе с плагином `auto_scheduling`, чтобы получать расписание в виде данных, просматривать изменения заранее или применять их. Параметр `enabled` управляет автоматическим планированием. Вызывайте методы планирования явно, когда ваше приложение само определяет, когда их запускать.
+
+| Метод | Изменяет диаграмму? | Назначение |
+| --- | --- | --- |
+| `preview()` | Нет | Предварительный просмотр эффектов планирования для предлагаемых изменений. |
+| `analyze()` | Нет | Чтение запаса, критического пути и циклов для принятой диаграммы. |
+| `solve()` | Да | Пересчёт так же, как это делает `gantt.autoSchedule()`, с возвратом результата. |
+| `apply()` | Да | Запись набора изменений с последующим планированием диаграммы (по выбору). |
+
+Для выравнивания ресурсов, отчётов о загрузке, сравнения вариантов и подбора персонала используйте [провайдер планирования, поддерживающий эти возможности](guides/planning-engine.md).
+
+### Пересчёт и чтение результата
+
+Метод `solve()` возвращает даты, конфликты и циклы. Он возвращает `null`, если запуск отменён или планирование уже выполняется.
+
+~~~js
+const result = gantt.ext.autoScheduling.solve({ subtree: { task: 5 } });
+if (result) {
+    for (const update of result.updates) {
+        console.log(update.id, update.start_date, update.end_date);
+    }
+}
+~~~
+
+### Предварительный просмотр изменения {#previewing-a-change}
+
+Опишите свои изменения в виде [набора изменений](api/other/autoscheduling-ext.md#scheduling-changes). Предварительный просмотр сообщает об изменениях расписания, которые следуют из этих правок. Сами входные правки в `updates` как изменения не отображаются.
+
+~~~js
+const changes = {
+    tasks: { update: [{ id: 5, start_date: new Date(2027, 3, 5) }] },
+    links: { add: [{ source: 2, target: 7, type: gantt.config.links.finish_to_start }] }
+};
+const preview = gantt.ext.autoScheduling.preview(changes, {
+    analytics: { criticalPath: true }
+});
+const newConflicts = preview.conflicts.filter(conflict => conflict.isNew);
+~~~
+
+Перед применением изменения проверьте `preview.cycles` и `newConflicts`. Используйте `summary.finishBefore` и `summary.finishAfter`, чтобы показать влияние изменения на завершение проекта. Вызовите `preview(null)`, чтобы увидеть, как текущая диаграмма была бы спланирована без добавления правки.
+
+Предварительный просмотр описывает данные на момент вызова. Запускайте его снова после принятия или отмены правки, перезагрузки данных или изменения календарей либо параметров планирования.
+
+### Чтение запаса и критического пути
+
+Используйте `analyze()`, чтобы изучить текущее принятое расписание. По умолчанию метод рассчитывает и запас, и критический путь. Циклы могут сделать аналитику недоступной.
+
+~~~js
+const { analytics } = gantt.ext.autoScheduling.analyze();
+if (analytics.status === "available") {
+    console.log(analytics.criticalPath?.tasks, analytics.slack);
+}
+~~~
+
+### Применение набора изменений
+
+Запишите принятый набор изменений с помощью `apply(changes)`. Передайте `{ solve: true }`, чтобы пересчитать расписание после записи. Gantt проверяет входные данные перед записью, использует обычные события обновления и объединяет изменения в один шаг отмены, если включён плагин Undo. Обработчик события может остановить запись. Проверьте `status: "stopped"` и изучите `applied` и `stoppedAt`, прежде чем решать, как действовать дальше.
+
+~~~js
+const result = gantt.ext.autoScheduling.apply(changes, { solve: true });
+if (result.status === "stopped") {
+    console.log(result.stoppedAt, result.applied);
+}
+~~~
+
+### Предварительный просмотр перетаскивания задачи
+
+Во время перетаскивания `preview()` и `analyze()` читают расписание, существовавшее до начала перетаскивания. Передайте в `preview()` даты и длительность, которые запишет отпускание задачи, вместе с `{ interactive: true }`. Это моделирует поведение пользовательской правки, включая ограничения, применяемые при перемещении. Когда вместе перемещается несколько задач, включите все затронутые задачи. Ограничивайте частоту обновлений или запускайте предварительный просмотр не чаще одного раза за кадр анимации.
+
+### Предварительный просмотр новой связи {#previewing-a-new-link}
+
+Используйте [onLinkDragStart](api/event/onlinkdragstart.md), чтобы подготовить предварительный просмотр, и [onLinkDragMove](api/event/onlinkdragmove.md), чтобы обновлять его при движении указателя. Убедитесь, что у перетаскивания есть целевая задача, определите тип связи по двум флагам концов и проверьте [isLinkAllowed](api/method/islinkallowed.md) перед просмотром кандидата. Полоса задачи может быть допустимой целью, даже если `link_landing_area` равно false.
+
+~~~js
+function previewLink(state) {
+    const { link_source_id: source, link_target_id: target } = state;
+    if (target == null || source === target) return null;
+
+    const types = gantt.config.links;
+    const type = state.link_from_start
+        ? (state.link_to_start ? types.start_to_start : types.start_to_finish)
+        : (state.link_to_start ? types.finish_to_start : types.finish_to_finish);
+    const link = { source, target, type };
+    if (!gantt.isLinkAllowed(link)) return null;
+
+    return gantt.ext.autoScheduling.preview({ links: { add: [link] } });
+}
+~~~
+
+Вызывайте эту функцию из обработчика движения с ограничением частоты. Очищайте временный предварительный просмотр в [onLinkDragEnd](api/event/onlinkdragend.md), даже если при отпускании связь не создаётся.
+
+### Проверка сохранения на сервере
+
+В сборке для Node создайте экземпляр Gantt с включённым плагином планирования и загрузите текущий проект. Передайте предлагаемые изменения в `preview()`, чтобы перед сохранением проверить, не появились ли новые конфликты и циклы. Gantt читает проект и возвращает предлагаемый результат, не записывая его.
+
+~~~js
+const { Gantt } = require("@dhx/gantt-node");
+
+function validateSave(projectData, changes) {
+    const chart = Gantt.getGanttInstance({
+        plugins: { auto_scheduling: true },
+        config: {
+            auto_scheduling: { enabled: true, schedule_on_parse: false },
+            work_time: true
+        },
+        data: projectData
+    });
+    try {
+        const result = chart.ext.autoScheduling.preview(changes);
+        return {
+            conflicts: result.conflicts.filter(conflict => conflict.isNew),
+            cycles: result.cycles.filter(cycle => cycle.isNew)
+        };
+    } finally {
+        chart.destructor();
+    }
+}
+~~~
+
 ## Список событий
 
 Ниже приведён список доступных событий:
@@ -365,6 +544,8 @@ gantt.getConnectedGroup(18);
 - [onAfterTaskAutoSchedule](api/event/onaftertaskautoschedule.md)
 - [onCircularLinkError](api/event/oncircularlinkerror.md)
 - [onAutoScheduleCircularLink](api/event/onautoschedulecircularlink.md)
+- [onBeforeAutoScheduleConflictResolve](api/event/onbeforeautoscheduleconflictresolve.md)
+- [onAfterAutoScheduleConflictResolve](api/event/onafterautoscheduleconflictresolve.md)
 
 ~~~js
 // до начала авто-распределения
@@ -425,5 +606,6 @@ gantt.config.auto_scheduling = {
 - [auto_scheduling](api/config/auto_scheduling.md)
 
 ### Журнал изменений
+- В v10.1 добавлены [gantt.ext.autoScheduling](api/other/autoscheduling-ext.md) и [разрешение конфликтов ограничений](#resolving-constraint-conflicts).
 
 - в v10.0 движок auto-scheduling был переработан. Публичный API и видимое поведение остались без изменений, за исключением случаев, которые ранее работали некорректно. См. [руководство по миграции](migration.md#auto-scheduling-v2) для полного списка изменений поведения.

@@ -1,6 +1,6 @@
 ---
 title: "Task Parent/Child"
-sidebar_label: "Task Parent/Child"
+sidebar_label: "Родительские и дочерние задачи"
 ---
 
 # Родитель/Дочерняя задача

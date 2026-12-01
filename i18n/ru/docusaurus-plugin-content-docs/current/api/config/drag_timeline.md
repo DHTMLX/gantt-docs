@@ -30,16 +30,16 @@ gantt.config.drag_timeline = {
 ### Details
 
 :::note
-This option is defined in the **drag_timeline** extension, so you need to activate the [drag_timeline](guides/extensions-list.md#drag-timeline) plugin. 
+Эта опция определена в расширении **drag_timeline**, поэтому необходимо активировать плагин [drag_timeline](guides/extensions-list.md#drag-timeline). 
 :::
 
-The config value can be either an object or the **null** value, the **null** value disables the extension.
+Значением конфигурации может быть либо объект, либо значение **null**; значение **null** отключает расширение.
 
 ~~~js
-gantt.config.drag_timeline = null; // disables the extension
+gantt.config.drag_timeline = null; // отключает расширение
 ~~~
 
-The **drag_timeline** object includes the following properties:
+Объект **drag_timeline** включает следующие свойства:
 
 
 - **ignore** - (*string*) - CSS-селектор. Прокрутка таймлайна не будет активирована для элементов, которые соответствуют селектору

@@ -61,6 +61,8 @@ var task = gantt.getTask(id).editable = true;
 gantt.config.editable_property = "property_name";
 ~~~
 
+읽기 전용 차트에서는 그리드 헤더의 "+"와 각 행의 "+"가 비활성화된 상태로 표시됩니다. 단, `editable: true`인 작업의 행은 예외입니다. 키보드 탐색을 사용할 때 Enter 키는 더블 클릭과 동일하게 이러한 작업을 엽니다. 자체 `readonly: true`가 설정된 그리드 뷰도 동일하게 동작합니다.
+
 ## 특정 작업/링크에 대한 읽기 전용 모드 {#readonlymodeforspecifictaskslinks}
 
 특정 작업이나 링크를 읽기 전용으로 만들려면 데이터 객체에 'readonly' 속성을 추가하고 값을 true로 설정합니다:
@@ -77,6 +79,16 @@ gantt.getLink(id).readonly = true;
 :::
 
 읽기 전용인 작업/링크는 클릭이나 더블 클릭에 반응하지 않으며, 드래그(또는 편집)도 불가능합니다.
+
+그리드의 추가 열(`name: "add"`)에 있는 읽기 전용 작업의 "+" 버튼은 그대로 유지되지만 비활성화된 상태로 표시되며, 클릭해도 아무 동작도 하지 않습니다. 비활성화된 버튼에는 `gantt_add_disabled` 클래스가 있습니다. 접근성 속성이 활성화되어 있으면 `aria-disabled="true"`도 설정됩니다. 기본적으로 이 버튼은 흐리게 표시되고, 기본 커서가 사용되며, 호버 시 강조 표시가 없습니다. 비활성화된 버튼을 숨기려면 다음 CSS를 사용하십시오:
+
+~~~css
+.gantt_add_disabled {
+    display: none;
+}
+~~~
+
+키보드 탐색을 사용할 때 읽기 전용 작업에서는 Enter, Ctrl+Enter, Shift+Left, Shift+Right가 아무 동작도 하지 않습니다. Delete도 동작하지 않습니다. `gantt.groupBy()`로 생성된 그룹 행은 그룹에 작업을 추가하는 "+" 버튼과 Ctrl+Enter를 유지하며, `gantt.config.readonly`가 `true`로 설정된 경우에는 예외입니다.
 
 읽기 전용 작업에 대해 라이트박스를 표시하고 싶다면 [gantt.showLightbox(id)](api/method/showlightbox.md)을 수동으로 호출하면 됩니다:
 

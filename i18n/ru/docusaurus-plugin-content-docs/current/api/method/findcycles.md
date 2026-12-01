@@ -86,6 +86,7 @@ var cycles = gantt.findCycles();
 
 ### Related Guides
 - [Auto Scheduling](guides/auto-scheduling.md)
+- [Analyze cycles, slack and the critical path](api/other/autoscheduling-ext.md)
 
 ### Change log
 - добавлено в версии 4.1

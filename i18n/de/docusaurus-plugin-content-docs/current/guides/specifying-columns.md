@@ -31,7 +31,7 @@ Standardmäßig enthält das Grid vier Spalten:
 1. Aufgabenname
 2. Startdatum
 3. Dauer 
-4. '+'-Spalte. Eine spezielle Spalte mit dem <code>name="add"</code>, die das '+'-Zeichen anzeigt und es den Benutzern ermöglicht, Unteraufgaben zu einer Aufgabe hinzuzufügen.
+4. '+'-Spalte. Eine spezielle Spalte mit dem <code>name="add"</code>, die das '+'-Zeichen anzeigt und es den Benutzern ermöglicht, Unteraufgaben zu einer Aufgabe hinzuzufügen. Die Schaltfläche wird für schreibgeschützte Aufgaben und in einem schreibgeschützten Diagramm deaktiviert mit der Klasse `gantt_add_disabled` angezeigt (siehe [Schreibgeschützter Modus](guides/readonly-mode.md)).
 
 :::note
 Hinweis: Sie müssen den [columns](api/config/columns.md) Parameter nicht angeben, um die Standardspalten im Grid zu zeigen.
@@ -183,6 +183,32 @@ gantt.config.columns = [
 gantt.init("gantt_here");
 ~~~
 
+### Vorgänger- und Nachfolgerspalten {#dependencycolumns}
+
+Fügen Sie Spalten mit den Namen `predecessors` und `successors` hinzu, um eingehende und ausgehende Abhängigkeiten als Text anzuzeigen.
+
+~~~js
+gantt.config.columns = [
+    { name: "text", tree: true, width: "*" },
+    { name: "predecessors", width: 130 },
+    { name: "successors", width: 130 }
+];
+~~~
+
+Gantt stellt für jede Spalte eine Anzeigevorlage und einen [Inline-Editor](guides/inline-editing.md#linkformatter) bereit. Wenn Sie einen Editor mit eigenem Link-Formatter konfigurieren, verwendet die Standardvorlage diesen Formatter. Sie können eine benutzerdefinierte Vorlage festlegen und den integrierten Editor beibehalten oder einen benutzerdefinierten Editor festlegen und die integrierte Vorlage beibehalten.
+
+Setzen Sie `template: null`, um das eigene Feld der Aufgabe mit demselben Namen anzuzeigen. Setzen Sie `editor: null`, um die Spalte ohne Editor zu belassen.
+
+### Format der Dauerspalte {#durationcolumn}
+
+Eine Spalte mit dem Namen `duration` zeigt standardmäßig die gespeicherte Zahl an. Setzen Sie `default_formatter: true`, um den [Standard-Dauer-Formatter](guides/formatters-ext.md#durationformatter) zu verwenden, wenn die Spalte keine explizite Vorlage hat.
+
+~~~js
+{ name: "duration", align: "center", default_formatter: true }
+~~~
+
+Beispielsweise können die kostenpflichtigen Editionen `5 days` anstelle von `5` anzeigen. Die Community-Edition zeigt die Zahl ohne Einheit an. Eine explizite Vorlage hat Vorrang. Um eine Standardvorlage zu entfernen, nachdem das Grid die Definition gelesen hat, übergeben Sie ein neues Spaltenobjekt.
+
 ## Textausrichtung 
 
 Um die horizontale Ausrichtung des Textes in einer Spalte festzulegen, verwenden Sie das [align](api/config/columns.md) Attribut im entsprechenden Spaltenobjekt:
@@ -199,6 +225,8 @@ gantt.init("gantt_here");
 
 
 ## WBS-Code {#wbscode}
+
+Dieser Abschnitt verwendet die ältere WBS-Nummer in Anzeigereihenfolge. Zu hierarchiebasierten Nummern oder mit der Aufgabe gespeicherten Codes siehe [WBS-Codes und Aufgabennummerierung](guides/wbs-and-task-numbering.md).
 
 Sie können eine Spalte hinzufügen, die die Outline-Nummern der Aufgaben (ihren WBS-Code) anzeigt. Dazu müssen Sie die [getWBSCode](api/method/getwbscode.md) Methode in der Spaltenvorlage verwenden.
 
@@ -247,6 +275,20 @@ const task = gantt.getTaskByWBSCode("1.2");
 // => { id: 3, text: "Task #2", start_date: …}
 ~~~
 
+
+### Aufgabennummernspalten {#task-number-columns}
+
+Verwenden Sie eine Vorlage, um kanonische Outline-Nummern oder Zeilennummern anzuzeigen. Diese Werte folgen der Aufgabenhierarchie und bleiben stabil, wenn das Grid sortiert, gefiltert oder eingeklappt wird.
+
+~~~js
+gantt.config.columns = [
+    { name: "outline", label: "Outline", template: gantt.getOutlineNumber },
+    { name: "row_number", label: "Row", template: task => gantt.getRowNumber(task) || "" },
+    { name: "text", tree: true, width: "*" }
+];
+~~~
+
+Um einen gespeicherten Code mit der Standard-WBS-Konfiguration anzuzeigen, fügen Sie eine Spalte mit dem Namen `wbs_code` hinzu. Sie liest das gleichnamige Aufgabenfeld. Zu benutzerdefinierten Feldnamen und Aktualisierungen siehe [WBS-Codes und Aufgabennummerierung](guides/wbs-and-task-numbering.md).
 
 ## Zeitliche Einschränkungen für Aufgaben {#timeconstraintsfortasks}
 

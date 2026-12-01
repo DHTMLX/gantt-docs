@@ -31,11 +31,29 @@ gantt.plugins({
 
 ## 키보드 네비게이션 중 포커스 동작 {#focus-behavior-during-keyboard-navigation}
 
-### Gantt에 포커스
+### Gantt에 포커스 {#focus-on-gantt}
 
-Tab 키를 누르면 일반 요소와 동일하게 Gantt에 포커스가 적용됩니다. 그다음 Gantt를 탐색하려면 화살표 키와 다른 키들을 사용할 수 있습니다.
+**Tab** 키를 누르면 레이아웃 순서대로 포커스 가능한 뷰와 컨트롤로 이동합니다. 예를 들어 레이아웃에서 작업 그리드를 먼저 배치하고, 그다음에 사용자 정의 컨트롤, 리소스 그리드, 리소스 타임라인을 배치할 수 있습니다.
+Gantt 내부의 마지막 포커스 위치 다음에는 Tab이 페이지의 다음 요소로 이동합니다. 반대 방향으로 이동하려면 **Shift+Tab**을 사용하십시오.
 
-Tab 키를 두 번째로 누르면 포커스가 Gantt를 벗어나 페이지의 다른 위치로 이동합니다.
+### 리소스 패널
+
+Tab은 리소스 그리드와 리소스 타임라인에 각각 이동합니다. Gantt는 포커스 가능한 콘텐츠가 없는 뷰를 건너뜁니다.
+
+- 화살표 키와 **Home** 또는 **End**를 사용하여 리소스 그리드의 행 간 또는 리소스 타임라인의 셀 간에 이동합니다. 리소스 그리드의 개별 셀 간에 이동하려면 `keyboard_navigation_cells`를 `true`로 설정하십시오.
+- 리소스 그리드에서 **Ctrl+Left Arrow**는 그룹을 축소하고 **Ctrl+Right Arrow**는 그룹을 확장합니다.
+
+### 분할된 그리드 뷰
+
+여러 그리드 뷰가 동일한 스토어를 공유하는 경우 셀 탐색은 연속된 열 순서를 따릅니다.
+Left 및 Right Arrow로 한 패널에서 다음 패널로 넘어갈 수 있으며, Home 및 End는 패널 전체에 걸쳐 첫 번째 및 마지막 열로 이동합니다. 그리드 셀 또는 헤더 셀에서 Tab 및 Shift+Tab은 인접한 패널의 첫 번째 또는 마지막 열로 이동할 수 있습니다.
+
+### 툴바와 컨텍스트 메뉴
+
+[툴바](guides/toolbar.md)가 마운트될 때 키보드 내비게이션이 활성 상태이면 Tab은 한 번의 정지 지점으로 툴바에 진입합니다. Left 및 Right Arrow, Home 및 End를 사용하여 툴바의 컨트롤 간에 이동합니다.
+키보드 내비게이션이 꺼져 있으면 Tab 및 Shift+Tab은 활성화된 컨트롤의 기본 순서를 따릅니다.
+
+열려 있는 [컨텍스트 메뉴](guides/context-menu.md)에서는 화살표 키로 항목 간에 이동하고, Enter로 항목을 실행하며, Escape로 메뉴를 닫습니다. 메뉴를 여는 키보드 명령이 구성되어 있다면 애플리케이션의 해당 명령을 사용하십시오.
 
 ### 모달 윈도우에 포커스
 
@@ -49,6 +67,12 @@ Tab 키를 두 번째로 누르면 포커스가 Gantt를 벗어나 페이지의 
 - *Escape* - 변경 없이 닫기
 
 폼의 특정 버튼에 포커스가 설정된 상태에서 *Space* 또는 *Enter*를 누르면 포커스된 버튼이 눌리며 동작이 실행됩니다.
+
+#### 클래식 라이트박스의 리소스 할당
+
+리치 리소스 선택기에서 Tab은 **Add Assignment**, 편집 가능한 셀, **Delete**를 차례로 이동합니다.
+포커스된 버튼은 Enter 또는 Space로 실행합니다. Delete는 확인 대화상자를 엽니다.
+할당 그리드에서 **Ctrl+Enter** 또는 **Cmd+Enter**를 누르면 포커스가 **Save**로 이동합니다. Save에서 Shift+Tab을 누르면 Cancel로 이동합니다. Start, End, Duration은 해당 열에 편집기를 구성하면 편집할 수 있습니다. [리소스 할당](guides/resource-assignments.md)을 참조하십시오.
 
 :::note
 그리드 셀/행에 포커스를 지정한 채로 Gantt 내부의 사용자 정의 HTML 요소를 클릭하면 포커스가 그리드 셀/행으로 다시 돌아갑니다.
@@ -130,7 +154,7 @@ Gantt 차트를 탐색하는 데 미리 준비된 단축키 세트가 있습니�
 
 ### 일반 키보드 단축키:
 
-- **Tab** - Gantt에 포커스 설정
+- **Tab** - 다음 포커스 가능한 뷰 또는 컨트롤로 이동
 - **Alt+Up/Down** - Gantt를 세로로 스크롤
 - **Alt+Left/Right** - Gantt를 가로로 스크롤
 - **Ctrl+Enter** - 새 작업 생성
@@ -155,6 +179,10 @@ Gantt 차트를 탐색하는 데 미리 준비된 단축키 세트가 있습니�
 - **Ctrl+Left/Right** - 트리 확장/축소
 - **Shift+Left/Right** - 작업 들여쓰기/내어쓰기
 - **Shift+Down/Up** - 브랜치 확장/축소
+
+:::note
+Enter, Ctrl+Enter, Shift+Left/Right 및 Delete는 [읽기 전용 작업](guides/readonly-mode.md#readonlymodeforspecifictaskslinks)에서는 동작하지 않습니다. 읽기 전용 차트에서 Enter는 `editable: true`인 작업의 라이트박스를 엽니다.
+:::
 
 [키보드 네비게이션](https://docs.dhtmlx.com/gantt/samples/02_extensions/16_keyboard_navigation.html)
 

@@ -120,6 +120,10 @@ Die folgenden Eigenschaften sind überwiegend wichtig und werden typischerweise 
 
 ## Configuring resource grid columns in the lightbox
 
+Die Spalte Hours/Day ist standardmäßig 90 px und die Spalte Delete 60 px breit. Der Editor von Hours/Day behält sein numerisches Eingabefeld und verzichtet auf die Schaltflächen zum Erhöhen und Verringern, wenn der Stepper schmaler als 90 px ist.
+
+Bei aktivierter [aufwandsgesteuerter Planung](guides/effort-driven-tasks.md) gibt der `value` einer Zuweisung die Arbeitseinheiten pro vollem Arbeitstag an (standardmäßig Stunden pro Tag). Wie sich Verzögerung und Pausen auf die Arbeitszeit der Zuweisung auswirken, lesen Sie unter [Assignments and resource load](guides/resource-leveling.md#assignments-and-resource-load).
+
 Die Standardkonfiguration der Spalten des Ressourcenrasters in der Lightbox ist unten angegeben:
 
 ~~~js
@@ -146,7 +150,7 @@ const defaultResourceLightboxConfig = {
             }
         },
         {
-            name: "hours/Day", label: "Hours/Day", align: "center", width: 70,
+            name: "hours/Day", label: "Hours/Day", align: "center", width: 90,
             editor: numberEditor, template: function (assignment) {
             return assignment.value ? +assignment.value : ``;
             }
@@ -174,7 +178,7 @@ const defaultResourceLightboxConfig = {
             }
         },
         {
-            name: "delete", label: "Delete", align: "center", width: 80, 
+            name: "delete", label: "Delete", align: "center", width: 60,
             template: function (assignment) {
                 return `<div
                     data-assignment-id='${assignment.id}'

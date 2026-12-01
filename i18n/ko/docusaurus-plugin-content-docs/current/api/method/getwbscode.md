@@ -42,6 +42,8 @@ const wbs_code = gantt.getWBSCode(gantt.getTask(3)) // -> "1.2"를 반환합니�
 
 ### Details
 
+이 레거시 메서드는 표시 순서를 따릅니다. 그리드를 정렬하면 반환되는 번호가 바뀔 수 있습니다. 작업 계층 구조와 형제 순서를 기반으로 한 번호가 필요하면 [getOutlineNumber](api/method/getoutlinenumber.md)를 사용하십시오.
+
 added in version 4.2
 
 ### Related API
@@ -49,3 +51,4 @@ added in version 4.2
 
 ### Related Guides
 - [열 지정](guides/specifying-columns.md#wbscode)
+- [WBS 코드 및 작업 번호 매기기](guides/wbs-and-task-numbering.md)

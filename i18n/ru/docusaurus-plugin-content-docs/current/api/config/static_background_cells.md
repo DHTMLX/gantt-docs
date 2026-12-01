@@ -6,7 +6,7 @@ description: "включает отрисовку выделенных ячее�
 
 # static_background_cells
 :::info
-This functionality is available in the PRO edition only. 
+Эта функциональность доступна только в редакции PRO.
 :::
 ### Description
 
@@ -17,39 +17,39 @@ This functionality is available in the PRO edition only.
 ### Example
 
 ~~~jsx
-gantt.config.static_background = false;
+gantt.config.static_background_cells = false;
 ~~~
 
 **Default value:** true
 
 ### Details
 
-This config is used in conjunction with the [static_background](api/config/static_background.md) config.
+Эта настройка используется совместно с настройкой [static_background](api/config/static_background.md).
 Когда оба **static background** и **static_background_cells** включены, 
-gantt.config.static_background_cells = true(default), gantt will render both PNG grid and highlighted cells (ones that have CSS class assigned to them from timeline_cell_class template)
+gantt.config.static_background_cells = true (по умолчанию), Gantt отрисует и PNG-сетку, и выделенные ячейки (те, которым назначен CSS-класс из шаблона timeline_cell_class).
 
 ~~~js
 gantt.config.static_background = true;
 gantt.config.static_background_cells = true;// enabled by default
 ~~~
 
-If **static_background** is enabled and **static_background_cells** is disabled, gantt will render only PNG grid, as it worked in versions before 6.2.
+Если **static_background** включён, а **static_background_cells** отключён, Gantt отрисует только PNG-сетку, как это работало в версиях до 6.2.
 
 ~~~js
 gantt.config.static_background = true;
 gantt.config.static_background_cells = false;
 ~~~
 
-If **static_background** is disabled, **static_background_cells** has no effect at all.
+Если **static_background** отключён, **static_background_cells** не оказывает никакого влияния.
 
 ~~~js
 gantt.config.static_background = false;
 ~~~
 
-This config can be used to revert **static_background** to v6.1.
+Эту настройку можно использовать, чтобы вернуть поведение **static_background** к версии 6.1.
 
 ### Related API
 - [static_background](api/config/static_background.md)
 
 ### Change log
-- added in v6.2 for compatibility with v6.1
+- добавлено в v6.2 для совместимости с v6.1

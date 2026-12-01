@@ -1,6 +1,6 @@
 ---
 sidebar_label: updateTask
-title: updateTask метод
+title: метод updateTask
 description: "обновляет указанную задачу"
 ---
 
@@ -10,7 +10,7 @@ description: "обновляет указанную задачу"
 
 @short: Обновляет указанную задачу
 
-@signature: updateTask: (id: string | number, newState?: Task) => void
+@signature: updateTask: (id: string | number, newState?: Task) =\> void
 
 ### Parameters
 
@@ -35,20 +35,20 @@ gantt.updateTask(taskId); // renders the updated task
 ### Details
 
 :::note
-The method invokes the [`onAfterTaskUpdate`](api/event/onaftertaskupdate.md) event.
+Метод вызывает событие [`onAfterTaskUpdate`](api/event/onaftertaskupdate.md).
 :::
 
 :::note
-The method triggers the [DataProcessor](api/method/dataprocessor.md) if the dataProcessor is enabled.
+Метод запускает [DataProcessor](api/method/dataprocessor.md), если dataProcessor включён.
 :::
 
-This method should be called after modifying the task object to update the Gantt's state, repaint related UI elements, and send the changes to the backend.
+Этот метод следует вызывать после изменения объекта задачи, чтобы обновить состояние Gantt, перерисовать связанные элементы интерфейса и отправить изменения на бэкенд.
 
-Calling this method will fire the [`onAfterTaskUpdate`](api/event/onaftertaskupdate.md) event, which may trigger additional recalculations.
+Вызов этого метода запускает событие [`onAfterTaskUpdate`](api/event/onaftertaskupdate.md), которое может инициировать дополнительные пересчёты.
 
-If you're using the [DataProcessor](api/method/dataprocessor.md), invoking this method will prompt an **update** request to the server.
+Если вы используете [DataProcessor](api/method/dataprocessor.md), вызов этого метода приведёт к отправке на сервер запроса **update**.
 
-For making visual changes that don't require saving, **use the [`refreshTask()`](api/method/refreshtask.md) method instead**. This will repaint the task without invoking extra calculations.
+Для визуальных изменений, которые не требуют сохранения, **используйте вместо этого метод [`refreshTask()`](api/method/refreshtask.md)**. Он перерисует задачу без запуска дополнительных вычислений.
 
 ~~~js {5}
 gantt.templates.task_class = (startDate, endDate, task) => task.$active ? "active_task" : "";
@@ -59,7 +59,7 @@ gantt.attachEvent("onTaskClick", (taskId, event) => {
 });
 ~~~
 
-You can also replace the existing task with new values by setting a new task object as the second parameter of the `updateTask()` method:
+Вы также можете заменить существующую задачу новыми значениями, передав новый объект задачи вторым параметром метода `updateTask()`:
 
 ~~~js
 const updatedTask = {
