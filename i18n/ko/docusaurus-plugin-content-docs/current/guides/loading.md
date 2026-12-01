@@ -421,6 +421,8 @@ Gantt 차트의 데이터 원천은 2가지 정보를 저장하는 객체입니�
 
 ### 작업 객체의 속성 {#task_properties}
 
+작업의 부모 참조는 순환이 없는 계층 구조를 이루어야 합니다. v10.1부터는 `gantt.parse()`로 작업을 다시 로드할 때 순환 계층 구조가 있으면 invalid-tree 오류가 발생합니다.
+
 :::note
 작업 객체의 전체 속성 목록은 [Task properties](guides/task-properties.md) 글에 나와 있습니다.
 :::

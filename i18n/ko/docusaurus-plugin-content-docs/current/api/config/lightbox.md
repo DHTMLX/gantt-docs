@@ -26,9 +26,14 @@ gantt.init("gantt_here");
 
 ### Details
 
-The lightbox object has 1 property:
+라이트박스 설정을 사용하여 폼을 선택하고 필드를 구성합니다.
 
-- **sections** - (*array*) - 라이트박스 섹션을 지정합니다
+- **advanced?** - (*boolean*) - `false`로 설정하면 `task_form` 플러그인이 활성화된 상태에서도 기존 라이트박스를 사용합니다. 플러그인을 활성화하고 이 설정을 생략하거나 `true`로 설정하면 Gantt는 [고급 작업 폼](guides/advanced-task-form.md)을 사용합니다. 플러그인이 없으면 Gantt는 기존 라이트박스를 사용합니다.
+- **sections?**, **project_sections?**, **milestone_sections?** - (*LightboxSectionEntry[] | LightboxTabSections*) - 공통, 프로젝트 및 마일스톤 레이아웃. 커스텀 작업 타입의 경우 해당 이름 뒤에 `_sections`를 붙여 사용하세요.
+
+고급 폼에서 Gantt는 타입별 레이아웃, 공통 `sections` 레이아웃, 기본 제공 레이아웃 순으로 선택합니다. 단일 패널에는 배열을, 탭 레이아웃에는 `{ tabs: [...] }`를 사용하세요. 항목에는 필드 또는 중첩된 `cols` 및 `rows` 그룹을 포함할 수 있습니다.
+
+기존 라이트박스는 적용 가능한 섹션이 구성되지 않은 경우 기본 섹션을 사용합니다. 그룹화된 섹션의 필드는 탭 순서대로 단일 열에 표시하며, `cols` 및 `rows` 그룹은 건너뜁니다. 편집 가능한 선행 및 후행 섹션이 필요하면 고급 폼을 사용하세요.
 
 ~~~js
 // default lightbox definition
@@ -49,6 +54,7 @@ Objects in the **sections** array can have the following properties, depending o
 - **height?** - (*number*) - 선택적, 섹션의 높이. [checkbox](guides/checkbox.md) 및 [radio](guides/radio.md) 섹션과 함께 사용되지 않습니다
 - **focus?** - (*boolean*) - 선택적, true로 설정되면 라이트박스를 열 때 해당 섹션에 포커스가 설정됩니다
 - **formatter?** - (*DurationFormatter | LinkFormatter*) - 선택적, 섹션용 포매터
+- **width?** - (*number | string*) - 고급 레이아웃에서의 너비. 픽셀, 사용 가능한 행 너비에 대한 백분율 또는 `"2fr"` 같은 분수 단위를 사용하세요.
 
 #### Time and Duration controls
 

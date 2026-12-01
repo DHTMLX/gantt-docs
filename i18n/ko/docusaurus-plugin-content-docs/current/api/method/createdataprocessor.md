@@ -40,6 +40,7 @@ var dp = gantt.createDataProcessor({
     - **_url_** - (*string*) - 서버 측의 URL
     - **_mode?_** - (*string*) - 선택적이며, 서버로 데이터를 전송하는 모드: "JSON" | "REST-JSON" | "JSON" | "POST" | "GET"
     - **_deleteAfterConfirmation?_** - (*boolean*) - 선택적이며, 서버의 응답이 성공적으로 도착한 후에만 gantt에서 작업이 삭제되어야 하는지 정의합니다. 의존성 링크와 서브태스크는 상위 작업의 삭제가 확인된 후에 삭제됩니다.
+    - **_batch?_** - (*boolean*) - [배치 JSON 요청](guides/server-side.md#batched-json-requests)을 활성화합니다. 기본값은 `false`입니다. `mode: "JSON"`과 함께만 사용합니다.
 
 
 ~~~js

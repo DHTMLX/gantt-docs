@@ -406,7 +406,7 @@ const templates = defineGanttTemplates({
 
 ### 컴포저블
 
-래퍼는 인스턴스 측 호출을 래핑하는 다섯 개의 컴포저블을 제공합니다. 각 컴포저블은 인스턴스가 사용할 수 있을 때까지 기다릴 수 있도록 `Ref<VueGanttRef | null>`를 받습니다.
+래퍼는 인스턴스 측 호출을 래핑하는 컴포저블을 제공합니다. 각 컴포저블은 인스턴스가 사용할 수 있을 때까지 기다릴 수 있도록 `Ref<VueGanttRef | null>`를 받습니다.
 
 #### `useGanttActions(ganttRef)`
 
@@ -511,6 +511,39 @@ const { detach } = useGanttEvent(ganttRef, "onTaskDblClick", id => {
 ~~~
 
 한 번만 등록되는 리스너가 `events` 맵에 잘 맞지 않는 경우에 사용합니다(예: 로컬 상태에 따라 업데이트되거나 구독을 취소해야 하는 리스너).
+
+### 고급 태스크 폼 {#advanced-task-form}
+
+유료 래퍼에서는 `:plugins`를 통해 `task_form: true`를 전달합니다. 마운트하기 전에 `getDefaultTaskFormSections()`를 사용하여 기본 제공 레이아웃을 복사하세요. `useTaskForm`을 사용하면 폼 상태를 ref로 접근하고 저장하기 전에 태스크를 검증할 수 있습니다.
+
+~~~vue
+<script setup lang="ts">
+import { ref } from "vue";
+import VueGantt, { getDefaultTaskFormSections, useTaskForm } from "@dhx/vue-gantt";
+import type { VueGanttRef } from "@dhx/vue-gantt";
+
+const ganttRef = ref<VueGanttRef | null>(null);
+const { isOpen, taskId } = useTaskForm(ganttRef, {
+    validate: task => task.text?.trim() ? null : { description: "Enter a task name" }
+});
+
+const plugins = { task_form: true };
+const config = {
+    lightbox: {
+        sections: getDefaultTaskFormSections("task"),
+        project_sections: getDefaultTaskFormSections("project"),
+        milestone_sections: getDefaultTaskFormSections("milestone")
+    }
+};
+</script>
+
+<template>
+    <p v-if="isOpen">Editing task {{ taskId }}</p>
+    <VueGantt ref="ganttRef" :plugins="plugins" :config="config" />
+</template>
+~~~
+
+섹션 이름을 키로 하는 오류를 반환하거나, 저장을 허용하려면 `null`을 반환합니다. 클래식 라이트박스를 선택하려면 `config.lightbox.advanced`를 `false`로 설정하세요. 레이아웃 옵션과 검증에 대해서는 [Advanced Task Form](guides/advanced-task-form.md)을 참고하십시오.
 
 ## What To Read Next
 

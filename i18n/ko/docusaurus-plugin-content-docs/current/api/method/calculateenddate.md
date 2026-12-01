@@ -48,8 +48,9 @@ gantt.calculateEndDate(task);
  
 :::
 
-- 작업이 제공되지 않으면, 메서드는 기본적으로 [전역 작업 시간 캘린더](guides/working-time.md#multipleworktimecalendars)를 사용합니다. <br>
-- 이 메서드는 또한 [캘린더 객체](api/other/calendar.md)에 직접 적용할 수도 있습니다.
+- 작업 시간이 활성화된 경우, `task`를 전달하면 이 메서드는 해당 작업의 캘린더를 사용합니다. 그렇지 않으면 명시적으로 지정한 `calendar` 또는 [전역 작업 시간 캘린더](guides/working-time.md#multipleworktimecalendars)를 사용합니다.
+- JavaScript에서는 `gantt.calculateEndDate({ start_date, duration, calendar })`를 사용합니다. Gantt 메서드의 TypeScript 선언에는 `calendar`가 없습니다. 타입을 사용하는 코드에서는 [캘린더 객체](api/other/calendar.md)에 대해 `calendar.calculateEndDate({ start_date, duration })`를 호출합니다.
+- [일시 중지](guides/resource-leveling.md)가 있는 작업의 경우 작업을 직접 전달하거나 `task`로 포함합니다. 요청한 duration이 양수이고 단위(unit)와 단계(step)가 차트의 지속 시간 설정과 일치하면, Gantt는 전달된 시작 날짜를 기준으로 일시 중지를 반영하여 작업을 스케줄링합니다.
 
 
 **calculateEndDate**를 사용하여 시작 날짜를 계산할 수도 있습니다:
@@ -70,6 +71,7 @@ task.start_date = gantt.calculateEndDate({
 - **duration** - (*number*)    태스크의 지속 시간
 * **unit** - (*string*)    선택적, 지속 시간의 시간 단위: "minute", "hour", "day", "week", "month", "year"
 * **task** - (*object*)    선택적, 지속 시간을 계산할 태스크의 객체
+* **calendar** - (*object*) 선택적, 작업이 지정되지 않은 경우 JavaScript 객체 형식에서 사용할 작업 시간 캘린더
 
 ### Related API
 - [calculateDuration](api/method/calculateduration.md)

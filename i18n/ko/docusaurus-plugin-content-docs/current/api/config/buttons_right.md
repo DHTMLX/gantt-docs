@@ -1,6 +1,6 @@
 ---
 sidebar_label: buttons_right
-title: buttons_right config
+title: buttons_right 설정
 description: "라이트박스의 오른쪽 아래 모서리에 위치한 버튼들의 모음을 저장합니다"
 ---
 
@@ -54,7 +54,7 @@ description: "라이트박스의 오른쪽 아래 모서리에 위치한 버튼�
 
 ![property_buttons_left](/img/property_buttons_left.png)
 
-You can redefine labels of the right button by using the following syntax before initialization of Gantt:
+Gantt를 초기화하기 전에 다음 구문을 사용하여 오른쪽 버튼의 레이블을 재정의할 수 있습니다.
 
 ~~~js
 gantt.locale.labels.icon_delete= "New Label";
@@ -62,7 +62,7 @@ gantt.locale.labels.icon_delete= "New Label";
 gantt.init("gantt_here");
 ~~~
 
-You can also change the label using another syntax after initialization of Gantt, as follows:
+Gantt를 초기화한 후에는 다음과 같이 다른 구문을 사용하여 레이블을 변경할 수도 있습니다.
 
 ~~~js
 gantt.attachEvent("onGanttReady", function(){
@@ -70,7 +70,7 @@ gantt.attachEvent("onGanttReady", function(){
 });
 ~~~
 
-From version 7.0, the labels also can be changed by using the [i18n](api/other/i18n.md) object:
+버전 7.0부터는 [i18n](api/other/i18n.md) 객체를 사용하여 레이블을 변경할 수도 있습니다.
 
 ~~~js
 gantt.i18n.setLocale({

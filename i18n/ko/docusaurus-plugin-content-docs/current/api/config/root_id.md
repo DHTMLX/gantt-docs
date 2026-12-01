@@ -1,6 +1,6 @@
 ---
 sidebar_label: root_id
-title: root_id 구성
+title: root_id 설정
 description: "가상 루트 요소의 ID를 설정합니다"
 ---
 
@@ -38,7 +38,7 @@ gantt.parse(tasks);
 **root_id**는 작업 트리의 가상 루트 노드를 가리킵니다.
 작업의 *parent* 속성 값이 **root_id** 구성 값으로 설정되면, 해당 작업은 간트 차트 트리의 최상위 레벨에 표시됩니다.
 
-- The [parent](guides/loading.md#dataproperties) property of a task should contain the id of the parent task in a task tree.
-- Tasks, whose parent value contains the id of an [existing task](api/method/istaskexists.md), will appear as subtasks of the referred items.
-- Tasks, whose parent value equals *gantt.config.root_id* (numeric 0 by default) or is undefined, will be located at the top level of the tasks tree.
-- Tasks, whose parent contains a [non-existing task id](api/method/istaskexists.md) and is [not strictly equal](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality) to the **root_id**, won't be displayed in the tasks tree.
+- 작업의 [parent](guides/loading.md#dataproperties) 속성에는 작업 트리에서 부모 작업의 ID가 포함되어야 합니다.
+- parent 값이 [존재하는 작업](api/method/istaskexists.md)의 ID인 작업은 참조된 항목의 하위 작업으로 표시됩니다.
+- parent 값이 *gantt.config.root_id*(기본값은 숫자 0)와 같거나 undefined인 작업은 작업 트리의 최상위 레벨에 위치합니다.
+- parent가 [존재하지 않는 작업 ID](api/method/istaskexists.md)이면서 **root_id**와 [엄격하게 같지](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality) 않은 작업은 작업 트리에 표시되지 않습니다.

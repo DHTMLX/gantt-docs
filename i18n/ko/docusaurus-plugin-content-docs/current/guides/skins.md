@@ -52,6 +52,8 @@ Gantt v8.0 및 이전 버전에서는 스킨이 각각의 CSS 파일로 정의�
 
 [기본 스킨](https://docs.dhtmlx.com/gantt/samples/06_skins/01_default.html)
 
+Terrace 스킨을 유지하면서 텍스트 대비를 높이려면 [`accessibility.increase_contrast`](api/config/accessibility.md)를 사용하십시오.
+
 ## 'Dark' skin {#darkskin}
 
 'D​ark' 스킨을 적용하려면 기본 CSS 파일을 포함합니다:
@@ -65,6 +67,8 @@ gantt.skin = "dark";
 ~~~
 
 ![gantt_dark_skin](/img/gantt_dark_skin.png)
+
+[접근성 적합성 보고서](guides/accessibility-conformance-report.md)는 최소 텍스트 대비 평가에 다크 스킨을 포함합니다.
 
 [Dark skin](https://docs.dhtmlx.com/gantt/samples/06_skins/10_dark.html)
 

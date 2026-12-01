@@ -55,7 +55,7 @@ gantt.config.columns = [
 다음은 미리 정의된 몇 가지 인라인 편집기입니다:
 
 - **text** 편집기 - 텍스트 열 편집용, 예: 작업 이름
-- **number** 편집기 - 숫자 열 편집용, 예: 작업 지속 시간, 순서 등
+- **number** 또는 **stepper** 편집기 - 숫자 편집용. `min`, `max`, `step`, `placeholder`를 지원합니다.
 - **duration** 편집기 - 지속 시간 열 편집용, 예: 작업 지속 시간. 이 편집기는 **map_to: "duration"** 구성이 사용되고 편집기 타입이 **"duration"** 타입으로 설정된 경우에만 작동합니다:
 
 ~~~js
@@ -64,9 +64,27 @@ gantt.config.columns = [
 
 이 편집기 타입은 숫자와 [duration unit](api/config/duration_unit.md)을 모두 포함하는 지속 시간을 지정해야 할 때 유용합니다. 예: `5 days`. 기본적으로 [Duration Formatter](guides/formatters-ext.md#durationformatter)가 사용됩니다. 기본 지속 기간 포매터를 사용하지 않고 구성을 바꾸거나 [커스텀 포매터](guides/formatters-ext.md#customformatter)를 설정할 수도 있습니다.
 
-- **date** 편집기 - 날짜 열 편집용, 예: 작업의 시작일과 종료일
-- **select** 편집기 - 목록에서 옵션을 선택하기 위해
-- **predecessor** 편집기 - 현재 편집 중인 작업에 대한 선행 작업을 설정하기 위해. 이 편집기는 선행 작업과의 연결을 설정하기 위해 작업들의 [WBS 코드](guides/specifying-columns.md#wbscode)를 사용합니다.
+- **date** 또는 **datepicker** 편집기 - 달력을 통해 날짜를 편집하기 위해. `format`, `min`, `max`, `placeholder`를 지원합니다.
+- **datetime** 편집기 - 하나의 셀에서 날짜와 시간을 함께 편집하기 위해. 날짜 부분에는 `format`을, 시간 부분에는 `time_format`과 `time_step`을 사용합니다.
+- **select** 또는 **combo** 편집기 - 목록에서 옵션을 선택하기 위해. `key`와 `label`을 가진 객체로 구성된 `options` 배열을 전달합니다.
+- **predecessor** 편집기 - 현재 작업의 들어오는 의존성을 편집하기 위해.
+- **successor** 편집기 - 현재 작업의 나가는 의존성을 편집하기 위해.
+
+`number` 및 `stepper` 편집기는 스테퍼의 너비가 90px보다 좁으면 증가 및 감소 버튼을 숨깁니다. 입력 필드는 계속 사용할 수 있습니다. 더 넓은 크기에서 버튼을 숨기려면 `dhx_inline_stepper`에 대한 컨테이너 쿼리를 추가하십시오. 예를 들어 Contrast Black 및 Contrast White 스킨은 입력 필드가 버튼 옆에 세 자리 숫자를 표시해야 할 때 더 넓은 기준값을 사용하면 도움이 됩니다.
+
+~~~css
+@container dhx_inline_stepper (width < 110px) {
+    .dhx_ui_inline_editor .dhx_ui_stepper_btn {
+        display: none;
+    }
+
+    .dhx_ui_inline_editor .dhx_ui_stepper .dhx_ui_input {
+        border: var(--dhx-ui-input-border);
+    }
+}
+~~~
+
+[노력 필드 편집](guides/effort-driven-tasks.md#editing-effort-fields)도 참조하십시오.
 
 ~~~js
 const editors = {
@@ -149,13 +167,28 @@ gantt.templates.grid_date_format = (date, column) =>
 
 For more details on formatting end dates, see the [Task end date display & Inclusive end dates](guides/loading.md#taskenddatedisplayampinclusiveenddates) article.
 
-### Formatting values of the Predecessor editor {#linkformatter}
+### Formatting predecessor and successor values {#linkformatter}
 
 :::note
-이 기능은 PRO 에디션에서만 사용할 수 있습니다.
+링크 유형과 지연 또는 선행 값을 편집하려면 유료 에디션이 필요합니다. Community 에디션은 의존성 참조를 편집하기 위한 기본 link formatter를 제공합니다.
 :::
 
-v6.3부터 Gantt는 inline 편집기에서 직접 링크의 유형과 랙/리드 값도 지정할 수 있습니다. 이를 위해 [Link Formatter](guides/formatters-ext.md#linkformatter) 모듈을 사용하고 **predecessor** 편집기에 *LinksFormatter* 인스턴스를 제공해야 합니다:
+v6.3부터 Gantt는 inline 편집기에서 직접 링크의 유형과 랙/리드 값도 지정할 수 있습니다. `predecessors` 및 `successors`라는 이름의 열은 기본적으로 해당 편집기를 사용합니다. 각 편집기는 `map_to: "auto"`를 사용하며 쉼표로 구분된 참조 목록을 허용합니다. 다른 구분 기호를 사용하려면 편집기에 `delimiter`를 설정하십시오. 값을 지우면 해당 방향의 링크가 제거됩니다.
+
+기본 템플릿은 편집기에 제공된 포맷터를 사용합니다. 지원되는 에디션에서 개요 번호나 행 번호를 사용하려면 [link formatter reference](guides/formatters-ext.md#task-references)를 설정하십시오. 예:
+
+~~~js
+{
+    name: "successors",
+    editor: {
+        type: "successor",
+        map_to: "auto",
+        formatter: gantt.ext.formatters.linkFormatter({ reference: "row" })
+    }
+}
+~~~
+
+유료 에디션에서 링크 유형과 지연 또는 선행 값의 형식을 구성하려면 구성된 [Link Formatter](guides/formatters-ext.md#linkformatter)를 편집기에 전달하십시오:
 
 ~~~js
 const formatter = gantt.ext.formatters.durationFormatter({
@@ -188,21 +221,36 @@ gantt.config.columns = [
     { name: "start_date", label: "Start", width: 80, align: "center",
         editor: editors.start_date, resize: true },
     { name: "predecessors", label: "Predecessors", width: 80, align: "left",
-        editor: editors.predecessors, resize: true, template: task => {
-            const links = task.$target || [];
-            const labels = links.map(id => {
-                const link = gantt.getLink(id);
-                return linksFormatter.format(link);
-            });
-            return labels.join(", ");
-        }
-    },
+        editor: editors.predecessors, resize: true },
     { name: "add" }
 ];
 ~~~
 
 
 [Inline editing - keyboard navigation mode](https://docs.dhtmlx.com/gantt/samples/07_grid/12_inline_edit_key_nav.html)
+
+### Editing stored WBS codes
+
+[wbs 확장 기능](guides/wbs-and-task-numbering.md)을 활성화한 경우, 저장된 코드 필드에 매핑된 text 편집기를 사용합니다. 기본 필드 이름을 사용할 때 열 구성은 다음과 같습니다:
+
+~~~js
+{ name: "wbs_code", label: "WBS", editor: { type: "text", map_to: "wbs_code" } }
+~~~
+
+로드된 작업에서 중복 코드를 확인하려면 인라인 편집기의 `onBeforeSave` 이벤트를 사용하십시오. 코드에 일치하는 항목이 둘 이상이면 조회 시 예외가 발생합니다.
+
+~~~js
+gantt.ext.inlineEditors.attachEvent("onBeforeSave", ({ columnName, newValue, id }) => {
+    if (columnName !== "wbs_code" || !newValue) return true;
+
+    try {
+        const existing = gantt.ext.wbs.getTaskByCode(newValue);
+        return !existing || String(existing.id) === String(id);
+    } catch {
+        return false;
+    }
+});
+~~~
 
 
 다음 코드는 다음과 같은 사용자 정의 편집기를 위한 예제 샘플입니다:

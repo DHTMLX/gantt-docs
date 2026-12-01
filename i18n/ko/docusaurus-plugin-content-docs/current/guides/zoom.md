@@ -7,7 +7,7 @@ sidebar_label: "줌 확장"
 
 다음 문서에서 Zoom 확장에 대한 세부 정보를 확인할 수 있습니다. [Zooming](guides/zooming.md) 문서에 있는 내용도 참고하십시오. 현재 문서는 `zoom` 객체의 API 참조를 제공합니다:
 
-## 줌 레벨
+## 줌 레벨 {#zoom-levels}
 
 Zoom 확장은 일련의 스케일 설정을 사용하며 이들 사이를 빠르게 전환할 수 있습니다.
 

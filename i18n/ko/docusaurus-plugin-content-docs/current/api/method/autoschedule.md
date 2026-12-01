@@ -37,5 +37,7 @@ gantt.autoSchedule(taskId);
 이 메서드를 사용하려면 페이지에 [auto_scheduling](guides/extensions-list.md#autoscheduling) 플러그인이 포함되어 있어야 합니다.
 :::  
 
+일정을 재계산하고 업데이트 및 충돌 정보를 확인하려면 [ext.autoScheduling.solve()](api/other/autoscheduling-ext.md)를 사용합니다.
+
 ### Related Guides
 - [자동 스케줄링](guides/auto-scheduling.md)

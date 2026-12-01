@@ -39,6 +39,7 @@ gantt.init("gantt_here");
 - **max_width?** - (*number*) - 리사이즈 작업 시 최대 열 너비를 설정합니다;
 - **min_width?** - (*number*) - 리사이즈 작업 시 최소 열 너비를 설정합니다;
 - **name?** - (*string | number*) - 열의 ID를 정의합니다. 이름이 'add'인 경우 '+' 기호로 열을 추가할 수 있습니다;
+- **default_formatter?** - (*boolean*) - 명시적인 template이 없는 `duration` 열의 값을 포맷합니다. 기본값은 `false`입니다. 기본 포맷터는 유료 에디션에서는 단위를 추가하고, Community 에디션에서는 숫자를 표시합니다;
 - **resize?** - (*boolean*) - 열의 경계를 끌어 열 크기를 조정하는 기능을 활성화합니다( PRO );
 - **sort? (task1, task2): number** - (*boolean | string | Function*) - 열 머리글을 클릭한 후 정렬 구성을 설정합니다. 속성이 *false*로 설정되면 정렬이 비활성화됩니다. 또한 *string*으로 다른 작업 속성을 지정하여 열을 정렬하거나 사용자 정의 정렬 함수를 사용할 수 있습니다.
     - **_task1_** - (*Task*) - 정렬될 첫 번째 Task 객체
@@ -56,7 +57,9 @@ gantt.init("gantt_here");
     - **_min?_** - (*Date | number*) - 날짜 및 지속 시간 타입의 최소 값.
     - **_max?_** - (*Date | number*) - 날짜 및 지속 시간 타입의 최대 값.
     - **_options?_** - (*Array &lt;any&gt;*) - 선택형 타입의 옵션 배열.
-    - **_formatter?_** - (*DurationFormatter | LinkFormatter*) - 날짜 및 선행 타입의 포맷터.
+    - **_formatter?_** - (*DurationFormatter | LinkFormatter*) - 지속 시간, 선행 및 후행 에디터의 포맷터.
+
+`predecessors` 또는 `successors`라는 이름의 열은 그리드가 열 구성을 읽을 때 기본 template과 inline editor를 가집니다. 각 기본값은 해당 속성이 `undefined`일 때만 적용됩니다. 같은 이름의 작업 속성을 표시하려면 `template: null`을, 기본 에디터를 비활성화하려면 `editor: null`을 사용하세요. [Predecessor and successor columns](guides/specifying-columns.md#dependencycolumns)를 참조하세요.
 
 그리드 열의 너비는 두 속성에 따라 달라집니다: 열의 **width** 와 [grid_width](api/config/grid_width.md). 열 너비의 합이 그리드의 너비와 같지 않으면, Gantt는 둘 중 하나의 매개변수를 변경합니다.
 

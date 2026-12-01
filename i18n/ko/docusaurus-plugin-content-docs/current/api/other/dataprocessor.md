@@ -124,6 +124,7 @@ dp.setTransactionMode("POST", true);
 	<li><b><i>mode</i></b> - (<i>string</i>) - 데이터 전송 모드, "GET", "POST", "REST", "JSON", "REST-JSON"</li>
 	<li><b><i>headers</i></b> - (<i>object</i>) - 요청과 함께 전송되어야 하는 <code>"key":"value"</code> 쌍으로 정의된 헤더 집합</li>
 	<li><b><i>payload</i></b> - (<i>object</i>) - 서버로 함께 전송될 추가 데이터, <code>"key":"value"</code> 쌍으로 설정</li>
+	<li><b><i>batch</i></b> - (<i>boolean</i>) - JSON 모드에서 대기 중인 변경 사항을 배치 요청으로 전송합니다. 기본값은 <code>false</code>입니다.</li>
 </ul>
 ~~~js
 dp.setTransactionMode({
@@ -137,7 +138,13 @@ dp.setTransactionMode({
 	}
 }, true);
 ~~~
+
+~~~js
+dp.setTransactionMode({ mode: "JSON", batch: true });
+~~~
 </ul>
+
+요청 및 응답 형식은 [Batched JSON requests](guides/server-side.md#batched-json-requests)를 참조하세요.
 
 <ul id="setUpdated">
 	<li>

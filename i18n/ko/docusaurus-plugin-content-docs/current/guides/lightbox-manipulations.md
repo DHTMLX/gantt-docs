@@ -17,6 +17,8 @@ var value = gantt.getLightboxSection('description').getValue();
 gantt.getLightboxSection('description').setValue('abc');
 ~~~
 
+고급 작업 폼에서는 [`gantt.ext.taskForm`](guides/advanced-task-form.md#api)을 사용하여 마운트된 컨트롤에 접근하거나 레이아웃에서 필드를 찾을 수 있습니다.
+
 ## 라이트박스가 열려 있는지 확인하기
 
 라이트박스가 현재 열려 있는지 닫혀 있는지 확인하려면, [getState](api/method/getstate.md) 메서드가 반환하는 상태 객체의 **lightbox** 속성을 사용합니다.

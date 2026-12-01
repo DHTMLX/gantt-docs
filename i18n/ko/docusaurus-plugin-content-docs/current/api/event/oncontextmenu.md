@@ -33,6 +33,8 @@ gantt.attachEvent("onContextMenu", function (taskId, linkId, event) {
 
 ### Details
 
+[context menu 플러그인](guides/context-menu.md)이 활성화되어 있으면 Gantt는 이 이벤트를 사용해 영역을 감지하고 기본 제공 메뉴를 엽니다. 확정된 메뉴를 변경하거나 취소하려면 [onBeforeContextMenu](api/event/onbeforecontextmenu.md)를 사용하세요.
+
 Gantt 차트에서 오른쪽 클릭은 다른 조건이 없으면 기본 브라우저 컨텍스트 메뉴를 열 수 있습니다.
 다음 예제에서 작업을 클릭하면 [DHTMLX 컨텍스트 메뉴](https://docs.dhtmlx.com/menu__index.html)가 표시되고 기본 브라우저의 컨텍스트 메뉴는 숨겨집니다.
 

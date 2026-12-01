@@ -17,7 +17,7 @@ description: "지정된 HTML 이벤트에서 작업의 ID를 가져옵니다"
 - `e` - (필수) *Event* - 네이티브 이벤트
 
 ### Returns
-- ` id` - (string | number) - 작업 ID
+- ` id` - (string | number) - 작업 ID. 작업이 가진 타입 그대로 반환됩니다(예: ID가 12인 작업의 경우 숫자)
 
 ### Example
 

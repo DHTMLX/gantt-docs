@@ -170,16 +170,16 @@ gantt.locale.labels.section_baseline = "Planned";
 
 다음 샘플은 [`addTaskLayer()`](api/method/addtasklayer.md) 메서드를 적용해 Gantt 차트의 타임라인을 다양한 커스텀 요소로 확장하는 여러 방법을 보여줍니다:
 
-- <a href="https://snippet.dhtmlx.com/wv23be05" target="_blank">맞춤 기준선</a>
-- <a href="https://snippet.dhtmlx.com/bk5m6his" target="_blank">연체 시간으로 셀 강조</a>
-- <a href="https://snippet.dhtmlx.com/p74m3du2" target="_blank">연체된 작업 강조</a>
-- <a href="https://snippet.dhtmlx.com/cuc7d4vn" target="_blank">전체 프로젝트의 누락된 마감일 표시</a>
-- <a href="https://snippet.dhtmlx.com/bpupkrce" target="_blank">작업 진행 값 표시</a>
-- <a href="https://snippet.dhtmlx.com/quqe9s2o" target="_blank">작업에 대한 커스텀 요소 추가</a>
-- <a href="https://snippet.dhtmlx.com/pmuy0lj8" target="_blank">드래그가능한 기준선</a>
-- <a href="https://snippet.dhtmlx.com/38h66bni" target="_blank">드래그 가능한 진행 손잡이가 있는 기준선</a>
-- <a href="https://snippet.dhtmlx.com/3oy6052q" target="_blank">맞춤 이정표</a>
-- <a href="" target="_blank">반복 작업</a>
+- <a href="https://snippet.dhtmlx.com/wv23be05" target="_blank" rel="noopener noreferrer">맞춤 기준선</a>
+- <a href="https://snippet.dhtmlx.com/bk5m6his" target="_blank" rel="noopener noreferrer">연체 시간으로 셀 강조</a>
+- <a href="https://snippet.dhtmlx.com/p74m3du2" target="_blank" rel="noopener noreferrer">연체된 작업 강조</a>
+- <a href="https://snippet.dhtmlx.com/cuc7d4vn" target="_blank" rel="noopener noreferrer">전체 프로젝트의 누락된 마감일 표시</a>
+- <a href="https://snippet.dhtmlx.com/bpupkrce" target="_blank" rel="noopener noreferrer">작업 진행 값 표시</a>
+- <a href="https://snippet.dhtmlx.com/quqe9s2o" target="_blank" rel="noopener noreferrer">작업에 대한 커스텀 요소 추가</a>
+- <a href="https://snippet.dhtmlx.com/pmuy0lj8" target="_blank" rel="noopener noreferrer">드래그가능한 기준선</a>
+- <a href="https://snippet.dhtmlx.com/38h66bni" target="_blank" rel="noopener noreferrer">드래그 가능한 진행 손잡이가 있는 기준선</a>
+- <a href="https://snippet.dhtmlx.com/3oy6052q" target="_blank" rel="noopener noreferrer">맞춤 이정표</a>
+- <a href="" target="_blank" rel="noopener noreferrer">반복 작업</a>
 
 ## 커스텀 엘리먼트의 드래그 앤 드롭
 

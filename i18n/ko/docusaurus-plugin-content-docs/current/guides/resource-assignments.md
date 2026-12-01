@@ -120,6 +120,10 @@ gantt.locale.labels.section_resource_selector = "Resources";
 
 ## 라이트박스에서 리소스 그리드 열 구성
 
+Hours/Day 열의 기본 너비는 90px이고 Delete 열은 60px입니다. Hours/Day 에디터는 숫자 입력을 유지하며, 스테퍼 너비가 90px보다 좁으면 증가 및 감소 버튼을 표시하지 않습니다.
+
+[노력 기반 스케줄링](guides/effort-driven-tasks.md)이 활성화된 경우, 할당의 `value`는 하루 전체 근무 시간당 작업 단위(기본값은 시간/일)를 나타냅니다. 지연 및 일시 중지가 할당의 작업 시간에 미치는 영향은 [할당과 리소스 부하](guides/resource-leveling.md#assignments-and-resource-load)를 참조하십시오.
+
 리소스 테이블 열의 기본 구성을 아래에 제공합니다:
 
 ~~~js
@@ -146,7 +150,7 @@ const defaultResourceLightboxConfig = {
             }
         },
         {
-            name: "hours/Day", label: "Hours/Day", align: "center", width: 70,
+            name: "hours/Day", label: "Hours/Day", align: "center", width: 90,
             editor: numberEditor, template: function (assignment) {
             return assignment.value ? +assignment.value : ``;
             }
@@ -174,7 +178,7 @@ const defaultResourceLightboxConfig = {
             }
         },
         {
-            name: "delete", label: "Delete", align: "center", width: 80, 
+            name: "delete", label: "Delete", align: "center", width: 60, 
             template: function (assignment) {
                 return `<div
                     data-assignment-id='${assignment.id}'

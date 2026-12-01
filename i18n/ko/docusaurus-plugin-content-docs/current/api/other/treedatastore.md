@@ -52,9 +52,9 @@ store.move(6, -1, 2);// 'John'을 'QA'에서 'Development'로 이동
 ~~~
 
 
-The twin of treeDatastore.move() is [gantt.moveTask()](api/method/movetask.md).
+treeDatastore.move()의 대응 메서드는 [gantt.moveTask()](api/method/movetask.md)입니다.
 
-Calls the onBeforeItemMove, onAfterItemMove events, and all events of the refresh method.
+onBeforeItemMove, onAfterItemMove 이벤트와 refresh 메서드의 모든 이벤트를 호출합니다.
 
 
 #### **getBranchIndex (id): number** - 브랜치에서 아이템의 인덱스를 반환합니다
@@ -81,7 +81,7 @@ store.getBranchIndex(8);
 ~~~
 
 
-The twin of treeDatastore.getBranchIndex() is [gantt.getTaskIndex()](api/method/gettaskindex.md).
+treeDatastore.getBranchIndex()의 대응 메서드는 [gantt.getTaskIndex()](api/method/gettaskindex.md)입니다.
 
 
 - **hasChild (id): number | void** - 지정된 아이템이 자식 아이템을 갖고 있는지 확인합니다
@@ -113,12 +113,12 @@ store.hasChild(9);
 ~~~
 
 
-The twin of treeDatastore.hasChild() is gantt.hasChild().
+treeDatastore.hasChild()의 대응 메서드는 gantt.hasChild()입니다.
 
 
 - **getChildren (id): Array\<number \| string \| object\>** - 지정된 부모 브랜치의 1단계 자식 아이템을 반환합니다
     - **_id_** - (*string \| number*) - 부모 브랜치의 아이디
-    - Returns an array of children's ids.
+    - 자식 아이템의 아이디 배열을 반환합니다.
 
 ~~~js
 var store = gantt.getDatastore(gantt.config.resource_store);
@@ -145,13 +145,13 @@ store.getChildren(9);
 ~~~
 
 
-The twin of treeDatastore.getChildren() is gantt.getChildren().
+treeDatastore.getChildren()의 대응 메서드는 gantt.getChildren()입니다.
 
 
 - **isChildOf (childId, parentId): boolean** - childId가 parentId의 자식 아이템인지 확인합니다
     - **_childId_** - (*string \| number*) - 자식으로 확인하고 싶은 아이템의 아이디
     - **_parentId_** - (*string \| number*) - 부모 아이템의 아이디
-    - Returns true if the item is a child of the specified parent item, otherwise false.
+    - 아이템이 지정된 부모 아이템의 자식이면 true를, 그렇지 않으면 false를 반환합니다.
 
 ~~~js
 var store = gantt.getDatastore(gantt.config.resource_store);
@@ -178,12 +178,12 @@ store.getChildren(9, 2);
 ~~~
 
 
-The twin of treeDatastore.isChildOf() is [gantt.isChildOf()](api/method/ischildof.md).
+treeDatastore.isChildOf()의 대응 메서드는 [gantt.isChildOf()](api/method/ischildof.md)입니다.
 
 
 - **getSiblings (id): Array\<number \| string \| object\>** - 지정된 아이템의 형제들을 반환합니다(자신 포함)
     - **_id_** - (*string \| number*) - 아이템의 아이디
-    - Returns an array with the ids of the item's siblings.
+    - 아이템의 형제 아이디 배열을 반환합니다.
 
 ~~~js
 var store = gantt.getDatastore(gantt.config.resource_store);
@@ -210,12 +210,12 @@ store.getSiblings(6);
 ~~~
 
 
-The twin of treeDatastore.getSiblings() is [gantt.getSiblings()](api/method/getsiblings.md).
+treeDatastore.getSiblings()의 대응 메서드는 [gantt.getSiblings()](api/method/getsiblings.md)입니다.
 
 
 - **getNextSibling (id): number \| string \| null** - 같은 레벨의 다음 아이템의 아이디를 반환합니다
     - **_id_** - (*string \| number*) - 아이템의 아이디
-    - Returns the id of the next sibling or null.
+    - 다음 형제의 아이디를 반환하거나 null을 반환합니다.
 
 ~~~js
 var store = gantt.getDatastore(gantt.config.resource_store);
@@ -240,12 +240,12 @@ store.getNextSibling(10);
 ~~~
 
 
-The twin of treeDatastore.getNextSibling() is [gantt.getNextSibling()](api/method/getnextsibling.md).
+treeDatastore.getNextSibling()의 대응 메서드는 [gantt.getNextSibling()](api/method/getnextsibling.md)입니다.
 
 
 - **getPrevSibling (id): number \| string \| null** - 같은 레벨의 이전 아이템의 아이디를 반환합니다
     - **_id_** - (*string \| number*) - 아이템의 아이디
-    - Returns the id of the previous sibling or null.
+    - 이전 형제의 아이디를 반환하거나 null을 반환합니다.
 
 ~~~js
 var store = gantt.getDatastore(gantt.config.resource_store);
@@ -270,7 +270,7 @@ store.getPrevSibling(10);
 ~~~
 
 
-The twin of treeDatastore.getPrevSibling() is [gantt.getPrevSibling()](api/method/getprevsibling.md).
+treeDatastore.getPrevSibling()의 대응 메서드는 [gantt.getPrevSibling()](api/method/getprevsibling.md)입니다.
 
 
 - **getParent (id): number \| string** - 아이템의 부모 아이디를 반환하거나 0을 반환합니다
@@ -299,7 +299,7 @@ store.getParent(1);
 ~~~
 
 
-The twin of treeDatastore.getParent() is [gantt.getParent()](api/method/getparent.md).
+treeDatastore.getParent()의 대응 메서드는 [gantt.getParent()](api/method/getparent.md)입니다.
 
 
 - **calculateItemLevel (item): number** - 아이템의 중첩 레벨을 계산합니다
@@ -328,7 +328,7 @@ store.calculateItemLevel(store.getItem(1));
 ~~~
 
 
-The twin of treeDatastore.calculateItemLevel() is [gantt.calculateTaskLevel()](api/method/calculatetasklevel.md).
+treeDatastore.calculateItemLevel()의 대응 메서드는 [gantt.calculateTaskLevel()](api/method/calculatetasklevel.md)입니다.
 
 
 - **setParent (item, newParentId): void** - 아이템의 부모를 설정합니다. 부모 아이디는 구성의 `parentProperty` 설정에 의해 지정된 속성에 기록되며 기본값으로 "item.parent"에 기록됩니다
@@ -371,7 +371,7 @@ store.setParent(store.getItem(9), 4);
 ~~~
 
 
-The twin of treeDatastore.setParent() is [gantt.setParent()](api/method/setparent.md).
+treeDatastore.setParent()의 대응 메서드는 [gantt.setParent()](api/method/setparent.md)입니다.
 
 
 - **eachItem (callback, parentId): void** - 특정 아이템의 모든 자식에 대해 반복합니다
@@ -398,7 +398,7 @@ store.eachItem(function(item){
 ~~~
 
 
-The twin of treeDatastore.eachItem() is [gantt.eachTask()](api/method/eachtask.md).
+treeDatastore.eachItem()의 대응 메서드는 [gantt.eachTask()](api/method/eachtask.md)입니다.
 
 
 - **eachParent (callback, startItem): void** - 지정된 아이템의 모든 상위 아이템을 반복합니다
@@ -426,7 +426,7 @@ store.eachParent(function(item){
 ~~~
 
 
-The twin of treeDatastore.eachParent() is [gantt.eachParent()](api/method/eachparent.md).
+treeDatastore.eachParent()의 대응 메서드는 [gantt.eachParent()](api/method/eachparent.md)입니다.
 
 
 - **open (id): void** - 지정된 아이디의 브랜치를 엽니다
@@ -450,9 +450,9 @@ store.open(1);
 ~~~
 
 
-The twin of treeDatastore.open() is [gantt.open()](api/method/open.md).
+treeDatastore.open()의 대응 메서드는 [gantt.open()](api/method/open.md)입니다.
 
-Calls the onItemOpen event.
+onItemOpen 이벤트를 호출합니다.
 
 
 - **close (id): void** - 브랜치를 닫습니다
@@ -476,9 +476,9 @@ store.close(1);
 ~~~
 
 
-The twin of treeDatastore.close() is [gantt.close()](api/method/close.md).
+treeDatastore.close()의 대응 메서드는 [gantt.close()](api/method/close.md)입니다.
 
-Calls the onItemClose event.
+onItemClose 이벤트를 호출합니다.
 
 
 - **sort (field, desc, parent, silent): void** - 리소스 그리드를 정렬합니다
@@ -534,7 +534,7 @@ function sortResources(){
 샘플: [Gantt. 커스텀 함수로 리소스 정렬하기 ](https://snippet.dhtmlx.com/fvjivly5)
 :::
 
-The twin of treeDatastore.sort() is [gantt.sort()](api/method/sort.md).
+treeDatastore.sort()의 대응 메서드는 [gantt.sort()](api/method/sort.md)입니다.
 
 
 ## Events
@@ -554,7 +554,7 @@ store.attachEvent("onBeforeItemMove", function(id, parent, tindex){
 ~~~
 
 
-The twin of the onBeforeItemMove event of treeDatastore is the [onBeforeTaskMove](api/event/onbeforetaskmove.md) event of Gantt.
+treeDatastore의 onBeforeItemMove 이벤트에 대응하는 Gantt의 이벤트는 [onBeforeTaskMove](api/event/onbeforetaskmove.md)입니다.
 
 
 - **onAfterItemMove (id, parent, tindex)** - 아이템이 새 위치로 이동한 후에 발생합니다
@@ -570,7 +570,7 @@ store.attachEvent("onAfterItemMove", function(id, parent, tindex){
 ~~~
 
 
-The twin of the onAfterItemMove event of treeDatastore is the [onAfterTaskMove](api/event/onaftertaskmove.md) event of Gantt.
+treeDatastore의 onAfterItemMove 이벤트에 대응하는 Gantt의 이벤트는 [onAfterTaskMove](api/event/onaftertaskmove.md)입니다.
 
 
 - **onItemOpen (id)** - 브랜치를 열 때 발생합니다
@@ -584,7 +584,7 @@ store.attachEvent("onItemOpen", function(id){
 ~~~
 
 
-The twin of the onItemOpen event of treeDatastore is the [onTaskOpened](api/event/ontaskopened.md) event of Gantt.
+treeDatastore의 onItemOpen 이벤트에 대응하는 Gantt의 이벤트는 [onTaskOpened](api/event/ontaskopened.md)입니다.
 
 
 - **onItemClose (id)** - 브랜치를 닫을 때 발생합니다
@@ -598,7 +598,7 @@ store.attachEvent("onItemClose", function(id){
 ~~~
 
 
-The twin of the onItemClose event of treeDatastore is the [onTaskClosed](api/event/ontaskclosed.md) event of Gantt.
+treeDatastore의 onItemClose 이벤트에 대응하는 Gantt의 이벤트는 [onTaskClosed](api/event/ontaskclosed.md)입니다.
 
 
 ### Related API

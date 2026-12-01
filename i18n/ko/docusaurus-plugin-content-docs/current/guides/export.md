@@ -15,6 +15,8 @@ Gantt 차트를 PDF 또는 PNG로 로컬에서 내보내기 위해 직접 설정
 
 ## 온라인 내보내기 서비스 제한
 
+PDF 및 PNG 내보내기 서비스는 [일시 중지된 작업](guides/resource-leveling.md)을 날짜 범위 전체에 걸친 하나의 막대로 렌더링합니다.
+
 :::note
 온라인 내보내기 서비스에는 시간 제한과 요청 크기 제한이 있습니다. [온라인 내보내기 서비스 제한](guides/export-common.md#service-limits)을 참조하십시오.
 :::

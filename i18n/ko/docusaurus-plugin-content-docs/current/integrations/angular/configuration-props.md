@@ -299,6 +299,49 @@ dataConfig = {
 - `create` + `delete` 쌍 제거,
 - 페이로드에서 내부 `!nativeeditor_status` 제거.
 
+## 고급 태스크 폼 {#advanced-task-form}
+
+유료 래퍼에서는 `[plugins]`를 통해 `task_form: true`를 전달합니다. 마운트하기 전에 `getDefaultTaskFormSections()`를 사용하여 기본 제공 레이아웃을 복사하세요. 컴포넌트에 `GanttTaskFormService`를 제공하고, 래퍼가 `ready`를 발생시킬 때 연결합니다. 이 서비스는 폼 상태를 signal로 노출하며, 저장하기 전에 태스크를 검증할 수 있습니다.
+
+~~~ts
+import { Component, inject } from "@angular/core";
+import {
+    DhxGanttComponent,
+    GanttTaskFormService,
+    getDefaultTaskFormSections,
+    type GanttStatic
+} from "@dhx/angular-gantt";
+
+@Component({
+    selector: "app-task-chart",
+    standalone: true,
+    imports: [DhxGanttComponent],
+    providers: [GanttTaskFormService],
+    template: `
+        <dhx-gantt [plugins]="plugins" [config]="config" (ready)="onReady($event)"></dhx-gantt>
+    `
+})
+export class TaskChartComponent {
+    readonly form = inject(GanttTaskFormService);
+    readonly plugins = { task_form: true };
+    readonly config = {
+        lightbox: {
+            sections: getDefaultTaskFormSections("task"),
+            project_sections: getDefaultTaskFormSections("project"),
+            milestone_sections: getDefaultTaskFormSections("milestone")
+        }
+    };
+
+    onReady({ instance }: { instance: GanttStatic }) {
+        this.form.connect(instance, {
+            validate: task => task.text?.trim() ? null : { description: "Enter a task name" }
+        });
+    }
+}
+~~~
+
+`form.isOpen()`을 읽어 폼이 열려 있는지 확인합니다. 섹션 이름을 키로 하는 오류를 반환하거나, 저장을 허용하려면 `null`을 반환합니다. 클래식 라이트박스를 선택하려면 `config.lightbox.advanced`를 `false`로 설정하세요. 레이아웃 옵션과 검증에 대해서는 [Advanced Task Form](guides/advanced-task-form.md)을 참고하십시오.
+
 ## `customLightbox` Input
 
 내장 Gantt 라이트박스를 Angular 컴포넌트로 교체하려면 `customLightbox`를 사용합니다.
@@ -419,6 +462,9 @@ resetFilter(): void {
 - `GanttStatic`
 - `CustomLightboxConfig`
 - `Calendar`, `Marker`
+- `WBSConfig`, `WBSRequest`, `WBSResult`, `WBSOperationPlan` 및 관련 WBS 타입
+
+[저장된 WBS 코드](guides/wbs-and-task-numbering.md)를 사용하려면 `[plugins]="{ wbs: true }"`를 전달하고, ready 상태의 Gantt 인스턴스에서 `instance.ext.wbs`를 호출하세요.
 
 ### `SerializedTask` vs `Task`
 
