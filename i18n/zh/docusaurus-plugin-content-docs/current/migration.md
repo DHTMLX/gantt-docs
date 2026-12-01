@@ -161,7 +161,7 @@ setConfig({
 - **更新许可证说明**，若在项目中引用了 Gantt 的许可证——免费版现在是 MIT，而不是 GPL。
 - **在运行时验证许可证值** - [`gantt.license`](api/other/license.md) 对 Community 版返回 `"mit"`（之前的免费版返回的是 `"gpl"`）
 - **测试导出行为。** 在线导出服务对免费导出仍然会添加水印；此行为保持不变，与 GPL 许可证不再绑定（导出服务是独立产品）。
-- **查看功能差异。** Community 版不是旧 GPL 版的严格超集。它 **新增** 项目（摘要任务）、里程碑、自定义任务类型，以及每页支持多个 Gantt 实例的能力，但 **移除了** 撤销/重做、标记、多选、未排程任务、新任务占位行、工作日历和 WBS 码。完整功能对比请参见 [Community vs PRO Library Versions](guides/editions-comparison.md)。
+- **查看功能差异。** Community 版不是旧 GPL 版的严格超集。它 **新增** 项目（摘要任务）、里程碑、自定义任务类型，以及每页支持多个 Gantt 实例的能力，但 **移除了** 撤销/重做、标记、多选、未排程任务、新任务占位行、工作日历和 WBS 码。完整功能对比请参见 [Community 版与 PRO 版对比](guides/editions-comparison.md)。
 
 
 ### XSS protection in framework wrappers

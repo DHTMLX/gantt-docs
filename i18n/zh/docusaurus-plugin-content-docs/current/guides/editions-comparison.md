@@ -1,9 +1,9 @@
 ---
-title: "Community 与 PRO Library 版本对比"
-sidebar_label: "Community 与 PRO Library 版本对比"
+title: "Community 版与 PRO 版对比"
+sidebar_label: "Community 版与 PRO 版对比"
 ---
 
-# Community 与 PRO Library 版本对比
+# Community 版与 PRO 版对比
 
 如果您想了解 dhtmlxGantt 库的免费 Community 版与 PRO 版之间的区别，以及 PRO 版带来的额外功能，本指南正是您所需要的。
 

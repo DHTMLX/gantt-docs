@@ -129,7 +129,7 @@ bower install gantt
 3. 进入你的项目目录。
 4. 运行 `npm link dhtmlx-gantt`。
 
-要查看 Community 与 PRO 版本之间的差异，请查看相关文档 [Community vs PRO Library Versions](guides/editions-comparison.md)。
+要查看 Community 与 PRO 版本之间的差异，请查看相关文档 [Community 版与 PRO 版对比](guides/editions-comparison.md)。
 
 ### **卸载试用版本** 
 

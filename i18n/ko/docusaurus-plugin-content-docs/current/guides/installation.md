@@ -130,7 +130,7 @@ Gantt의 Pro 버전을 설치하기 전에 (이미 설치되어 있다면) 반�
 3. 프로젝트 디렉터리로 이동합니다.
 4. `npm link dhtmlx-gantt`를 실행합니다.
 
-dhtmlxGantt 라이브러리의 커뮤니티 버전과 PRO 버전 간 차이를 확인하려면 관련 문서 [Community vs PRO Library Versions](guides/editions-comparison.md)를 참조하십시오.
+dhtmlxGantt 라이브러리의 커뮤니티 버전과 PRO 버전 간 차이를 확인하려면 관련 문서 [커뮤니티 버전 vs PRO 라이브러리 버전](guides/editions-comparison.md)를 참조하십시오.
 
 ### **Uninstall trial version**
 

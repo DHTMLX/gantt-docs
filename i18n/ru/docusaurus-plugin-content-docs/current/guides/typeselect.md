@@ -1,9 +1,9 @@
 ---
-title: "Typeselect Контроль"
-sidebar_label: "Typeselect Контроль"
+title: "Контрол Typeselect"
+sidebar_label: "Контрол Typeselect"
 ---
 
-# Typeselect Контроль
+# Контрол Typeselect
 
 
 :::info

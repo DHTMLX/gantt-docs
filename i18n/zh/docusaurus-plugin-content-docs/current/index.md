@@ -74,7 +74,7 @@ React、Angular 和 Vue 支持两种集成方式：
 若要获取面向框架的起步点，请参阅 [React](https://github.com/DHTMLX/react-gantt-examples)、[Angular](https://github.com/DHTMLX/angular-gantt-examples) 和 [Vue](https://github.com/DHTMLX/vue-gantt-examples) 的示例仓库。
 
 :::note
-一些示例展示了 PRO 功能，因此在将它们用于 Community 版项目之前，请查看 [Community vs PRO 比较](guides/editions-comparison.md)。
+一些示例展示了 PRO 功能，因此在将它们用于 Community 版项目之前，请查看 [Community 与 PRO 比较](guides/editions-comparison.md)。
 :::
 
 ## 开发者资源

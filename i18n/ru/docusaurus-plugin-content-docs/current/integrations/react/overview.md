@@ -245,7 +245,7 @@ export function GanttTransportExample() {
 
 Дополнительные детали смотрите в [Gantt как источник истины](integrations/react/state/state-management-basics.md#ganttasthesourceoftruth).
 
-## Конфигурация & Свойства (Props) {#configuration--props}
+## Конфигурация и свойства (Props) {#configuration--props}
 
 Обёртка React принимает проп `config` (сопоставляется с [gantt.config](api/overview/properties-overview.md)) и проп `templates` (сопоставляется с [gantt.templates](api/overview/templates-overview.md)).
 
@@ -536,7 +536,7 @@ export default function BasicInitDemo() {
 
 Эти пропсы можно использовать для активации ваших кастомных модалов, когда вызывается диалог подтверждения Gantt. Вызов `callback()` из переданных аргументов завершит удаление соответствующей задачи или связи. Чтобы отменить удаление, просто закройте модальное окно, не вызывая callback.
 
-## Использование React-компонентов в Грид (Grid)
+## Использование React-компонентов в гриде (Grid)
 
 ### В заголовках
 

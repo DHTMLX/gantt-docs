@@ -38,5 +38,5 @@ gantt.config.keyboard_navigation = true;
 - [getShortcutHandler](api/method/getshortcuthandler.md)
 - [removeShortcut](api/method/removeshortcut.md)
 
-### Связанные Руководства
+### Связанные руководства
 - [Навигация клавиатурой](guides/keyboard-navigation.md)

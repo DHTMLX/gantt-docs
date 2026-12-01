@@ -216,7 +216,7 @@ gantt.templates.parse_date = (date) => {
 };
 ~~~
 
-## Отображение конечной даты задачи и Инклюзивная конечная дата {#taskenddatedisplayampinclusiveenddates}
+## Отображение конечной даты задачи и инклюзивная конечная дата {#taskenddatedisplayampinclusiveenddates}
 
 Этот раздел ответит на вопрос: «Как правильно сохранить и отобразить конечную дату задачи?».
 

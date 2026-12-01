@@ -256,7 +256,7 @@ import GanttChart from "./components/GanttChart.vue";
 
 В этом режиме не включайте `gantt.plugins({ undo: true })`.
 
-### 8.1 Заменить Хранилище версией с историей
+### 8.1 Заменить хранилище версией с историей
 
 Замените хранилище на шаге 2 на эту версию.
 Она хранит состояние с типами `SerializedTask[]` / `SerializedLink[]` и избегает приведения `as any` при клонировании дат.
@@ -427,7 +427,7 @@ export const useGanttStore = defineStore("gantt", {
 });
 ~~~
 
-### 8.2 Добавление кнопок Undo/Redo в Компонент
+### 8.2 Добавление кнопок Undo/Redo в компонент
 
 Обновите `src/components/GanttChart.vue`:
 
