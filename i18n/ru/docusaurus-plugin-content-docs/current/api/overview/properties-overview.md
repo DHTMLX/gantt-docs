@@ -1,12 +1,12 @@
 ---
-sidebar_label: Properties overview
-title: Properties Overview
-description: You can explore a properties overview in the documentation of the DHTMLX JavaScript Gantt library. Browse developer guides and API reference, try out code examples and live demos, and download a free 30-day evaluation version of DHTMLX Gantt.
+sidebar_label: "Обзор свойств"
+title: "Обзор свойств"
+description: "Обзор свойств в документации JavaScript-библиотеки DHTMLX Gantt. Изучайте руководства для разработчиков и справочник API, пробуйте примеры кода и живые демо, скачайте бесплатную 30-дневную пробную версию DHTMLX Gantt."
 ---
 
-# Properties overview
+# Обзор свойств
 
-| Name                                                                 | Description                                                                 |
+| Название | Описание |
 |----------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | [](../config/accessibility.md) | @getshort(../config/accessibility.md) |
 | [](../config/auto_scheduling.md)                                       | @getshort(../config/auto_scheduling.md)                    |

@@ -1,15 +1,15 @@
 ---
-sidebar_label: API overview
-title: API Overview
-description: You can explore an API overview in the documentation of the DHTMLX JavaScript Gantt library. Browse developer guides and API reference, try out code examples and live demos, and download a free 30-day evaluation version of DHTMLX Gantt.
+sidebar_label: "API 概览"
+title: "API 概览"
+description: "DHTMLX JavaScript Gantt 库文档中的 API 概览。浏览开发者指南和 API 参考，试用代码示例和在线演示，并下载 DHTMLX Gantt 的 30 天免费试用版。"
 ---
 
 
-# API overview
+# API 概览
 
-## Gantt methods
+## Gantt 方法 {#gantt-methods}
 
-| Name                                                 | Description                                    |
+| 名称 | 描述 |
 |------------------------------------------------------|------------------------------------------------|
 | [](api/method/promise.md)                                             | @getshort(api/method/promise.md)                      |
 | [](api/method/addcalendar.md)                                     | @getshort(api/method/addcalendar.md)                  |
@@ -222,9 +222,9 @@ description: You can explore an API overview in the documentation of the DHTMLX 
 | [](api/method/updatetask.md)                                       | @getshort(api/method/updatetask.md)                   |
 | [](api/method/updatetaskassignments.md)                 | @getshort(api/method/updatetaskassignments.md)        |
 
-## Gantt properties
+## Gantt 属性 {#gantt-properties}
 
-| Name                                                                 | Description                                                                 |
+| 名称 | 描述 |
 |----------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | [](api/config/auto_scheduling_compatibility.md)           | @getshort(api/config/auto_scheduling_compatibility.md)      |
 | [](api/config/accessibility.md) | @getshort(api/config/accessibility.md) |
@@ -402,9 +402,9 @@ description: You can explore an API overview in the documentation of the DHTMLX 
 | [](api/config/work_time.md)                                                   | @getshort(api/config/work_time.md)                          |
 | [](api/config/xml_date.md)                                                     | @getshort(api/config/xml_date.md)                           |
 
-## Gantt events
+## Gantt 事件 {#gantt-events}
 
-| Name                                                    | Description                                                    |
+| 名称 | 描述 |
 |---------------------------------------------------------|----------------------------------------------------------------|
 | [](api/event/onafterautoschedule.md)               | @getshort(api/event/onafterautoschedule.md)        |
 | [](api/event/onafterautoscheduleconflictresolve.md) | @getshort(api/event/onafterautoscheduleconflictresolve.md) |
@@ -533,9 +533,9 @@ description: You can explore an API overview in the documentation of the DHTMLX 
 | [](api/event/ontoolbaritemclick.md) | @getshort(api/event/ontoolbaritemclick.md) |
 | [](api/event/ontoolbaritemchange.md) | @getshort(api/event/ontoolbaritemchange.md) |
 
-## Gantt templates
+## Gantt 模板 {#gantt-templates}
 
-| Name                                                    | Description                                               |
+| 名称 | 描述 |
 |---------------------------------------------------------|-----------------------------------------------------------|
 | [](api/template/baseline_text.md)                       | @getshort(api/template/baseline_text.md)            |
 | [](api/template/date_grid.md)                               | @getshort(api/template/date_grid.md)                |
@@ -588,9 +588,9 @@ description: You can explore an API overview in the documentation of the DHTMLX 
 | [](api/template/xml_format.md)                             | @getshort(api/template/xml_format.md)               |
 
 
-## Gantt others
+## Gantt 其他 API {#gantt-others}
 
-| Name                                                | Description                                    |
+| 名称 | 描述 |
 |-----------------------------------------------------|------------------------------------------------|
 | [$click](api/other/click.md)                 | @getshort(api/other/click.md)           |
 | [](api/other/gantt.md)           		| @getshort(api/other/gantt.md)            |

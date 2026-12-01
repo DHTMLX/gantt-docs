@@ -1,15 +1,15 @@
 ---
-sidebar_label: API overview
-title: API Overview
-description: You can explore an API overview in the documentation of the DHTMLX JavaScript Gantt library. Browse developer guides and API reference, try out code examples and live demos, and download a free 30-day evaluation version of DHTMLX Gantt.
+sidebar_label: "API-Übersicht"
+title: "API-Übersicht"
+description: "Übersicht der API in der Dokumentation der JavaScript-Bibliothek DHTMLX Gantt. Entdecken Sie Entwicklerhandbücher und API-Referenz, probieren Sie Codebeispiele und Live-Demos aus und laden Sie eine kostenlose 30-Tage-Testversion von DHTMLX Gantt herunter."
 ---
 
 
-# API overview
+# API-Übersicht
 
-## Gantt methods
+## Gantt-Methoden {#gantt-methods}
 
-| Name                                                 | Description                                    |
+| Name | Beschreibung |
 |------------------------------------------------------|------------------------------------------------|
 | [](api/method/promise.md)                                             | @getshort(api/method/promise.md)                      |
 | [](api/method/addcalendar.md)                                     | @getshort(api/method/addcalendar.md)                  |
@@ -222,9 +222,9 @@ description: You can explore an API overview in the documentation of the DHTMLX 
 | [](api/method/updatetask.md)                                       | @getshort(api/method/updatetask.md)                   |
 | [](api/method/updatetaskassignments.md)                 | @getshort(api/method/updatetaskassignments.md)        |
 
-## Gantt properties
+## Gantt-Eigenschaften {#gantt-properties}
 
-| Name                                                                 | Description                                                                 |
+| Name | Beschreibung |
 |----------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | [](api/config/auto_scheduling_compatibility.md)           | @getshort(api/config/auto_scheduling_compatibility.md)      |
 | [](api/config/accessibility.md) | @getshort(api/config/accessibility.md) |
@@ -402,9 +402,9 @@ description: You can explore an API overview in the documentation of the DHTMLX 
 | [](api/config/work_time.md)                                                   | @getshort(api/config/work_time.md)                          |
 | [](api/config/xml_date.md)                                                     | @getshort(api/config/xml_date.md)                           |
 
-## Gantt events
+## Gantt-Ereignisse {#gantt-events}
 
-| Name                                                    | Description                                                    |
+| Name | Beschreibung |
 |---------------------------------------------------------|----------------------------------------------------------------|
 | [](api/event/onafterautoschedule.md)               | @getshort(api/event/onafterautoschedule.md)        |
 | [](api/event/onafterautoscheduleconflictresolve.md) | @getshort(api/event/onafterautoscheduleconflictresolve.md) |
@@ -533,9 +533,9 @@ description: You can explore an API overview in the documentation of the DHTMLX 
 | [](api/event/ontoolbaritemchange.md) | @getshort(api/event/ontoolbaritemchange.md) |
 | [](api/event/ontoolbaritemclick.md) | @getshort(api/event/ontoolbaritemclick.md) |
 
-## Gantt templates
+## Gantt-Vorlagen {#gantt-templates}
 
-| Name                                                    | Description                                               |
+| Name | Beschreibung |
 |---------------------------------------------------------|-----------------------------------------------------------|
 | [](api/template/baseline_text.md)                       | @getshort(api/template/baseline_text.md)            |
 | [](api/template/date_grid.md)                               | @getshort(api/template/date_grid.md)                |
@@ -588,9 +588,9 @@ description: You can explore an API overview in the documentation of the DHTMLX 
 | [](api/template/xml_format.md)                             | @getshort(api/template/xml_format.md)               |
 
 
-## Gantt others
+## Sonstiges {#gantt-others}
 
-| Name                                                | Description                                    |
+| Name | Beschreibung |
 |-----------------------------------------------------|------------------------------------------------|
 | [$click](api/other/click.md)                 | @getshort(api/other/click.md)           |
 | [](api/other/gantt.md)           		| @getshort(api/other/gantt.md)            |

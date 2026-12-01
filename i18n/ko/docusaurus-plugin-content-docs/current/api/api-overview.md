@@ -1,15 +1,15 @@
 ---
-sidebar_label: API overview
-title: API Overview
-description: You can explore an API overview in the documentation of the DHTMLX JavaScript Gantt library. Browse developer guides and API reference, try out code examples and live demos, and download a free 30-day evaluation version of DHTMLX Gantt.
+sidebar_label: "API 개요"
+title: "API 개요"
+description: "DHTMLX JavaScript Gantt 라이브러리 문서의 API 개요입니다. 개발자 가이드와 API 레퍼런스를 살펴보고, 코드 예제와 라이브 데모를 사용해 보고, DHTMLX Gantt 30일 무료 평가판을 다운로드하세요."
 ---
 
 
-# API overview
+# API 개요
 
-## Gantt methods
+## Gantt 메서드 {#gantt-methods}
 
-| Name                                                 | Description                                    |
+| 이름 | 설명 |
 |------------------------------------------------------|------------------------------------------------|
 | [](api/method/getoutlinenumber.md) | @getshort(api/method/getoutlinenumber.md) |
 | [](api/method/getrownumber.md) | @getshort(api/method/getrownumber.md) |
@@ -222,9 +222,9 @@ description: You can explore an API overview in the documentation of the DHTMLX 
 | [](api/method/updatetask.md)                                       | @getshort(api/method/updatetask.md)                   |
 | [](api/method/updatetaskassignments.md)                 | @getshort(api/method/updatetaskassignments.md)        |
 
-## Gantt properties
+## Gantt 속성 {#gantt-properties}
 
-| Name                                                                 | Description                                                                 |
+| 이름 | 설명 |
 |----------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | [](api/config/accessibility.md) | @getshort(api/config/accessibility.md) |
 | [](api/config/auto_scheduling_compatibility.md)           | @getshort(api/config/auto_scheduling_compatibility.md)      |
@@ -402,9 +402,9 @@ description: You can explore an API overview in the documentation of the DHTMLX 
 | [](api/config/work_time.md)                                                   | @getshort(api/config/work_time.md)                          |
 | [](api/config/xml_date.md)                                                     | @getshort(api/config/xml_date.md)                           |
 
-## Gantt events
+## Gantt 이벤트 {#gantt-events}
 
-| Name                                                    | Description                                                    |
+| 이름 | 설명 |
 |---------------------------------------------------------|----------------------------------------------------------------|
 | [](api/event/onafterautoschedule.md)               | @getshort(api/event/onafterautoschedule.md)        |
 | [](api/event/onafterautoscheduleconflictresolve.md) | @getshort(api/event/onafterautoscheduleconflictresolve.md) |
@@ -533,9 +533,9 @@ description: You can explore an API overview in the documentation of the DHTMLX 
 | [](api/event/ontoolbaritemchange.md) | @getshort(api/event/ontoolbaritemchange.md) |
 | [](api/event/ontoolbaritemclick.md) | @getshort(api/event/ontoolbaritemclick.md) |
 
-## Gantt templates
+## Gantt 템플릿 {#gantt-templates}
 
-| Name                                                    | Description                                               |
+| 이름 | 설명 |
 |---------------------------------------------------------|-----------------------------------------------------------|
 | [](api/template/baseline_text.md)                       | @getshort(api/template/baseline_text.md)            |
 | [](api/template/date_grid.md)                               | @getshort(api/template/date_grid.md)                |
@@ -588,9 +588,9 @@ description: You can explore an API overview in the documentation of the DHTMLX 
 | [](api/template/xml_format.md)                             | @getshort(api/template/xml_format.md)               |
 
 
-## Gantt others
+## Gantt 기타 API {#gantt-others}
 
-| Name                                                | Description                                    |
+| 이름 | 설명 |
 |-----------------------------------------------------|------------------------------------------------|
 | [$click](api/other/click.md)                 | @getshort(api/other/click.md)           |
 | [](api/other/gantt.md)           		| @getshort(api/other/gantt.md)            |

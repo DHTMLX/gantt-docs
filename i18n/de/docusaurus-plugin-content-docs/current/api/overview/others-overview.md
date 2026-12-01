@@ -1,12 +1,12 @@
 ---
-sidebar_label: Others overview
-title: Others Overview
-description: You can explore Others overview in the documentation of the DHTMLX JavaScript Gantt library. Browse developer guides and .. reference, try out code examples and live demos, and download a free 30-day evaluation version of DHTMLX Gantt.
+sidebar_label: "Übersicht: Sonstiges"
+title: "Übersicht: Sonstiges"
+description: "Übersicht sonstiger APIs in der Dokumentation der JavaScript-Bibliothek DHTMLX Gantt. Entdecken Sie Entwicklerhandbücher und API-Referenz, probieren Sie Codebeispiele und Live-Demos aus und laden Sie eine kostenlose 30-Tage-Testversion von DHTMLX Gantt herunter."
 ---
 
-# Others overview
+# Übersicht: Sonstiges
 
-| Name                                                   | Description                                   |
+| Name | Beschreibung |
 |------------------------------------------------------- |-----------------------------------------------|
 | [](../other/click.md)                 | @getshort(../other/click.md)           |
 | [](../other/gantt.md)           		| @getshort(../other/gantt.md)            |

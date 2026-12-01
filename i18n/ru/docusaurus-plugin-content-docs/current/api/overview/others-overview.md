@@ -1,12 +1,12 @@
 ---
-sidebar_label: Others overview
-title: Others Overview
-description: You can explore Others overview in the documentation of the DHTMLX JavaScript Gantt library. Browse developer guides and .. reference, try out code examples and live demos, and download a free 30-day evaluation version of DHTMLX Gantt.
+sidebar_label: "Обзор других API"
+title: "Обзор других API"
+description: "Обзор других API в документации JavaScript-библиотеки DHTMLX Gantt. Изучайте руководства для разработчиков и справочник API, пробуйте примеры кода и живые демо, скачайте бесплатную 30-дневную пробную версию DHTMLX Gantt."
 ---
 
-# Others overview
+# Обзор других API
 
-| Name                                                   | Description                                   |
+| Название | Описание |
 |------------------------------------------------------- |-----------------------------------------------|
 | [](../other/click.md)                 | @getshort(../other/click.md)           |
 | [](../other/gantt.md)           		| @getshort(../other/gantt.md)            |

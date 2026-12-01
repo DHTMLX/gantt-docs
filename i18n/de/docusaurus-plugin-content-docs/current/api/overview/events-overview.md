@@ -1,12 +1,12 @@
 ---
-sidebar_label: Events overview
-title: Events Overview
-description: You can explore a methods overview in the documentation of the DHTMLX JavaScript Gantt library. Browse developer guides and API reference, try out code examples and live demos, and download a free 30-day evaluation version of DHTMLX Gantt.
+sidebar_label: "Übersicht der Ereignisse"
+title: "Übersicht der Ereignisse"
+description: "Übersicht der Ereignisse in der Dokumentation der JavaScript-Bibliothek DHTMLX Gantt. Entdecken Sie Entwicklerhandbücher und API-Referenz, probieren Sie Codebeispiele und Live-Demos aus und laden Sie eine kostenlose 30-Tage-Testversion von DHTMLX Gantt herunter."
 ---
 
-# Events overview
+# Übersicht der Ereignisse
 
-| Name                                                    | Description                                                    |
+| Name | Beschreibung |
 |---------------------------------------------------------|----------------------------------------------------------------|
 | [](../event/onafterautoschedule.md)                      | @getshort(../event/onafterautoschedule.md)        |
 | [](../event/onafterautoscheduleconflictresolve.md) | @getshort(../event/onafterautoscheduleconflictresolve.md) |

@@ -1,12 +1,12 @@
 ---
-sidebar_label: Methods overview
-title: Methods Overview
-description: You can explore a methods overview in the documentation of the DHTMLX JavaScript Gantt library. Browse developer guides and API reference, try out code examples and live demos, and download a free 30-day evaluation version of DHTMLX Gantt.
+sidebar_label: "Übersicht der Methoden"
+title: "Übersicht der Methoden"
+description: "Übersicht der Methoden in der Dokumentation der JavaScript-Bibliothek DHTMLX Gantt. Entdecken Sie Entwicklerhandbücher und API-Referenz, probieren Sie Codebeispiele und Live-Demos aus und laden Sie eine kostenlose 30-Tage-Testversion von DHTMLX Gantt herunter."
 ---
 
-# Methods overview
+# Übersicht der Methoden
 
-| Name                                                 | Description                                                 |
+| Name | Beschreibung |
 |------------------------------------------------------|-------------------------------------------------------------|
 | [](../method/promise.md)                                            | @getshort(../method/promise.md)                              |
 | [](../method/addcalendar.md)                                    | @getshort(../method/addcalendar.md)                          |

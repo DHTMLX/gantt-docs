@@ -1,12 +1,12 @@
 ---
-sidebar_label: Templates overview
-title: Templates Overview
-description: You can explore a templates overview in the documentation of the DHTMLX JavaScript Gantt library. Browse developer guides and API reference, try out code examples and live demos, and download a free 30-day evaluation version of DHTMLX Gantt.
+sidebar_label: "模板概览"
+title: "模板概览"
+description: "DHTMLX JavaScript Gantt 库文档中的模板概览。浏览开发者指南和 API 参考，试用代码示例和在线演示，并下载 DHTMLX Gantt 的 30 天免费试用版。"
 ---
 
-# Templates overview
+# 模板概览
 
-| Name                                                    | Description                                               |
+| 名称 | 描述 |
 |---------------------------------------------------------|-----------------------------------------------------------|
 | [](../template/baseline_text.md)                       | @getshort(../template/baseline_text.md)            |
 | [](../template/date_grid.md)                               | @getshort(../template/date_grid.md)                |
