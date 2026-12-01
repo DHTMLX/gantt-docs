@@ -5,6 +5,8 @@ sidebar_label: "Aufgaben aufteilen"
 
 # Aufgaben aufteilen
 
+Geteilte Aufgaben verwenden separate untergeordnete Datensätze. Um eine Arbeitsunterbrechung innerhalb eines einzelnen Aufgabendatensatzes darzustellen, verwenden Sie [Aufgabenpausen](guides/resource-leveling.md).
+
 :::note
 Diese Funktionalität ist nur in der PRO-Edition verfügbar.
 :::

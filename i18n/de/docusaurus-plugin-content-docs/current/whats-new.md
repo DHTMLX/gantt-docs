@@ -9,6 +9,131 @@ sidebar_label: "Was gibt es Neues"
 Aktualisieren Sie von einer früheren Version? Prüfen Sie die [Migrationshinweise](migration.md) auf erforderliche Änderungen und Update-Schritte.
 :::
 
+## 10.1
+
+<span class='release_date'>25. November 2026. Minor-Update</span>
+
+Dieses Update bringt einige Änderungen an der Struktur des Gantt-Pakets und am Verhalten der Funktionalität mit sich. Stellen Sie sicher, die
+[Migrationshinweise](migration.md#100---101) zu prüfen, um auf der sicheren Seite zu sein.
+
+
+### Neue Funktionen
+
+- [Barrierefreiheitseinstellungen](api/config/accessibility.md) für Screenreader-Ansagen, Raster-Semantik, erhöhten Textkontrast im Terrace-Skin und nicht farbbasierte Hinweise hinzugefügt.
+- [Tastaturnavigation](guides/keyboard-navigation.md) für das Ressourcenpanel und die Ressourcenzuweisungen der klassischen Lightbox hinzugefügt. Screenreader-Beschreibungen für Aufgabenzeilen, Abhängigkeitszellen und Ressourcenauslastung verbessert.
+- [Scheduling-Methoden](api/other/autoscheduling-ext.md) hinzugefügt, um einen Terminplan zu lösen, einen Änderungssatz in der Vorschau anzuzeigen, Slack und kritische Pfade zu analysieren und Änderungen anzuwenden.
+- [Auflösung von Constraint-Konflikten](guides/auto-scheduling.md#resolving-constraint-conflicts) mit einem Dialog und Events hinzugefügt, um die Optionen zu prüfen oder eine eigene Entscheidung bereitzustellen.
+- [Auswahl der Scheduling-Engine](guides/planning-engine.md) mit optionaler PlanningEngine-Integration für Ressourcenausgleich, Kandidatenbewertung und Personalplanung hinzugefügt.
+- [Anpassungen des Ressourcenausgleichs und Aufgabenpausen](guides/resource-leveling.md) im Aufgabendatenmodell und in der Timeline hinzugefügt.
+- Die Konfiguration [leveling_delays](api/config/leveling_delays.md) und das Template [leveling_delay_text](api/template/leveling_delay_text.md) hinzugefügt, um Verzögerungen durch den Ressourcenausgleich in der Timeline anzuzeigen.
+- [Aufwandsgesteuerte Aufgaben](guides/effort-driven-tasks.md) mit den Modi Feste Dauer, Feste Einheiten und Fester Aufwand hinzugefügt.
+- [Inaktive Aufgaben und Links](guides/inactive-tasks-links.md) hinzugefügt, um Arbeit sichtbar zu halten und sie dennoch von der Planung auszuschließen.
+- [Gespeicherte WBS-Codes, kanonische Gliederungsnummern und Zeilennummern](guides/wbs-and-task-numbering.md) hinzugefügt, einschließlich WBS-Masken, Sperrung, Massengenerierung und neuer Modi für Abhängigkeitsreferenzen.
+- [Gebündelte JSON-DataProcessor-Requests](api/other/dataprocessor.md) und eine Option für die Serialisierungsreihenfolge in [serialize](api/method/serialize.md) hinzugefügt.
+- [Standard-Templates und -Editoren](guides/specifying-columns.md#dependencycolumns) für konfigurierte Spalten `predecessors` und `successors`, den Inline-Editor `successor` sowie eine optionale [Formatierung der Dauer-Spalte](api/config/columns.md) hinzugefügt.
+- Die konfigurierbare [Toolbar](guides/toolbar.md) und das [Kontextmenü](guides/context-menu.md) hinzugefügt. Die kostenpflichtigen Pakete enthalten ein Toolbar-Beispiel mit dem Standard-Preset.
+- Das [erweiterte Aufgabenformular](guides/advanced-task-form.md) mit konfigurierbaren Tabs und Feldern, Aufgaben- und Link-Listen und Bearbeitung von Ressourcenzuweisungen hinzugefügt.
+
+### Updates
+
+- Die Themes Terrace (hell) und Dark entsprechen [WCAG 2.2 AA](api/config/accessibility.md).
+- Die v1-Scheduling- und Analyse-Engines sowie ihre Fallback-Einstellungen wurden entfernt. Siehe [Migration von 10.0](migration.md#legacy-scheduling-engine).
+- Die Datenfelder `active`, `pauses` und `leveling_delay` werden in jedem Diagramm gelesen. Benennen Sie diese Felder um, wenn Ihre Daten sie bereits für andere Werte verwenden. Siehe [Migration von 10.0](migration.md#new-task-fields).
+- Textkontrast im Dark-Theme verbessert sowie Unterstützung für erzwungene Farben und reduzierte Bewegung verfeinert. Siehe die [Anleitung zur Barrierefreiheit](guides/accessibility.md).
+
+### Fixes
+
+- Das Problem behoben, dass das Neuladen von Aufgaben mit [parse](api/method/parse.md) die Seite einfrieren konnte, wenn sich Eltern-Beziehungen änderten. Eine zyklische Aufgabenhierarchie meldet beim Neuladen nun einen Fehler wegen eines ungültigen Baums.
+- Redundantes Neuzeichnen des Ressourcenpanels und redundante Aufrufe von Ressourcenzellen-Templates bei Aufgabenaktualisierungen behoben.
+- Das Problem behoben, dass Enter, Strg+Enter, Umschalt+Rechts und Umschalt+Links bei aktivierter Tastaturnavigation eine [schreibgeschützte Aufgabe](guides/readonly-mode.md) änderten (Dank an Stepan Kuntso). Siehe [Migration von 10.0](migration.md#readonly-task-add-button).
+- Das [Rückgängigmachen](guides/undo-ext.md) einer Aktion behoben, die dieselbe Aufgabe mehr als einmal aktualisiert, etwa das Speichern eines Aufgabenformulars, das die Aufgabe neu plant. Ein einziges Rückgängigmachen stellt nun den Zustand vor der ersten Aktualisierung wieder her.
+
+## 10.0.4
+
+<span class='release_date'>19. November 2026. Bugfix-Release</span>
+
+### Updates
+
+- Die Prop `syncTaskOrder` zu [React Gantt](integrations/react/overview.md#taskorder) hinzugefügt, die die Zeilenreihenfolge des `tasks`-Arrays auf das Diagramm anwendet
+- Die Performance beim Scrollen der Timeline mit vielen [geteilten Aufgaben](guides/split-tasks.md) im sichtbaren Bereich verbessert - bereits gerenderte Balken geteilter Aufgaben bleiben an ihrem Platz, und nur die Balken, die in den sichtbaren Bereich eintreten oder ihn verlassen, werden hinzugefügt oder entfernt
+- Den Parameter `assignmentProperties` zu [importFromMSProject()](api/method/importfrommsproject.md) hinzugefügt, der zusätzliche und benutzerdefinierte Eigenschaften von [Ressourcenzuweisungen](guides/export-msproject.md#resources-and-resource-assignments) aus MS-Project-Dateien importiert (erfordert Version 2.5.0.0 oder höher des Export-Moduls)
+
+### Fixes
+
+- Das Problem behoben, dass React Gantt die Reihenfolge der Zeilen nicht änderte, wenn sich nur die Reihenfolge des `tasks`-Arrays änderte
+- Das Problem behoben, dass eine Aufgabe in React Gantt an das Ende ihres Zweigs verschoben wurde, wenn die Aufgabe eine neue ID erhielt
+- Das Problem behoben, dass das Verschieben einer Aufgabe innerhalb von [silent()](api/method/silent.md) die Events zum Verschieben der Aufgabe auslöste, die Verschiebung zum Undo-Verlauf hinzufügte und an den Server sendete. Dies betraf auch React Gantt, Vue Gantt und Angular Gantt, wenn die Anwendung das übergeordnete Element einer Aufgabe in ihren Daten änderte
+- Das Problem behoben, dass React Gantt abstürzte, wenn die `config`-Prop aus einem eingefrorenen Zustand stammte (ein Valtio-Snapshot oder Immer- und Redux-Toolkit-Zustand im Entwicklungsmodus), und dass Objekte einer veränderbaren `config`-Prop geändert wurden - siehe die [Migrationshinweise](migration.md#1003---1004)
+- Das Problem behoben, dass React Gantt eine geänderte Spaltenbreite zurücksetzte, wenn die `config`-Prop ein neues, aber gleiches Objekt erhielt (zum Beispiel ein direkt in JSX geschriebenes `config`-Objekt)
+- Das Problem behoben, dass React Gantt einen Fehler auslöste, nachdem die `config` einer Layout-Zelle zweimal geändert wurde
+- Das Problem behoben, dass sich die Editoren der Prop `inlineEditors` von React Gantt nicht öffneten, nachdem `editor_types` in der `config`-Prop geändert wurde
+- Das Problem behoben, dass jedes Template von React Gantt einen leeren String zurückgab, wenn die Komponente eine Callback-Ref erhielt, und dass eine Inline-Callback-Ref, die die Instanz im State speicherte, eine endlose Update-Schleife auslöste
+- Das Problem behoben, dass in der UI erstellte Aufgaben und Links String-IDs in den Eigenschaften `parent`, `source` und `target` speicherten, wenn die Aufgaben-IDs Zahlen waren. [locate()](api/method/locate.md), [getSelectedId()](api/method/getselectedid.md) und die Mehrfachauswahl-Methoden geben die IDs nun ebenfalls mit dem Typ zurück, den die Aufgaben haben
+- Das Problem behoben, dass der DataProcessor die Löschanfrage für ein Element nicht sendete, das mit der ID eines gelöschten Elements wieder hinzugefügt wurde, zum Beispiel nach einem Undo in React Gantt mit einem State-Manager
+- Den Fehler behoben, der ausgelöst wurde, wenn ein `customWeeks`-Zeitraum eines [Kalenders](api/method/addcalendar.md) `hours: false` hatte und die Konfiguration [duration_unit](api/config/duration_unit.md) auf "minute" gesetzt war
+- Das Problem behoben, dass [getClosestWorkTime()](api/method/getclosestworktime.md) mit `dir: "past"` in eine Schleife geriet und einen Fehler auslöste, wenn ein ganzer Monat arbeitsfrei war und sein erster Tag ein Sonntag war
+- Das Problem behoben, dass die Aufgabenzeilen des [erweiterten Ressourcenpanels](guides/resource-management.md#expanding-resources-panel) während und nach dem Ziehen einer Aufgabe nicht neu gezeichnet wurden
+- Das Problem behoben, dass Screenreader für die Dauerfelder der Lightbox, einschließlich der Baseline-Dauern, 0 statt ihres aktuellen Werts ansagten (Dank an Stepan Kuntso)
+- Das Problem behoben, dass die Datumsangaben der `customWeeks`-Zeiträume von [Kalendern](api/method/addcalendar.md) mit einer von der Zeitzone des Benutzers abhängigen Verschiebung nach MS Project exportiert wurden
+- Das Problem behoben, dass der [Export nach MS Project](api/method/exporttomsproject.md) einen Fehler statt der Datei zurückgab, wenn die automatische Planung aktiviert war und eine Aufgabe einen Fortschritt, aber keine zugewiesenen Ressourcen hatte (erfordert Version 2.5.0.0 oder höher des Export-Moduls)
+
+## 10.0.3
+
+<span class='release_date'>3. September 2026. Bugfix-Release</span>
+
+### Updates
+
+- Die Performance beim Laden von Aufgaben verbessert - das Parsen großer Datensätze verlangsamt sich nicht mehr quadratisch, wenn die Anzahl der Aufgaben auf derselben Ebene wächst, sodass der Gewinn bei flachen oder breiten Strukturen am größten und bei tiefen Bäumen mit wenigen Aufgaben pro Ebene minimal ist
+- Die Performance beim erneuten Laden von Daten mit [parse()](api/method/parse.md) verbessert
+- Die Performance der [automatischen Planung](guides/auto-scheduling.md) bei Diagrammen mit vielen Projektaufgaben verbessert - sowohl [autoSchedule()](api/method/autoschedule.md) als auch [parse()](api/method/parse.md) sind deutlich schneller und benötigen keine Zeit mehr proportional zum Quadrat der Anzahl der Aufgaben
+- Die Performance beim Anwenden eines Ergebnisses der [automatischen Planung](guides/auto-scheduling.md) verbessert - die benötigte Zeit wächst nicht mehr mit der Anzahl der Links im Diagramm, sondern mit der Anzahl der tatsächlich verschobenen Aufgaben
+- Die Performance von Massenänderungen innerhalb von [batchUpdate()](api/method/batchupdate.md) verbessert
+- Die Performance beim Auswählen einer Aufgabe, beim Bearbeiten einer Aufgabe und beim Rendern des Diagramms bei großen Datensätzen verbessert
+
+### Fixes
+
+- Das Problem behoben, dass die [automatische Planung](guides/auto-scheduling.md) eine nicht verknüpfte Unteraufgabe an den Anfang ihres Projekts verschob, wenn eine benachbarte Unteraufgabe einen eigenen eingehenden Link hatte
+- Das Problem behoben, dass die Unteraufgaben eines Projekts ihre relativen Positionen verloren, wenn der eigene Link einer Unteraufgabe sie über das Datum hinaus verschob, auf dem der Link des Projekts landete
+- Das Problem behoben, dass das Ziehen eines Projekts nach vorne den Abstand zwischen seinen Unteraufgaben vergrößerte, statt ihn beizubehalten
+- Das Problem behoben, dass das Ziehen eines Projekts nach hinten seine Unteraufgaben zusammenpressen oder überlappen konnte, statt eine Verschiebung abzulehnen, die einen Link verletzen würde
+- Das Problem behoben, dass der Aufruf von [autoSchedule()](api/method/autoschedule.md) für eine einzelne Aufgabe einen bestehenden Link zu einer Aufgabe außerhalb des geplanten Bereichs beschädigen konnte
+- Das Problem behoben, dass das Ziehen eines Projekts den geschützten Puffer der vorangehenden Aufgaben verringern konnte
+- Das Problem behoben, dass das Speichern oder Schließen der Lightbox einen Fehler auslöste, wenn die Timeline ausgeblendet war ([show_chart](api/config/show_chart.md): false), wodurch sich die Lightbox auch nicht mehr schließen ließ
+- Das Problem behoben, dass der Aufruf von [clearAll()](api/method/clearall.md) für einen stillen Datastore dessen interne Caches nicht aktualisierte, sodass Methoden wie getItems() und eachItem() weiterhin die gerade entfernten Aufgaben zurückgaben
+
+
+## 10.0.2
+
+<span class='release_date'>20. August 2026. Bugfix-Release</span>
+
+### Fixes
+
+- Das Problem behoben, dass die Aufgaben nach dem Anwenden oder Zurücksetzen der [Gruppierung](guides/grouping.md) nach ihren IDs sortiert wurden, statt die Ladereihenfolge beizubehalten - dies betraf auch [React Gantt](integrations/react.md), [Angular Gantt](integrations/angular.md) und [Vue Gantt](integrations/vue.md), wo das Ersetzen der Datensammlung oder das Hinzufügen von Aufgaben die übrigen Aufgaben erneut nach ID sortierte
+- Das Problem behoben, dass die Zellen der Timeline-Skala nach dem Ändern der [Zoom](guides/zoom.md)-Stufe oder dem Scrollen der Timeline leer gerendert wurden, wenn die Konfiguration [smart_scales](api/config/smart_scales.md) deaktiviert war
+- Das Problem behoben, dass im [exportierten](guides/export.md) PDF/PNG-Diagramm die Skalenbeschriftungen der Zellen links vom sichtbaren Timeline-Bereich fehlten
+- Das Problem behoben, dass die [automatische Planung](guides/auto-scheduling.md) nach dem Ziehen einer Unteraufgabe den Links zwischen verschachtelten Teilprojekten eine falsche Verzögerung hinzufügte und wiederholte [autoSchedule()](api/method/autoschedule.md)-Aufrufe sie nicht entfernen konnten
+
+
+## 10.0.1
+
+<span class='release_date'>4. August 2026. Bugfix-Release</span>
+
+### Fixes
+
+- Das Problem in [React Gantt](integrations/react.md), [Vue Gantt](integrations/vue.md) und [Angular Gantt](integrations/angular.md) behoben, dass die [Zoom-Stufen](guides/zoom.md#zoom-levels) der Eigenschaft `config.zoom` - und des Hooks [useZoom](integrations/react/hooks.md#usezoom) in React - nicht auf das Diagramm angewendet wurden, wenn sie sich nach dem ersten Rendern änderten
+- Das Problem in [React Gantt](integrations/react.md) behoben, dass der exportierte Typ `ZoomLevel` nicht mit dem von der Eigenschaft `config.zoom` erwarteten Typ übereinstimmte
+- Das Problem in [Vue Gantt](integrations/vue.md) behoben, dass alle Baseline-Balken verschwanden, wenn die Prop `baselines` zur Laufzeit aktualisiert wurde - über die Prop übergebene [Baselines](guides/inbuilt-baselines.md) werden nun sowohl beim ersten Laden als auch bei jeder Aktualisierung mit ihren Aufgaben verknüpft
+- Das Problem in [Angular Gantt](integrations/angular.md) behoben, dass die interne Abhängigkeit `@dhx/gantt` im veröffentlichten Paket aufgeführt war, sodass Anwendungen, die den Wrapper verwenden, nicht gebaut werden konnten, wenn `@dhx/gantt` nicht installiert war
+- Das Problem behoben, dass [isCircularLink](api/method/iscircularlink.md) für Links, die Gantt noch nicht hinzugefügt wurden, immer `false` zurückgab, sodass eine zirkuläre Abhängigkeit nicht vor dem Erstellen des Links erkannt werden konnte
+- Das Problem behoben, dass eine Aufgabe aus dem Diagramm verschwand, wenn sie über den sichtbaren Datumsbereich hinaus gezogen wurde, während der Modus [Zoom-to-Fit](guides/zoom.md#zoom-to-fit) aktiv war
+- Das Problem behoben, dass ein [Inline-Editor](guides/inline-editing.md) geöffnet blieb, nachdem das [Bearbeitungsformular](guides/edit-form.md) geöffnet wurde, und auf dem Bildschirm blieb, nachdem die zugehörige Aufgabe gelöscht wurde
+- Das Problem behoben, dass die Eigenschaft `date_format` der Methode [exportToExcel](api/method/exporttoexcel.md) ignoriert wurde, sodass Datumsangaben im Standardformat exportiert wurden
+- Den Fehler behoben, den [exportToExcel](api/method/exporttoexcel.md) auslöste, wenn die Option `visual: true` verwendet wurde und die Daten Meilensteine enthielten
+- Das Problem behoben, dass Aufgaben außerhalb des durch die Konfigurationen [start_date](api/config/start_date.md) und [end_date](api/config/end_date.md) festgelegten Datumsbereichs unabhängig von der Konfiguration [show_tasks_outside_timescale](api/config/show_tasks_outside_timescale.md) nach Excel exportiert wurden
+- Die Eigenschaften `start` und `end` der Methode [exportToExcel](api/method/exporttoexcel.md) korrigiert, die einen Fehler auslösten, statt den exportierten Datumsbereich zu begrenzen
+- Das Problem behoben, dass Aufgabenbalken in der exportierten Excel-Datei auf falschen Daten platziert wurden und teilweise fehlten, wenn der [RTL-Modus](guides/rtl-mode.md) aktiviert war
+
+
 ## 10.0
 
 <span class='release_date'>11. Juni 2026. Hauptveröffentlichung</span>

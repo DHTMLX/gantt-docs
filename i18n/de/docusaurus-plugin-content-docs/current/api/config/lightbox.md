@@ -26,9 +26,14 @@ gantt.init("gantt_here");
 
 ### Details
 
-Das Lightbox-Objekt hat 1 Eigenschaft:
+Verwenden Sie die Lightbox-Einstellungen, um das Formular auszuwählen und seine Felder zu konfigurieren.
 
-- **sections** - (*array*) - spezifiziert Lightbox-Sektionen
+- **advanced?** - (*boolean*) - auf `false` setzen, um die klassische Lightbox zu verwenden, wenn das Plugin `task_form` aktiviert ist. Wenn Sie das Plugin aktivieren und diese Einstellung weglassen oder auf `true` setzen, verwendet Gantt das [erweiterte Aufgabenformular](guides/advanced-task-form.md). Ohne das Plugin verwendet Gantt die klassische Lightbox.
+- **sections?**, **project_sections?**, **milestone_sections?** - (*LightboxSectionEntry[] | LightboxTabSections*) - gemeinsames Layout sowie Layouts für Projekte und Meilensteine. Für einen benutzerdefinierten Aufgabentyp verwenden Sie seinen Namen gefolgt von `_sections`.
+
+Im erweiterten Formular wählt Gantt in dieser Reihenfolge das typspezifische Layout, das gemeinsame `sections`-Layout oder das integrierte Layout. Verwenden Sie ein Array für ein einzelnes Panel oder `{ tabs: [...] }` für ein Layout mit Tabs. Einträge können Felder oder verschachtelte `cols`- und `rows`-Gruppen enthalten.
+
+Die klassische Lightbox verwendet ihre Standard-Sektionen, wenn keine passenden Sektionen konfiguriert sind. Felder aus gruppierten Sektionen zeigt sie in der Reihenfolge der Tabs in einer einzelnen Spalte an. Gruppen vom Typ `cols` und `rows` überspringt sie. Verwenden Sie das erweiterte Formular für bearbeitbare Predecessor- und Successor-Sektionen.
 
 ~~~js
 // Standard-Lightbox-Definition   
@@ -49,6 +54,7 @@ Objekte im **sections**-Array können je nach [Typ eines Abschnitts](guides/defa
 - **height?** - (*number*) - optional, die Höhe des Abschnitts. Nicht verwendet bei den [Checkbox](guides/checkbox.md) und [Radio](guides/radio.md) Abschnitten.
 - **focus?** - (*boolean*) - optional, wenn auf *true* gesetzt, erhält der Abschnitt beim Öffnen des Lightbox-Fensters den Fokus
 - **formatter?** - (*DurationFormatter | LinkFormatter*) - optional, ein Formatter für den Abschnitt
+- **width?** - (*number | string*) - Breite im erweiterten Layout. Verwenden Sie Pixel, einen Prozentwert der verfügbaren Zeilenbreite oder Bruchteile wie `"2fr"`.
 
 #### Time and Duration controls
 

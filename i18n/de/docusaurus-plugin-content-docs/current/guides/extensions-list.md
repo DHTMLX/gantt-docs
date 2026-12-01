@@ -9,6 +9,25 @@ dhtmlxGantt enthält eine Reihe von Erweiterungen, die dem Standardverhalten zus
 
 Um eine Erweiterung zu verwenden, sollten Sie das Plugin mithilfe der Methode [gantt.plugins](api/method/plugins.md) aktivieren.
 
+## Toolbar
+
+Aktivieren Sie `toolbar`, um eine konfigurierbare Aktionsleiste über dem Diagramm oder in einer Toolbar-Layoutzelle hinzuzufügen.
+Standardaktionen und Anpassungsoptionen finden Sie unter [Toolbar](guides/toolbar.md).
+
+## Kontextmenü
+
+Aktivieren Sie `context_menu`, um Aktionen für Aufgaben, Links und den leeren Diagrammbereich hinzuzufügen. Integrierte Aktionen
+und benutzerdefinierte Einträge finden Sie unter [Kontextmenü](guides/context-menu.md).
+
+## Erweitertes Aufgabenformular
+
+In der PRO-Version aktivieren Sie `task_form` für einen Aufgabeneditor mit Registerkarten, Feldlayouts und benutzerdefinierten
+Aktionen. Siehe [Erweitertes Aufgabenformular](guides/advanced-task-form.md).
+
+## Gespeicherte WBS-Codes
+
+Aktivieren Sie `wbs`, um WBS-Codes zu generieren, zu validieren und zu speichern. Diese Erweiterung ist in kostenpflichtigen Editionen verfügbar. Siehe [WBS-Codes und Aufgabennummerierung](guides/wbs-and-task-numbering.md).
+
 ## Fortgeschrittenes Drag-and-Drop {#advanced-drag-n-drop}
 
 Bietet die Möglichkeit, Aufgaben per Drag-and-Drop zu erstellen und auszuwählen.
@@ -46,6 +65,8 @@ gantt.plugins({
 Artikel: [Automatische Planung](guides/auto-scheduling.md)
 
 API: [auto_scheduling](api/config/auto_scheduling.md)
+
+API: [gantt.ext.autoScheduling](api/other/autoscheduling-ext.md)
 
 Beispiel: [Auto Scheduling-Erweiterung](https://docs.dhtmlx.com/gantt/samples/02_extensions/12_auto_scheduling.html)
 

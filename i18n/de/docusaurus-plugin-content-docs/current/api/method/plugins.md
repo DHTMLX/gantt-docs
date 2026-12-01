@@ -31,6 +31,9 @@ gantt.plugins({
 
 ### Related Guides
 - [Vollständige Liste der Erweiterungen](guides/extensions-list.md)
+- [Toolbar](guides/toolbar.md) (`toolbar`)
+- [Kontextmenü](guides/context-menu.md) (`context_menu`)
+- [Erweitertes Aufgabenformular](guides/advanced-task-form.md) (`task_form`)
 
 ### Change log
 - Das **export_api** Plugin wurde in die Liste der Plugins in v8.0 aufgenommen. Um den Export-Service in früheren Versionen zu aktivieren, müssen Sie die `https://export.dhtmlx.com/gantt/api.js` Datei auf Ihrer Seite einbinden. Lesen Sie den [Migration](migration.md#71---80) Artikel.

@@ -31,7 +31,7 @@ Lass uns das Tutorial damit beginnen, die Bibliotheksdateien auf deinen Computer
 **Folgendes tun:**
 
 <ul>
-  <li>Lade das dhtmlxGantt-Paket <a href='https://github.com/DHTMLX/connector-php' title='dhtmlxConnector for PHP repository' target='_blank'>hier</a> herunter, falls du das noch nicht getan hast.</li>
+  <li>Lade das dhtmlxGantt-Paket <a href='https://github.com/DHTMLX/connector-php' title='dhtmlxConnector for PHP repository' target='_blank' rel='noopener noreferrer'>hier</a> herunter, falls du das noch nicht getan hast.</li>
   <li>Extrahiere das Paket in das Stammverzeichnis deines lokalen Webservers. Die extrahierten Dateien werden in einem Ordner mit dem gleichen Namen wie die Paketdatei – dhtmlxGantt – gespeichert.</li>
 </ul>
 

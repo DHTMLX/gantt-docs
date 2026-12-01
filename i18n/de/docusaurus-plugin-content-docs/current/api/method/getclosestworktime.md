@@ -14,7 +14,7 @@ description: "Gibt die nächstgelegene Arbeitszeit zurück"
 
 ### Parameters
 
-- `config` - (required) *object* - das Konfigurationsobjekt oder das Datum
+- `config` - (erforderlich) *object* - das Konfigurationsobjekt oder das Datum
 
 ### Returns
 - ` date` - (Date) - ein Date-Objekt der nächstgelegenen Arbeitszeit
@@ -34,15 +34,15 @@ gantt.getClosestWorkTime({ date: new Date(2019,04,26), task:task });
 ### Details
 
 :::note
-If the [work_time](api/config/work_time.md) option is disabled, the method returns the date unchanged. 
+Wenn die Option [work_time](api/config/work_time.md) deaktiviert ist, gibt die Methode das Datum unverändert zurück. 
 :::
 
-- The method will use the [global work time calendar](guides/working-time.md#getting-calendars) if no task is specified. 
-- Besides, the method can be called directly from a [calendar object](api/other/calendar.md).
+- Die Methode verwendet den [globalen Arbeitszeitkalender](guides/working-time.md#getting-calendars), wenn keine Aufgabe angegeben ist. 
+- Außerdem kann die Methode direkt von einem [Kalenderobjekt](api/other/calendar.md) aufgerufen werden.
 
-## Configuration object properties
+## Eigenschaften des Konfigurationsobjekts {#configuration-object-properties}
 
-The configuration object can contain the following properties:
+Das Konfigurationsobjekt kann die folgenden Eigenschaften enthalten:
 
 <table class="list" cellspacing="0" cellpadding="5" border="0">
 	<thead>
@@ -74,7 +74,7 @@ gantt.getClosestWorkTime({
 	</tr>
   <tr>
 		<td rowspan="2" style="text-align:center"><b id="dir">dir</b></td>
-  <td> (<i>'future'</i> or <i>'past'</i>) gibt die Richtung der nächstgelegenen Zeit an</td>
+  <td> (<i>'future'</i> oder <i>'past'</i>) gibt die Richtung der nächstgelegenen Zeit an</td>
   </tr>
   <tr>
 		<td colspan="2" style="text-align:left !important; ">
@@ -133,7 +133,7 @@ gantt.getClosestWorkTime({
 
 
   dir
-  ('future' or 'past') gibt die Richtung der nächstgelegenen Zeit an
+  ('future' oder 'past') gibt die Richtung der nächstgelegenen Zeit an
   
   
 ~~~js

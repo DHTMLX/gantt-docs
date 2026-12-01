@@ -188,6 +188,29 @@ Diese Vorgehensweise macht Ihren React-(oder globalen) Zustand zur einzigen Quel
 
 Für weitere Beispiele (einschließlich Integrationen mit bestimmten Managern) siehe [React state as the source of truth](integrations/react/state/state-management-basics.md#reactstateasthesourceoftruth).
 
+#### Zeilenreihenfolge des Arrays tasks {#taskorder}
+
+Die Prop `syncTaskOrder` steuert, wie die Zeilenreihenfolge des Arrays `tasks` in das Diagramm gelangt:
+
+| Wert | Verhalten |
+|---|---|
+| `"changes"` | Der Standardwert. Ein Zweig übernimmt die Reihenfolge des Arrays `tasks`, wenn das Array selbst die Reihenfolge dieses Zweigs geändert hat. Eine Aufgabe, die die Anwendung hinzufügt oder unter einen anderen Parent stellt, als das Diagramm zeigt, übernimmt ihre Position aus dem Array. |
+| `"never"` | React Gantt ändert die Zeilenreihenfolge nicht, und eine neue Aufgabe kommt ans Ende ihres Zweigs. |
+
+~~~tsx
+<ReactGantt tasks={tasks} links={links} syncTaskOrder="never" />
+~~~
+
+Beim Wert `"changes"` kommt eine neue Aufgabe vor die nächste Aufgabe desselben Zweigs im Array `tasks`. Eine Aufgabe ohne nachfolgende Aufgabe in ihrem Zweig kommt ans Ende des Zweigs. Eine Aufgabe, die eine neue ID erhält, behält also ihre Position, eine in die Mitte des Arrays eingefügte Aufgabe landet an dieser Position, und eine an das Array angehängte Aufgabe landet am Ende ihres Zweigs.
+
+Eine Aufgabe, die der Benutzer in einen anderen Zweig gezogen hat, bleibt bei beiden Werten dort, wo der Benutzer sie abgelegt hat, wenn die Anwendung den neuen Parent zurückschreibt, ohne die Reihenfolge des Arrays zu ändern.
+
+Beachten Sie Folgendes:
+
+- Solange die Prop `groupTasks` aktiv ist, bestimmt die Gruppierung die Zeilenreihenfolge. Die Reihenfolge des Arrays wird angewendet, wenn die Gruppierung deaktiviert wird.
+- Eine Zeilenreihenfolge, die der Benutzer im Diagramm herstellt und die die Anwendung nicht in ihr Array übernimmt, bleibt bestehen, bis die Anwendung die Reihenfolge dieses Zweigs in ihrem Array ändert. Beispiele sind Drag-and-drop mit der Konfiguration [order_branch](api/config/order_branch.md) oder Sortieren mit [sort()](api/method/sort.md) bzw. per Klick auf eine Spaltenüberschrift im Grid. Drag-and-drop mit `order_branch` funktioniert mit dem Standardwert. Verwenden Sie `"never"` nur, wenn das Diagramm und nicht das Array die Zeilenreihenfolge bestimmt.
+- React Gantt wendet die Reihenfolge mit [sort()](api/method/sort.md) an, daher wird das Ereignis [onAfterSort](api/event/onaftersort.md) ausgelöst, wenn sich die Reihenfolge ändert. Die Umordnung löst die Ereignisse [onBeforeTaskMove](api/event/onbeforetaskmove.md) und [onAfterTaskMove](api/event/onaftertaskmove.md) nicht aus, wird nicht über `data.save` oder `data.batchSave` gesendet und nicht zum Undo-Verlauf hinzugefügt.
+
 ### Gantt als Quelle der Wahrheit
 
 In diesem Ansatz behält **Gantt selbst** die autoritative Kopie der Daten. Sie initialisieren oder laden Tasks und Links weiterhin (über Props oder URLs), doch sobald das Diagramm läuft, kümmert sich Gantt intern um Änderungen und leitet Aktualisierungen an Ihr Backend oder einen benutzerdefinierten Handler weiter, ohne bei jedem Bearbeiten den React-State zu durchlaufen.
@@ -218,7 +241,7 @@ Wenn Sie dennoch eine Representation von Tasks/Links in React-State halten, seie
 
 Für weitere Details siehe [Gantt als Quelle der Wahrheit](integrations/react/state/state-management-basics.md#ganttasthesourceoftruth).
 
-## Konfiguration & Props
+## Konfiguration & Props {#configuration--props}
 
 Der React-Wrapper akzeptiert die `config`-Prop (zu [gantt.config](api/overview/properties-overview.md) gemappt) und die `templates`-Prop (zu [gantt.templates](api/overview/templates-overview.md) gemappt).
 
@@ -253,6 +276,13 @@ Der React-Wrapper akzeptiert die `config`-Prop (zu [gantt.config](api/overview/p
   }}
 />
 ~~~
+
+ReactGantt übergibt Gantt eine eigene Kopie jedes `config`-Werts. Die Prop `config` kann also direkt aus eingefrorenem State stammen (zum Beispiel aus einem Valtio-Snapshot oder aus Immer- und Redux-Toolkit-State im Entwicklungsmodus), und Gantt schreibt nicht in Ihre Objekte. Funktionen (Templates, Skalenformate), Klasseninstanzen, `Date`-Werte und React-Elemente in `config` funktionieren wie gewohnt. Beachten Sie Folgendes:
+
+- Um die Konfiguration zu ändern, übergeben Sie einen neuen `config`-Wert. Wenn Sie das übergebene Objekt direkt ändern und `render()` aufrufen, erreicht die Änderung Gantt nicht.
+- Lesen Sie Laufzeitwerte aus der Gantt-Instanz, nicht aus Ihrem Config-Objekt. Nachdem der Benutzer beispielsweise die Größe einer Spalte geändert hat, steht ihre Breite in `ref.current.instance.config.columns` (oder kommt mit dem Ereignis [onColumnResizeEnd](api/event/oncolumnresizeend.md)). Das in `config` übergebene Objekt behält die von der Anwendung festgelegte Breite.
+- Wenn sich `config` ändert, werden nur die geänderten Werte angewendet. Zur Laufzeit geänderte Werte bleiben erhalten: eine geänderte Spaltenbreite, die Skalen der aktuellen Zoomstufe oder ein über `ref.current.instance.config` gesetzter Wert. Um einen solchen Wert zurückzusetzen, setzen Sie ihn auf der Instanz oder übergeben Sie einen geänderten Wert.
+- Eine eingefrorene Klasseninstanz in der `config` einer Layout-Zelle (zum Beispiel ein `formatter` eines Spalteneditors in `config.columns` einer Grid-Zelle) löst weiterhin einen Fehler aus. Legen Sie solche Spalten in `config.columns` ab oder frieren Sie die Instanz nicht ein (in Valtio mit `ref()` umschließen).
 
 ### Verwendung von React-Komponenten in Templates
 

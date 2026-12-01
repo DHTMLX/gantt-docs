@@ -37,7 +37,7 @@ Diese Seite beschreibt die von React Gantt akzeptierten Props und wie sie DHTMLX
   <tr>
   <td>config</td>
   <td>GanttConfig</td>
-  <td>In [gantt.config](api/overview/properties-overview.md) zusammengeführt, z. B.: [scales_config](api/config/scales.md), [columns_config](api/config/columns.md), [autosize_config](api/config/autosize.md).</td>
+  <td>In [gantt.config](api/overview/properties-overview.md) zusammengeführt, z. B.: [scales_config](api/config/scales.md), [columns_config](api/config/columns.md), [autosize_config](api/config/autosize.md). Gantt erhält eine eigene Kopie jedes Werts, daher kann die Prop aus eingefrorenem State stammen, und Gantt ändert Ihre Objekte nicht (siehe [Configuration & Props](integrations/react/overview.md#configuration--props)).</td>
   </tr>
   <tr>
   <td>calendars</td>
@@ -93,6 +93,11 @@ Diese Seite beschreibt die von React Gantt akzeptierten Props und wie sie DHTMLX
   <td>groupTasks</td>
   <td>GroupConfig | boolean | null</td>
   <td>Gruppierungskonfigurationsobjekt oder false/null zum Deaktivieren der Gruppierung (siehe [Grouping Tasks ](api/method/groupby.md).).</td>
+  </tr>
+  <tr>
+  <td>syncTaskOrder</td>
+  <td>"changes" | "never"</td>
+  <td>Steuert, wie die Zeilenreihenfolge des Arrays <code>tasks</code> in das Diagramm gelangt. <code>"changes"</code> (Standard) übernimmt die Reihenfolge des Arrays, wenn die Anwendung sie ändert; <code>"never"</code> behält die Zeilenreihenfolge des Diagramms bei. Siehe [Row order of the tasks array](integrations/react/overview.md#taskorder).</td>
   </tr>
   <tr>
   <td>filter</td>
@@ -212,6 +217,39 @@ Siehe die专 dedicierte Seite **[Hooks](integrations/react/hooks.md)** für die 
 - [useZoom](integrations/react/hooks.md#usezoom) – Zoom-Steuerung und -Status
 - [useSelection](integrations/react/hooks.md#useselection) – Verfolgung der Aufgaben-Selektion
 - [useWorkTime](integrations/react/hooks.md#useworktime) – Arbeitszeitsberechnungen
+
+### Erweitertes Aufgabenformular {#advanced-task-form}
+
+Aktivieren Sie im kostenpflichtigen Wrapper `task_form` über die Prop `plugins`. Verwenden Sie `getDefaultTaskFormSections()`, um vor dem Mounten ein integriertes Layout zu kopieren. Der Hook `useTaskForm` stellt Formularstatus und Aktionen bereit und kann Aufgaben vor dem Speichern validieren.
+
+~~~tsx
+import { useRef } from "react";
+import ReactGantt, { getDefaultTaskFormSections, useTaskForm } from "@dhx/react-gantt";
+import type { ReactGanttRef } from "@dhx/react-gantt";
+
+const plugins = { task_form: true };
+const config = {
+    lightbox: {
+        sections: getDefaultTaskFormSections("task"),
+        project_sections: getDefaultTaskFormSections("project"),
+        milestone_sections: getDefaultTaskFormSections("milestone")
+    }
+};
+
+function TaskChart() {
+    const ganttRef = useRef<ReactGanttRef>(null);
+    const form = useTaskForm(ganttRef, {
+        validate: task => task.text?.trim() ? null : { description: "Enter a task name" }
+    });
+
+    return <>
+        {form.isOpen && <p>Editing task {form.taskId}</p>}
+        <ReactGantt ref={ganttRef} plugins={plugins} config={config} />
+    </>;
+}
+~~~
+
+Geben Sie Fehler zurück, die nach dem Namen des Abschnitts gekennzeichnet sind, oder geben Sie `null` zurück, um das Speichern zu erlauben. Um die klassische Lightbox auszuwählen, setzen Sie `config.lightbox.advanced` auf `false`. Layout-Optionen und Validierung finden Sie unter [Advanced Task Form](guides/advanced-task-form.md).
 
 ### Direkter Zugriff auf Gantt-Instanz mit Ref
 

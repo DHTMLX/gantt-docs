@@ -37,5 +37,7 @@ gantt.autoSchedule(taskId);
 Die Methode erfordert das [auto_scheduling](guides/extensions-list.md#autoscheduling) Plugin, das auf der Seite eingebunden sein muss.
 :::
 
+Um den Zeitplan neu zu berechnen und die Aktualisierungen und Konflikte auszulesen, verwenden Sie [ext.autoScheduling.solve()](api/other/autoscheduling-ext.md).
+
 ### Related Guides
 - [Auto Scheduling](guides/auto-scheduling.md)

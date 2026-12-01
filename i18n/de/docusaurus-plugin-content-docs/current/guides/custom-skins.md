@@ -97,6 +97,33 @@ Key CSS Variables:
 
 All variables can be found in the **codebase/sources/less/src/themes/variables.less** file of the package.
 
+### Toolbar-Theme-Variablen {#toolbar-theme-variables}
+
+Verwenden Sie diese Variablen, um die [Symbolleiste](guides/toolbar.md) zu gestalten. Die Standardwerte der Farben verweisen auf die entsprechenden `--dhx-gantt-base-colors-*`-Variablen.
+
+| Variable | Standard | Contrast White und Contrast Black |
+| --- | --- | --- |
+| `--dhx-gantt-toolbar-height` | 44 px | 44 px |
+| `--dhx-gantt-toolbar-background` | `background` | `background` |
+| `--dhx-gantt-toolbar-border` | `border` | `border` |
+| `--dhx-gantt-toolbar-segmented-background` | `background-alt` | `background` |
+| `--dhx-gantt-toolbar-segmented-border` | `transparent` | `border` |
+| `--dhx-gantt-toolbar-segmented-color` | `text-light` | `text-base` |
+
+Setzen Sie die `--dhx-gantt-*`-Variablen auf `:root`, um das gesamte Theme zu ändern. Für Contrast-Skins überschreiben Sie ihre Werte auf `:root[data-gantt-theme="contrast-white"]` und `:root[data-gantt-theme="contrast-black"]`. Wenn Sie die Höhe einer Symbolleiste innerhalb des Diagramms ändern, geben Sie ihrer [expliziten Layout-Zelle](guides/toolbar.md#add-a-toolbar) eine passende `height`.
+
+Um das Segmented Control einer einzelnen Symbolleiste zu ändern, weisen Sie der Symbolleiste mit `gantt.config.toolbar.css` eine Klasse zu und setzen Sie die `--dhx-ui-toolbar-segmented-*`-Variablen für diese Klasse:
+
+~~~css
+.project-toolbar {
+    --dhx-ui-toolbar-segmented-background: var(--dhx-gantt-base-colors-background);
+    --dhx-ui-toolbar-segmented-border: var(--dhx-gantt-base-colors-border);
+    --dhx-ui-toolbar-segmented-color: var(--dhx-gantt-base-colors-text-base);
+}
+~~~
+
+Für benutzerdefinierte Stile, die für einen Pre-Release-Build geschrieben wurden, lautet der aktuelle Selektor für das ausgewählte Segment `.dhx_ui_segmented.dhx_ui_radio_group .dhx_ui_radio_row:has(.dhx_ui_radio:checked)`. Laden Sie alle Überschreibungen für den ausgewählten Zustand nach dem Gantt-Stylesheet und beschränken Sie sie auf `@media (forced-colors: none)`, um die Systemfarben im Forced-Colors-Modus beizubehalten.
+
 ## How to customize skins
 
 Die einfachste Methode, das Erscheinungsbild des Gantt anzupassen, besteht darin, die relevanten CSS-Variablen in Ihrem Stylesheet zu überschreiben. Hier ist ein Beispiel:

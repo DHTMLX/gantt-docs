@@ -41,6 +41,8 @@ time.setValue(null,{
 
 ### Details
 
+Die Methode gibt zur Laufzeit `null` zurück, wenn der Abschnitt fehlt oder übersprungen wurde. Prüfen Sie das Ergebnis, bevor Sie auf einen Abschnitt zugreifen, der von einer optionalen Funktion abhängt.
+
 Das Abschnittsobjekt enthält die folgenden Mitglieder:
 
 ## Eigenschaften

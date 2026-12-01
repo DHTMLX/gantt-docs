@@ -188,6 +188,54 @@ const modals = {
 
 Verwenden Sie `filter` zur Task-Filterung und `resourceFilter` zur Filterung des Ressourcenpanels.
 
+## Aufwandsgesteuerte Aufgaben {#effort-driven-tasks}
+
+Konfigurieren Sie [aufwandsgesteuerte Aufgabenberechnungen](guides/effort-driven-tasks.md) über die Prop `config` und stellen Sie die Aufgabenzuweisungen und Ressourcen bereit. Verwenden Sie `useEffortDriven(ganttRef)`, um Aufwand (work), Scheduling-Modi und das Flag "aufwandsgesteuert" zu lesen und zu bearbeiten. Es gibt einen berechneten Wert (computed) zurück, greifen Sie daher im Skript über `.value` auf die Helfer zu.
+
+~~~vue
+<script setup lang="ts">
+import { ref } from "vue";
+import VueGantt, {
+    defineGanttConfig,
+    useEffortDriven,
+    type SerializedTask,
+    type VueGanttRef
+} from "@dhx/vue-gantt";
+
+const config = defineGanttConfig({
+    date_format: "%Y-%m-%d",
+    work_time: true,
+    effort: {
+        enabled: true,
+        mode: "fixed_work",
+        effort_driven: false,
+        work_unit: "hour",
+        hours_per_day: 8
+    }
+});
+const resources = [{ id: 2, text: "Maya" }];
+const tasks = ref<SerializedTask[]>([{
+    id: 1,
+    text: "Review design",
+    start_date: "2027-04-05",
+    duration: 3,
+    owner_id: [{ resource_id: 2, value: 8 }]
+}]);
+
+const ganttRef = ref<VueGanttRef | null>(null);
+const effort = useEffortDriven(ganttRef);
+
+function setReviewWork() {
+    effort.value.setWork(1, 40);
+}
+</script>
+
+<template>
+    <button @click="setReviewWork">Set work to 40 hours</button>
+    <VueGantt ref="ganttRef" :config="config" :tasks="tasks" :resources="resources" />
+</template>
+~~~
+
 ## Öffentliche Beispiel-Szenariokarte
 
 Diese Wrapper-Funktionen werden in öffentlichen Muster-Routen behandelt. Führen Sie sie lokal aus von [`vue-gantt-examples` auf GitHub](https://github.com/DHTMLX/vue-gantt-examples) oder probieren Sie die [Live-Demo](https://dhtmlx.github.io/vue-gantt-examples/).

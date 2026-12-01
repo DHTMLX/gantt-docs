@@ -26,6 +26,8 @@ gantt.config.lightbox.sections = [
 
 ## Initialisierung
 
+Verwenden Sie die [Auflösung von Constraint-Konflikten](guides/auto-scheduling.md#resolving-constraint-conflicts), um Auswahlmöglichkeiten anzuzeigen, wenn das Speichern in der Lightbox einen neuen Abhängigkeitskonflikt verursacht.
+
 Um das **constraint**-Steuerelement dem Lightbox hinzuzufügen, befolgen Sie die untenstehenden Schritte:
 
 1. Fügen Sie eine Sektion zur Lightbox-Konfiguration hinzu:

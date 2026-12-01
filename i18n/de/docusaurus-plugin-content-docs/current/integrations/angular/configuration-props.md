@@ -298,6 +298,49 @@ Verzögerungs-Verhalten (Queue-Verhalten) zusammengefasst:
 - Entfernen von `create` + `delete`-Paaren,
 - Entfernen des internen `!nativeeditor_status` aus Payloads.
 
+## Erweitertes Aufgabenformular {#advanced-task-form}
+
+Übergeben Sie im kostenpflichtigen Wrapper `task_form: true` über `[plugins]`. Verwenden Sie `getDefaultTaskFormSections()`, um vor dem Mounten ein integriertes Layout zu kopieren. Stellen Sie `GanttTaskFormService` in der Komponente bereit und verbinden Sie ihn, wenn der Wrapper `ready` auslöst. Der Service stellt den Formularstatus als Signals bereit und kann Aufgaben vor dem Speichern validieren.
+
+~~~ts
+import { Component, inject } from "@angular/core";
+import {
+    DhxGanttComponent,
+    GanttTaskFormService,
+    getDefaultTaskFormSections,
+    type GanttStatic
+} from "@dhx/angular-gantt";
+
+@Component({
+    selector: "app-task-chart",
+    standalone: true,
+    imports: [DhxGanttComponent],
+    providers: [GanttTaskFormService],
+    template: `
+        <dhx-gantt [plugins]="plugins" [config]="config" (ready)="onReady($event)"></dhx-gantt>
+    `
+})
+export class TaskChartComponent {
+    readonly form = inject(GanttTaskFormService);
+    readonly plugins = { task_form: true };
+    readonly config = {
+        lightbox: {
+            sections: getDefaultTaskFormSections("task"),
+            project_sections: getDefaultTaskFormSections("project"),
+            milestone_sections: getDefaultTaskFormSections("milestone")
+        }
+    };
+
+    onReady({ instance }: { instance: GanttStatic }) {
+        this.form.connect(instance, {
+            validate: task => task.text?.trim() ? null : { description: "Enter a task name" }
+        });
+    }
+}
+~~~
+
+Lesen Sie `form.isOpen()`, um zu prüfen, ob das Formular geöffnet ist. Geben Sie Fehler zurück, die nach dem Namen des Abschnitts gekennzeichnet sind, oder geben Sie `null` zurück, um das Speichern zu erlauben. Um die klassische Lightbox auszuwählen, setzen Sie `config.lightbox.advanced` auf `false`. Layout-Optionen und Validierung finden Sie unter [Advanced Task Form](guides/advanced-task-form.md).
+
 ## `customLightbox` Eingabe
 
 Verwenden Sie `customLightbox`, um die integrierte Gantt-Lightbox durch eine Angular-Komponente zu ersetzen.
@@ -418,6 +461,9 @@ Nützliche öffentliche Exporte aus dem Wrapper-Paket:
 - `GanttStatic`
 - `CustomLightboxConfig`
 - `Calendar`, `Marker`
+- `WBSConfig`, `WBSRequest`, `WBSResult`, `WBSOperationPlan` und verwandte WBS-Typen
+
+Um mit [gespeicherten WBS-Codes](guides/wbs-and-task-numbering.md) zu arbeiten, übergeben Sie `[plugins]="{ wbs: true }"` und rufen Sie `instance.ext.wbs` auf der bereitgestellten Gantt-Instanz auf.
 
 ### `SerializedTask` vs `Task`
 

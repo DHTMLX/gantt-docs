@@ -43,6 +43,8 @@ const wbs_code = gantt.getWBSCode(gantt.getTask(3)) // -> returns "1.2"
 
 ### Details
 
+Diese veraltete Methode folgt der Anzeigereihenfolge. Das Sortieren des Grids kann die zurückgegebene Nummer ändern. Verwenden Sie [getOutlineNumber](api/method/getoutlinenumber.md) für eine Nummer, die auf der Aufgabenhierarchie und der Reihenfolge der Geschwisteraufgaben basiert.
+
 hinzugefügt in Version 4.2
 
 ### Related API
@@ -50,3 +52,4 @@ hinzugefügt in Version 4.2
 
 ### Related Guides
 - [Specifying Columns](guides/specifying-columns.md#wbscode)
+- [WBS-Codes und Aufgabennummerierung](guides/wbs-and-task-numbering.md)

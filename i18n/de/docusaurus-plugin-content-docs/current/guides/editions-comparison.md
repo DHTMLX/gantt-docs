@@ -48,6 +48,31 @@ Ab DHTMLX Gantt v10 ist die kostenlose Edition die **Community edition**, die un
   <td style="text-align:center;">✔️</td>
   </tr>
   <tr>
+  <td>[Erweitertes Aufgabenformular](guides/advanced-task-form.md)</td>
+  <td style="text-align:center;">❌</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
+  <td>[Integrierte Symbolleiste](guides/toolbar.md) und [Kontextmenü](guides/context-menu.md)</td>
+  <td style="text-align:center;">✔️</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
+  <td>[Aufwandsgesteuerte Aufgabenplanung mit Ressourcenzuweisungen](guides/effort-driven-tasks.md)</td>
+  <td style="text-align:center;">❌</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
+  <td>[Inaktive Aufgaben und Verknüpfungen](guides/inactive-tasks-links.md)</td>
+  <td style="text-align:center;">✔️</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
+  <td>[Gespeicherte PSP-Codes, Gliederungsnummern und Zeilennummern](guides/wbs-and-task-numbering.md)</td>
+  <td style="text-align:center;">❌</td>
+  <td style="text-align:center;">✔️</td>
+  </tr>
+  <tr>
   <td>[Kalender dem Projekt zuweisen](guides/working-time.md#assigning-calendar-to-project)</td>
   <td style="text-align:center;">❌</td>
   <td style="text-align:center;">✔️</td>

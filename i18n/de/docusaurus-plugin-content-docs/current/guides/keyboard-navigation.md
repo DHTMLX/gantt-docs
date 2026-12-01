@@ -31,11 +31,38 @@ Um diese Art der Navigation zu verwenden, setzen Sie die Eigenschaft [keyboard_n
 
 ## Fokusverhalten während der Tastaturnavigation {#focus-behavior-during-keyboard-navigation}
 
-### Fokus auf Gantt
+### Fokus auf Gantt {#focus-on-gantt}
 
-Wenn die Tab-Taste gedrückt wird, erhält Gantt den Fokus wie jedes andere Element. Anschließend können Sie Gantt mit den Pfeiltasten und anderen Tasten navigieren.
+Drücken Sie **Tab**, um die fokussierbaren Ansichten und Steuerelemente in der Reihenfolge des Layouts zu erreichen. Beispielsweise kann ein Layout
+zuerst das Aufgaben-Grid enthalten, danach ein benutzerdefiniertes Steuerelement, das Ressourcen-Grid und die Ressourcen-Timeline.
+Nach dem letzten Stopp innerhalb von Gantt wechselt Tab zum nächsten Element auf der Seite. Mit **Shift+Tab** bewegen Sie sich
+in umgekehrter Richtung.
 
-Wenn die Tab-Taste ein zweites Mal gedrückt wird, verlässt der Fokus Gantt und wird an eine andere Stelle auf der Seite verschoben.
+### Ressourcenpanel
+
+Tab erreicht das Ressourcen-Grid und die Ressourcen-Timeline getrennt. Gantt überspringt eine Ansicht ohne fokussierbaren Inhalt.
+
+- Verwenden Sie die Pfeiltasten sowie **Home** oder **End**, um zwischen Zeilen im Ressourcen-Grid oder Zellen in
+  der Ressourcen-Timeline zu wechseln. Setzen Sie `keyboard_navigation_cells` auf `true`, um zwischen einzelnen
+  Zellen des Ressourcen-Grids zu wechseln.
+- Im Ressourcen-Grid klappt **Ctrl+Left Arrow** eine Gruppe zu und **Ctrl+Right Arrow** klappt sie auf.
+
+### Geteilte Grid-Ansichten
+
+Wenn mehrere Grid-Ansichten denselben Store verwenden, folgt die Zellnavigation einer durchgehenden Spaltenreihenfolge.
+Left und Right Arrow können von einem Panel zum nächsten wechseln, und Home und End führen zur ersten bzw.
+letzten Spalte über alle Panels hinweg. In einer Grid-Zelle oder Headerzelle können Tab und Shift+Tab zur
+ersten oder letzten Spalte des benachbarten Panels springen.
+
+### Toolbar und Kontextmenü
+
+Ist die Tastaturnavigation aktiv, wenn die [Toolbar](guides/toolbar.md) eingebunden wird, betritt Tab die
+Toolbar an einem einzigen Stopp. Verwenden Sie Left und Right Arrow sowie Home und End, um zwischen den Steuerelementen zu wechseln.
+Ist die Tastaturnavigation deaktiviert, folgen Tab und Shift+Tab der nativen Reihenfolge der aktivierten Steuerelemente.
+
+In einem geöffneten [Kontextmenü](guides/context-menu.md) wechseln Sie mit den Pfeiltasten zwischen den Einträgen,
+aktivieren einen Eintrag mit Enter und schließen das Menü mit Escape. Verwenden Sie den Tastaturbefehl Ihrer Anwendung,
+um das Menü zu öffnen, sofern einer konfiguriert ist.
 
 ### Fokus auf ein Modalfenster
 
@@ -49,6 +76,14 @@ Die Standard-Navigationsaktionen in einem Modalfenster lauten wie folgt:
 - *Escape* - schließt ohne Änderungen
 
 Wenn der Fokus auf einem Button des Formulars liegt, bewirkt das Drücken von *Space* oder *Enter*, dass der Button mit Fokus ausgelöst wird und nicht die Aktion.
+
+#### Ressourcen-Zuweisungen in der klassischen Lightbox
+
+Im umfangreichen Ressourcen-Selektor bewegt Tab den Fokus durch **Add Assignment**, bearbeitbare Zellen und **Delete**.
+Verwenden Sie Enter oder Space, um einen fokussierten Button zu aktivieren. Delete öffnet einen Bestätigungsdialog.
+Aus dem Zuweisungs-Grid verschiebt **Ctrl+Enter** oder **Cmd+Enter** den Fokus auf **Save**. Drücken Sie Shift+Tab
+von Save aus, um Cancel zu erreichen. Start, End und Duration werden bearbeitbar, wenn Sie Editoren für
+diese Spalten konfigurieren. Siehe [Ressourcen-Zuweisungen](guides/resource-assignments.md).
 
 :::note
 Wenn Sie den Fokus auf eine Grid-Zelle/eine Grid-Zeile setzen und anschließend auf ein benutzerdefiniertes HTML-Element innerhalb des Gantt klicken, wird der Fokus wieder auf die Grid-Zelle/die Grid-Zeile zurückgesetzt.
@@ -130,7 +165,7 @@ Es gibt eine Reihe fertiger Shortcuts, mit denen Sie durch das Gantt-Diagramm na
 
 ### Allgemeine Tastenkombinationen:
 
-- **Tab** - Fokus auf Gantt setzen
+- **Tab** - zur nächsten fokussierbaren Ansicht oder zum nächsten Steuerelement wechseln
 - **Alt+Up/Down** - Gantt vertikal scrollen
 - **Alt+Left/Right** - Gantt horizontal scrollen
 - **Ctrl+Enter** - Neue Aufgabe erstellen
@@ -155,6 +190,10 @@ Es gibt eine Reihe fertiger Shortcuts, mit denen Sie durch das Gantt-Diagramm na
 - **Ctrl+Left/Right** - Baum erweitern/verkleinern
 - **Shift+Left/Right** - Aufgabe einrücken/ausrücken
 - **Shift+Down/Up** - Zweig erweitern/einklappen
+
+:::note
+Enter, Ctrl+Enter, Shift+Left/Right und Delete haben bei einer [schreibgeschützten Aufgabe](guides/readonly-mode.md#readonlymodeforspecifictaskslinks) keine Wirkung. In einem schreibgeschützten Diagramm öffnet Enter die Lightbox von Aufgaben mit `editable: true`.
+:::
 
 [Keyboard Navigation](https://docs.dhtmlx.com/gantt/samples/02_extensions/16_keyboard_navigation.html)
 

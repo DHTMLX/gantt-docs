@@ -406,7 +406,7 @@ const templates = defineGanttTemplates({
 
 ### Composables
 
-Der Wrapper bietet fünf Composables, die gängige Instanz-Bereiche-Aufrufe in einer ref-bewussten, lebenszyklus-sicheren Form kapseln. Jedes davon erwartet einen `Ref<VueGanttRef | null>`, damit es warten kann, bis die Instanz verfügbar ist.
+Der Wrapper bietet Composables, die gängige Instanz-Aufrufe kapseln. Jedes davon erwartet einen `Ref<VueGanttRef | null>`, damit es warten kann, bis die Instanz verfügbar ist.
 
 #### `useGanttActions(ganttRef)`
 
@@ -511,6 +511,39 @@ const { detach } = useGanttEvent(ganttRef, "onTaskDblClick", id => {
 ~~~
 
 Verwenden Sie dies, wenn Einzel-Listener nicht sauber in die `events`-Map passen (z. B. Listener, die basierend auf lokalem Zustand aktualisieren oder abmelden müssen).
+
+### Erweitertes Aufgabenformular {#advanced-task-form}
+
+Übergeben Sie im kostenpflichtigen Wrapper `task_form: true` über `:plugins`. Verwenden Sie `getDefaultTaskFormSections()`, um vor dem Mounten ein integriertes Layout zu kopieren. Verwenden Sie `useTaskForm`, um auf den Formularstatus als Refs zuzugreifen und Aufgaben vor dem Speichern zu validieren.
+
+~~~vue
+<script setup lang="ts">
+import { ref } from "vue";
+import VueGantt, { getDefaultTaskFormSections, useTaskForm } from "@dhx/vue-gantt";
+import type { VueGanttRef } from "@dhx/vue-gantt";
+
+const ganttRef = ref<VueGanttRef | null>(null);
+const { isOpen, taskId } = useTaskForm(ganttRef, {
+    validate: task => task.text?.trim() ? null : { description: "Enter a task name" }
+});
+
+const plugins = { task_form: true };
+const config = {
+    lightbox: {
+        sections: getDefaultTaskFormSections("task"),
+        project_sections: getDefaultTaskFormSections("project"),
+        milestone_sections: getDefaultTaskFormSections("milestone")
+    }
+};
+</script>
+
+<template>
+    <p v-if="isOpen">Editing task {{ taskId }}</p>
+    <VueGantt ref="ganttRef" :plugins="plugins" :config="config" />
+</template>
+~~~
+
+Geben Sie Fehler zurück, die nach dem Namen des Abschnitts gekennzeichnet sind, oder geben Sie `null` zurück, um das Speichern zu erlauben. Um die klassische Lightbox auszuwählen, setzen Sie `config.lightbox.advanced` auf `false`. Layout-Optionen und Validierung finden Sie unter [Advanced Task Form](guides/advanced-task-form.md).
 
 ## Was als Nächstes Zu Lesen Ist
 

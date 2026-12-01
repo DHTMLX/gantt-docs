@@ -40,6 +40,7 @@ Die Methode kann einen der folgenden Parametertypen akzeptieren:
     - **_url_** - (*string*) - die URL zur Serverseite
     - **_mode?_** - (*string*) - optional, der Modus zum Senden von Daten an den Server: "JSON" | "REST-JSON" | "JSON" | "POST" | "GET"
     - **_deleteAfterConfirmation?_** - (*boolean*) - optional, definiert, ob die Aufgabe aus dem gantt erst nach einer erfolgreichen Serverantwort gelöscht wird. Abhängigkeitsverknüpfungen und Unteraufgaben werden nach Bestätigung der Löschung der übergeordneten Aufgabe gelöscht.
+    - **_batch?_** - (*boolean*) - aktiviert [gebündelte JSON-Anfragen](guides/server-side.md#batched-json-requests). Standardmäßig `false`. Nur mit `mode: "JSON"` verwenden.
 
 
 ~~~js

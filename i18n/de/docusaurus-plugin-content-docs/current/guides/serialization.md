@@ -22,6 +22,15 @@ Als Ergebnis wird die Variable **json** aus dem obigen Code ungefähr so aussehe
 }
 ~~~
 
+Legen Sie die Reihenfolge der JSON-Aufgaben explizit mit dem zweiten Argument von `serialize()` fest:
+
+~~~js
+const canonical = gantt.serialize("json", { order: "canonical" });
+const display = gantt.serialize("json", { order: "display" });
+~~~
+
+Die kanonische Reihenfolge folgt der aktuellen Aufgabenhierarchie und der Reihenfolge der Geschwister. Die Anzeigereihenfolge folgt dem Grid. JSON verwendet standardmäßig die kanonische Reihenfolge, wenn die [Erweiterung für gespeicherte WBS-Codes](guides/wbs-and-task-numbering.md) aktiv ist, andernfalls die Anzeigereihenfolge.
+
 ## XML-Format
 
 Um Daten aus einem Gantt-Diagramm in eine XML-Zeichenfolge zu serialisieren, verwenden Sie die [serialize](api/method/serialize.md) Methode wie folgt:

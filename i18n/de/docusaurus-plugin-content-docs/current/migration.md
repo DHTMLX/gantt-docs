@@ -5,6 +5,173 @@ sidebar_label: "Migration von älteren Versionen"
 
 # Migration von älteren Versionen
 
+## 10.0 -> 10.1
+
+### Entfernung der veralteten Scheduling-Engine {#legacy-scheduling-engine}
+
+Gantt 10.1 entfernt die v1-Scheduling- und Analyse-Engines sowie die zugehörigen Fallback-Einstellungen.
+Wenn Sie `_engine` oder `_analysis_engine` setzen, entfernen Sie diese Schlüssel und behalten Sie Ihre
+übrigen Scheduling-Optionen bei.
+
+Vorher:
+
+~~~js
+gantt.config.auto_scheduling = {
+    enabled: true,
+    _engine: "v1",
+    _analysis_engine: "v1"
+};
+~~~
+
+Nachher:
+
+~~~js
+gantt.config.auto_scheduling = { enabled: true };
+~~~
+
+Die integrierte Engine ist die Standard-Engine. Wie Sie einen zusätzlichen Provider registrieren und auswählen, finden Sie unter [PlanningEngine](guides/planning-engine.md).
+
+### Task- und Link-Felder mit neuer Bedeutung {#new-task-fields}
+
+Gantt 10.1 liest diese Felder in jedem Diagramm. Kein Plugin und keine Einstellung schaltet sie ein.
+
+| Feld | Bedeutung in 10.1 |
+| --- | --- |
+| `active` bei einer Aufgabe oder einem Link | `false` macht das Element inaktiv. Gantt wendet den Stil für inaktive Elemente an, schließt das Element von der automatischen Planung und vom kritischen Pfad aus und lässt eine inaktive Aufgabe bei den Terminen eines aktiven übergeordneten Sammelvorgangs und bei der Ressourcenauslastung unberücksichtigt. `false` bei einer Aufgabe gilt auch für ihre untergeordneten Aufgaben und für die mit ihr verbundenen Links. |
+| `pauses` bei einer Aufgabe | Pausendatensätze in der Form `{ at, length }`. Bei regulären Aufgaben mit den Dauereinheiten Minute, Stunde oder Tag passt Gantt die Arbeit bei der Berechnung des Enddatums an die Pausen an und zeichnet den Balken in Segmenten. |
+| `leveling_delay` bei einer Aufgabe | Eine Verzögerung durch den Ressourcenausgleich. Die integrierte Auto-Scheduling-Engine verschiebt die Aufgabe um diesen Wert. |
+
+Wenn Ihre Daten bereits einen dieser Namen für etwas anderes verwenden, benennen Sie das Feld um, bevor Sie
+die Daten laden, und verwenden Sie beim Speichern den neuen Namen. Andernfalls können sich Aussehen, Termine
+oder Planung bestehender Aufgaben und Links nach dem Upgrade ändern.
+
+~~~js
+data.tasks.forEach(task => {
+    if ("active" in task) {
+        task.enabled = task.active;
+        delete task.active;
+    }
+});
+gantt.parse(data);
+~~~
+
+Siehe [Inactive Tasks and Links](guides/inactive-tasks-links.md) und
+[Resource Leveling and Paused Tasks](guides/resource-leveling.md).
+
+### Spalten mit den Namen predecessors oder successors {#dependency-column-defaults}
+
+Eine Spalte mit dem Namen `predecessors` oder `successors` listet nun Abhängigkeiten auf und erhält einen Inline-Editor,
+wenn die entsprechenden Eigenschaften weggelassen werden. Wenn die Spalte zuvor eine benutzerdefinierte Aufgabeneigenschaft
+anzeigte und keinen Editor hatte, behalten Sie dieses Verhalten bei, indem Sie beide Standardwerte ausschalten:
+
+~~~js
+{ name: "predecessors", label: "Predecessors", template: null, editor: null }
+~~~
+
+Sie können die Spalte auch umbenennen und den alten Wert mit einem Template anzeigen. Siehe
+[Specifying Columns](guides/specifying-columns.md#dependencycolumns).
+
+### Serialisierungsreihenfolge bei gespeicherten WBS-Codes {#wbs-serialization-order}
+
+Bei aktiviertem `wbs`-Plugin liefert `gantt.serialize()` die Aufgaben in der kanonischen Baumreihenfolge,
+auch nach einer Sortierung in der Anzeige. Wenn ein Verbraucher auf die vorherige Anzeigereihenfolge angewiesen ist, fordern Sie sie
+ausdrücklich an:
+
+~~~js
+gantt.serialize("json", { order: "display" });
+~~~
+
+Die Standard-Aufgabendaten für iCal, MS Project, Primavera P6, JSON-Export und nicht-rohen PDF/PNG-Export
+verwenden bei aktiviertem WBS ebenfalls die kanonische Reihenfolge. Diese Exporte rufen intern `serialize()` auf.
+Die obige Option gilt nur für Ihren direkten Serialisierungsaufruf. Der Excel-Export verwendet standardmäßig ausdrücklich
+die Anzeigereihenfolge, und der rohe PDF/PNG-Export erfasst das gerenderte Diagramm.
+
+Siehe [WBS Codes and Task Numbering](guides/wbs-and-task-numbering.md).
+
+### Tab-Reihenfolge in Gantt-Layouts {#keyboard-layout-tab-order}
+
+Bei aktivierter Tastaturnavigation kann die Tab-Taste mehrere getrennte Stationen innerhalb von Gantt erreichen. Layouts
+können das Aufgabenraster, benutzerdefinierte Steuerelemente, ein Ressourcenraster und eine Ressourcen-Timeline enthalten. Wenn Ihre
+Hostseite Tab so behandelt, als würde ein Tastendruck das Diagramm verlassen, lassen Sie den Fokus in der natürlichen Reihenfolge durch das
+Layout wandern. Siehe [Keyboard Navigation](guides/keyboard-navigation.md#focus-on-gantt).
+
+### Add-Button und Tastenkombinationen bei schreibgeschützten Aufgaben {#readonly-task-add-button}
+
+In 10.0 fügte die "+"-Schaltfläche einer Aufgabe mit `readonly: true` eine Teilaufgabe hinzu. Auch Enter, Strg+Enter,
+Umschalt+Links und Umschalt+Rechts wirkten auf eine solche Aufgabe. In 10.1 bleibt die Schaltfläche an ihrem Platz, ist aber
+deaktiviert, und diese Aktionen bewirken bei einer schreibgeschützten Aufgabe nichts. Wenn Ihre Anwendung es Benutzern erlaubt, Teilaufgaben
+unter einer schreibgeschützten Aufgabe hinzuzufügen, stellen Sie ein eigenes Steuerelement bereit, das die API aufruft. Um die
+deaktivierte Schaltfläche auszublenden, verwenden Sie dieses CSS:
+
+~~~css
+.gantt_add_disabled {
+    display: none;
+}
+~~~
+
+Siehe [Read-Only Mode](guides/readonly-mode.md#readonlymodeforspecifictaskslinks).
+
+### TypeScript-Konfiguration der Lightbox-Abschnitte {#lightbox-section-types}
+
+Die Standardeinstellungen der Lightbox-Abschnitte akzeptieren nun `LightboxSectionEntry[] | LightboxTabSections`.
+Ein Array kann neben Feldern auch Zeilen- oder Spaltenlayouts enthalten. Dieser Typ gilt auch für
+Anwendungen, die die klassische Lightbox verwenden. Grenzen Sie den Wert ein, bevor Sie Array-Methoden aufrufen.
+
+Vorher:
+
+~~~ts
+gantt.config.lightbox.sections!.push(section);
+~~~
+
+Nachher:
+
+~~~ts
+const sections = gantt.config.lightbox.sections;
+if (Array.isArray(sections)) {
+    sections.push(section);
+}
+~~~
+
+Wenn Sie Feldeigenschaften in einem Array lesen, verwenden Sie `"name" in entry`, um den Eintrag auf ein
+Feld einzugrenzen. Wenn Sie einen benutzerdefinierten Aufgabentyp-Schlüssel aus der Lightbox-Konfiguration lesen, grenzen Sie den Wert ein,
+bevor Sie ihn als Abschnittsliste behandeln, da die Index-Signatur auch Boolesche Werte und
+`undefined` erlaubt. Layout-Beispiele finden Sie unter [Advanced Task Form](guides/advanced-task-form.md).
+
+## 10.0.3 -> 10.0.4
+
+### React Gantt verwendet eine eigene Kopie der config-Prop {#react-config-copy}
+
+Vor v10.0.4 verwendete [React Gantt](integrations/react.md) die Objekte der `config`-Prop direkt und schrieb in sie. Ab v10.0.4 erhält Gantt für jeden `config`-Wert eine eigene Kopie (siehe [Configuration & Props](integrations/react/overview.md#configuration--props)). Passen Sie Ihre Anwendung an, wenn sie eines der folgenden Dinge tut:
+
+1. Sie liest die Werte, die Gantt zurückschreibt, aus Ihrem eigenen Config-Objekt, zum Beispiel die Breite einer in der Größe geänderten Spalte. Lesen Sie sie stattdessen von der Gantt-Instanz oder aus dem zugehörigen Event:
+
+~~~js
+// before v10.0.4
+const width = config.columns[0].width;
+
+// from v10.0.4
+const width = ganttRef.current.instance.config.columns[0].width;
+// or use the onColumnResizeEnd event
+~~~
+
+2. Sie ändert das übergebene Objekt direkt und ruft `render()` auf. Übergeben Sie stattdessen einen neuen `config`-Wert:
+
+~~~js
+// before v10.0.4
+config.columns[0].label = "Name";
+ganttRef.current.instance.render();
+
+// from v10.0.4
+setConfig({
+  ...config,
+  columns: config.columns.map((column) =>
+    column.name === "text" ? { ...column, label: "Name" } : column
+  ),
+});
+~~~
+
+3. Sie legt ein [serverList()](api/method/serverlist.md)-Array in `config` ab, zum Beispiel als `options` eines Lightbox-Abschnitts oder eines Spalten-Editors. [updateCollection()](api/method/updatecollection.md) und die `collections` der geladenen Daten füllen die Server-Liste direkt, sodass die von Gantt verwendete Kopie die neuen Optionen nicht erhält. Halten Sie die Optionen im Anwendungszustand und übergeben Sie einen neuen `config`-Wert, wenn sie sich ändern.
+
 ## 9.1 -> 10.0
 
 ### Migrieren von der GPL-Edition zur Community- (MIT-)Edition {#gpl-to-mit}
@@ -73,7 +240,7 @@ Version 10.0 führt eine überarbeitete Auto-Scheduling-Engine ein. Sie behebt e
 
 Die öffentliche API und das sichtbare Verhalten bleiben größtenteils gleich, mit Ausnahme von Fällen, die zuvor falsch funktioniert haben. Die Änderungen, die bestehenden Code betreffen können, sind unten aufgeführt.
 
-Die neue Engine wird standardmäßig verwendet. Wenn Sie während der Übergangsphase zur vorherigen Engine wechseln möchten, verwenden Sie die Opt-out-Flags:
+In v10.0 wurde die neue Engine standardmäßig verwendet. Die folgenden Opt-out-Flags waren in v10.0 für Anwendungen verfügbar, die während der Übergangsphase die vorherige Engine benötigten:
 
 ~~~js
 gantt.config.auto_scheduling = {
@@ -83,7 +250,7 @@ gantt.config.auto_scheduling = {
 };
 ~~~
 
-Diese Flags sind Übergangsmaßnahmen und werden in v10.1 entfernt, planen Sie also eine Migration vorher.
+Diese Flags wurden in [v10.1 entfernt](#legacy-scheduling-engine).
 
 #### Verhaltensänderungen
 

@@ -29,5 +29,9 @@ gantt.silent(function () {
 gantt.render();
 ~~~
 
+### Details
+
+Eine Aufgabe, die innerhalb von `silent()` verschoben wird, zum Beispiel mit [moveTask()](api/method/movetask.md) oder durch Ändern ihres Parents, löst die Events [onBeforeTaskMove](api/event/onbeforetaskmove.md) und [onAfterTaskMove](api/event/onaftertaskmove.md) nicht aus, wird nicht zum Undo-Verlauf hinzugefügt und nicht an den Server gesendet.
+
 ### Related Guides
 - [Serverseitige Integration](guides/server-side.md#error-handling)

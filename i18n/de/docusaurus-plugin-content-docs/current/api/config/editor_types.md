@@ -10,7 +10,7 @@ description: "ein Objekt, das Definitionen von Inline-Editoren enthält"
 
 @short: Ein Objekt, das Definitionen von Inline-Editoren enthält
 
-@signature: editor_types: \{ text?: InlineEditor; number?: InlineEditor; duration?: InlineEditor; date?: InlineEditor; select?: InlineEditor; predecessor?: InlineEditor; [customEditorName: string]: InlineEditor | undefined; \}
+@signature: editor_types: \{ text?: InlineEditor; number?: InlineEditor; duration?: InlineEditor; date?: InlineEditor; select?: InlineEditor; predecessor?: InlineEditor; successor?: InlineEditor; combo?: InlineEditor; datepicker?: InlineEditor; stepper?: InlineEditor; [customEditorName: string]: InlineEditor | undefined; \}
 
 ### Example
 
@@ -29,8 +29,12 @@ Es gibt mehrere vordefinierte Inline-Editoren:
 - **duration** - (*InlineEditor*) - zum Bearbeiten von Dauer-Spalten, d.h. der Aufgaben-Dauer. Funktioniert nur, wenn die ***map_to:"duration"*** Konfiguration verwendet wird und [der Editor-Typ](guides/inline-editing.md#types-of-editors) auf den **"duration"** Typ gesetzt ist
 - **date** - (*InlineEditor*) - zum Bearbeiten von Datums-Spalten, d.h. Start- und Enddatum der Aufgabe
 - **select** - (*InlineEditor*) - zur Auswahl einer Option aus einer Liste
-- **predecessor** - (*InlineEditor*) - zum Festlegen des Task-Vorgängers für die aktuell bearbeiteten Aufgabe. Dieser Editor erhält die [WBS-Codes der Aufgaben](guides/specifying-columns.md#wbscode), um die Verbindung zur Vorgängeraufgabe herzustellen
+- **predecessor** - (*InlineEditor*) - zum Festlegen eingehender Abhängigkeiten der aktuellen Aufgabe
+- **successor** - (*InlineEditor*) - zum Festlegen ausgehender Abhängigkeiten der aktuellen Aufgabe
+- **combo**, **datepicker**, **datetime**, **stepper** - (*InlineEditor*) - integrierte Editoren für Auswahl, Datum, Datum und Uhrzeit sowie Zahlen. Ihre Optionen finden Sie unter [Types of editors](guides/inline-editing.md#types-of-editors).
 - **[customEditorName: string]** - (*InlineEditor | undefined*) - benutzerdefinierte Inline-Editoren
+
+Die Editoren predecessor und successor verwenden das Nummerierungsschema, das der [Link-Formatter](guides/formatters-ext.md#task-references) in der Editor-Konfiguration festlegt.
 
 
 In diesem Objekt definierte Editoren können an Gantt-Spalten angehängt werden:

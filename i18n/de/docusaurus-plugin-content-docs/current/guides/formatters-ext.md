@@ -6,7 +6,7 @@ sidebar_label: "Formatters-Erweiterung"
 # Formatters-Erweiterung
 
 :::note
-Diese Funktionalität ist nur in der PRO-Edition verfügbar.
+Die Beispiele mit Dauereinheiten, Link-Typen und Lag- oder Lead-Werten gelten für die kostenpflichtigen Editionen. Die Community-Edition bietet eine numerische Dauerformatierung und einfache Abhängigkeitsreferenzen.
 :::
 
 Die **gantt.ext.formatters** Erweiterung bietet zwei Formatierungs-Methoden:
@@ -18,14 +18,16 @@ Sie können auch einen [benutzerdefinierten Formatter](#customformatter) basiere
 
 ## Dauer-Formatter {#durationformatter}
 
-Die **gantt.ext.formatters.durationFormatter(config)**-Methode gibt eine neue Instanz des *DurationFormatter* zurück.
+Rufen Sie **gantt.ext.formatters.durationFormatter()** auf, um den gemeinsamen Standard-Formatter für die aktuelle Dauereinheit zu verwenden. Übergeben Sie ein Konfigurationsobjekt, um einen separaten Formatter zu erstellen.
+
+Setzen Sie in einer Grid-Spalte mit dem Namen `duration` [default_formatter: true](guides/specifying-columns.md#durationcolumn), um diesen Standard für die Anzeige zu verwenden. Solange diese Option deaktiviert ist, bleibt die rohe Dauer der Standard-Anzeigewert.
 
 ### **Konfiguration**
 
 - <span class="submethod">**durationFormatter (config): DurationFormatter**</span> - erstellt einen Duration Formatter
 - **_config?_** - (*object*) - optional, ein Konfigurationsobjekt, das die folgenden Attribute enthalten kann:
-    - **_enter?_** - (*string*) - legt das Standardformat für die **parse**-Methode fest, das verwendet wird, wenn ein Eingabewert ohne Einheiten eingegeben wird. Standardwert: "day".
-    - **_store?_** - (*string*) - legt das Format für die Speicherung von Dauerwerten im Gantt fest. Diese Eigenschaft beeinflusst den Ausgabewert der **parse**-Methode. Standardwert: "hour".
+    - **_enter?_** - (*string*) - legt die Einheit fest, die **parse** verwendet, wenn die Eingabe keine Einheit enthält. Standardwert: [duration_unit](api/config/duration_unit.md).
+    - **_store?_** - (*string*) - legt die Einheit für gespeicherte Dauerwerte und das Ergebnis von **parse** fest. Standardwert: [duration_unit](api/config/duration_unit.md).
     - **_format?_** - (*string | Array &lt;string&gt;*) - legt das Format für den Ausgabewert fest. Unterstützte Werte: "auto", "minute", "hour", "day", "week", "month", "year", oder ein Array, das beliebige dieser Werte enthalten kann. Der Wert "auto" bedeutet, dass der Formatter versucht, eine geeignete Einheit basierend auf dem übergebenen Wert auszuwählen (d. h. größere Werte werden als Tage/Monate/Jahre formatiert, kleinere Werte als Minuten/Stunden).
     - **_short?_** - (*boolean*) - setzt kurze Bezeichnungen (Abkürzungen) für Zeiteinheiten. Standardwert: *false*
     - **_minutesPerHour?_** - (*number*) - definiert, wie Durationswerte von Minuten nach Stunden und umgekehrt konvertiert werden. Standardwert: 60
@@ -201,12 +203,13 @@ Lesen Sie Details zur **durationFormatter**-Methode im Artikel [Work Time Calcul
 
 ## Link-Formatter {#linkformatter}
 
-Die **gantt.ext.formatters.linkFormatter(config)**-Methode gibt eine neue Instanz des *LinkFormatter* zurück. Sie verwendet einige Methoden und die Konfiguration des Duration Formatter
+Rufen Sie **gantt.ext.formatters.linkFormatter()** auf, um den gemeinsamen Standard-Formatter zu verwenden. Übergeben Sie ein Konfigurationsobjekt, um einen separaten Formatter zu erstellen. Der vollständige Link-Formatter verwendet einen Duration Formatter für Lag- und Lead-Werte.
 
 ### **Konfiguration**
 
 - <span class="submethod">**linkFormatter (config): LinkFormatter**</span> - erstellt einen Link Formatter
 - **_config?_** - (*object*) - optional, ein Konfigurationsobjekt, das die folgenden Attribute enthalten kann:
+    - **_reference?_** - (*string*) - wählt die [Aufgabenreferenz](#task-references), die sowohl für die Anzeige als auch für das Parsen verwendet wird. Standardwert: `"legacy"`.
     - **_durationFormatter?_** - (*DurationFormatter*) - eine Instanz des *DurationFormatter*, erstellt durch die *gantt.ext.formatters.durationFormatter()*. Sie beeinflusst, wie Lag/Lead-Werte von Links analysiert und formatiert werden:
     - **_labels?_** - (*object*) - Lokalisierte Bezeichnungen für verschiedene Link-Typen
         - **_finish_to_start?_** - (*string*) - Beschriftungen für Finish-to-Start-Verknüpfungen
@@ -221,7 +224,7 @@ Initialisierung des Link-Formatters mit Standard-Einstellungen:
 
 ~~~js
 const formatter = gantt.ext.formatters.linkFormatter();
-// eine Instanz des Formatter-Objekts wird mittels der Factory-Methode erstellt
+// verwendet den gemeinsamen Standard-Link-Formatter
 ~~~
 
 - **_short_**:
@@ -254,6 +257,18 @@ const formatter = gantt.ext.formatters.linkFormatter({
 });
 ~~~
 
+
+### Aufgabenreferenzen {#task-references}
+
+| `reference` | Wert |
+| --- | --- |
+| `"legacy"` | Die WBS-Nummer in Anzeigereihenfolge aus [getWBSCode](api/method/getwbscode.md). In MIT zeigt der einfache Formatter die Aufgaben-ID an und akzeptiert numerische IDs als Abhängigkeitsreferenzen. |
+| `"outline"` | Eine hierarchische Nummer mit Punkten aus [getOutlineNumber](api/method/getoutlinenumber.md), z. B. `2.1`. Erfordert die Nummerierungs-API, die in kostenpflichtigen Editionen verfügbar ist. |
+| `"row"` | Eine positive Ganzzahl aus [getRowNumber](api/method/getrownumber.md), z. B. `12`. Erfordert die Nummerierungs-API, die in kostenpflichtigen Editionen verfügbar ist. |
+
+Verwenden Sie für die Anzeige und Bearbeitung einer Abhängigkeitsspalte dasselbe Referenzformat. Gespeicherte WBS-Codes wie `PRJ-A.001` sind Aufgabenfelder und können nicht als Link-Referenzen verwendet werden. Siehe [WBS-Codes und Aufgabennummerierung](guides/wbs-and-task-numbering.md).
+
+Der kostenpflichtige Formatter akzeptiert nach der Nummer einen Link-Typ sowie Lag oder Lead. Beispielsweise verweist `2.1SS+2 days` auf die Gliederungsnummer `2.1`, wenn `reference` den Wert `"outline"` hat.
 
 ### **API**
 
@@ -297,7 +312,7 @@ formatter.parse("1SS+5 days");
 Der *LinkFormatter* unterstützt zwei Formate von Verknüpfungen:
 
  - **$(WBS)** - kurzes Format
-   - **$(WBS)** - [Task-WBS-Code](api/method/getwbscode.md)
+   - **$(WBS)** - eine Nummer im gewählten [Aufgabenreferenzformat](#task-references)
 
 ~~~js
 const formatter = gantt.ext.formatters.linkFormatter();
@@ -310,7 +325,7 @@ console.log(formatter.format({id:2, type:"0", source: 1, target: 3, lag: 0}));
 ~~~
 
  - **$(WBS)$(TYPE)$(LAG)** - vollständiges Format
-   - **$(WBS)** - [Task-WBS-Code](api/method/getwbscode.md)
+   - **$(WBS)** - eine Nummer im gewählten [Aufgabenreferenzformat](#task-references)
    - **$(TYPE)** - [link type](api/config/links.md). **Unterstützte Werte:** 'FF', 'FS', 'SS', 'SF', oder wie im **labels**-Konfig des *LinkFormatter* definiert.
    - **$(LAG)** - [link lag](guides/auto-scheduling.md#settinglagandleadtimesbetweentasks). Sein Wert kann positiv oder negativ sein - **+1 day**, **-1 day**. Das unterstützte Format wird durch den **durationFormatter**-Parameter festgelegt, der in den Konstruktor des *LinkFormatter* übergeben wird.
 
@@ -325,7 +340,7 @@ console.log(formatter.format({id:1, type:"1", source: 2, target: 3, lag: 1}));
 ~~~
 
 Finish-To-Start-Verknüpfungen ohne Lag/Vorsprung werden mit dem kurzen Format formatiert, während andere Verknüpfungen mit dem vollständigen Format formatiert werden.
-Analog dazu nimmt der Formatter bei Übergabe nur des WBS-Codes einer Aufgabe im **parse**-Aufruf den Typ Finish-to-Start und eine Lag von Null an.
+Wenn Sie **parse** nur die Aufgabenreferenz übergeben, verwendet der Formatter einen Finish-to-Start-Link mit Lag von Null.
 
 Lesen Sie Details zur Methode linkFormatter im Artikel [Inline Editing in Grid](guides/inline-editing.md#linkformatter).
 

@@ -133,7 +133,7 @@ gantt.ext.fullscreen.getFullscreenElement();
 ~~~
 
 :::note
-Standardmäßig gibt diese Methode ein HTML-Container des Gantt-Diagramms zurück. Das bedeutet, dass nur Gantt in den Vollbildmodus erweitert wird.
+Standardmäßig gibt diese Methode den Container des Gantt-Diagramms zurück, der die [integrierte Toolbar](guides/toolbar.md) enthält, wenn sie Teil des Gantt-Layouts ist. Das Toolbar-Element `fullscreen` erfordert das Plugin `fullscreen`.
 :::
 
 Falls Sie das Gantt im Vollbildmodus mit zusätzlichen Elementen (wie einer Kopfzeile oder Toolbar) darstellen möchten, müssen Sie der Seite einen benutzerdefinierten Container hinzufügen, wie folgt:
