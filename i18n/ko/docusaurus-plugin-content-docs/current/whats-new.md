@@ -9,6 +9,17 @@ sidebar_label: "새로운 기능"
 이전 버전에서 업데이트 중이신가요? 필요한 변경 사항과 업데이트 절차는 [Migration notes](migration.md)를 확인하십시오.
 :::
 
+## 10.1.1
+
+<span class='release_date'>2026년 12월 2일. 버그 수정 릴리스</span>
+
+### 수정 사항
+
+- [Gantt for Node.js](guides/using-gantt-on-server.md)의 평가 버전이 클래스 생성자 오류로 로드되지 않던 문제를 수정했습니다
+- React Gantt, Vue Gantt, Angular Gantt에서 `tasks` prop으로 접힌 작업을 다시 적용할 때 작업이 확장되던 문제를 수정했습니다
+- 프로젝트에 Finish-to-Finish 또는 Start-to-Finish 인바운드 링크가 있을 때 `gap_behavior: "compress"`를 사용하는 [Auto Scheduling](guides/auto-scheduling.md)이 [autoSchedule()](api/method/autoschedule.md) 호출마다 하위 작업을 더 늦게 이동시키던 문제를 수정했습니다
+- 비근무일에 12:00 이후 시작하는 `day` [기간 단위](api/config/duration_unit.md) 작업의 기간이 하루 줄어들던 문제를 수정했습니다
+
 ## 10.1
 
 <span class='release_date'>2026년 11월 25일. 마이너 업데이트</span>

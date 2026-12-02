@@ -9,6 +9,17 @@ sidebar_label: "更新日志"
 从较早版本更新？请参阅 [迁移指南](migration.md) 了解所需变更和更新步骤。
 :::
 
+## 10.1.1
+
+<span class='release_date'>2026年12月2日。缺陷修复版本</span>
+
+### 修复
+
+- 修复 [Gantt for Node.js](guides/using-gantt-on-server.md) 的评估版本因类构造函数错误而加载失败的问题
+- 修复 React Gantt、Vue Gantt 和 Angular Gantt 从 `tasks` 属性重新应用折叠任务时将其展开的问题
+- 修复 [自动排程](guides/auto-scheduling.md) 使用 `gap_behavior: "compress"` 时，如果项目有传入的 Finish-to-Finish 或 Start-to-Finish 链接，每次调用 [autoSchedule()](api/method/autoschedule.md) 都会使子任务延后的问题
+- 修复任务在非工作日 12:00 后开始时，使用 `day` [工期单位](api/config/duration_unit.md) 会丢失一天工期的问题
+
 ## 10.1
 
 <span class='release_date'>2026年11月25日。小版本更新</span>

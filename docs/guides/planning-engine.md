@@ -12,6 +12,8 @@ Engine selection requires the Gantt PRO `auto_scheduling` plugin. The PlanningEn
 
 In v10.1, Gantt uses its built-in v2 engine by default. To extend scheduling with resource leveling, candidate evaluation and staffing, configure your chart to use DHTMLX PlanningEngine.
 
+PlanningEngine is a separate product. For installation and API details, see the [PlanningEngine documentation](https://docs.dhtmlx.com/planning-engine/).
+
 ## Select a provider {#select-a-provider}
 
 Load and initialize a compatible separate PlanningEngine module before creating the chart. It must expose the `Project` constructor accepted by [Gantt.createPlanningEngine](api/other/gantt.md#createplanningengine). Register the provider, enable auto scheduling and select its name in the chart's configuration before initialization.
@@ -184,3 +186,8 @@ const preview = scheduling.preview(proposal.changes);
 By default, the proposal fills empty slots. Set `targets` to include `"broken"` to replace ineligible assignments or `"valid"` to consider changes to eligible assignments. Use `fixed` to protect selected assignment IDs, `passes` to control optimization passes, and `newResourcePenalty` to account for bringing in new people. With `level`, the provider scores each proposed step after leveling. `clearFirst` with `level` also puts the removal of previous movable-task delays and pauses in the returned change set.
 
 Review `steps`, `unfilled`, `invalid`, and the `baseline` and `proposed` metrics before writing the change set. Apply an accepted proposal with `scheduling.apply(proposal.changes)`. Include `{ level: true }` if the application should also write a leveled schedule.
+
+## Samples {#samples}
+
+The Commercial, Enterprise, and Ultimate packages include eight PlanningEngine samples in `samples/19_planning_engine`. [Open the PlanningEngine samples online](https://docs.dhtmlx.com/gantt/samples/?sample=%2719_planning_engine/01_auto_scheduling_preview.html%27&amp;filter=%27%27).
+
