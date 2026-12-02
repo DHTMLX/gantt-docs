@@ -12,6 +12,8 @@ description: "스케줄링 엔진을 선택하고 리소스 레벨링, 평가, �
 
 v10.1에서 Gantt는 기본적으로 내장 v2 엔진을 사용합니다. 리소스 레벨링, 후보 평가, 인력 배치로 스케줄링을 확장하려면 차트가 DHTMLX PlanningEngine을 사용하도록 구성합니다.
 
+PlanningEngine은 별도의 제품입니다. 설치 및 API 세부 정보는 [PlanningEngine 문서](https://docs.dhtmlx.com/planning-engine/)를 참조하십시오.
+
 ## 공급자 선택 {#select-a-provider}
 
 차트를 만들기 전에 호환되는 별도의 PlanningEngine 모듈을 로드하고 초기화합니다. 이 모듈은 [Gantt.createPlanningEngine](api/other/gantt.md#createplanningengine)이 받는 `Project` 생성자를 제공해야 합니다. 초기화 전에 차트 구성에서 공급자를 등록하고, 자동 스케줄링을 활성화한 다음 공급자 이름을 선택합니다.
@@ -178,3 +180,7 @@ const preview = scheduling.preview(proposal.changes);
 기본적으로 제안은 비어 있는 슬롯을 채웁니다. 부적격 할당을 교체하려면 `targets`에 `"broken"`을 포함하고, 적격 할당의 변경을 고려하려면 `"valid"`를 포함합니다. 선택한 할당 ID를 보호하려면 `fixed`, 최적화 패스를 제어하려면 `passes`, 새로운 인원을 투입하는 비용을 반영하려면 `newResourcePenalty`를 사용합니다. `level`을 사용하면 공급자는 레벨링 후 제안된 각 단계를 평가합니다. `level`과 함께 `clearFirst`를 사용하면 이동 가능한 작업의 이전 지연과 일시 중지를 제거하는 작업도 반환되는 변경 세트에 포함됩니다.
 
 변경 세트를 기록하기 전에 `steps`, `unfilled`, `invalid`, 그리고 `baseline` 및 `proposed` 지표를 검토합니다. 승인된 제안은 `scheduling.apply(proposal.changes)`로 적용합니다. 적용 시 레벨링된 일정도 함께 기록하려면 `{ level: true }`를 포함합니다.
+
+## 샘플 {#samples}
+
+Commercial, Enterprise 및 Ultimate 패키지에는 `samples/19_planning_engine`에 8개의 PlanningEngine 샘플이 포함되어 있습니다. [PlanningEngine 샘플을 온라인에서 열기](https://docs.dhtmlx.com/gantt/samples/?sample=%2719_planning_engine/01_auto_scheduling_preview.html%27&amp;filter=%27%27).

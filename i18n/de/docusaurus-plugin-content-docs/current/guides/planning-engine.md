@@ -12,6 +12,8 @@ Die Engine-Auswahl erfordert das Gantt PRO Plugin `auto_scheduling`. Der Plannin
 
 In Version 10.1 verwendet Gantt standardmäßig die integrierte Engine v2. Um die Terminplanung um Ressourcenausgleich, Kandidatenbewertung und Personalplanung zu erweitern, konfigurieren Sie Ihr Diagramm für die Verwendung von DHTMLX PlanningEngine.
 
+PlanningEngine ist ein separates Produkt. Informationen zur Installation und API finden Sie in der [PlanningEngine-Dokumentation](https://docs.dhtmlx.com/planning-engine/).
+
 ## Provider auswählen {#select-a-provider}
 
 Laden und initialisieren Sie ein kompatibles separates PlanningEngine-Modul, bevor Sie das Diagramm erstellen. Es muss den Konstruktor `Project` bereitstellen, den [Gantt.createPlanningEngine](api/other/gantt.md#createplanningengine) akzeptiert. Registrieren Sie den Provider, aktivieren Sie die automatische Terminplanung und wählen Sie seinen Namen in der Konfiguration des Diagramms vor der Initialisierung aus.
@@ -183,3 +185,7 @@ const preview = scheduling.preview(proposal.changes);
 Standardmäßig füllt der Vorschlag leere Slots. Setzen Sie `targets` so, dass es `"broken"` enthält, um ungeeignete Zuweisungen zu ersetzen, oder `"valid"`, um Änderungen an geeigneten Zuweisungen zu berücksichtigen. Verwenden Sie `fixed`, um ausgewählte Zuweisungs-IDs zu schützen, `passes`, um die Optimierungsdurchläufe zu steuern, und `newResourcePenalty`, um das Hinzuziehen neuer Personen zu berücksichtigen. Mit `level` bewertet der Provider jeden vorgeschlagenen Schritt nach dem Ausgleich. `clearFirst` zusammen mit `level` nimmt außerdem das Entfernen früherer Verzögerungen und Pausen verschiebbarer Aufgaben in das zurückgegebene Änderungsset auf.
 
 Prüfen Sie `steps`, `unfilled`, `invalid` sowie die Kennzahlen `baseline` und `proposed`, bevor Sie das Änderungsset schreiben. Wenden Sie einen akzeptierten Vorschlag mit `scheduling.apply(proposal.changes)` an. Fügen Sie `{ level: true }` hinzu, wenn die Anwendung auch einen ausgeglichenen Zeitplan schreiben soll.
+
+## Beispiele {#samples}
+
+Die Commercial-, Enterprise- und Ultimate-Pakete enthalten acht PlanningEngine-Beispiele im Ordner `samples/19_planning_engine`. [PlanningEngine-Beispiele online öffnen](https://docs.dhtmlx.com/gantt/samples/?sample=%2719_planning_engine/01_auto_scheduling_preview.html%27&amp;filter=%27%27).

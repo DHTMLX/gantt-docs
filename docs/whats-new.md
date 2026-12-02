@@ -9,6 +9,17 @@ sidebar_label: "What's New"
 Updating from an earlier version? Check the [migration guide](migration.md) for required changes and update steps.
 :::
 
+## 10.1.1
+
+<span class='release_date'>December 2, 2026. Bugfix release</span>
+
+### Fixes
+
+- Fix the issue where the evaluation version of [Gantt for Node.js](guides/using-gantt-on-server.md) failed to load with a class constructor error
+- Fix the issue where React Gantt, Vue Gantt, and Angular Gantt expanded a collapsed task when they reapplied it from the `tasks` prop
+- Fix the issue where [Auto Scheduling](guides/auto-scheduling.md) with `gap_behavior: "compress"` moved a subtask later on each [autoSchedule()](api/method/autoschedule.md) call when its project had an incoming Finish-to-Finish or Start-to-Finish link
+- Fix the issue where a task with the `day` [duration unit](api/config/duration_unit.md) lost one day of duration when it started after 12:00 on a non-working day
+
 ## 10.1
 
 <span class='release_date'>November 25, 2026. Minor update</span>

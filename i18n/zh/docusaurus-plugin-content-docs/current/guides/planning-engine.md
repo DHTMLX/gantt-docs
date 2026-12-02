@@ -12,6 +12,8 @@ description: "选择排程引擎，并使用 PlanningEngine 进行资源均衡�
 
 在 v10.1 中，Gantt 默认使用内置的 v2 引擎。若要通过资源均衡、候选方案评估和人员配置来扩展排程功能，请将图表配置为使用 DHTMLX PlanningEngine。
 
+PlanningEngine 是一个独立的产品。有关安装和 API 详情，请参阅 [PlanningEngine 文档](https://docs.dhtmlx.com/planning-engine/)。
+
 ## 选择提供程序 {#select-a-provider}
 
 在创建图表之前，加载并初始化兼容的独立 PlanningEngine 模块。该模块必须暴露 [Gantt.createPlanningEngine](api/other/gantt.md#createplanningengine) 所接受的 `Project` 构造函数。在初始化之前，注册提供程序，启用自动排程，并在图表配置中选择其名称。
@@ -178,3 +180,7 @@ const preview = scheduling.preview(proposal.changes);
 默认情况下，建议会填充空缺位置。将 `targets` 设置为包含 `"broken"` 可替换不符合条件的分配，包含 `"valid"` 则会考虑更改符合条件的分配。使用 `fixed` 保护选定的分配 ID，使用 `passes` 控制优化轮数，使用 `newResourcePenalty` 考虑引入新人员的代价。使用 `level` 时，提供程序会在均衡之后对每个拟议步骤评分。`clearFirst` 与 `level` 一起使用时，还会把移除先前可移动任务的延迟和暂停的操作放入返回的变更集中。
 
 在写入变更集之前，请查看 `steps`、`unfilled`、`invalid`，以及 `baseline` 和 `proposed` 指标。使用 `scheduling.apply(proposal.changes)` 应用已接受的建议。如果应用时还应写入均衡后的排程，请包含 `{ level: true }`。
+
+## 示例 {#samples}
+
+商业版、企业版和 Ultimate 软件包包含八个 PlanningEngine 示例，位于 `samples/19_planning_engine` 中。[在线打开 PlanningEngine 示例](https://docs.dhtmlx.com/gantt/samples/?sample=%2719_planning_engine/01_auto_scheduling_preview.html%27&amp;filter=%27%27)。
