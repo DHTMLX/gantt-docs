@@ -67,6 +67,10 @@ npm install @dhx/react-gantt
 yarn add @dhx/react-gantt
 ~~~
 
+:::note
+구독이 만료된 후에도 활성 기간 동안 이용할 수 있었던 패키지 버전은 계속 설치할 수 있습니다. 최신 버전을 받으려면 구독을 갱신하십시오. 자세한 내용은 [구독 만료 후 패키지 사용하기](guides/using-packages-after-subscription-expires.md)를 참조하십시오.
+:::
+
 ## 평가 패키지에서 상용 패키지로의 전환 {#moving-from-the-trial-package-to-the-commercial-one}
 
 대부분의 프로젝트는 트라이얼 패키지에서 시작하여 프로토타입이 승인되고 상용 라이선스가 준비되면 나중에 전환합니다. 두 패키지는 동일한 API를 공유하므로 전환은 대개 기계적입니다: 패키지 이름을 바꾸고 CSS import를 바꾼 다음 재설치를 수행합니다.
@@ -85,13 +89,15 @@ import "@dhx/react-gantt/dist/react-gantt.css";
 
 프로젝트에서 남아 있는 `@dhtmlx/trial-react-gantt`의 언급을 모두 검색하고, CSS import 경로까지 확인합니다. 이 종속성을 `package.json`에서 교체한 후 `npm install`을 실행하고 앱을 실행합니다. 워터마크가 없어지고 UI의 나머지 부분이 동일하게 작동하면 교환이 완료된 것입니다.
 
-### CI 또는 공유 빌드 환경에서 레지스트리 사용
+## CI 또는 공유 빌드 환경에서 레지스트리 사용
 
 개발자 머신에서 `npm login`은 문제가 없지만 CI 러너나 기타 공유 빌드 환경은 대화형 로그인을 일반적으로 사용할 수 없습니다. 이를 위해 로그인 상태의 머신에서 대화형이 아닌 접근 토큰을 생성합니다:
 
 ~~~bash
 npm token create --registry=https://npm.dhtmlx.com
 ~~~
+
+npm이 비밀번호를 요청합니다. Client's Area에서 제공된 비밀번호, 즉 비공개 저장소에 로그인할 때 사용한 것과 같은 비밀번호를 입력하십시오.
 
 토큰은 터미널 출력에 한 번만 표시되므로 세션을 종료하기 전에 복사해 두세요. 그런 다음 빌드가 읽을 수 있도록 `.npmrc` 파일에 토큰을 노출시킵니다:
 

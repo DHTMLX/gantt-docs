@@ -22,7 +22,7 @@ Beide Pakete enthalten dieselbe API.
 
 ## Installieren Sie das Evaluierungspaket (öffentliches npm)
 
-Die Evaluierungsversion ist auf npm verfügbar als [@dhtmlx/trial-vue-gantt]:
+Die Evaluierungsversion ist auf npm verfügbar als [@dhtmlx/trial-vue-gantt](https://www.npmjs.com/package/@dhtmlx/trial-vue-gantt):
 
 - npm:
 
@@ -77,6 +77,10 @@ npm install @dhx/vue-gantt
 ~~~bash
 yarn add @dhx/vue-gantt
 ~~~
+
+:::note
+Nach Ablauf Ihres Abonnements können Sie weiterhin die Paketversionen installieren, auf die Sie während der Laufzeit Zugriff hatten. Um neuere Versionen zu erhalten, verlängern Sie Ihr Abonnement. Siehe [Verwendung von Paketen nach Ablauf Ihres Abonnements](guides/using-packages-after-subscription-expires.md).
+:::
 
 ## Verwenden Sie passende Importe
 

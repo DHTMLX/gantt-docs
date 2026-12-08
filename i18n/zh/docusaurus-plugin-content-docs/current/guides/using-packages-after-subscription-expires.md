@@ -1,18 +1,14 @@
 ---
 title: "订阅过期后的软件包使用"
 sidebar_label: "订阅过期后"
-description: "订阅结束后如何备份并继续使用付费的 DHTMLX @dhx Gantt npm 包。"
+description: "当订阅结束时，您对付费 DHTMLX @dhx Gantt npm 包的访问权限会发生什么变化，以及如何备份它们。"
 ---
 
 # 订阅过期后的软件包使用
 
-付费的 Gantt 软件包——商业 JavaScript 库（`@dhx/gantt`）以及框架封装（`@dhx/react-gantt`、`@dhx/angular-gantt`、`@dhx/vue-gantt`）——托管在位于 `https://npm.dhtmlx.com` 的私有注册表中。对该注册表的访问与你的订阅绑定：一旦订阅到期，你将无法再从 npm 安装或重新安装这些软件包。
+付费的 Gantt 软件包——商业 JavaScript 库（`@dhx/gantt`）以及框架封装（`@dhx/react-gantt`、`@dhx/angular-gantt`、`@dhx/vue-gantt`）——托管在位于 `https://npm.dhtmlx.com` 的私有注册表中。该注册表上的账户在订阅到期后仍然有效：你仍可以登录并安装订阅有效期间你有权访问的软件包版本。要获取更新的版本，请续订订阅。
 
-根据您的许可证，您有权使用的版本仍归您所有。为了在订阅结束后继续安装它们，请在订阅到期前进行本地备份 **在订阅到期前**。
-
-:::tip
-请在订阅仍然有效时执行此操作——一旦无法访问 `npm.dhtmlx.com`，您将无法再拉取这些软件包。
-:::
+根据您的许可证，您有权使用的版本仍归您所有。本地备份是可选的。备份后，即使无法访问 `npm.dhtmlx.com`，您也可以安装这些版本，例如在离线构建环境中或从您自己的注册表安装。
 
 :::note
 这仅适用于付费的 `@dhx` 软件包。公开的 `dhtmlx-gantt`（社区版）和 `@dhtmlx/trial-*`（评估版）软件包位于公共 npm 注册表中，不受影响。
@@ -68,6 +64,6 @@ npm pack
 npm publish
 ~~~
 
-## 如果错过了备份窗口
+## 如果无法访问您的软件包
 
-如果您无法在订阅到期前完成备份，请通过 [info@dhtmlx.com](mailto:info@dhtmlx.com) 给我们发送电子邮件，我们将向您提供您有权获取的最新版本。
+如果您无法登录 `npm.dhtmlx.com` 或安装您有权获取的版本，请通过 [info@dhtmlx.com](mailto:info@dhtmlx.com) 给我们发送电子邮件，我们将向您提供您有权获取的最新版本。

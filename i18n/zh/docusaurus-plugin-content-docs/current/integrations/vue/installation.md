@@ -78,6 +78,10 @@ npm install @dhx/vue-gantt
 yarn add @dhx/vue-gantt
 ~~~
 
+:::note
+订阅到期后，你仍可以安装订阅有效期间你有权访问的软件包版本。要获取更新的版本，请续订订阅。参见 [订阅过期后的软件包使用](guides/using-packages-after-subscription-expires.md)。
+:::
+
 ## 使用匹配的导入
 
 使用与所安装包匹配的导入。

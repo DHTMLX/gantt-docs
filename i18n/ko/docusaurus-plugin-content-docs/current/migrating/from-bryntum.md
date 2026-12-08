@@ -158,7 +158,7 @@ Bryntum Gantt의 [TaskModel](https://bryntum.com/products/gantt/docs/api/Gantt/m
 
 ```js
 // DELETE this line:
-app.use(express.static(path.join(__dirname, '/node_modules/@bryntum/gantt')));
+app.use('/bryntum', express.static(path.join(__dirname, 'node_modules/@bryntum')));
 ```
 
 **중요:** 이 데모에서 사용할 Vite를 통해 더 이상 `node_modules`를 직접 제공할 필요가 없으므로, 전체 `node_modules` 디렉토리를 노출하는 미들웨어를 제거합니다:
@@ -182,8 +182,10 @@ app.use('/node_modules', express.static(path.join(__dirname, 'node_modules')));
 
 Bryntum 의존성을 제거합니다. npm으로 Bryntum을 사용 중이었으면 제거합니다:
 ```bash
-npm uninstall @bryntum/gantt
+npm uninstall @bryntum/gantt-community
 ```
+
+Bryntum 계층에 맞는 패키지 이름을 사용하십시오: `@bryntum/gantt-community`, `@bryntum/gantt-core` 또는 `@bryntum/gantt-enterprise`. Bryntum Gantt 7.x 이하 버전은 `@bryntum/gantt` 또는 `@bryntum/gantt-trial`을 사용합니다.
 
 설치는 [설치 가이드](guides/installation.md)를 따릅니다. 이번 튜토리얼에서는 DHTMLX Gantt의 트라이얼 버전을 사용합니다:
 
@@ -509,7 +511,7 @@ dhtmlx-demo/
 Bryntum 코드를 제거합니다:
 ```js
 // DELETE all Bryntum imports and initialization
-import { Gantt, ProjectModel } from './gantt.module.js';
+import { Gantt, ProjectModel } from '@bryntum/gantt-community';
 
 const project = new ProjectModel({
   taskStore: { transformFlatData: true },

@@ -71,6 +71,10 @@ npm install @dhx/angular-gantt
 yarn add @dhx/angular-gantt
 ~~~
 
+:::note
+구독이 만료된 후에도 활성 기간 동안 이용할 수 있었던 패키지 버전은 계속 설치할 수 있습니다. 최신 버전을 받으려면 구독을 갱신하십시오. 자세한 내용은 [구독 만료 후 패키지 사용하기](guides/using-packages-after-subscription-expires.md)를 참조하십시오.
+:::
+
 ## Angular 프로젝트 요구사항
 
 Wrapper 피어 의존성은 현재 다음을 필요로 합니다:
@@ -95,7 +99,7 @@ Wrapper 피어 의존성은 현재 다음을 필요로 합니다:
 ## Global vs Component CSS Import
 
 - **전역 임포트:** 위의 매트릭스에서 래퍼 CSS 경로를 `src/styles.css`에 임포트하거나 `angular.json`의 `styles`에 등록합니다. 특별한 컴포넌트 캡슐화 설정이 필요하지 않습니다.
-- **컴포넌트 스타일시트 임포트:** 같은 CSS를 컴포넌트의 `styleUrls`에 임포트할 수 있지만, 그 경우 Angular의 기본 `ViewEncapsulation.Emulated`가 선택자를 스코프화하여 Gantt 내부의 `.dhx-*` 스타일/오버라이드를 의도대로 적용되지 않게 할 수 있습니다.
+- **컴포넌트 스타일시트 임포트:** 같은 CSS를 컴포넌트의 `styleUrl`에 임포트할 수 있지만, 그 경우 Angular의 기본 `ViewEncapsulation.Emulated`가 선택자를 스코프화하여 Gantt 내부의 `.dhx-*` 스타일/오버라이드를 의도대로 적용되지 않게 할 수 있습니다.
 
 다음과 같이 설정할 수 있습니다:
 
@@ -174,13 +178,15 @@ import { DhxGanttComponent } from "@dhx/angular-gantt";
 
 프로젝트에서 남아 있는 `@dhtmlx/trial-angular-gantt`의 모든 언급( CSS 임포트 경로 포함)을 검색하세요. 그 중 CSS 경로가 가장 잊기 쉽습니다. 의존성을 `package.json`에서 교체한 다음 `npm install`을 실행하고 앱을 실행합니다. 워터마크가 사라지고 UI의 나머지 부분이 동일하게 동작하면 교환이 완료된 것입니다.
 
-### CI나 공유 빌드 환경에서 레지스트리 사용
+## CI나 공유 빌드 환경에서 레지스트리 사용
 
 `npm login`은 개발자 머신에서 잘 작동하지만, CI 러너 및 기타 공유 빌드 환경에서는 대화식 로그인 실행이 보통 불가능합니다. 이를 위해 로그인된 머신에서 비대화형 액세스 토큰을 생성하세요:
 
 ~~~bash
 npm token create --registry=https://npm.dhtmlx.com
 ~~~
+
+npm이 비밀번호를 요청합니다. Client's Area에서 제공된 비밀번호, 즉 비공개 저장소에 로그인할 때 사용한 것과 같은 비밀번호를 입력하십시오.
 
 토큰은 터미널 출력에 한 번만 표시됩니다. 세션을 닫기 전에 복사해 두십시오. 이후에는 토큰을 다시 가져올 수 없으니 빌드가 읽을 수 있는 `.npmrc` 파일에 노출하십시오:
 

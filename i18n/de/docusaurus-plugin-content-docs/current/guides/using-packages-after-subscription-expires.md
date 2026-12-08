@@ -1,18 +1,14 @@
 ---
 title: "Verwendung von Paketen nach Ablauf Ihres Abonnements"
 sidebar_label: "Nach Ablauf des Abonnements"
-description: "Wie Sie die bezahlten DHTMLX @dhx Gantt npm-Pakete nach Ablauf Ihres Abonnements sichern und weiter verwenden."
+description: "Was mit Ihrem Zugriff auf die bezahlten DHTMLX @dhx Gantt npm-Pakete geschieht, wenn Ihr Abonnement endet, und wie Sie sie sichern können."
 ---
 
 # Verwendung von Paketen nach Ablauf Ihres Abonnements
 
-Die bezahlten Gantt-Pakete - die kommerzielle JavaScript-Bibliothek (`@dhx/gantt`) und die Framework-Wrappers (`@dhx/react-gantt`, `@dhx/angular-gantt`, `@dhx/vue-gantt`) - werden im privaten Registry unter `https://npm.dhtmlx.com` gehostet. Der Zugriff auf dieses Registry ist an Ihr Abonnement gebunden: Wenn es abläuft, können Sie diese Pakete nicht mehr über npm installieren oder erneut installieren.
+Die bezahlten Gantt-Pakete - die kommerzielle JavaScript-Bibliothek (`@dhx/gantt`) und die Framework-Wrappers (`@dhx/react-gantt`, `@dhx/angular-gantt`, `@dhx/vue-gantt`) - werden im privaten Registry unter `https://npm.dhtmlx.com` gehostet. Ihr Konto in diesem Registry bleibt nach Ablauf Ihres Abonnements aktiv: Sie können sich weiterhin anmelden und die Paketversionen installieren, auf die Sie während Ihres aktiven Abonnements Zugriff hatten. Um neuere Versionen zu erhalten, verlängern Sie Ihr Abonnement.
 
-Die Versionen, auf die Sie gemäß Ihrer Lizenz Anspruch haben, stehen Ihnen weiterhin zur Nutzung zu Verfügung. Um sie auch nach Ablauf des Abonnements weiterhin installieren zu können, erstellen Sie **vor** dem Ablauf Ihres Abonnements ein lokales Backup.
-
-:::tip
-Führen Sie dies durch, solange Ihr Abonnement noch aktiv ist – sobald der Zugriff auf `npm.dhtmlx.com` weg ist, können Sie die Pakete nicht mehr herunterladen.
-:::
+Die Versionen, auf die Sie gemäß Ihrer Lizenz Anspruch haben, stehen Ihnen weiterhin zur Verfügung. Ein lokales Backup ist optional. Es ermöglicht Ihnen, diese Versionen ohne Zugriff auf `npm.dhtmlx.com` zu installieren – zum Beispiel in einer Offline-Build-Umgebung oder aus Ihrer eigenen Registry.
 
 :::note
 Dies gilt nur für die bezahlten `@dhx`-Pakete. Die öffentlichen `dhtmlx-gantt` (Community) und `@dhtmlx/trial-*` (Evaluation) Pakete befinden sich im öffentlichen npm-Registry und sind davon nicht betroffen.
@@ -68,6 +64,6 @@ Dann veröffentlichen Sie es:
 npm publish
 ~~~
 
-## Falls Sie das Backup-Fenster verpasst haben
+## Falls Sie nicht auf Ihre Pakete zugreifen können
 
-Wenn Sie das Backup vor Ablauf Ihres Abonnements nicht abschließen können, senden Sie uns eine E-Mail an [info@dhtmlx.com](mailto:info@dhtmlx.com) und wir senden Ihnen die neuesten Versionen, auf die Sie Anspruch haben.
+Wenn Sie sich nicht bei `npm.dhtmlx.com` anmelden oder die Versionen, auf die Sie Anspruch haben, nicht installieren können, senden Sie uns eine E-Mail an [info@dhtmlx.com](mailto:info@dhtmlx.com) und wir senden Ihnen die neuesten Versionen, auf die Sie Anspruch haben.

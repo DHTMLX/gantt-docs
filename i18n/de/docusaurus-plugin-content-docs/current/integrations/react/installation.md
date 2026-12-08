@@ -67,6 +67,10 @@ Oder, mit Yarn:
 yarn add @dhx/react-gantt
 ~~~
 
+:::note
+Nach Ablauf Ihres Abonnements können Sie weiterhin die Paketversionen installieren, auf die Sie während der Laufzeit Zugriff hatten. Um neuere Versionen zu erhalten, verlängern Sie Ihr Abonnement. Siehe [Verwendung von Paketen nach Ablauf Ihres Abonnements](guides/using-packages-after-subscription-expires.md).
+:::
+
 ## Umstieg vom Trial-Paket auf das kommerzielle Paket {#moving-from-the-trial-package-to-the-commercial-one}
 
 Die meisten Projekte beginnen mit dem Trial-Paket und wechseln später, sobald der Prototyp genehmigt ist und eine kommerzielle Lizenz vorliegt. Beide Pakete verwenden dieselbe API, daher ist der Wechsel größtenteils rein mechanisch: Paketname austauschen, CSS-Import austauschen und neu installieren.

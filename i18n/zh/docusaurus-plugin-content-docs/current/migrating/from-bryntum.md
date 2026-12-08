@@ -158,7 +158,7 @@ Bryntum Gantt 的 [TaskModel](https://bryntum.com/products/gantt/docs/api/Gantt/
 
 ```js
 // 删除这行：
-app.use(express.static(path.join(__dirname, '/node_modules/@bryntum/gantt')));
+app.use('/bryntum', express.static(path.join(__dirname, 'node_modules/@bryntum')));
 ```
 
 **重要：** 在本示例中将使用的 Vite 不再需要直接提供 `node_modules`。删除任何暴露整个 `node_modules` 目录的中间件：
@@ -182,8 +182,10 @@ app.use('/node_modules', express.static(path.join(__dirname, 'node_modules')));
 
 移除 Bryntum 依赖项。如果您通过 npm 使用 Bryntum，请卸载它：
 ```bash
-npm uninstall @bryntum/gantt
+npm uninstall @bryntum/gantt-community
 ```
+
+请使用与您的 Bryntum 版本对应的包名：`@bryntum/gantt-community`、`@bryntum/gantt-core` 或 `@bryntum/gantt-enterprise`。Bryntum Gantt 7.x 及更早版本使用 `@bryntum/gantt` 或 `@bryntum/gantt-trial`。
 
 按照 [安装指南](guides/installation.md) 安装 DHTMLX Gantt。
 
@@ -503,7 +505,7 @@ dhtmlx-demo/
 移除 Bryntum 代码：
 ```js
 // 删除所有 Bryntum 导入和初始化
-import { Gantt, ProjectModel } from './gantt.module.js';
+import { Gantt, ProjectModel } from '@bryntum/gantt-community';
 
 const project = new ProjectModel({
   taskStore: { transformFlatData: true },

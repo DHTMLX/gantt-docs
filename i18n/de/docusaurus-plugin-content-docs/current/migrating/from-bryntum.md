@@ -136,7 +136,7 @@ Sie sollten alle Ihre Aufgaben und Verknüpfungen mit den richtigen Feldzuordnun
 
 ### Zuordnung der Bryntum-Task-Felder zu DHTMLX Gantt
 
-Der TaskModel von Bryntum Gantt enthält eine Reihe von Feldern, die in DHTMLX Gantt unterschiedlich implementiert sind oder während der Migration speziell behandelt werden müssen. Die folgende Tabelle erläutert, wie die gängigsten Bryntum-Task-Felder zu DHTMLX Gantt gemappt werden:
+Der [TaskModel](https://bryntum.com/products/gantt/docs/api/Gantt/model/TaskModel) von Bryntum Gantt enthält eine Reihe von Feldern, die in DHTMLX Gantt unterschiedlich implementiert sind oder während der Migration speziell behandelt werden müssen. Die folgende Tabelle erläutert, wie die gängigsten Bryntum-Task-Felder zu DHTMLX Gantt gemappt werden:
 
 | Bryntum Field | Description | Recommended Approach |
 |--------------|-------------|---------------------|
@@ -157,7 +157,7 @@ Entfernen Sie zunächst die Bryntum-Paket-Abruf-Middleware aus Ihrer `server.js`
 
 ```js
 // DELETE this line:
-app.use(express.static(path.join(__dirname, '/node_modules/@bryntum/gantt')));
+app.use('/bryntum', express.static(path.join(__dirname, 'node_modules/@bryntum')));
 ```
 
 Wichtig: Mit Vite, das in diesem Demo verwendet wird, müssen Sie nicht mehr direkt `node_modules` bedienen. Entfernen Sie jegliche Middleware, die das gesamte `node_modules`-Verzeichnis freigibt:
@@ -182,8 +182,10 @@ Löschen Sie die folgenden bryntum-spezifischen Endpunkte und Hilfsfunktionen:
 Entfernen Sie Abhängigkeiten von Bryntum. Wenn Sie Bryntum über npm verwenden, deinstallieren Sie es:
 
 ```bash
-npm uninstall @bryntum/gantt
+npm uninstall @bryntum/gantt-community
 ```
+
+Verwenden Sie den Paketnamen Ihrer Bryntum-Stufe: `@bryntum/gantt-community`, `@bryntum/gantt-core` oder `@bryntum/gantt-enterprise`. Bryntum Gantt 7.x und früher verwenden `@bryntum/gantt` oder `@bryntum/gantt-trial`.
 
 Installieren Sie DHTMLX Gantt gemäß der [Installationsanleitung](guides/installation.md). 
 
@@ -511,7 +513,7 @@ Erstellen Sie eine neue Datei `src/main.js` mit Ihrer DHTMLX Gantt-Initialisieru
 Bryntum-Code entfernen:
 ```js
 // DELETE all Bryntum imports and initialization
-import { Gantt, ProjectModel } from './gantt.module.js';
+import { Gantt, ProjectModel } from '@bryntum/gantt-community';
 
 const project = new ProjectModel({
   taskStore: { transformFlatData: true },

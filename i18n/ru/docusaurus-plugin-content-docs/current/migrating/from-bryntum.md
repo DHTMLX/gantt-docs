@@ -158,7 +158,7 @@ SELECT * FROM gantt_links;
 
 ```js
 // УДАЛИТЕ эту строку:
-app.use(express.static(path.join(__dirname, '/node_modules/@bryntum/gantt')));
+app.use('/bryntum', express.static(path.join(__dirname, 'node_modules/@bryntum')));
 ```
 
 Важно: с Vite, который будет использоваться в этом демо, больше не требуется напрямую обслуживать `node_modules`. Удалите любое промежуточное ПО, открывающее весь каталог `node_modules`:
@@ -179,10 +179,12 @@ app.use('/node_modules', express.static(path.join(__dirname, 'node_modules')));
 
 Удалите зависимость Bryntum. Если вы использовали Bryntum через npm, удалите его:
 ```bash
-npm uninstall @bryntum/gantt
+npm uninstall @bryntum/gantt-community
 ```
 
-Установите DHTMLX Gantt согласно руководству по установке [guides/installation.md].
+Используйте имя пакета для вашего уровня Bryntum: `@bryntum/gantt-community`, `@bryntum/gantt-core` или `@bryntum/gantt-enterprise`. Bryntum Gantt 7.x и более ранние версии используют `@bryntum/gantt` или `@bryntum/gantt-trial`.
+
+Установите DHTMLX Gantt согласно [руководству по установке](guides/installation.md).
 
 Для данного урока мы будем использовать пробную версию DHTMLX Gantt:
 
@@ -508,7 +510,7 @@ dhtmlx-demo/
 Удалите код Bryntum:
 ```js
 // УДАЛИТЕ все импорты Bryntum и инициализацию
-import { Gantt, ProjectModel } from './gantt.module.js';
+import { Gantt, ProjectModel } from '@bryntum/gantt-community';
 
 const project = new ProjectModel({
   taskStore: { transformFlatData: true },
