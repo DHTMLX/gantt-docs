@@ -158,7 +158,7 @@ First, remove the Bryntum package serving middleware from your `server.js`:
 
 ```js
 // DELETE this line:
-app.use(express.static(path.join(__dirname, '/node_modules/@bryntum/gantt')));
+app.use('/bryntum', express.static(path.join(__dirname, 'node_modules/@bryntum')));
 ```
 
 **Important:** With Vite which will be used in this demo, you no longer need to serve `node_modules` directly. Remove any middleware that exposes the entire `node_modules` directory:
@@ -182,8 +182,10 @@ Delete the following Bryntum-specific endpoints and helper functions:
 
 Remove Bryntum dependency. If you were using Bryntum via npm, uninstall it:
 ```bash
-npm uninstall @bryntum/gantt
+npm uninstall @bryntum/gantt-community
 ```
+
+Use the package name of your Bryntum tier: `@bryntum/gantt-community`, `@bryntum/gantt-core` or `@bryntum/gantt-enterprise`. Bryntum Gantt 7.x and earlier use `@bryntum/gantt` or `@bryntum/gantt-trial`.
 
 Install DHTMLX Gantt following the [installation guide](guides/installation.md). 
 
@@ -511,7 +513,7 @@ Create a new `src/main.js` file with your DHTMLX Gantt initialization code:
 Remove Bryntum code:
 ```js
 // DELETE all Bryntum imports and initialization
-import { Gantt, ProjectModel } from './gantt.module.js';
+import { Gantt, ProjectModel } from '@bryntum/gantt-community';
 
 const project = new ProjectModel({
   taskStore: { transformFlatData: true },
