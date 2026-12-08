@@ -1,18 +1,14 @@
 ---
 title: "Using Packages After Your Subscription Expires"
 sidebar_label: "After Subscription Expires"
-description: "How to back up and keep using the paid DHTMLX @dhx Gantt npm packages after your subscription ends."
+description: "What happens to your access to the paid DHTMLX @dhx Gantt npm packages when your subscription ends, and how to back them up."
 ---
 
 # Using Packages After Your Subscription Expires
 
-The paid Gantt packages - the commercial JavaScript library (`@dhx/gantt`) and the framework wrappers (`@dhx/react-gantt`, `@dhx/angular-gantt`, `@dhx/vue-gantt`) - are hosted on the private registry at `https://npm.dhtmlx.com`. Access to that registry is tied to your subscription: once it expires, you can no longer install or reinstall these packages from npm.
+The paid Gantt packages - the commercial JavaScript library (`@dhx/gantt`) and the framework wrappers (`@dhx/react-gantt`, `@dhx/angular-gantt`, `@dhx/vue-gantt`) - are hosted on the private registry at `https://npm.dhtmlx.com`. Your account on that registry stays active after your subscription expires: you can still log in and install the package versions you had access to while your subscription was active. To get newer versions, renew your subscription.
 
-The versions you are entitled to under your license remain yours to use. To keep installing them after the subscription ends, make a local backup **before** your subscription expires.
-
-:::tip
-Do this while your subscription is still active - once access to `npm.dhtmlx.com` is gone, you can no longer pull the packages down.
-:::
+The versions you are entitled to under your license remain yours to use. A local backup is optional. It lets you install these versions without access to `npm.dhtmlx.com` - for example, in an offline build environment or from your own registry.
 
 :::note
 This applies only to the paid `@dhx` packages. The public `dhtmlx-gantt` (Community) and `@dhtmlx/trial-*` (evaluation) packages live on the public npm registry and are not affected.
@@ -68,6 +64,6 @@ Then publish it:
 npm publish
 ~~~
 
-## If you missed the backup window
+## If you cannot access your packages
 
-If you are unable to complete the backup before your subscription expires, email us at [info@dhtmlx.com](mailto:info@dhtmlx.com) and we'll send you the latest versions you're entitled to.
+If you cannot log in to `npm.dhtmlx.com` or install the versions you are entitled to, email us at [info@dhtmlx.com](mailto:info@dhtmlx.com) and we'll send you the latest versions you're entitled to.

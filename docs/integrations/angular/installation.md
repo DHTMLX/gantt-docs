@@ -72,7 +72,7 @@ yarn add @dhx/angular-gantt
 ~~~
 
 :::note
-Access to the private registry ends when your subscription expires. To keep using the paid `@dhx` packages afterward, [back them up first](guides/using-packages-after-subscription-expires.md).
+After your subscription expires, you can still install the package versions you had access to while it was active. To get newer versions, renew your subscription. See [Using Packages After Your Subscription Expires](guides/using-packages-after-subscription-expires.md).
 :::
 
 ## Angular Project Requirements
