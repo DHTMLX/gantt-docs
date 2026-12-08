@@ -57,7 +57,7 @@ npm config set @dhx:registry=https://npm.dhtmlx.com
 npm login --registry=https://npm.dhtmlx.com --scope=@dhx --auth-type=legacy
 ~~~
 
-Then 安装专业包：
+然后安装专业包：
 
 - npm:
 
@@ -70,6 +70,10 @@ npm install @dhx/angular-gantt
 ~~~bash
 yarn add @dhx/angular-gantt
 ~~~
+
+:::note
+订阅到期后，你仍可以安装订阅有效期间你有权访问的软件包版本。要获取更新的版本，请续订订阅。参见 [订阅过期后的软件包使用](guides/using-packages-after-subscription-expires.md)。
+:::
 
 ## Angular 项目要求
 

@@ -71,6 +71,10 @@ npm install @dhx/angular-gantt
 yarn add @dhx/angular-gantt
 ~~~
 
+:::note
+Nach Ablauf Ihres Abonnements können Sie weiterhin die Paketversionen installieren, auf die Sie während der Laufzeit Zugriff hatten. Um neuere Versionen zu erhalten, verlängern Sie Ihr Abonnement. Siehe [Verwendung von Paketen nach Ablauf Ihres Abonnements](guides/using-packages-after-subscription-expires.md).
+:::
+
 ## Angular Projektanforderungen
 
 Wrapper-abhängige Peer-Abhängigkeiten erfordern derzeit:

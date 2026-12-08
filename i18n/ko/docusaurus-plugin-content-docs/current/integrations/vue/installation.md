@@ -78,6 +78,10 @@ npm install @dhx/vue-gantt
 yarn add @dhx/vue-gantt
 ~~~
 
+:::note
+구독이 만료된 후에도 활성 기간 동안 이용할 수 있었던 패키지 버전은 계속 설치할 수 있습니다. 최신 버전을 받으려면 구독을 갱신하십시오. 자세한 내용은 [구독 만료 후 패키지 사용하기](guides/using-packages-after-subscription-expires.md)를 참조하십시오.
+:::
+
 ## 일치하는 Import 사용하기
 
 설치한 패키지와 일치하는 import를 사용하세요.
@@ -111,13 +115,15 @@ import "@dhx/vue-gantt/dist/vue-gantt.css";
 
 프로젝트에서 남아 있는 `@dhtmlx/trial-vue-gantt`의 모든 언급( CSS 임포트 경로 포함)을 검색하십시오 - 가장 잊기 쉬운 항목입니다. `package.json`의 의존성을 교체한 후 `npm install`을 실행하고 앱을 실행하십시오. 워터마크가 사라지고 UI의 나머지 부분이 동일하게 동작하면 교체가 완료된 것입니다.
 
-### CI나 공유 빌드 환경에서 레지스트리 사용
+## CI나 공유 빌드 환경에서 레지스트리 사용
 
 `npm login`은 개발자 머신에서 잘 작동하지만 CI 러너 및 기타 공유 빌드 환경에서는 일반적으로 대화형 로그인을 실행할 수 없습니다. 이러한 경우에는 로그인된 머신에서 비대화식 액세스 토큰을 생성합니다:
 
 ~~~bash
 npm token create --registry=https://npm.dhtmlx.com
 ~~~
+
+npm이 비밀번호를 요청합니다. Client's Area에서 제공된 비밀번호, 즉 비공개 저장소에 로그인할 때 사용한 것과 같은 비밀번호를 입력하십시오.
 
 토큰은 터미널 출력에 한 번만 표시되므로 세션을 종료하기 전에 복사해 두십시오. 이후 빌드가 읽을 수 있도록 `.npmrc` 파일에 토큰을 노출시키십시오:
 

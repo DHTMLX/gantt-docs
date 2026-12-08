@@ -5,21 +5,64 @@ sidebar_label: "安装"
 
 # 如何安装 dhtmlxGantt
 
-你可以使用 [npm](https://www.npmjs.com/)、[NuGet](https://www.nuget.org/) 或 [Bower](https://bower.io/) 包管理器将 dhtmlxGantt 包安装到你的项目中。
+你可以使用 [npm](https://www.npmjs.com/) 包管理器将 dhtmlxGantt 包安装到你的项目中。
 
 也可以通过 CDN 引入所需的 JS/CSS 文件。
 
+:::tip 使用前端框架？
+如果你正在使用 React、Angular 或 Vue 进行开发，请使用对应的封装包及其安装指南，而不是核心库：
+
+- [React Gantt 安装](integrations/react/installation.md)
+- [Angular Gantt 安装](integrations/angular/installation.md)
+- [Vue Gantt 安装](integrations/vue/installation.md)
+
+本指南其余部分介绍核心 JavaScript 库。
+:::
 
 ## npm - 评估版和 PRO 版本 {#npmevaluationandproversions}
 
+评估版和专业版构建发布在 DHTMLX 私有 npm 注册表的 `@dhx` 作用域下。请先将 `@dhx` 作用域指向该注册表：
+
+~~~bash
+npm config set @dhx:registry=https://npm.dhtmlx.com
+~~~
+
 **Professional Evaluation 版本**
 
-下载 [trial Gantt package](https://dhtmlx.com/docs/products/dhtmlxGantt/download.shtml) 并按照 README 文件中的步骤进行。  
-请注意，试用版 Gantt 仅提供 30 天。
+评估版构建功能完备，但会显示水印，表明其运行在评估模式下。请使用 npm 安装：
+
+~~~bash
+npm install @dhx/trial-gantt
+~~~
+
+你也可以在网站上[开始正式评估](https://dhtmlx.com/docs/products/dhtmlxGantt/download.shtml)。正式试用（为期 30 天）提供免费技术支持，并包含可下载的离线示例。
 
 **Professional 版本**
 
-你可以在 [Client's Area](https://dhtmlx.com/clients/) 直接通过为 npm 生成的登录名和密码来访问 DHTMLX 私有 npm。那里也有详细的安装指南。请注意，私有 npm 的访问仅在你的专有 Gantt 许可证处于激活状态时才可用。
+专业版构建面向生产环境，需要有效的商业许可证。获得许可证后，请在 [Client's Area](https://dhtmlx.com/clients/) 生成 npm 凭据，并登录注册表：
+
+~~~bash
+npm login --registry=https://npm.dhtmlx.com --scope=@dhx
+~~~
+
+然后安装该包：
+
+~~~bash
+npm install @dhx/gantt
+~~~
+
+订阅到期后，你仍可以安装订阅有效期间你有权访问的软件包版本。要获取更新的版本，请续订订阅。参见 [订阅过期后的软件包使用](guides/using-packages-after-subscription-expires.md)。
+
+## 从试用包迁移到商业包
+
+大多数项目先使用评估版，待商业许可证到位后再切换。两者共享相同的 API，因此迁移基本是机械性的：
+
+1. [配置私有注册表并使用商业凭据登录](#npmevaluationandproversions)。
+2. 在 `package.json` 中，将 `@dhx/trial-gantt` 依赖替换为 `@dhx/gantt`（保留你需要的版本）。
+3. 将代码中所有 `@dhx/trial-gantt` 引用更新为 `@dhx/gantt`，包括单独引入样式表时的 CSS 导入。
+4. 运行 `npm install` 并重新构建。
+
+在项目中搜索残留的 `@dhx/trial-gantt` 引用，CSS 导入最容易遗漏。如需验证没有评估版文件残留，请参阅 [卸载试用版本](#uninstall-trial-version)。水印消失且 UI 行为完全一致后，切换即告完成。
 
 ## npm - Community edition
 
@@ -33,36 +76,14 @@ npm install dhtmlx-gantt
 从 v10 开始，公开的 `dhtmlx-gantt` 包是 **社区版**，在 **MIT 许可证** 下分发。该包的早期版本（v9.x 及以下）是遗留的 **GPL** 版本；GPL v2 仍然适用于这些版本。
 :::
 
-## NuGet
-
-要通过 [NuGet](https://www.nuget.org/) 安装 dhtmlxGantt，请执行以下命令：
-
-~~~html
-nuget install DHTMLX.Gantt
-~~~
-
-如果你使用的是 Microsoft Visual Studio，请从 Package Manager Console 运行以下命令：
-
-~~~html
-install-package DHTMLX.Gantt
-~~~
-
-## Bower
-
-要通过 [Bower](https://bower.io/) 安装 dhtmlxGantt，请执行以下命令：
-
-~~~html
-bower install gantt
-~~~
-
 ## CDN
 
 要从 CDN 包含 JS/CSS 文件，你应设置指向 **dhtmlxgantt.js** 和 **dhtmlxgantt.css** 的直接链接：
 
 ~~~html
-<link rel="stylesheet" href="http://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.css" 
+<link rel="stylesheet" href="https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.css" 
     type="text/css"> 
-<script src="http://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.js"></script>
+<script src="https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.js"></script>
 ~~~
 
 你可以在一个[单独的文章](guides/cdn-links-list.md)中找到可包含的 CDN 链接完整列表，具体取决于 dhtmlxGantt 的版本。
@@ -75,7 +96,7 @@ bower install gantt
 
 ### Community edition
 
-[下载 dhtmlxGantt Community edition 的免费包](https://dhtmlx.com/docs/products/dhtmlxGantt/download.shtml)。
+[从 GitHub 下载 dhtmlxGantt Community edition 的免费包](https://github.com/DHTMLX/gantt)。
 
 ### 遗留 GPL 版本
 
@@ -102,11 +123,7 @@ bower install gantt
 在安装 Gantt 的 Pro 版本之前，应该先 [卸载试用版本包](#uninstall-trial-version)（如果你已安装）
 :::
 
-对于 v10 及更高版本，公开的 npm 包和 CDN 提供该组件的免费 **社区版**，在 **MIT 许可证** 下分发。NuGet 和 Bower 目前仍维持在遗留的 GPL 版本（v9.x）之上。GPL v2 仅适用于这些早期版本。
-
-我们还提供 [私有 npm 注册表](#npmevaluationandproversions)，可从中安装 Professional 和 Evaluation 版本的组件。
-
-如果上述方法在某些情况下不可用，也有两种解决方案：
+专业版和评估版从上文描述的 [私有 npm 注册表](#npmevaluationandproversions) 安装。如果无法使用该方式，还有另外两种添加 Pro 版本的方法：
  
 - 你可以手动将 Pro 版本添加到你的项目中
 - 你也可以通过本地目录从 npm 将 Pro 版本安装到你的项目中
@@ -116,13 +133,13 @@ bower install gantt
 若使用 **npm**，可以通过本地文件夹安装 Pro 包，使用 [`npm install ./local_path`](https://docs.npmjs.com/cli/install/) 或 [`npm link`](https://docs.npmjs.com/cli/link/)。
 两种变体都有逐步说明：
 
-### npm install
+#### npm install
 
 1. 将 Gantt 包复制到本地某个目录。
 2. 进入你的项目目录。 
 3. 运行 `npm install ../gantt-local-package-path`。
 
-### npm link {#uninstall-trial-version}
+#### npm link
 
 1. 将 Gantt 包复制到本地某个目录。
 2. 在包目录中运行 `npm link`。
@@ -131,12 +148,12 @@ bower install gantt
 
 要查看 Community 与 PRO 版本之间的差异，请查看相关文档 [Community 版与 PRO 版对比](guides/editions-comparison.md)。
 
-### **卸载试用版本** 
+### **卸载试用版本** {#uninstall-trial-version} 
 
 安装 Pro 版本的正确方法是卸载试用版本包：
 
 ~~~js
-npm uninstall dhtmlx-gantt
+npm uninstall @dhx/trial-gantt
 ~~~
 
 然后你需要彻底检查你的应用程序中是否没有任何 *dhtmlxgantt.js* 文件。
