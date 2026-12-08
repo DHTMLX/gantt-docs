@@ -51,7 +51,7 @@ Then install the package:
 npm install @dhx/gantt
 ~~~
 
-Access to the private npm is available only while your proprietary Gantt license is active. To keep using the paid `@dhx` packages after your subscription expires, [back them up first](guides/using-packages-after-subscription-expires.md).
+After your subscription expires, you can still install the package versions you had access to while it was active. To get newer versions, renew your subscription. See [Using Packages After Your Subscription Expires](guides/using-packages-after-subscription-expires.md).
 
 ## Moving from the trial package to the commercial one
 
