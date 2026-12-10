@@ -7,6 +7,10 @@ image: /img/frameworks/vue.png
 
 Vue Gantt — официальная обертка Vue для DHTMLX Gantt. Она нацелена на Vue 3 и сохраняет полный доступ к API Gantt, при этом добавляя Vue-дружелюбные пропсы, события и composables.
 
+:::tip AI-помощь в разработке
+Если вы используете ИИ-ассистент для кодирования, [навык агента DHTMLX Vue Gantt](integrations/ai-tools/agent-skills.md#available-skills) может помочь ему следовать правильным паттернам интеграции обёртки: согласовывать импорты CSS, задавать явную цепочку высот, выбирать модель владения данными, нормализовать даты вокруг `data.save` / `data.batchSave` и сопоставлять тему приложения через CSS-переменные Gantt. Для справки по API в реальном времени подключите [сервер DHTMLX MCP](integrations/ai-tools/mcp-server.md).
+:::
+
 ## Что вы получаете вместе с оберткой
 
 - Декларативная настройка через пропсы (`config`, `templates`, `plugins`, `theme`, `locale`)

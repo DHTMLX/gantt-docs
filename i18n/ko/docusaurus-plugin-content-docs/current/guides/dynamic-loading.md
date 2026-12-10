@@ -9,9 +9,11 @@ sidebar_label: "동적 로딩(수요에 따라)"
 이 기능은 PRO 에디션에서만 사용할 수 있습니다
 :::
 
-기본적으로 dhtmlxGantt는 데이터를 한 번에 모두 로드합니다. 작업 수가 많아지면 문제가 될 수 있습니다.
+기본적으로 dhtmlxGantt는 제공된 모든 작업과 링크를 한 번에 로드합니다. 대용량 데이터 세트를 전체적으로 로드하는 것도 지원하며, 공개된 성능 측정 결과는 [JavaScript Gantt 벤치마크](https://github.com/DHTMLX/js-gantt-benchmarks)에서 확인할 수 있습니다.
 
-이러한 상황에서 동적 로딩 모드를 사용하여 분기(하위 프로젝트)별로, 사용자가 열 때마다 단계별로 데이터를 로드할 수 있습니다. 
+동적 로딩은 분기(하위 프로젝트)별로, 사용자가 열 때마다 단계별로 데이터를 로드하는 선택적 방식입니다. 프로젝트나 포트폴리오의 일부만 필요한 경우, 초기 데이터 전송량과 브라우저 메모리 사용량을 줄이는 데 사용하세요.
+
+v6.2부터 기본적으로 활성화된 [Smart rendering](guides/performance.md#smart-rendering)은 화면에 보이는 작업과 링크만 렌더링합니다. 동적 로딩은 서버에서 로드되는 데이터를 제어하고, Smart rendering은 로드된 데이터 중 무엇을 렌더링할지 제어합니다.
 
 ## 작동 원리
 
@@ -20,7 +22,7 @@ sidebar_label: "동적 로딩(수요에 따라)"
 사용자가 확장 아이콘을 클릭하면, gantt는 자동으로 [load](api/method/load.md) 메서드를 호출하고 클릭된 작업의 id를 서버로 보냅니다:
 
 ~~~js
-gantt.load("url?parent_id="123"");
+gantt.load("url?parent_id=123");
 ~~~
 
 그리고 응답에는 확장된 항목의 하위 작업이 포함될 것으로 예상됩니다.
@@ -67,7 +69,7 @@ $gantt->render_table(
     "parent"
 );
 ~~~
-
+  
 **관련 샘플**: [요청 시 하위 작업 로딩(브랜치 로딩)](https://docs.dhtmlx.com/gantt/samples/02_extensions/06_dynamic_loading.html)
 
 일반적으로 클라이언트 측은 표시된 데이터 항목의 자식에 대한 정보를 가지고 있지 않습니다(이러한 자식은 서버 측에서 로드되지 않았습니다).
@@ -167,3 +169,4 @@ $gantt->event->attach("beforeRender","check_children");
 - [branch_loading_property](api/config/branch_loading_property.md)
 - [onBeforeBranchLoading](api/event/onbeforebranchloading.md)
 - [onAfterBranchLoading](api/event/onafterbranchloading.md)
+

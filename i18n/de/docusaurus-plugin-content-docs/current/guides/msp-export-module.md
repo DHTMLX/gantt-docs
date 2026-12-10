@@ -117,7 +117,18 @@ Standardmäßig importiert und exportiert Gantt nur den Standardsatz von Aufgabe
 
 Wenn Sie große Dateien importieren möchten, müssen Sie die Beschränkungen der Anfragen-Größe entfernen. Dazu müssen Sie die Datei `GanttToMSProject/Controllers/MspConversionController.cs` öffnen. Dort müssen Sie `DisableRequestSizeLimit` und die darauf folgende Zeile auskommentieren.
 
-Nach dem Speichern der Änderungen und dem Neustart des Servers sollten Sie in der Lage sein, große Dateien zu importieren. Es wurde getestet, dass das Importieren einer 244Mb-Datei bis zu 4Gb RAM und das Importieren einer 400Mb-Datei etwa 4,7Gb RAM erfordert.
+Nach dem Speichern der Änderungen und dem Neustart des Servers sollten Sie in der Lage sein, große Dateien zu importieren.
+
+Der Speicherbedarf für einen Import hängt vom Dateiformat und vom Projekt ab, nicht nur von der Dateigröße. Eine MPP-Datei benötigt viel mehr Speicher als eine XML-Datei gleicher Größe. Testergebnisse:
+
+| Datei | Dateigröße | RAM |
+|---|---|---|
+| XML | 244Mb | bis zu 4Gb |
+| XML | 400Mb | etwa 4,7Gb |
+| MPP | 220Mb | etwa 12Gb |
+| XML, dasselbe Projekt wie die 220Mb-MPP-Datei, aus MS Project gespeichert | 1,1Gb | etwa 12Gb |
+
+Der Speicherbedarf derselben Datei kann von einem Import zum nächsten unterschiedlich sein: In einem Test benötigten zwei Importe derselben Datei 6Gb bzw. 8Gb RAM. Wenn dem Server der Speicher ausgeht, schlägt der Import fehl. Stellen Sie dem Server genug Speicher für Ihre größten Dateien mit einer Reserve zur Verfügung und testen Sie den Import mit diesen Dateien.
 
 ### Verwendung eines Docker-Images
 

@@ -9,21 +9,22 @@ sidebar_label: "선택 컨트롤"
 
 ![select_control](/img/select_control.png)
 
-~~~js
+~~~js {3-7}
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"priority", height:22, map_to:"priority", type:"select", options: [ /*!*/
-        {key:1, label: "High"},                                               /*!*/
-        {key:2, label: "Normal"},                                             /*!*/
-        {key:3, label: "Low"}                                                 /*!*/
-     ]},                                                                      /*!*/
-    {name:"time", height:72, type:"duration", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "priority", height: 22, map_to: "priority", type: "select", options: [
+        { key: 1, label: "High" },
+        { key: 2, label: "Normal" },
+        { key: 3, label: "Low" }
+    ] },
+    { name: "time", height: 72, type: "duration", map_to: "auto" }
 ];
 
 gantt.locale.labels.section_priority = "Priority";
 ~~~
 
-[선택 컨트롤](https://docs.dhtmlx.com/gantt/samples/05_lightbox/12_select.html)
+
+**관련 샘플**: [선택 컨트롤](https://docs.dhtmlx.com/gantt/samples/05_lightbox/12_select.html)
 
 
 ## Initialization
@@ -32,17 +33,17 @@ gantt.locale.labels.section_priority = "Priority";
 
 1) 라이트박스 구성에 섹션을 추가합니다:
 
-~~~js
+~~~js {9}
 var opts = [
-    {key:1, label: "High"},                                            
-    {key:2, label: "Normal"},                                         
-    {key:3, label: "Low"}                                            
+    { key: 1, label: "High" },
+    { key: 2, label: "Normal" },
+    { key: 3, label: "Low" }
 ];
 
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea",focus:true},
-    {name:"priority", height:22, map_to:"priority",type:"select",options:opts},      /*!*/                                                                 
-    {name:"time", height:72, type:"duration", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "priority", height: 22, map_to: "priority", type: "select", options: opts },
+    { name: "time", height: 72, type: "duration", map_to: "auto" }
 ];
 ~~~
 
@@ -52,10 +53,7 @@ gantt.config.lightbox.sections = [
 gantt.locale.labels.section_priority = "Priority";
 ~~~
 
-  
-  
-
-[선택 컨트롤](https://docs.dhtmlx.com/gantt/samples/05_lightbox/12_select.html)
+**관련 샘플**: [선택 컨트롤](https://docs.dhtmlx.com/gantt/samples/05_lightbox/12_select.html)
 
 
 ## Properties
@@ -80,12 +78,12 @@ gantt.locale.labels.section_priority = "Priority";
 
 ~~~js
 gantt.config.lightbox.sections = [
-    { name:"priority",height:22, map_to:"priority",type:"select",
-      options: [ 
-        {key:1, label: "High"},                                               
-        {key:2, label: "Normal"},                                             
-        {key:3, label: "Low"}                                                
-    ]}                                                                    
+    { name: "priority", height: 22, map_to: "priority", type: "select",
+      options: [
+        { key: 1, label: "High" },
+        { key: 2, label: "Normal" },
+        { key: 3, label: "Low" }
+    ] }
 ];
 ~~~
 
@@ -99,14 +97,14 @@ gantt.config.lightbox.sections = [
 
 서버에서 컨트롤을 채우려면 [options](api/config/lightbox.md) 옵션을 [serverList](api/method/serverlist.md) 메서드가 반환하는 값으로 설정합니다:
 
-~~~js
+~~~js {4,6}
 gantt.config.lightbox.sections = [
-    {name:"description", ...},
-    { name:"priority",map_to:"priority",type:"select",
-        options:gantt.serverList("priority")}, /*!*/
-    {name:"category", map_to:"category", type:"select", 
-        options:gantt.serverList("category")}, /*!*/
-    {name:"time", ...}
+    { name: "description", ... },
+    { name: "priority", map_to: "priority", type: "select",
+        options: gantt.serverList("priority") },
+    { name: "category", map_to: "category", type: "select",
+        options: gantt.serverList("category") },
+    { name: "time", ... }
 ];
 gantt.init("gantt_here");
 gantt.load("/data");
@@ -114,7 +112,7 @@ gantt.load("/data");
 
 다음은 **/data** URL의 출력 예시입니다:
 
-~~~js
+~~~js {11}
 {
   "tasks":[
     {"id":1,"text":"Project #2","start_date":"01-04-2020","duration":18,"parent":0},
@@ -125,7 +123,7 @@ gantt.load("/data");
     {"id":1,"source":1,"target":2,"type":"1"},
     {"id":2,"source":2,"target":3,"type":"0"}
   ],
-  "collections": { /*!*/
+  "collections": {
     "priority":[
         {"value":"1","label":"Low"},
         {"value":"2","label":"Medium"},
@@ -162,3 +160,4 @@ gantt.load("/data");
                     sortorder,parent");
 ?>
 ~~~
+

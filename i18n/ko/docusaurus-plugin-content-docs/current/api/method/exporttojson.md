@@ -28,13 +28,12 @@ gantt.exportToJSON({
 
 :::note
 note 이 메서드는 **export** 확장 기능의 일부이므로, [export_api](guides/extensions-list.md#export-service) 플러그인이 활성화되어 있는지 확인하세요.
- 
 :::
 
 :::note
 참고: Gantt 버전이 8.0 미만인 경우 온라인 내보내기 서비스를 활성화하려면 페이지에 `https://export.dhtmlx.com/gantt/api.js`를 포함해야 합니다, 예:
 
-~~~js
+~~~html
 <script src="codebase/dhtmlxgantt.js"></script>
 <script src="https://export.dhtmlx.com/gantt/api.js"></script>
 ~~~
@@ -47,6 +46,7 @@ note 이 메서드는 **export** 확장 기능의 일부이므로, [export_api](
 - **data** - (array) 내보낼 작업 목록. 지정하지 않으면 전체 Gantt가 내보내집니다
 
 ### Related API
+
 - [exportToMSProject](api/method/exporttomsproject.md)
 - [exportToPrimaveraP6](api/method/exporttoprimaverap6.md)
 - [exportToExcel](api/method/exporttoexcel.md)
@@ -56,3 +56,4 @@ note 이 메서드는 **export** 확장 기능의 일부이므로, [export_api](
 - [importFromExcel](api/method/importfromexcel.md)
 - [importFromPrimaveraP6](api/method/importfromprimaverap6.md)
 - [importFromMSProject](api/method/importfrommsproject.md)
+

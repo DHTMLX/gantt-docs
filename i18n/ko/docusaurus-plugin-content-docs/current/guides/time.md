@@ -9,14 +9,16 @@ sidebar_label: "시간 제어"
 
 ![time_control](/img/time_control.png)
 
-~~~js
-gantt.config.lightbox.sections="["
-    {name:"description", height:70, map_to:"text", type:"textarea", focus:true},
-    {name:"time",        height:72, map_to:"auto", type:"time"} /*!*/
+~~~js {3}
+gantt.config.lightbox.sections = [
+    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    { name: "time",        height: 72, map_to: "auto", type: "time" }
 ];
 ~~~
 
-[시간 제어](https://docs.dhtmlx.com/gantt/samples/05_lightbox/07_time.html)
+
+**관련 샘플**: [시간 제어](https://docs.dhtmlx.com/gantt/samples/05_lightbox/07_time.html)
+
 
 ## 초기화
 
@@ -24,10 +26,10 @@ gantt.config.lightbox.sections="["
 
 1) 라이트박스 구성에 섹션을 추가합니다:
 
-~~~js
-gantt.config.lightbox.sections="["
-    {name:"description", height:70, map_to:"text", type:"textarea",focus:true},
-    {name:"period",      height:72, map_to:"auto", type:"time"}, /*!*/
+~~~js {3}
+gantt.config.lightbox.sections = [
+    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    { name: "period",      height: 72, map_to: "auto", type: "time" }
 ];
 ~~~
 
@@ -36,6 +38,7 @@ gantt.config.lightbox.sections="["
 ~~~js
 gantt.locale.labels.section_period = "기간";
 ~~~
+
 
 ## 속성 {#properties}
 
@@ -59,11 +62,10 @@ gantt.locale.labels.section_period = "기간";
 
 "duration" 또는 "time" 섹션의 선택자를 구성하려면 [time_format](api/config/lightbox.md) 속성을 사용하십시오(참조: [Date Format Specification](guides/date-format.md)):
 
-**'시간 구간' 섹션에 시간 선택자를 추가하기**
-~~~js
+~~~js {3} title="Adding the time selector to the 'Time period' section"
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"time",type:"time", map_to:"auto", time_format:["%d","%m","%Y","%H:%i"]}/*!*/
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "time", type: "time", map_to: "auto", time_format: ["%d","%m","%Y","%H:%i"] }
 ];
 ~~~
 
@@ -76,18 +78,19 @@ gantt.config.lightbox.sections = [
 
 배열에서 이 구성 항목의 순서와 개수만 변경할 수 있으며, 데이터 표현 형식은 변경할 수 없습니다.
 
- 예를 들어 형식을 다음과 같이 변경할 수 있습니다:
+예를 들어 형식을 다음과 같이 변경할 수 있습니다:
 
 ~~~js
-// 시간 우선
-time_format:["%H:%i", "%m", "%d", "%Y"] 
-// 월이 먼저 오는 경우
-time_format:["%m","%d", "%Y", "%H:%i"]
-// 연도 선택자를 제거
-time_format:["%H:%i", "%m", "%d"]
-// 잘못된 예
-time_format:["%H:%i", "%M", "%d", "%Y"] // "%m"이 "%M"으로 변경되었습니다
+// time goes first
+time_format: ["%H:%i", "%m", "%d", "%Y"] 
+// month goes first
+time_format: ["%m","%d", "%Y", "%H:%i"]
+// the year selector is removed
+time_format: ["%H:%i", "%m", "%d"]
+// incorrect
+time_format: ["%H:%i", "%M", "%d", "%Y"] // "%m" was changed to "%M"
 ~~~
+
 
 ## 사용자 정의 시작/종료 날짜-시간 속성으로 매핑 {#mapping}
 
@@ -99,16 +102,16 @@ time_format:["%H:%i", "%M", "%d", "%Y"] // "%m"이 "%M"으로 변경되었습니
 
 컨트롤을 'start_date', 'end_date' 대신 사용자 정의 날짜 속성에 매핑하려면 **map_to** 속성의 객체 표기를 사용합니다:
 
-~~~js
+~~~js {4,5}
 gantt.config.lightbox.sections = [
-    {name: "description", height: 72, type: "textarea", map_to:"text", focus: true},
-    {name: "time",           height: 72, type: "duration", map_to:"auto"},
-    {name: "deadline",    height: 72, type: "time", /*!*/
-     map_to:{start_date:"planned_start",end_date:"planned_end"}} /*!*/
+    { name: "description", height: 72, type: "textarea", map_to: "text", focus: true },
+    { name: "time",        height: 72, type: "duration", map_to: "auto" },
+    { name: "deadline",    height: 72, type: "time",
+     map_to: { start_date: "planned_start", end_date: "planned_end" } }
 ];
 ~~~
 
-[Displaying deadlines](https://docs.dhtmlx.com/gantt/samples/04_customization/14_deadline.html)
+**관련 샘플**: [Displaying deadlines](https://docs.dhtmlx.com/gantt/samples/04_customization/14_deadline.html)
 
 객체로서 **map_to**에는 3개의 속성이 있습니다:
 
@@ -120,14 +123,15 @@ gantt.config.lightbox.sections = [
 일부 속성이 지정되지 않으면 컨트롤은 관련 필수 날짜 속성의 값을 사용합니다.
 :::
 
+
 ## 섹션 가시성 전환 {#switching-section-visibility}
 
 섹션의 가시성을 제어하려면 lightbox 구성을 할 때 **type:"time_optional"** 및 **button: true**를 지정할 수 있습니다:
 
-~~~js
+~~~js {3}
 gantt.config.lightbox.sections = [
-  {name: "description", height: 70, map_to: "text", type: "textarea", focus: true},
-  {name: "time", map_to: "auto", button: true, type: "time_optional"} /*!*/
+  { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+  { name: "time", map_to: "auto", button: true, type: "time_optional" }
 ];
 ~~~
 
@@ -158,4 +162,5 @@ gantt.getTask(1);
 
 이 기능은 작업을 미배정 상태로 만들 필요가 있을 때 유용합니다. 관련 샘플을 확인하십시오:
 
-**관련 샘플** [미배정 작업](https://snippet.dhtmlx.com/5/81f51a96d)
+**관련 샘플**: [미배정 작업](https://snippet.dhtmlx.com/5/81f51a96d)
+

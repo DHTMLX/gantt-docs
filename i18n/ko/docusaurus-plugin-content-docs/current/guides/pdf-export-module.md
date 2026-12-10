@@ -34,9 +34,9 @@ cd C:\export_module
 npm install
 ~~~
 
-[그래픽 인터페이스 없이 컴퓨터에 구성 요소를 설치할 수 있습니다](#using-server-without-graphical-interface).
+0.7.7 이하 버전에서는 [그래픽 인터페이스 없이 컴퓨터에 추가 구성 요소를 설치](#using-server-without-graphical-interface)해야 합니다.
 
-그래픽 인터페이스가 있는 서버에서 실행하려면 다음 명령으로 내보내기 모듈을 시작할 수 있습니다:
+내보내기 모듈을 시작하려면 다음 명령을 사용하십시오:
 
 ~~~
 npm start
@@ -47,6 +47,8 @@ npm start
 또는 메인 페이지를 열고 Test 링크를 클릭하세요: **http://localhost:3200**.
 
 ## 그래픽 인터페이스 없이 서버 사용 {#using-server-without-graphical-interface}
+
+이 섹션은 Electron으로 차트를 렌더링하는 0.7.7 이하 버전에 적용됩니다. 0.8.0 이상 버전은 헤드리스 Chrome에서 Puppeteer로 차트를 렌더링하며 Xvfb가 필요하지 않습니다.
 
 헤드리스(headless) 서버에서 내보내기 모듈을 사용하려면 추가 구성 요소를 설치해야 합니다. Deb 기반 배포판의 명령은 다음과 같습니다:
 
@@ -78,11 +80,11 @@ xvfb-run node index.js
 
 ### 구버전 Node.js
 
-내보내기 모듈은 Node.js v20 이상과 호환됩니다. 이전 버전을 사용 중이라면 Node.js를 업데이트하십시오.
+내보내기 모듈은 Node.js v22.12 이상과 호환됩니다. 이전 버전을 사용 중이라면 Node.js를 업데이트하십시오.
 
 ### PDF로 내보내기가 끝나지 않음
 
- Windows에서 사용자 정의 DPI 설정이나 글꼴을 사용하는 경우 Electron 구성 요소에 버그가 있습니다. 작동하도록 하려면 더 이른 버전을 설치해야 합니다:
+Windows에서 사용자 정의 DPI 설정이나 글꼴을 사용하는 경우, 0.6.7 이하 버전의 Electron 구성 요소에 버그가 있습니다. 작동하도록 하려면 더 이른 버전을 설치해야 합니다:
 
 ~~~
 npm install electron@6.1
@@ -90,13 +92,15 @@ npm install electron@6.1
 
 ### Mac M1에서 PDF/PNG 내보내기가 작동하지 않음
 
-현재 사용 중인 Electron 버전은 Darwin-ARM64 아키텍처용 빌드를 제공하지 않습니다. 해결 방법으로 Electron 11을 설치해 보십시오.
+이 문제는 0.6.7 이하 버전에서 발생합니다. 이를 해결하려면 내보내기 모듈을 업데이트하십시오.
+
+이 버전들에서 사용하는 Electron 버전은 Darwin-ARM64 아키텍처용 빌드를 제공하지 않습니다. 모듈을 업데이트할 수 없는 경우, 해결 방법으로 Electron 11 설치를 시도해 볼 수 있습니다:
 
 ~~~
 npm install electron@11
 ~~~
 
-기본 내보내기 기능은 작동해야 하지만 해당 버전에서 모든 기능이 올바르게 작동하는지 확인하지 않았습니다:
+기본 내보내기 기능은 작동해야 하지만, 해당 버전에서 모든 기능이 올바르게 작동하는지는 확인하지 않았습니다.
 
 ### PDF 내보내기가 작동하지 않음
 
@@ -108,7 +112,14 @@ npm install electron@11
 
 * Electron이 충돌했습니다!
 
-대부분의 경우 내보내기 모듈이 헤드리스 서버에서 작동하고 있음을 의미합니다. PDF 및 PNG 내보내기를 사용하려면 필요한 구성 요소를 설치해야 합니다. 또는 Docker 이미지를 빌드할 수 있습니다.
+* Chrome 실행 실패
+
+대부분의 경우, 차트를 렌더링하는 브라우저를 서버에서 시작할 수 없다는 뜻입니다:
+
+- 0.8.0 이상 버전은 Puppeteer로 차트를 렌더링하며 콘솔 출력에 `Chrome launch failed` 메시지를 기록합니다. 서버에 Chrome이 필요로 하는 시스템 라이브러리가 설치되어 있는지 확인하십시오. Puppeteer 문서의 [Chrome doesn't launch on Linux](https://pptr.dev/troubleshooting#chrome-doesnt-launch-on-linux) 항목을 참조하십시오.
+- 0.7.7 이하 버전은 Electron으로 차트를 렌더링합니다. 헤드리스 서버에서 내보내기 모듈이 작동하는 경우, PDF 및 PNG 내보내기를 사용하려면 [필요한 구성 요소를 설치](#using-server-without-graphical-interface)해야 합니다.
+
+또는 Docker 이미지를 빌드할 수 있습니다. 이미지에는 내보내기 모듈에 필요한 모든 구성 요소가 포함되어 있습니다.
 
 ### Docker 이미지를 사용하는 방법
 

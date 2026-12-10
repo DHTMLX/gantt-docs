@@ -52,68 +52,30 @@ gantt.exportToPDF({
 :::note
 注：如果您使用的 Gantt 版本低于 8.0，请在页面中包含 `https://export.dhtmlx.com/gantt/api.js` 以启用在线导出服务，例如：
 
-~~~js
+~~~html
 <script src="codebase/dhtmlxgantt.js"></script>
 <script src="https://export.dhtmlx.com/gantt/api.js"></script>
 ~~~
  
 :::
 
+
 [exportToPDF](api/method/exporttopdf.md) 方法接受一个对象参数，包含多种可选属性:
 
- <table class="webixdoc_links">
-	<tbody>
-  	<tr>
-			<td class="webixdoc_links0"><b>name</b></td>
-			<td>(<i>string</i>) 输出文件的名称</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>skin</b></td>
-			<td>(<i>'terrace', 'skyblue', 'meadow', 'broadway'</i>) 输出的甘特图的皮肤</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>locale</b></td>
-			<td>(<i>string</i>) 设置输出甘特图所使用的语言</td>
-		</tr> 
-  <tr>
-			<td class="webixdoc_links0"><b>start</b></td>
-			<td>(<i>string</i>) 设置将出现在输出甘特图中的数据范围的起始日期。日期格式由 [](api/config/date_format.md) 配置定义</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>end</b></td>
-			<td>(<i>string</i>) 设置将出现在输出甘特图中的数据范围的结束日期。日期格式由 [](api/config/date_format.md) 配置定义</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>data</b></td>
-			<td>(<i>object</i>) 设置将在输出甘特图中展示的自定义数据源</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>header</b></td>
-			<td>(<i>string</i>) 指定将添加到输出 PDF 图像中的页眉。请注意，可以在此处使用任意 HTML</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>footer</b></td>
-			<td>(<i>string</i>) 指定将添加到输出 PDF 图像中的页脚。请注意，可以在此处使用任意 HTML</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>server</b></td>
-			<td>(<i>string</i>) 设置请求的 API 端点。可与本地安装的导出服务一起使用。默认值为 `https://export.dhtmlx.com/gantt`</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>raw</b></td>
-			<td>(<i>boolean</i>) 定义将按原样导出所有 Gantt 标记及自定义元素。<em>false</em> 为默认值。 
-  	[阅读详情](guides/export.md#exportingcustommarkupandstyles)</td>
-		</tr>
-		<tr>
-			<td class="webixdoc_links0"><b>callback</b></td>
-			<td>(<i>function</i>) 如果您希望接收生成的 PDF 文件的下载 URL，可以使用 callback 属性。它接收一个带有 url 属性的 JSON 对象</td>
-		</tr>
-		<tr>
-			<td class="webixdoc_links0"><b>additional_settings</b></td>
-			<td>(<i>object</i>) 包含额外设置的对象。该对象可包含以下属性:<ul><li><b>format</b> - (<i>string</i>) 输出文件的格式：<i>"A0", "A1", "A2", "A3", "A4", "A5", "A6", "Legal", "Ledger", "Letter", "Tabloid"</i></li><li><b>landscape</b> - (<i>boolean</i>) 输出文件的纵向或横向方向。仅在指定了 "format" 属性时，此属性才起作用</li><li><b>width</b> - (<i>string|number|"content"</i>) 输出页面的宽度。导出多页时使用该属性</li><li><b>height</b> - (<i>string|number|"content"</i>) 输出页面的高度。导出多页时使用该属性</li><li><b>merge_pages</b> - (<i>boolean</i>) 启用一个文件中的 <a href="#multi-page-export">多页导出</a>；若设置为 <i>false</i>，您将需要多次导出以获取所有甘特数据</li><li><b>fixed_headers</b> - (<i>boolean</i>) 在每一页显示网格和时间轴标题；默认值为 <i>false</i>。只在启用 <b>merge_pages</b> 设置时生效</li><li><b>margins</b> - (<i>object</i>) 输出 PDF 文件的上、下、左、右边距对象。 [参阅详情](guides/export.md#margins-of-the-output-pdf-file)</li><li><b>header</b> - (<i>string</i>) 指定将添加到输出 PDF 文件每一页的页眉。 [参阅详情](guides/export.md#headerfooter-of-the-output-file)</li><li><b>footer</b> - (<i>string</i>) 指定将添加到输出 PDF 文件每一页的页脚。 [参阅详情](guides/export.md#headerfooter-of-the-output-file)</li></ul></td>
-		</tr>
-  </tbody>
-</table>
+| 属性 | 描述 |
+| --- | --- |
+| **name** | (*string*) 输出文件的名称 |
+| **skin** | (*'terrace', 'skyblue', 'meadow', 'broadway'*) 输出甘特图的皮肤 |
+| **locale** | (*string*) 设置输出甘特图中使用的语言 |
+| **start** | (*string*) 设置输出甘特图中呈现的数据范围的开始日期。日期格式由 [](api/config/date_format.md) 配置定义 |
+| **end** | (*string*) 设置输出甘特图中呈现的数据范围的结束日期。日期格式由 [](api/config/date_format.md) 配置定义 |
+| **data** | (*object*) 设置将在输出甘特图中呈现的自定义数据源 |
+| **header** | (*string*) 指定将添加到输出 PDF 图像的页眉。注意，此处可以使用任何 HTML |
+| **footer** | (*string*) 指定将添加到输出 PDF 图像的页脚。注意，此处可以使用任何 HTML |
+| **server** | (*string*) 设置请求的 API 端点。可与导出服务的本地安装版本一起使用。默认值为 `https://export.dhtmlx.com/gantt` |
+| **raw** | (*boolean*) 定义是否按原样导出所有甘特图标记（包括所有自定义元素）。默认为 *false*。[参阅详情](guides/export.md#exportingcustommarkupandstyles) |
+| **callback** | (*function*) 如果你希望接收下载生成的 PDF 文件的 URL，可以使用 callback 属性。它接收一个包含 url 属性的 JSON 对象 |
+| **additional_settings** | (*object*) 包含额外设置的对象。该对象可以包含以下属性:<ul><li><b>format</b> - (<i>string</i>) 输出文件的格式：<i>"A0", "A1", "A2", "A3", "A4", "A5", "A6", "Legal", "Ledger", "Letter", "Tabloid"</i></li><li><b>landscape</b> - (<i>boolean</i>) 输出文件的纵向或横向方向。仅在指定了 "format" 属性时此属性才生效</li><li><b>width</b> - (<i>string\|number\|"content"</i>) 输出页面的宽度。导出多页时使用此属性</li><li><b>height</b> - (<i>string\|number\|"content"</i>) 输出页面的高度。导出多页时使用此属性</li><li><b>merge_pages</b> - (<i>boolean</i>) 在一个文件中启用[多页导出](#multi-page-export)；若设置为<i>false</i>，则需要导出多次才能获取全部甘特图数据</li><li><b>fixed_headers</b> - (<i>boolean</i>) 在每一页上显示网格和时间线标题；默认为<i>false</i>。仅在启用<b>merge_pages</b>设置时生效</li><li><b>margins</b> - (<i>object</i>) 包含输出 PDF 文件上、下、左、右页边距的对象。[参阅详情](guides/export.md#margins-of-the-output-pdf-file)</li><li><b>header</b> - (<i>string</i>) 指定将添加到输出 PDF 文件每一页的页眉。[参阅详情](guides/export.md#headerfooter-of-the-output-file)</li><li><b>footer</b> - (<i>string</i>) 指定将添加到输出 PDF 文件每一页的页脚。[参阅详情](guides/export.md#headerfooter-of-the-output-file)</li></ul> |
 
 ### Time restrictions
 
@@ -124,7 +86,7 @@ gantt.exportToPDF({
 如果处理时间超过 20 秒，导出将被取消并出现以下错误：
 
 ~~~html
-Error: Timeout trigger 20 seconds
+Error: Page render timeout: 20 seconds. Read more here: https://docs.dhtmlx.com/gantt/guides/export-common/#service-limits
 ~~~
 
 如果多人同时导出 Gantt，处理时间可能比平时长。但这没关系，因为来自特定用户的导出请求所花费的时间会单独计数。
@@ -226,6 +188,7 @@ gantt.exportToPDF({
 });
 ~~~
 
+
 **相关示例**： [Multi-page export with timeline and grid headers on each page](https://snippet.dhtmlx.com/w905ht5t)
 
 **相关示例**： [Multi-page export with timeline and grid headers on each page for the Resource panel view](https://snippet.dhtmlx.com/xkmvduu5)
@@ -258,3 +221,4 @@ gantt.exportToPDF({
 
 - [Export to PDF and PNG](guides/export.md)
 - [How-tos: How to add resource chart or custom styles in the exported PDF file](guides/how-to.md#how-to-add-resource-chart-or-custom-styles-in-the-exported-pdf-file)
+

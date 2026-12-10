@@ -7,6 +7,10 @@ image: /img/frameworks/vue.png
 
 Vue Gantt 是 DHTMLX Gantt 的官方 Vue 封装。它面向 Vue 3，并在保留对 Gantt API 的完整访问的同时，增加了 Vue 友好的 props、events 和组合式函数。
 
+:::tip AI 辅助开发
+如果你使用 AI 编程助手，[DHTMLX Vue Gantt 智能体技能](integrations/ai-tools/agent-skills.md#available-skills) 可以帮助它遵循正确的封装器集成模式：匹配 CSS 导入、提供明确的高度链、选择数据所有权模型、围绕 `data.save` / `data.batchSave` 规范化日期，以及通过 Gantt CSS 变量映射应用主题。如需实时 API 参考，请连接 [DHTMLX MCP 服务器](integrations/ai-tools/mcp-server.md)。
+:::
+
 ## 封装器带来的好处
 
 - 通过 prop (`config`, `templates`, `plugins`, `theme`, `locale`) 进行声明式设置

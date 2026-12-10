@@ -9,11 +9,11 @@ sidebar_label: "템플릿 제어"
 
 ![template_control](/img/template_control.png)
 
-~~~js
+~~~js {3}
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"template", height:16, type:"template", map_to:"my_template"}, /*!*/
-    {name:"time", height:72, type:"duration", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "template", height: 16, type: "template", map_to: "my_template" },
+    { name: "time", height: 72, type: "duration", map_to: "auto" }
 ];
 
 gantt.locale.labels.section_template = "Details";
@@ -26,7 +26,7 @@ gantt.attachEvent("onBeforeLightbox", function(id) {
 });
 ~~~
 
-[템플릿 제어](https://docs.dhtmlx.com/gantt/samples/05_lightbox/05_template.html)
+**관련 샘플**: [템플릿 제어](https://docs.dhtmlx.com/gantt/samples/05_lightbox/05_template.html)
 
 
 ## 초기화
@@ -35,11 +35,11 @@ gantt.attachEvent("onBeforeLightbox", function(id) {
 
 1) 라이트박스 구성에 섹션을 추가합니다:
 
-~~~js
+~~~js {3}
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"template", height:16, type:"template", map_to:"my_template"}, /*!*/
-    {name:"time", height:72, type:"duration", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "template", height: 16, type: "template", map_to: "my_template" },
+    { name: "time", height: 72, type: "duration", map_to: "auto" }
 ];
 ~~~
 
@@ -70,3 +70,4 @@ gantt.attachEvent("onBeforeLightbox", function(id) {
 - **map_to** - (*string*) 섹션에 매핑될 데이터 속성의 이름
 - **type** - (*string*) [섹션 컨트롤](guides/default-edit-form.md#lightboxcontrols)의 유형
 - **focus** - (*boolean*) 값이 *true*로 설정되면, 라이트박스가 열릴 때 해당 섹션에 포커스가 설정됩니다
+

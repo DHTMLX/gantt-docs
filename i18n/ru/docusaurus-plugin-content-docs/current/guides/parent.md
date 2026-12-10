@@ -7,18 +7,21 @@ sidebar_label: "Родительский контрол"
 
 Выпадающий список для изменения родителя задачи. Контроль загружает все задачи, отображаемые в Gantt диаграмме, но вы можете задать правила фильтрации и шаблон отображаемых значений.
 Всё остальное идентично [Select Control](guides/select.md).
+ 
 
 ![parent_control](/img/parent_control.png)
 
-~~~js
+~~~js {3}
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"parent", type:"parent", allow_root:"true", root_label:"No parent"}, /*!*/
-    {name:"time", height:72, type:"time", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "parent", type: "parent", allow_root: "true", root_label: "No parent" },
+    { name: "time", height: 72, type: "time", map_to: "auto" }
 ];
 ~~~
 
-[Выбор родителя](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
+
+**Связанный пример**: [Выбор родителя](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
+
 
 ## Инициализация
 
@@ -26,11 +29,11 @@ gantt.config.lightbox.sections = [
 
 1) Добавьте раздел в конфигурацию lightbox:
 
-~~~js
+~~~js {3}
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea",focus:true},
-       {name:"parent", type:"parent", allow_root:"true", root_label:"No parent"},   /*!*/
-    {name:"time", height:72, type:"duration", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "parent", type: "parent", allow_root: "true", root_label: "No parent" },
+    { name: "time", height: 72, type: "duration", map_to: "auto" }
 ];
 ~~~
   
@@ -40,8 +43,9 @@ gantt.config.lightbox.sections = [
 gantt.locale.labels["section_parent"] = "Parent task";
 ~~~
 
+**Связанный пример**: [Выбор родителя](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
+  
 
-[Выбор родителя](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
 
 ## Свойства
 
@@ -57,27 +61,28 @@ gantt.locale.labels["section_parent"] = "Parent task";
 - **filter** - (*function*) задаёт функцию фильтрации для опций выбора [фильтрации опций](guides/parent.md#options-filtering). Принимает идентификатор задачи и сам объект задачи
 - **sort** - (*function*) задаёт функцию сортировки для опций выбора [сортировки опций](guides/parent.md#options-sorting)
 - **template** - (*function*) задаёт шаблон опций выбора
+  
 
 ## Фильтрация опций {#options-filtering}
 
 Чтобы отфильтровать опции, представляемые в **parent** control, используйте свойство **filter**:
 
-**Фильтрация. Отображение только задач 1-го уровня**
-~~~js
+~~~js {3-9} title="Filtering. Displaying only tasks of the 1st level"
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"parent", type:"parent",  filter:function(id, task){ /*!*/
-         if(task.$level > 1){         /*!*/
-            return false;     /*!*/
-        }else{  /*!*/
-            return true; /*!*/
-        } /*!*/
-    }},
-    {name:"time", height:72, type:"time", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "parent", type: "parent", filter: function(id, task){
+        if (task.$level > 1) {
+            return false;
+        } else {
+            return true;
+        }
+    } },
+    { name: "time", height: 72, type: "time", map_to: "auto" }
 ];
 ~~~
 
-[Выбор родителя](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
+**Связанный пример**: [Выбор родителя](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
+
 
 Свойство **filter** задаёт функцию фильтрации, принимающую 2 параметра:
 
@@ -94,17 +99,16 @@ gantt.config.lightbox.sections = [
 
 Чтобы отсортировать опции, представляемые в **parent** control, используйте свойство **sort**:
 
-**Сортировка задач по длине заголовка**
-~~~js
-function sortByLength(a,b){
+~~~js {9} title="Sorting tasks by the title's length"
+function sortByLength(a, b){
     a = a.text.length();
     b = b.text.length();
-    return a>b?1:(a<b?-1:0);
+    return a > b ? 1 : (a < b ? -1 : 0);
 };
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"parent", type:"parent",  sort:sortByLength}, /*!*/
-    {name:"time", height:72, type:"time", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "parent", type: "parent", sort: sortByLength },
+    { name: "time", height: 72, type: "time", map_to: "auto" }
 ];
 ~~~
 
@@ -118,14 +122,14 @@ gantt.config.lightbox.sections = [
 
 Чтобы задать шаблон опций в **parent** control, используйте свойство **template**:
 
-~~~js
+~~~js {3-6}
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"parent", type:"parent",  template(start,end,ev){/*!*/
-        var title = ev.id+"."+ev.text;/*!*/
-        return title;/*!*/
-    }}, /*!*/
-    {name:"time", height:72, type:"time", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "parent", type: "parent", template(start, end, ev){
+        var title = ev.id + "." + ev.text;
+        return title;
+    } },
+    { name: "time", height: 72, type: "time", map_to: "auto" }
 ];
 ~~~
 
@@ -141,3 +145,4 @@ gantt.config.lightbox.sections = [
 :::note
 Если свойство 'template' не указано, формат опций будет определяться шаблоном [task_text](api/template/task_text.md).
 :::
+

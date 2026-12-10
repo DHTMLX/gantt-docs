@@ -9,15 +9,15 @@ Ein Paar Selektoren zur Festlegung der Aufgabenlaufzeit durch Angabe des Start- 
 
 ![time_control](/img/time_control.png)
 
-~~~js
-gantt.config.lightbox.sections="["
-    {name:"description", height:70, map_to:"text", type:"textarea", focus:true},
-    {name:"time",        height:72, map_to:"auto", type:"time"} /*!*/
+~~~js {3}
+gantt.config.lightbox.sections = [
+    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    { name: "time",        height: 72, map_to: "auto", type: "time" }
 ];
 ~~~
 
 
-[Zeitsteuerung](https://docs.dhtmlx.com/gantt/samples/05_lightbox/07_time.html)
+**Verwandtes Beispiel**: [Zeitsteuerung](https://docs.dhtmlx.com/gantt/samples/05_lightbox/07_time.html)
 
 
 ## Initialisierung
@@ -26,10 +26,10 @@ Um die **time**-Steuerung zur Lightbox hinzuzufügen, führen Sie die folgenden 
 
 1) Fügen Sie eine Sektion zur Lightbox-Konfiguration hinzu:
 
-~~~js
-gantt.config.lightbox.sections="["
-    {name:"description", height:70, map_to:"text", type:"textarea",focus:true},
-    {name:"period",      height:72, map_to:"auto", type:"time"}, /*!*/
+~~~js {3}
+gantt.config.lightbox.sections = [
+    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    { name: "period",      height: 72, map_to: "auto", type: "time" }
 ];
 ~~~
 
@@ -62,11 +62,10 @@ Bearbeitete Aufgaben werden nur durch das Startdatum festgelegt und haben eine D
 
 Zur Konfiguration der Selektoren des Abschnitts "Dauer" oder "Zeit" verwenden Sie die [time_format](api/config/lightbox.md)-Eigenschaft (siehe [Date Format Specification](guides/date-format.md)):
 
-**Hinzufügen des Zeit-Auswahlfelds zum Abschnitt 'Time period'**
-~~~js
+~~~js {3} title="Adding the time selector to the 'Time period' section"
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"time",type:"time", map_to:"auto", time_format:["%d","%m","%Y","%H:%i"]}/*!*/
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "time", type: "time", map_to: "auto", time_format: ["%d","%m","%Y","%H:%i"] }
 ];
 ~~~
 
@@ -79,17 +78,17 @@ Beachten Sie, dass die zulässigen Elemente des [time_format](api/config/lightbo
 
 Sie können nur die Reihenfolge und die Anzahl dieser Elemente im Array ändern, das Datenanzeigeformat selbst dürfen Sie aber nicht verändern.
 
- Beispielsweise können Sie das Format wie folgt ändern:
+Beispielsweise können Sie das Format wie folgt ändern:
 
 ~~~js
 // time goes first
-time_format:["%H:%i", "%m", "%d", "%Y"] 
+time_format: ["%H:%i", "%m", "%d", "%Y"] 
 // month goes first
-time_format:["%m","%d", "%Y", "%H:%i"]
+time_format: ["%m","%d", "%Y", "%H:%i"]
 // the year selector is removed
-time_format:["%H:%i", "%m", "%d"]
+time_format: ["%H:%i", "%m", "%d"]
 // incorrect
-time_format:["%H:%i", "%M", "%d", "%Y"] // "%m" wurde zu "%M" geändert
+time_format: ["%H:%i", "%M", "%d", "%Y"] // "%m" was changed to "%M"
 ~~~
 
 
@@ -103,18 +102,16 @@ In der Regel werden die Zeit- und Dauer-Steuerungen den obligatorischen Daten-Ei
 
 Um Steuerelemente auf benutzerdefinierte Datumseigenschaften abzubilden (statt 'start_date', 'end_date'), verwenden Sie die Objektnotation der Eigenschaft **map_to**:
 
-~~~js
+~~~js {4,5}
 gantt.config.lightbox.sections = [
-    {name: "description", height: 72, type: "textarea", map_to:"text", focus: true},
-    {name: "time",           height: 72, type: "duration", map_to:"auto"},
-    {name: "deadline",    height: 72, type: "time", /*!*/
-     map_to:{start_date:"planned_start",end_date:"planned_end"}} /*!*/
+    { name: "description", height: 72, type: "textarea", map_to: "text", focus: true },
+    { name: "time",        height: 72, type: "duration", map_to: "auto" },
+    { name: "deadline",    height: 72, type: "time",
+     map_to: { start_date: "planned_start", end_date: "planned_end" } }
 ];
 ~~~
 
-
-[Fristen anzeigen](https://docs.dhtmlx.com/gantt/samples/04_customization/14_deadline.html)
-
+**Verwandtes Beispiel**: [Fristen anzeigen](https://docs.dhtmlx.com/gantt/samples/04_customization/14_deadline.html)
 
 Als Objekt besitzt **map_to** 3 Eigenschaften: 
 
@@ -131,10 +128,10 @@ Wenn eine Eigenschaft nicht angegeben wird, übernimmt die Steuerung den Wert de
 
 Es ist möglich, die Sichtbarkeit des Zeit-Abschnitts zu steuern, wenn Sie beim Konfigurieren der Lightbox-Sektion den Typ **type:"time_optional"** und **button: true** angeben:
 
-~~~js
+~~~js {3}
 gantt.config.lightbox.sections = [
-  {name: "description", height: 70, map_to: "text", type: "textarea", focus: true},
-  {name: "time", map_to: "auto", button: true, type: "time_optional"} /*!*/
+  { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+  { name: "time", map_to: "auto", button: true, type: "time_optional" }
 ];
 ~~~
 
@@ -165,4 +162,5 @@ gantt.getTask(1);
 
 Diese Funktionalität kann hilfreich sein, wenn Sie die Aufgabe als ungeplant kennzeichnen müssen. Prüfen Sie das verwandte Beispiel:
 
-Verwandtes Beispiel [Ungeplante Aufgaben](https://snippet.dhtmlx.com/5/81f51a96d)
+**Verwandtes Beispiel**: [Ungeplante Aufgaben](https://snippet.dhtmlx.com/5/81f51a96d)
+

@@ -6,18 +6,21 @@ sidebar_label: "父任务选择控件"
 # 父任务选择控件
 
 一个用于更改任务父级的下拉框控件。该控件会加载甘特图中显示的所有任务，但你可以设置过滤规则和可显示值的模板。其他方面与 [Select Control](guides/select.md) 相同。
+ 
 
 ![parent_control](/img/parent_control.png)
 
-~~~js
+~~~js {3}
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"parent", type:"parent", allow_root:"true", root_label:"No parent"}, /*!*/
-    {name:"time", height:72, type:"time", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "parent", type: "parent", allow_root: "true", root_label: "No parent" },
+    { name: "time", height: 72, type: "time", map_to: "auto" }
 ];
 ~~~
 
-[Parent selector](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
+
+**相关示例**: [Parent selector](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
+
 
 ## 初始化
 
@@ -25,21 +28,23 @@ gantt.config.lightbox.sections = [
 
 1) 向 lightbox 配置中添加一个段：
 
-~~~js
+~~~js {3}
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea",focus:true},
-       {name:"parent", type:"parent", allow_root:"true", root_label:"No parent"},   /*!*/
-    {name:"time", height:72, type:"duration", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "parent", type: "parent", allow_root: "true", root_label: "No parent" },
+    { name: "time", height: 72, type: "duration", map_to: "auto" }
 ];
 ~~~
-
+  
 2) 为该段设置标签：
 
 ~~~js
 gantt.locale.labels["section_parent"] = "Parent task";
 ~~~
 
-[Parent selector](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
+**相关示例**: [Parent selector](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
+  
+
 
 ## 属性
 
@@ -55,27 +60,28 @@ gantt.locale.labels["section_parent"] = "Parent task";
 - **filter** - (*function*) 为下拉选项设置筛选函数（参见 [选项筛选](guides/parent.md#options-filtering)）。接收任务 id 和任务对象作为参数
 - **sort** - (*function*) 为下拉选项设置排序函数（参见 [选项排序](guides/parent.md#options-sorting)）
 - **template** - (*function*) 为下拉选项设置模板
+  
 
 ## 选项过滤 {#options-filtering}
 
 若要过滤在 **parent** 控件中展示的选项，请使用 **filter** 属性：
 
-**过滤：仅显示第一级任务**
-~~~js
+~~~js {3-9} title="Filtering. Displaying only tasks of the 1st level"
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"parent", type:"parent",  filter:function(id, task){ /*!*/
-         if(task.$level > 1){         /*!*/
-            return false;     /*!*/
-        }else{  /*!*/
-            return true; /*!*/
-        } /*!*/
-    }},
-    {name:"time", height:72, type:"time", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "parent", type: "parent", filter: function(id, task){
+        if (task.$level > 1) {
+            return false;
+        } else {
+            return true;
+        }
+    } },
+    { name: "time", height: 72, type: "time", map_to: "auto" }
 ];
 ~~~
 
-[Parent selector](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
+**相关示例**: [Parent selector](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
+
 
 **filter** 属性定义一个接收 2 个参数的筛选函数：
 
@@ -92,17 +98,16 @@ gantt.config.lightbox.sections = [
 
 要对在 **parent** 控件中显示的选项进行排序，请使用 **sort** 属性：
 
-**按标题长度对任务排序**
-~~~js
-function sortByLength(a,b){
+~~~js {9} title="Sorting tasks by the title's length"
+function sortByLength(a, b){
     a = a.text.length();
     b = b.text.length();
-    return a>b?1:(a<b?-1:0);
+    return a > b ? 1 : (a < b ? -1 : 0);
 };
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"parent", type:"parent",  sort:sortByLength}, /*!*/
-    {name:"time", height:72, type:"time", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "parent", type: "parent", sort: sortByLength },
+    { name: "time", height: 72, type: "time", map_to: "auto" }
 ];
 ~~~
 
@@ -112,19 +117,18 @@ gantt.config.lightbox.sections = [
 - -1 - 第二个对象应在第一个对象前面
 - 0 - 两个对象的顺序不变
 
-
 ## 选项模板
 
 要设置 **parent** 控件中选项的模板，请使用 **template** 属性：
 
-~~~js
+~~~js {3-6}
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"parent", type:"parent",  template(start,end,ev){/*!*/
-        var title = ev.id+"."+ev.text;/*!*/
-        return title;/*!*/
-    }}, /*!*/
-    {name:"time", height:72, type:"time", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "parent", type: "parent", template(start, end, ev){
+        var title = ev.id + "." + ev.text;
+        return title;
+    } },
+    { name: "time", height: 72, type: "time", map_to: "auto" }
 ];
 ~~~
 
@@ -136,6 +140,8 @@ gantt.config.lightbox.sections = [
 
 并返回控件中选项的模板。
 
+
 :::note
 如果未指定 'template' 属性，选项的格式将由 [task_text](api/template/task_text.md) 模板定义。
 :::
+

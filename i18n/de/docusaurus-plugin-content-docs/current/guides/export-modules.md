@@ -20,7 +20,7 @@ Verwenden Sie ein Exportmodul, wenn Sie große Diagramme exportieren, den Export
 | Modul | Technologie | Formate | Anforderungen | Installation | Versionshistorie |
 |---|---|---|---|---|---|
 | PDF/PNG/Excel-Modul | Node.js, auch als Docker-Image verfügbar | PDF, PNG, Excel (Export und Import), iCal, JSON | [Systemvoraussetzungen](guides/export-requirements.md#pdfpngexcel-service) | [Export-Modul für PDF, PNG, Excel und iCal](guides/pdf-export-module.md) | [Neuigkeiten](guides/pdf-export-module-whatsnew.md) |
-| MS Project/P6-Modul | .NET (C#) | MS Project und Primavera P6 (Export und Import) | [Systemvoraussetzungen](guides/export-requirements.md#import-and-export-from-ms-project-and-primavera-p6) | [Export-Modul für MS Project und Primavera P6](guides/msp-export-module.md) | [Neuigkeiten](guides/msp-export-module-whatsnew.md) |
+| MS Project/P6-Modul | .NET (C#), auch als Docker-Image verfügbar | MS Project und Primavera P6 (Export und Import) | [Systemvoraussetzungen](guides/export-requirements.md#import-and-export-from-ms-project-and-primavera-p6) | [Export-Modul für MS Project und Primavera P6](guides/msp-export-module.md) | [Neuigkeiten](guides/msp-export-module-whatsnew.md) |
 
 Sie können beide Module im [Client-Bereich](https://dhtmlx.com/clients/) auf der Registerkarte Downloads herunterladen.
 

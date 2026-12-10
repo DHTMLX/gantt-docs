@@ -9,9 +9,11 @@ sidebar_label: "按需加载（动态加载）"
 此功能仅在 PRO 版中可用
 :::
 
-默认情况下，dhtmlxGantt 一次性加载所有数据。当任务数量较多时，可能会带来问题。
+默认情况下，dhtmlxGantt 会一次性加载所有提供的任务和链接。它支持完整加载大型数据集，已发布的性能测试数据请参见 [JavaScript Gantt 基准测试](https://github.com/DHTMLX/js-gantt-benchmarks)。
 
-在这种情况下，您可以使用动态加载模式，按分支（子项目）逐级加载数据，随着用户打开它们。
+动态加载是一种可选的数据加载方式，按分支（子项目）逐级加载，随用户展开而加载。当用户只需要项目或项目组合的一部分时，可以使用它来减少初始数据传输量和浏览器内存占用。
+
+[智能渲染](guides/performance.md#smart-rendering)自 v6.2 起默认启用，仅渲染屏幕上可见的任务和链接。动态加载控制从服务器加载哪些数据；智能渲染控制已加载的数据中哪些会被渲染。
 
 ## 工作原理
 
@@ -20,7 +22,7 @@ sidebar_label: "按需加载（动态加载）"
 当用户单击“展开”图标时，gantt 会自动调用 [load](api/method/load.md) 方法，向服务器发送被单击任务的 id：
 
 ~~~js
-gantt.load("url?parent_id="123"");
+gantt.load("url?parent_id=123");
 ~~~
 
 并期望响应中包含被展开项目的子任务。
@@ -167,3 +169,4 @@ $gantt->event->attach("beforeRender","check_children");
 - [branch_loading_property](api/config/branch_loading_property.md)
 - [onBeforeBranchLoading](api/event/onbeforebranchloading.md)
 - [onAfterBranchLoading](api/event/onafterbranchloading.md)
+
