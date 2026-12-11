@@ -28,7 +28,7 @@ Each locale has `i18n/<locale>/docusaurus-plugin-content-docs/current/.sync.json
 | `untracked` | the page has no record |
 | `orphan` | a translated page with no English page |
 
-`sync status` without `--locale` prints one line per locale. `sync mark --locale <l> --page <p> --write` records a page as synced with the current English page; run it after you bring a page up to date by hand, and never after other edits.
+`sync status` without `--locale` prints one line per locale. `sync mark --locale <l> --page <p> --write` records a page as synced with the current English page; run it after you bring a page up to date by hand, and never after other edits. A write of the record also drops the record of a page that has no translated page any more (deleted or moved).
 
 ## A sync in three commands
 

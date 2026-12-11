@@ -161,6 +161,16 @@ const DEFECTS = [
   { name: "heading level", locale: "de", change: (t) => t.replace("# Page", "## Page"), kind: "headings", message: /heading levels/u }
 ];
 
+test("the checker reports a bare URL that runs into the next word, and passes one followed by a space", () => {
+  const english = "# Start\n\nOpen **http://localhost:5173** in a browser.\n";
+  const joined = checkPage(decoded(english), decoded("# 시작\n\n브라우저에서 **http://localhost:5173**에서 엽니다.\n"), "ko");
+  assert.ok(joined.some((f) => f.severity === "defect" && f.kind === "links" && /runs into the text/u.test(f.message)), JSON.stringify(joined));
+  const spaced = checkPage(decoded(english), decoded("# 시작\n\n브라우저에서 **http://localhost:5173** 주소를 엽니다.\n"), "ko");
+  assert.ok(!spaced.some((f) => /runs into the text/u.test(f.message)), JSON.stringify(spaced));
+  const kept = "# Start\n\nSee https://ko.wikipedia.org/wiki/한국어 for details.\n";
+  assert.ok(!checkPage(decoded(kept), decoded(kept.replace("See", "Siehe")), "de").some((f) => /runs into the text/u.test(f.message)));
+});
+
 test("the checker passes a faithful translation", () => {
   const translated = ENGLISH.replace("Read", "Lies").replace("A note.", "Ein Hinweis.").replace("| one | two |", "| eins | zwei |");
   assert.deepEqual(checkPage(decoded(ENGLISH), decoded(translated), "de").filter((f) => f.severity === "defect"), []);
@@ -678,4 +688,16 @@ test("prepare names the stage of each locale of an unfinished sync", () => withF
   translate(join(repo, ".i18n-work", "de", "segments", "page.md.seg"), ["Neuer Text, siehe ⟦1⟧."]);
   quietly(() => build(options));
   assert.throws(() => prepare(options), /de: built, not finished/u);
+}));
+
+test("sync mark drops the record of a translated page that was deleted or moved, and keeps an orphan's", () => withFolder((repo) => {
+  syncedRepo(repo);
+  put(repo, `${DE}/orphan.md`, "# Waise\n");
+  const file = join(repo, DE, ".sync.json");
+  const record = JSON.parse(readFileSync(file, "utf8"));
+  record.pages["gone.md"] = null;
+  record.pages["orphan.md"] = null;
+  writeFileSync(file, JSON.stringify(record), "utf8");
+  quietly(() => syncMark({ repo, locale: "de", pages: ["page.md"], commit: null, write: true }));
+  assert.deepEqual(Object.keys(readRecord(repo, "de").pages), ["orphan.md", "page.md"]);
 }));

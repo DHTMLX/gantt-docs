@@ -26,8 +26,11 @@ export function readRecord(repo, locale) {
   return record;
 }
 
+// Only pages that have a translated page keep a record: the record of a page that was deleted or
+// moved goes with the next write.
 function writeRecord(repo, locale, pages) {
-  const sorted = Object.fromEntries(Object.keys(pages).sort().map((k) => [k, pages[k]]));
+  const translated = new Set(listPages(localeRoot(repo, locale)));
+  const sorted = Object.fromEntries(Object.keys(pages).filter((k) => translated.has(k)).sort().map((k) => [k, pages[k]]));
   const eol = readPage(join(englishRoot(repo), listPages(englishRoot(repo))[0])).eol;
   const text = `${JSON.stringify({ schema: 1, pages: sorted }, null, 2)}\n`;
   writeFileSync(recordFile(repo, locale), eol === "\n" ? text : text.replace(/\n/gu, eol), "utf8");

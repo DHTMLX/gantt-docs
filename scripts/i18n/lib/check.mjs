@@ -198,9 +198,11 @@ function multisetDiff(what, english, translated, report, kind) {
 
 function checkProse(en, tr, locale, defect, warning) {
   const englishTexts = new Set(proseSources(en).map((s) => s.trim()));
+  const englishUrls = new Set(proseSources(en).flatMap((s) => inlineFacts(s).urls));
   const untranslated = [];
   tr.segments.forEach((segment) => {
-    const visible = protect(segment.source).text.replace(PLACEHOLDER, " ");
+    const { text: protectedText, tokens } = protect(segment.source);
+    const visible = protectedText.replace(PLACEHOLDER, " ");
     for (const [script, rule] of Object.entries(SCRIPTS)) {
       if (!rule.allowed.includes(locale) && rule.pattern.test(visible)) {
         defect("script", `${script} text in a ${locale} page: "${excerpt(segment.source)}"`);
@@ -208,6 +210,11 @@ function checkProse(en, tr, locale, defect, warning) {
     }
     for (const rule of MALFORMED_LINKS) {
       if (rule.pattern.test(segment.source)) defect("links", `${rule.what}: "${excerpt(segment.source)}"`);
+    }
+    // A bare URL with no space before the next word: Markdown takes the word into the URL, which
+    // gives a wrong link, or with a port (`http://localhost:5173**...`) a docs build that fails.
+    if (tokens.some((t) => t.kind === "url" && /[^\x00-\x7F]/u.test(t.value) && !englishUrls.has(t.value))) {
+      defect("links", `a URL that runs into the text after it (no space): "${excerpt(segment.source)}"`);
     }
     const words = visible.match(/\p{L}+/gu) ?? [];
     if (words.length >= UNTRANSLATED_MIN_WORDS && englishTexts.has(segment.source.trim()) && segment.kind !== "cell") {
