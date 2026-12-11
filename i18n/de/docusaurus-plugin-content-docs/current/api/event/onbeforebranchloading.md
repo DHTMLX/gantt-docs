@@ -24,7 +24,7 @@ description: "Wenn dynamisches Laden aktiviert ist, wird ausgelöst, nachdem ein
 ~~~jsx
 gantt.attachEvent("onBeforeBranchLoading", function(settings){
     var task = gantt.getTask(settings.taskId);
-    config.url += "&value=" + encodeURIComponent(task.text);
+    settings.url += "&value=" + encodeURIComponent(task.text);
     return true;
 });
 ~~~
@@ -42,7 +42,7 @@ Dieses Ereignis kann verwendet werden, um zusätzliche Parameter an dynamische L
 
 Die URL der Anfrage kann im Code geändert werden.
 
-Dieses Ereignis wird nur ausgelöst, wenn [Dynamic loading](guides/loading.md) aktiviert ist.
+Dieses Ereignis wird vor einer Zweig-Anfrage ausgelöst, wenn [dynamisches Laden](guides/dynamic-loading.md) mit [branch_loading](api/config/branch_loading.md) aktiviert ist.
 
 Dieses Ereignis ist blockierbar; gibt man *false* zurück, wird die dynamische Ladeanfrage abgebrochen.
 
@@ -52,4 +52,7 @@ Dieses Ereignis ist blockierbar; gibt man *false* zurück, wird die dynamische L
 - [branch_loading_property](api/config/branch_loading_property.md)
 
 ### Related Guides
+- [Dynamisches Laden (auf Abruf)](guides/dynamic-loading.md)
 - [Data Loading](guides/loading.md)
+- [Performance](guides/performance.md)
+

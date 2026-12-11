@@ -33,7 +33,7 @@ Diese Methode ist im **export**-Erweiterung definiert, daher müssen Sie das [ex
 :::note
 note Wenn Sie eine Gantt-Version verwenden, die älter als 8.0 ist, müssen Sie die `https://export.dhtmlx.com/gantt/api.js` auf Ihrer Seite einbinden, um den Online-Export-Service zu aktivieren, z.B.:
 
-~~~js
+~~~html
 <script src="codebase/dhtmlxgantt.js"></script>
 <script src="https://export.dhtmlx.com/gantt/api.js"></script>
 ~~~
@@ -46,6 +46,7 @@ Das **config**-Objekt kann folgende Optionen enthalten:
 - data - (Array) Liste der Aufgaben, die exportiert werden sollen. Der gesamte Gantt wird exportiert, falls nichts angegeben ist
 
 ### Verwandte API
+
 - [exportToMSProject](api/method/exporttomsproject.md)
 - [exportToPrimaveraP6](api/method/exporttoprimaverap6.md)
 - [exportToExcel](api/method/exporttoexcel.md)
@@ -55,3 +56,4 @@ Das **config**-Objekt kann folgende Optionen enthalten:
 - [importFromExcel](api/method/importfromexcel.md)
 - [importFromPrimaveraP6](api/method/importfromprimaverap6.md)
 - [importFromMSProject](api/method/importfrommsproject.md)
+

@@ -35,6 +35,8 @@ Informationen zum Export und Import von Daten auf der Serverseite finden Sie unt
 3. Der Exportdienst erstellt die Datei oder liest die importierte Datei.
 4. Der Browser erhält die Datei. Beim Import erhält die `callback`-Funktion der Methode die Daten. Beim Export kann eine `callback`-Funktion stattdessen die URL der generierten Datei erhalten.
 
+Wenn der Exportdienst das Ergebnis gesendet hat, löscht er die temporären Dateien der Anfrage. Wenn Sie mit einer `callback`-Funktion exportieren, speichert der Exportdienst die erzeugte Datei, damit er Ihnen ihre URL geben kann. Dadurch bleibt die Datei auf dem Server. Der Online-Exportdienst löscht solche Dateien nach einiger Zeit. Ein Exportmodul behält sie, bis Sie sie löschen.
+
 Standardmäßig senden alle Methoden Anfragen an den Online-Exportdienst unter `https://export.dhtmlx.com/gantt`. Um sie an einen anderen Exportdienst zu senden, zum Beispiel an Ihr eigenes Exportmodul, legen Sie den Parameter `server` der Methode fest:
 
 ~~~js
@@ -45,10 +47,10 @@ gantt.exportToPDF({
 
 ## Online-Exportdienst oder eigene Installation
 
-- **Wasserzeichen.** Der Online-Exportdienst ist kostenlos, aber die von ihm erstellten PDF- und PNG-Dateien enthalten ein Wasserzeichen, sofern Sie keine gültige Lizenz haben. Siehe [Lizenz und Wasserzeichen](#license-and-watermark).
+- **Wasserzeichen.** Der Online-Exportdienst ist kostenlos, aber die PDF- und PNG-Dateien, die er erstellt, enthalten ein Wasserzeichen, es sei denn, Sie haben eine gültige Lizenz und Ihre Domain steht auf der Liste der lizenzierten Domains des Dienstes. Siehe [Lizenz und Wasserzeichen](#license-and-watermark).
 - **Limits.** Der Online-Exportdienst hat Zeit- und Größenlimits für Anfragen. Siehe [Limits des Online-Exportdienstes](#service-limits). Ein Exportmodul, das Sie installieren, hat die Limits, die Sie konfigurieren.
 - **Speicherort der Daten.** Der Online-Exportdienst verarbeitet Ihre Daten auf den Servern von DHTMLX. Mit Exportmodulen können Sie die Daten in Ihrem Netzwerk behalten. Siehe [Zusammenspiel der beiden Module](guides/export-modules.md#service-topology).
-- **Einrichtung.** Der Online-Exportdienst erfordert keine Einrichtung. Ein Exportmodul benötigt einen Server: Node.js oder Docker für das PDF/PNG/Excel-Modul, .NET für das MS Project/P6-Modul. Siehe [Export-Module](guides/export-modules.md).
+- **Einrichtung.** Der Online-Exportdienst erfordert keine Einrichtung. Ein Exportmodul benötigt einen Server: Node.js oder Docker für das PDF/PNG/Excel-Modul, .NET oder Docker für das MS Project/P6-Modul. Siehe [Export-Module](guides/export-modules.md).
 
 ## Limits des Online-Exportdienstes {#service-limits}
 
@@ -61,7 +63,7 @@ Der Online-Exportdienst hat Zeit- und Größenbeschränkungen für Anfragen.
 Wenn der Prozess länger als 20 Sekunden dauert, wird der Export abgebrochen und folgender Fehler tritt auf:
 
 ~~~html
-Error: Timeout trigger 20 seconds
+Error: Page render timeout: 20 seconds. Read more here: https://docs.dhtmlx.com/gantt/guides/export-common/#service-limits
 ~~~
 
 Wenn mehrere Personen gleichzeitig Gantt exportieren, kann der Prozess länger dauern als üblich. Das ist jedoch unproblematisch, da die Zeit, die für die Exportanfrage eines bestimmten Benutzers aufgewendet wird, separat gezählt wird.
@@ -79,5 +81,7 @@ Der Online-Exportdienst ist kostenlos, aber die ausgegebenen PDF- und PNG-Dateie
 Um ohne Wasserzeichen zu exportieren, benötigen Sie eine gültige Lizenz – das Exportergebnis steht ohne Wasserzeichen
 während der gültigen Support-Periode (12 Monate für alle PRO-Lizenzen) zur Verfügung.
 :::
+
+Eine Lizenz entfernt das Wasserzeichen nicht automatisch. Der Online-Exportdienst entfernt es nur bei Anfragen von den Domains auf seiner Liste lizenzierter Domains. Dateien, die Sie von anderen Domains exportieren, enthalten daher weiterhin das Wasserzeichen. Nachdem Sie eine Lizenz erhalten haben, senden Sie die Domains Ihrer Anwendung an [info@dhtmlx.com](mailto:info@dhtmlx.com) und bitten Sie uns, sie in die Liste aufzunehmen.
 
 Exportmodule sind nicht im Gantt-Paket enthalten. Ein Exportmodul wird kostenlos bereitgestellt, wenn Sie Gantt unter einer [Commercial](https://dhtmlx.com/docs/products/dhtmlxGantt/#licensing)-, [Enterprise](https://dhtmlx.com/docs/products/dhtmlxGantt/#licensing)- oder [Ultimate](https://dhtmlx.com/docs/products/dhtmlxGantt/#licensing)-Lizenz erworben haben, oder Sie können das Modul [separat kaufen](https://store.payproglobal.com/checkout?currency=USD&products[1][id]=55210). Lesen Sie den [entsprechenden Artikel](https://dhtmlx.com/docs/products/dhtmlxGantt/export.shtml), um die Nutzungsbedingungen jedes Moduls zu erfahren.

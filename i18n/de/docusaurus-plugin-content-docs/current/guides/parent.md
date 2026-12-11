@@ -6,18 +6,20 @@ sidebar_label: "Elternsteuerung"
 # Elternsteuerung
 
 Eine Auswahlliste zum Ändern des Elternteils einer Aufgabe. Das Steuerelement lädt alle im Gantt-Diagramm dargestellten Aufgaben, Sie können jedoch Filterregeln und die Vorlage für die darstellbaren Werte festlegen. Der Rest ist identisch mit [Select Control](guides/select.md).
+ 
 
 ![elternsteuerung](/img/parent_control.png)
 
-~~~js
+~~~js {3}
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"parent", type:"parent", allow_root:"true", root_label:"No parent"}, /*!*/
-    {name:"time", height:72, type:"time", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "parent", type: "parent", allow_root: "true", root_label: "No parent" },
+    { name: "time", height: 72, type: "time", map_to: "auto" }
 ];
 ~~~
 
-[Elternauswahl](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
+
+**Verwandtes Beispiel**: [Elternauswahl](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
 
 
 ## Initialisierung
@@ -26,11 +28,11 @@ Um die **parent**-Steuerung in das Lightbox-Fenster hinzuzufügen, folgen Sie di
 
 1) Fügen Sie einen Abschnitt zur Lightbox-Konfiguration hinzu:
 
-~~~js
+~~~js {3}
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea",focus:true},
-       {name:"parent", type:"parent", allow_root:"true", root_label:"No parent"},   /*!*/
-    {name:"time", height:72, type:"duration", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "parent", type: "parent", allow_root: "true", root_label: "No parent" },
+    { name: "time", height: 72, type: "duration", map_to: "auto" }
 ];
 ~~~
   
@@ -40,7 +42,8 @@ gantt.config.lightbox.sections = [
 gantt.locale.labels["section_parent"] = "Parent task";
 ~~~
 
-[Elternauswahl](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
+**Verwandtes Beispiel**: [Elternauswahl](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
+  
 
 
 ## Eigenschaften
@@ -63,22 +66,21 @@ Die folgenden Eigenschaften sind für die **parent**-Steuerung (siehe die vollst
 
 Um Optionen im **parent**-Steuerung zu filtern, verwenden Sie die **filter**-Eigenschaft:
 
-**Filtern. Nur Aufgaben der 1. Ebene anzeigen**
-~~~js
+~~~js {3-9} title="Filtering. Displaying only tasks of the 1st level"
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"parent", type:"parent",  filter:function(id, task){ /*!*/
-         if(task.$level > 1){         /*!*/
-            return false;     /*!*/
-        }else{  /*!*/
-            return true; /*!*/
-        } /*!*/
-    }},
-    {name:"time", height:72, type:"time", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "parent", type: "parent", filter: function(id, task){
+        if (task.$level > 1) {
+            return false;
+        } else {
+            return true;
+        }
+    } },
+    { name: "time", height: 72, type: "time", map_to: "auto" }
 ];
 ~~~
 
-[Elternauswahl](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
+**Verwandtes Beispiel**: [Elternauswahl](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
 
 
 Die **filter**-Eigenschaft legt eine Filterfunktion fest, die 2 Parameter annimmt:
@@ -96,17 +98,16 @@ und zurückgibt:
 
 Um Optionen im **parent**-Steuerung zu sortieren, verwenden Sie die **sort**-Eigenschaft:
 
-**Sortieren der Aufgaben nach der Länge des Titels**
-~~~js
-function sortByLength(a,b){
+~~~js {9} title="Sorting tasks by the title's length"
+function sortByLength(a, b){
     a = a.text.length();
     b = b.text.length();
-    return a>b?1:(a<b?-1:0);
+    return a > b ? 1 : (a < b ? -1 : 0);
 };
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"parent", type:"parent",  sort:sortByLength}, /*!*/
-    {name:"time", height:72, type:"time", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "parent", type: "parent", sort: sortByLength },
+    { name: "time", height: 72, type: "time", map_to: "auto" }
 ];
 ~~~
 
@@ -116,19 +117,18 @@ Die **sort**-Eigenschaft legt eine Sortierfunktion fest, die bei jedem benachbar
 - -1 - das zweite Objekt geht vor dem ersten
 - 0 - die Reihenfolge beider Objekte ändert sich nicht
 
-
 ## Vorlage für Optionen
 
 Um die Vorlage der Optionen im **parent**-Steuerung festzulegen, verwenden Sie die **template**-Eigenschaft:
 
-~~~js
+~~~js {3-6}
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"parent", type:"parent",  template(start,end,ev){/*!*/
-        var title = ev.id+"."+ev.text;/*!*/
-        return title;/*!*/
-    }}, /*!*/
-    {name:"time", height:72, type:"time", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "parent", type: "parent", template(start, end, ev){
+        var title = ev.id + "." + ev.text;
+        return title;
+    } },
+    { name: "time", height: 72, type: "time", map_to: "auto" }
 ];
 ~~~
 
@@ -144,3 +144,4 @@ und die Vorlage der Optionen im Steuerelement zurückgibt.
 :::note
 Wenn die 'template'-Eigenschaft nicht angegeben ist, wird das Format der Optionen durch die [task_text](api/template/task_text.md) Vorlage definiert.
 :::
+

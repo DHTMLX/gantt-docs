@@ -44,4 +44,6 @@ gantt.config.scales = [
     - **_date_** - (*Date*) - 将被转换的日期
 - **css? (date): any** - 一个返回将应用于刻度单位的 CSS 类名的函数。接收一个日期对象作为参数。
     - **_date_** - (*Date*) - 将被检查的日期
-- **sticky?** - (*boolean*) - 当刻度单元格的宽度大于视口宽度时，使刻度标签可见
+- **sticky?** - (*boolean*) - 当刻度单元格的宽度大于视口宽度时，使刻度标签可见。
+仅在启用 [smart_scales](api/config/smart_scales.md) 配置（默认启用）时生效。如果禁用 **smart_scales**，
+刻度标签将始终在其单元格中居中，无论 **sticky** 属性设置为何值。

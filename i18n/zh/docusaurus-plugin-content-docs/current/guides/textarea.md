@@ -15,19 +15,21 @@ sidebar_label: "文本区域控件"
 
 1) 将一个 section 添加到 lightbox 配置中：
 
-~~~js
+~~~js {3}
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"desc", type:"textarea",focus:true},
-    {name:"details",     height:38, map_to:"text", type:"textarea"}, /*!*/
-    {name:"time",        height:72, map_to:"auto", type:"duration"}
+    { name: "description", height: 38, map_to: "desc", type: "textarea", focus: true },
+    { name: "details",     height: 38, map_to: "text", type: "textarea" },
+    { name: "time",        height: 72, map_to: "auto", type: "duration" }
 ];
 ~~~
+
 
 2) 为该 section 设置标签：
 
 ~~~js
 gantt.locale.labels.section_details = "Details";
 ~~~
+  
 
 ## 属性
 
@@ -39,3 +41,4 @@ gantt.locale.labels.section_details = "Details";
 - **type** - (*string*) [section control](guides/default-edit-form.md#lightboxcontrols) 的类型
 - **focus** - (*boolean*) 如果设置为 *true*，在打开 lightbox 时该区段将获得焦点
 - **default_value** - (*any*) 该区段控件的默认值。仅当输入值未定义时应用。与 *map_to:"text"* 不兼容。
+

@@ -15,11 +15,11 @@ sidebar_label: "Textarea 컨트롤"
 
 1) 라이트박스 구성에 섹션을 추가합니다:
 
-~~~js
+~~~js {3}
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"desc", type:"textarea",focus:true},
-    {name:"details",     height:38, map_to:"text", type:"textarea"}, /*!*/
-    {name:"time",        height:72, map_to:"auto", type:"duration"}
+    { name: "description", height: 38, map_to: "desc", type: "textarea", focus: true },
+    { name: "details",     height: 38, map_to: "text", type: "textarea" },
+    { name: "time",        height: 72, map_to: "auto", type: "duration" }
 ];
 ~~~
 
@@ -41,3 +41,4 @@ gantt.locale.labels.section_details = "Details";
 - **type** - (*string*) [섹션 컨트롤의 유형](guides/default-edit-form.md#lightboxcontrols)
 - **focus** - (*boolean*) 만약 *true*로 설정되면, 라이트박스를 열 때 해당 섹션이 포커스를 받습니다
 - **default_value** - (*any*) 섹션 컨트롤의 기본 값. 입력 값이 정의되지 않은 경우에만 적용됩니다. *map_to:"text"*와 함께는 작동하지 않습니다
+

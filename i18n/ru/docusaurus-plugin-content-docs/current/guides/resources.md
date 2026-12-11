@@ -13,39 +13,39 @@ sidebar_label: "Контрол ресурсов"
 
 ![Параметры сервера управления ресурсами](/img/resources_control.png)
 
-~~~js
+~~~js {3}
 gantt.config.lightbox.sections = [
- { name: "description", height: 38, map_to: "text", type: "textarea", focus: true},
- { name: "owner", height: 60, type: "resources", default_value: 8},   /*!*/
- { name: "time", type: "duration", map_to: "auto"}
+ { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+ { name: "owner", height: 60, type: "resources", default_value: 8 },
+ { name: "time", type: "duration", map_to: "auto" }
 ];
 ~~~
 
 
-[Назначить несколько ресурсов](https://docs.dhtmlx.com/gantt/samples/11_resources/07_assign_multiple_resources.html)
+**Связанный пример**: [Назначить несколько ресурсов](https://docs.dhtmlx.com/gantt/samples/11_resources/07_assign_multiple_resources.html)
 
 
 или
 
 ![Параметры управления ресурсами](/img/resources_control2.png)
 
-~~~js
+~~~js {3-9}
 gantt.config.lightbox.sections = [
-  { name: "description", height: 38, map_to:"text", type: "textarea", focus: true },
+  { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
   { name: "time", type: "duration", map_to: "auto" },
-  { name: "rooms", type: "resources", map_to: "rooms", options: [  /*!*/
-  	  { key: 1, label: "room 1", unit: "hours" },    /*!*/
-	  { key: 2, label: "room 2", unit: "hours" },   /*!*/
-	  { key: 3, label: "room 3", unit: "hours" }   /*!*/
-    ]  /*!*/
-  }	   /*!*/
+  { name: "rooms", type: "resources", map_to: "rooms", options: [
+      { key: 1, label: "room 1", unit: "hours" },
+      { key: 2, label: "room 2", unit: "hours" },
+      { key: 3, label: "room 3", unit: "hours" }
+    ]
+  }
 ];
 
 gantt.locale.labels.section_rooms = "Rooms";
 ~~~
 
 
-[Управление ресурсами](https://docs.dhtmlx.com/gantt/samples/05_lightbox/13_resources.html)
+**Связанный пример**: [Управление ресурсами](https://docs.dhtmlx.com/gantt/samples/05_lightbox/13_resources.html)
 
 
 :::note
@@ -58,11 +58,11 @@ gantt.locale.labels.section_rooms = "Rooms";
 
 1. Добавьте секцию в конфигурацию lightbox:
 
-~~~js
+~~~js {5}
 gantt.config.lightbox.sections = [
   { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
   { name: "time", type: "duration", map_to: "auto" },
-  { name: "rooms", type:"resources" }	   /*!*/
+  { name: "rooms", type: "resources" }
 ];
 ~~~
 
@@ -72,8 +72,7 @@ gantt.config.lightbox.sections = [
 gantt.locale.labels.section_resources = "Rooms";
 ~~~
 
-
-[Управление ресурсами](https://docs.dhtmlx.com/gantt/samples/05_lightbox/13_resources.html)
+**Связанный пример**: [Управление ресурсами](https://docs.dhtmlx.com/gantt/samples/05_lightbox/13_resources.html)
 
 
 ## Свойства
@@ -143,8 +142,8 @@ gantt.config.resources = {
 
 ~~~js
 gantt.config.lightbox.sections = [
-    { name:"rooms",type:"resources",map_to:"rooms",
-        options:[
+    { name: "rooms", type: "resources", map_to: "rooms",
+        options: [
             { key: 1, label: "room 1", unit: "hours" },
             { key: 2, label: "room 2", unit: "hours" },
             { key: 3, label: "room 3", unit: "hours" }
@@ -166,10 +165,10 @@ gantt.config.lightbox.sections = [
 
 ~~~js
 gantt.config.lightbox.sections = [
- {name: "description", height: 38, map_to: "text", type: "textarea", focus: true},
- {name: "resources", type: "resources", map_to: "owner_id", default_value:8,
-     options: gantt.serverList("resourceOptions")},
- {name: "time", type: "duration", map_to: "auto"}
+ { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+ { name: "resources", type: "resources", map_to: "owner_id", default_value: 8,
+     options: gantt.serverList("resourceOptions") },
+ { name: "time", type: "duration", map_to: "auto" }
 ];
 
 gantt.init("gantt_here");
@@ -188,4 +187,5 @@ gantt.updateCollection("resourceOptions", [
 ~~~
 
 
-[Назначить несколько ресурсов](https://docs.dhtmlx.com/gantt/samples/11_resources/07_assign_multiple_resources.html)
+**Связанный пример**: [Назначить несколько ресурсов](https://docs.dhtmlx.com/gantt/samples/11_resources/07_assign_multiple_resources.html)
+

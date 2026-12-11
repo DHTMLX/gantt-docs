@@ -14,7 +14,7 @@ sidebar_label: "Контроль чекбоксов"
 ![Контроль флажка](/img/checkbox_control.png)
 
 
-[Контроль чекбокса](https://docs.dhtmlx.com/gantt/samples/05_lightbox/02_checkbox.html)
+**Связанный пример**: [Контроль чекбокса](https://docs.dhtmlx.com/gantt/samples/05_lightbox/02_checkbox.html)
 
 
 - переключения между режимами split и tree для разделённых задач
@@ -22,18 +22,18 @@ sidebar_label: "Контроль чекбоксов"
 ![Флажок разделённой задачи](/img/split_task_checkbox.png)
 
 
-~~~js
+~~~js {3-5}
 gantt.config.lightbox.project_sections = [
-    {name: "description", height: 70, map_to: "text", type: "textarea", focus: true},
-    {name: "split", type:"checkbox", map_to: "render", options:[    /*!*/
-        {key:"split", label:"Split Task"}                            /*!*/                        
-    ]},                                                                /*!*/
-    {name: "time", type: "duration", readonly: true, map_to: "auto"}
+    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    { name: "split", type: "checkbox", map_to: "render", options: [
+        { key: "split", label: "Split Task" }
+    ] },
+    { name: "time", type: "duration", readonly: true, map_to: "auto" }
 ];
 ~~~
 
 
-[Задача со сплитом](https://docs.dhtmlx.com/gantt/samples/04_customization/11_split_task.html)
+**Связанный пример**: [Разделённая задача](https://docs.dhtmlx.com/gantt/samples/04_customization/11_split_task.html)
 
 
 ## Инициализация
@@ -42,17 +42,17 @@ gantt.config.lightbox.project_sections = [
 
 1) Добавьте раздел в конфигурацию lightbox:
 
-~~~js
+~~~js {6}
 var opts = [
-    {key:"split", label:"Split Task"}                                        
+    { key: "split", label: "Split Task" }
 ];
 
 gantt.config.lightbox.sections = [
-    {name: "description", height: 70, map_to: "text", type: "textarea", focus: true},
-    {name: "split", type:"checkbox", map_to: "render", options:opts},            /*!*/
-    {name: "time", type: "duration", readonly: true, map_to: "auto"}
+    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    { name: "split", type: "checkbox", map_to: "render", options: opts },
+    { name: "time", type: "duration", readonly: true, map_to: "auto" }
 ];
-~~~ 
+~~~
 
 2) Установите подпись к разделу:
 
@@ -60,8 +60,7 @@ gantt.config.lightbox.sections = [
 gantt.locale.labels.section_split = "Display";
 ~~~
 
-
-[Задача со сплитом](https://docs.dhtmlx.com/gantt/samples/04_customization/11_split_task.html)
+**Связанный пример**: [Разделённая задача](https://docs.dhtmlx.com/gantt/samples/04_customization/11_split_task.html)
 
 
 ## Свойства
@@ -76,6 +75,7 @@ gantt.locale.labels.section_split = "Display";
     - **label** - (*string*) название опции
 - **focus** - (*boolean*) если установлен в *true*, раздел получает фокус при открытии lightbox
 - **default_value** - (*any*) значение по умолчанию элемента управления раздела. Применяется только если входное значение неопределено
+  
 
 
 ## Заполнение элемента управления данными
@@ -84,13 +84,14 @@ gantt.locale.labels.section_split = "Display";
 
 ~~~js
 gantt.config.lightbox.sections = [
-    {name: "split", type:"checkbox", map_to: "render", options:[
-        {key:"split", label:"Split Task"}
-    ]}                                                                
+    { name: "split", type: "checkbox", map_to: "render", options: [
+        { key: "split", label: "Split Task" }
+    ] }
 ];
-~~~ 
+~~~
 
 Элементы параметра [options](api/config/lightbox.md) имеют 2 обязательных свойства:
 
 - **key** - идентификатор опции
 - **label** - название опции
+

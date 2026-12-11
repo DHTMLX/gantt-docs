@@ -9,15 +9,15 @@ Eine Sammlung von Selektoren zur Festlegung der Aufgabendauer, indem das Startda
 
 ![duration_control](/img/duration_control.png)
 
-~~~js
-gantt.config.lightbox.sections="[" 
-    {name:"description", height:70, map_to:"text", type:"textarea", focus:true}, 
-    {name:"time",        height:72, map_to:"auto", type:"duration"} /*!*/ 
+~~~js {3}
+gantt.config.lightbox.sections = [
+    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    { name: "time",        height: 72, map_to: "auto", type: "duration" }
 ];
 ~~~
 
 
-[Grundlegende Initialisierung](https://docs.dhtmlx.com/gantt/samples/01_initialization/01_basic_init.html)
+**Verwandtes Beispiel**: [Grundlegende Initialisierung](https://docs.dhtmlx.com/gantt/samples/01_initialization/01_basic_init.html)
 
 
 ## Initialisierung
@@ -26,14 +26,14 @@ Standardmäßig wird eine einzelne **duration**-Steuerung dem Lightbox hinzugef�
 
 1) Fügen Sie der Lightbox-Konfiguration einen Abschnitt hinzu:
 
-~~~js
-gantt.config.lightbox.sections="[" 
-    {name:"description", height:70, map_to:"text", type:"textarea",focus:true}, 
-    {name:"time2",       height:72, map_to:"auto", type:"duration"}, /*!*/
-    {name:"time",        height:72, map_to:"auto", type:"duration"} 
+~~~js {3}
+gantt.config.lightbox.sections = [
+    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    { name: "time2",       height: 72, map_to: "auto", type: "duration" },
+    { name: "time",        height: 72, map_to: "auto", type: "duration" }
 ];
-~~~  
-
+~~~
+  
 2) Legen Sie eine Bezeichnung für den Abschnitt fest:
 
 ~~~js
@@ -64,11 +64,10 @@ Die folgenden Eigenschaften sind größtenteils wichtig und werden üblicherweis
 
 Um die Selektoren im Abschnitt "Time period" zu konfigurieren, verwenden Sie die Eigenschaft **time_format** (siehe [Date Format Specification](guides/date-format.md)):
 
-**Hinzufügen des Zeit-Auswahlfelds zum Abschnitt 'Time period'**
-~~~js
+~~~js {3} title="Adding the time selector to the 'Time period' section"
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"time",type:"duration",map_to:"auto",time_format:["%d","%m","%Y","%H:%i"]}/*!*/
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "time", type: "duration", map_to: "auto", time_format: ["%d","%m","%Y","%H:%i"] }
 ];
 ~~~
 
@@ -81,17 +80,17 @@ Beachten Sie, dass die zulässigen Elemente des [time_format](api/config/lightbo
 
 Sie können lediglich die Reihenfolge und die Anzahl dieser Elemente im Array ändern, aber nicht das Darstellungsformat der Daten.
 
- Zum Beispiel können Sie das Format wie folgt ändern:
+Zum Beispiel können Sie das Format wie folgt ändern:
 
 ~~~js
-// time geht zuerst
-time_format:["%H:%i", "%m", "%d", "%Y"] 
-// Monat geht zuerst
-time_format:["%m","%d", "%Y", "%H:%i"]
-// der Jahresauswahl wird entfernt
-time_format:["%H:%i", "%m", "%d"]
-// falsch
-time_format:["%H:%i", "%M", "%d", "%Y"] //"%m" wurde zu "%M" geändert
+// time goes first
+time_format: ["%H:%i", "%m", "%d", "%Y"] 
+// month goes first
+time_format: ["%m","%d", "%Y", "%H:%i"]
+// the year selector is removed
+time_format: ["%H:%i", "%m", "%d"]
+// incorrect
+time_format: ["%H:%i", "%M", "%d", "%Y"] // "%m" was changed to "%M"
 ~~~
 
 ## Zuordnung zu benutzerdefinierten Start-/Ende-Datum-Zeit-Eigenschaften
@@ -104,22 +103,20 @@ Im Allgemeinen werden die Zeit- und Dauer-Kontrollen auf die obligatorischen Eig
 
 Um Steuerelemente auf benutzerdefinierte Datumseigenschaften abzubilden (anstatt von 'start_date', 'end_date'), verwenden Sie die Objekt-Notation der **map_to**-Eigenschaft:
 
-~~~js
+~~~js {4,5}
 gantt.config.lightbox.sections = [
-    {name: "description", height: 72, type: "textarea", map_to:"text", focus: true},
-    {name: "time",           height: 72, type: "duration", map_to:"auto"},
-    {name: "baseline",    height: 72, type: "duration", /*!*/
-     map_to:{start_date:"planned_start",end_date:"planned_end"}} /*!*/
+    { name: "description", height: 72, type: "textarea", map_to: "text", focus: true },
+    { name: "time",        height: 72, type: "duration", map_to: "auto" },
+    { name: "baseline",    height: 72, type: "duration",
+     map_to: { start_date: "planned_start", end_date: "planned_end" } }
 ];
 ~~~
 
-
-[Display baselines](https://docs.dhtmlx.com/gantt/samples/04_customization/15_baselines.html)
-
+**Verwandtes Beispiel**: [Display baselines](https://docs.dhtmlx.com/gantt/samples/04_customization/15_baselines.html)
 
 Als Objekt hat **map_to** 3 Eigenschaften: 
 
-1. **start_date**- der Name einer Daten-Eigenschaft, in der das im Eingabefeld festgelegte Startdatum gespeichert wird
+1. **start_date** - der Name einer Daten-Eigenschaft, in der das im Eingabefeld festgelegte Startdatum gespeichert wird
 2. **end_date** - optional, der Name einer Daten-Eigenschaft, in der das im Eingabefeld festgelegte Enddatum gespeichert wird 
 3. **duration** - optional, der Name einer Daten-Eigenschaft, in der die durch die Eingabe definierte Dauer gespeichert wird
 
@@ -127,14 +124,15 @@ Als Objekt hat **map_to** 3 Eigenschaften:
 Wenn eine Eigenschaft nicht angegeben ist, übernimmt das Steuerelement den Wert der entsprechenden obligatorischen Datumseigenschaft.
 :::
 
+
 ## Sichtbarkeit des Abschnitts umschalten {#switching-section-visibility}
 
 Es ist möglich, die Sichtbarkeit des Dauer-Abschnitts zu steuern, wenn Sie beim Konfigurieren des Abschnitts für die Lightbox den Typ auf **type:"duration_optional"** und **button: true** setzen:
 
-~~~js
+~~~js {3}
 gantt.config.lightbox.sections = [
-  {name: "description", height: 70, map_to: "text", type: "textarea", focus: true},
-  {name: "time", map_to: "auto", button: true, type: "duration_optional"} /*!*/
+  { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+  { name: "time", map_to: "auto", button: true, type: "duration_optional" }
 ];
 ~~~
 
@@ -165,6 +163,7 @@ gantt.getTask(1);
 
 Diese Funktionalität kann hilfreich sein, wenn Sie eine Aufgabe als ungeplant kennzeichnen oder Aufgaben definieren müssen, bei denen Baselines direkt aus der Benutzeroberfläche nicht angezeigt werden sollen. Prüfen Sie die verwandten Beispiele:
 
-**Verwandtes Beispiel** [Ungeplante Aufgaben](https://snippet.dhtmlx.com/5/81f51a96d)
+**Verwandtes Beispiel**: [Unscheduled tasks](https://snippet.dhtmlx.com/5/81f51a96d)
 
-**Verwandtes Beispiel** [Baselines](https://snippet.dhtmlx.com/6qvjoa7i)
+**Verwandtes Beispiel**: [Baselines](https://snippet.dhtmlx.com/6qvjoa7i)
+

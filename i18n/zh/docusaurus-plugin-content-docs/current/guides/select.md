@@ -9,21 +9,23 @@ sidebar_label: "选择控件"
 
 ![select_control](/img/select_control.png)
 
-~~~js
+~~~js {3-7}
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"priority", height:22, map_to:"priority", type:"select", options: [ /*!*/
-        {key:1, label: "High"},                                               /*!*/
-        {key:2, label: "Normal"},                                             /*!*/
-        {key:3, label: "Low"}                                                 /*!*/
-     ]},                                                                      /*!*/
-    {name:"time", height:72, type:"duration", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "priority", height: 22, map_to: "priority", type: "select", options: [
+        { key: 1, label: "High" },
+        { key: 2, label: "Normal" },
+        { key: 3, label: "Low" }
+    ] },
+    { name: "time", height: 72, type: "duration", map_to: "auto" }
 ];
 
 gantt.locale.labels.section_priority = "Priority";
 ~~~
 
-[选择控件](https://docs.dhtmlx.com/gantt/samples/05_lightbox/12_select.html)
+
+**相关示例**: [选择控件](https://docs.dhtmlx.com/gantt/samples/05_lightbox/12_select.html)
+
 
 ## 初始化
 
@@ -31,20 +33,19 @@ gantt.locale.labels.section_priority = "Priority";
 
 1) 向 lightbox 配置中添加一个部分：
 
-~~~js
+~~~js {9}
 var opts = [
-    {key:1, label: "High"},                                            
-    {key:2, label: "Normal"},                                         
-    {key:3, label: "Low"}                                            
+    { key: 1, label: "High" },
+    { key: 2, label: "Normal" },
+    { key: 3, label: "Low" }
 ];
 
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea",focus:true},
-    {name:"priority", height:22, map_to:"priority",type:"select",options:opts},      /*!*/                                                                 
-    {name:"time", height:72, type:"duration", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "priority", height: 22, map_to: "priority", type: "select", options: opts },
+    { name: "time", height: 72, type: "duration", map_to: "auto" }
 ];
 ~~~
-
 
 2) 为该部分设置标签：
 
@@ -52,7 +53,8 @@ gantt.config.lightbox.sections = [
 gantt.locale.labels.section_priority = "Priority";
 ~~~
 
-[选择控件](https://docs.dhtmlx.com/gantt/samples/05_lightbox/12_select.html)
+**相关示例**: [选择控件](https://docs.dhtmlx.com/gantt/samples/05_lightbox/12_select.html)
+
 
 ## 属性
 
@@ -76,15 +78,14 @@ gantt.locale.labels.section_priority = "Priority";
 
 ~~~js
 gantt.config.lightbox.sections = [
-    { name:"priority",height:22, map_to:"priority",type:"select",
-      options: [ 
-        {key:1, label: "High"},                                               
-        {key:2, label: "Normal"},                                             
-        {key:3, label: "Low"}                                                
-    ]}                                                                    
+    { name: "priority", height: 22, map_to: "priority", type: "select",
+      options: [
+        { key: 1, label: "High" },
+        { key: 2, label: "Normal" },
+        { key: 3, label: "Low" }
+    ] }
 ];
 ~~~
-
 
 [options] 参数中的项有两个必需属性：
 
@@ -96,14 +97,14 @@ gantt.config.lightbox.sections = [
 
 要从服务器填充控件，请将 [options](api/config/lightbox.md) 选项设置为由 [serverList](api/method/serverlist.md) 方法返回的值：
 
-~~~js
+~~~js {4,6}
 gantt.config.lightbox.sections = [
-    {name:"description", ...},
-    { name:"priority",map_to:"priority",type:"select",
-        options:gantt.serverList("priority")}, /*!*/
-    {name:"category", map_to:"category", type:"select", 
-        options:gantt.serverList("category")}, /*!*/
-    {name:"time", ...}
+    { name: "description", ... },
+    { name: "priority", map_to: "priority", type: "select",
+        options: gantt.serverList("priority") },
+    { name: "category", map_to: "category", type: "select",
+        options: gantt.serverList("category") },
+    { name: "time", ... }
 ];
 gantt.init("gantt_here");
 gantt.load("/data");
@@ -111,7 +112,7 @@ gantt.load("/data");
 
 **/data** 接口返回的数据格式如下:
 
-~~~js
+~~~js {11}
 {
   "tasks":[
     {"id":1,"text":"Project #2","start_date":"01-04-2020","duration":18,"parent":0},
@@ -122,7 +123,7 @@ gantt.load("/data");
     {"id":1,"source":1,"target":2,"type":"1"},
     {"id":2,"source":2,"target":3,"type":"0"}
   ],
-  "collections": { /*!*/
+  "collections": {
     "priority":[
         {"value":"1","label":"Low"},
         {"value":"2","label":"Medium"},
@@ -159,3 +160,4 @@ gantt.load("/data");
                     sortorder,parent");
 ?>
 ~~~
+

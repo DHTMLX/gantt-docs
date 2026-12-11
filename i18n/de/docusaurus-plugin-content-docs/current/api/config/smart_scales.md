@@ -26,5 +26,11 @@ Hinzugefügt in Version 4.1
 
 Die Nutzung dieser Konfiguration beschleunigt das Rendern des Diagramms erheblich, wenn Sie eine sehr lange Zeitachse haben.
 
+:::note
+[Klebende Beschriftungen](guides/configuring-time-scale.md#sticky-labels) erfordern, dass **smart_scales** aktiviert ist.
+
+:::
+
 ### Related Guides
 - [Performance: Wege zur Verbesserung](guides/performance.md#common-techniques)
+- [Konfiguration der Zeitskala: Klebende Beschriftungen](guides/configuring-time-scale.md#sticky-labels)

@@ -20,7 +20,7 @@ gantt.exportToPDF({
 | Модуль | Технология | Форматы | Требования | Установка | История версий |
 |---|---|---|---|---|---|
 | Модуль PDF/PNG/Excel | Node.js, также доступен как образ Docker | PDF, PNG, Excel (экспорт и импорт), iCal, JSON | [Системные требования](guides/export-requirements.md#pdfpngexcel-service) | [Модуль экспорта для PDF, PNG, Excel и iCal](guides/pdf-export-module.md) | [Что нового](guides/pdf-export-module-whatsnew.md) |
-| Модуль MS Project/P6 | .NET (C#) | MS Project и Primavera P6 (экспорт и импорт) | [Системные требования](guides/export-requirements.md#import-and-export-from-ms-project-and-primavera-p6) | [Модуль экспорта для MS Project и Primavera P6](guides/msp-export-module.md) | [Что нового](guides/msp-export-module-whatsnew.md) |
+| Модуль MS Project/P6 | .NET (C#), также доступен как образ Docker | MS Project и Primavera P6 (экспорт и импорт) | [Системные требования](guides/export-requirements.md#import-and-export-from-ms-project-and-primavera-p6) | [Модуль экспорта для MS Project и Primavera P6](guides/msp-export-module.md) | [Что нового](guides/msp-export-module-whatsnew.md) |
 
 Оба модуля можно скачать в [Клиентской зоне](https://dhtmlx.com/clients/) на вкладке Загрузки.
 

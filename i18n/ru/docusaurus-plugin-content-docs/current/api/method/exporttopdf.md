@@ -52,7 +52,7 @@ gantt.exportToPDF({
 :::note
 note Если вы используете версию Gantt старше 8.0, вам нужно подключить на странице `https://export.dhtmlx.com/gantt/api.js` для включения онлайн-сервиса экспорта, например:
 
-~~~js
+~~~html
 <script src="codebase/dhtmlxgantt.js"></script>
 <script src="https://export.dhtmlx.com/gantt/api.js"></script>
 ~~~
@@ -62,59 +62,20 @@ note Если вы используете версию Gantt старше 8.0, �
 
 Метод [](api/method/exporttopdf.md) принимает в качестве параметра объект с набором свойств (все свойства являются необязательными):
 
- <table class="webixdoc_links">
-	<tbody>
-  	<tr>
-			<td class="webixdoc_links0"><b>name</b></td>
-			<td>(<i>string</i>) имя выходного файла</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>skin</b></td>
-			<td>(<i>'terrace', 'skyblue', 'meadow', 'broadway'</i>) скин выходной диаграммы Ганта</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>locale</b></td>
-			<td>(<i>string</i>) задаёт язык, который будет использоваться в выходном Gantt-чарте</td>
-		</tr> 
-  <tr>
-			<td class="webixdoc_links0"><b>start</b></td>
-			<td>(<i>string</i>) устанавливает начальную дату диапазона данных, которые будут представлены в выходном Gantt-чарте. Формат даты определяется конфигурацией date_format</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>end</b></td>
-			<td>(<i>string</i>) устанавливает конечную дату диапазона данных, которые будут представлены в выходном Gantt-чарте. Формат даты определяется конфигурацией date_format</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>data</b></td>
-			<td>(<i>object</i>) устанавливает настраиваемый источник данных, который будет представлен в выходном Gantt-чарте </td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>header</b></td>
-			<td>(<i>string</i>) задаёт заголовок, который будет добавлен к выходному изображению PDF. Обратите внимание, здесь можно использовать любой HTML</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>footer</b></td>
-			<td>(<i>string</i>) задаёт нижний колонтитул, который будет добавлен к выходному изображению PDF. Обратите внимание, здесь можно использовать любой HTML</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>server</b></td>
-			<td>(<i>string</i>) устанавливает конечную точку API-запроса. Может использоваться с локальной установкой сервиса экспорта. Значение по умолчанию: `https://export.dhtmlx.com/gantt`</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>raw</b></td>
-			<td>(<i>boolean</i>) определяет, что вся разметка Gantt будет экспортироваться как есть, со всеми пользовательскими элементами. <em>false</em> по умолчанию. 
-  	[Читайте детали](guides/export.md#exportingcustommarkupandstyles)</td>
-		</tr>
-		<tr>
-			<td class="webixdoc_links0"><b>callback</b></td>
-			<td>(<i>function</i>) Если хотите получить URL для загрузки сгенерированного PDF-файла, можно использовать свойство callback. Оно принимает JSON-объект с полем url</td>
-		</tr>
-		<tr>
-			<td class="webixdoc_links0"><b>additional_settings</b></td>
-			<td>(<i>object</i>) объект с дополнительными настройками. В объект могут входить следующие атрибуты:<ul><li><b>format</b> - (<i>string</i>) формат выходного файла:<i>"A0", "A1", "A2", "A3", "A4", "A5", "A6", "Legal", "Ledger", "Letter", "Tabloid"</i></li><li><b>landscape</b> - (<i>boolean</i>) ориентация портрет/альбом выходного файла. Атрибут действует только если указан атрибут "format"</li><li><b>width</b> - (<i>string|number|"content"</i>) ширина выходной страницы. Атрибут используется при экспорте нескольких страниц</li><li><b>height</b> - (<i>string|number|"content"</i>) высота выходной страницы. Атрибут используется при экспорте нескольких страниц</li><li><b>merge_pages</b> - (<i>boolean</i>) включает мультистраничный экспорт в одном файле; если установить <i>false</i>, придётся сделать экспорт несколько раз, чтобы получить все данные диаграммы</li><li><b>fixed_headers</b> - (<i>boolean</i>) включает отображение заголовков сетки и временной шкалы на каждой странице; <i>false</i> по умолчанию. Работает только с включённой настройкой <b>merge_pages</b></li><li><b>margins</b> - (<i>object</i>) объект с верхними, нижними, левыми и правыми полями выходного PDF-файла. [Подробнее](guides/export.md#margins-of-the-output-pdf-file)</li><li><b>header</b> - (<i>string</i>) задаёт заголовок, который будет добавлен на каждую страницу выходного PDF-файла. [Подробнее](guides/export.md#headerfooter-of-the-output-file)</li><li><b>footer</b> - (<i>string</i>) задаёт нижний колонтитул на каждой странице выходного PDF-файла. [Подробнее](guides/export.md#headerfooter-of-the-output-file)</li></ul></td>
-		</tr>
-  </tbody>
-</table>
+| Свойство | Описание |
+| --- | --- |
+| **name** | (*string*) имя выходного файла |
+| **skin** | (*'terrace', 'skyblue', 'meadow', 'broadway'*) скин выходной диаграммы Ганта |
+| **locale** | (*string*) задаёт язык, который будет использоваться в выходной диаграмме Ганта |
+| **start** | (*string*) задаёт начальную дату диапазона данных, который будет представлен в выходной диаграмме Ганта. Формат даты определяется конфигурацией [](api/config/date_format.md) |
+| **end** | (*string*) задаёт конечную дату диапазона данных, который будет представлен в выходной диаграмме Ганта. Формат даты определяется конфигурацией [](api/config/date_format.md) |
+| **data** | (*object*) задаёт пользовательский источник данных, который будет представлен в выходной диаграмме Ганта |
+| **header** | (*string*) задаёт заголовок, который будет добавлен в выходное PDF-изображение. Обратите внимание: здесь можно использовать любой HTML |
+| **footer** | (*string*) задаёт нижний колонтитул, который будет добавлен в выходное PDF-изображение. Обратите внимание: здесь можно использовать любой HTML |
+| **server** | (*string*) задаёт конечную точку API для запроса. Может использоваться с локальной установкой сервиса экспорта. Значение по умолчанию — `https://export.dhtmlx.com/gantt` |
+| **raw** | (*boolean*) определяет, что вся разметка Gantt будет экспортирована как есть, со всеми пользовательскими элементами. По умолчанию *false*. [Подробнее](guides/export.md#exportingcustommarkupandstyles) |
+| **callback** | (*function*) если вы хотите получить URL для скачивания сгенерированного PDF-файла, можно использовать свойство callback. Оно получает JSON-объект со свойством url |
+| **additional_settings** | (*object*) объект с дополнительными настройками. Объект может содержать следующие атрибуты:<ul><li><b>format</b> - (<i>string</i>) формат выходного файла: <i>"A0", "A1", "A2", "A3", "A4", "A5", "A6", "Legal", "Ledger", "Letter", "Tabloid"</i></li><li><b>landscape</b> - (<i>boolean</i>) ориентация выходного файла: альбомная или книжная. Атрибут работает только при указанном атрибуте "format"</li><li><b>width</b> - (<i>string\|number\|"content"</i>) ширина выходной страницы. Атрибут используется при экспорте нескольких страниц</li><li><b>height</b> - (<i>string\|number\|"content"</i>) высота выходной страницы. Атрибут используется при экспорте нескольких страниц</li><li><b>merge_pages</b> - (<i>boolean</i>) включает [мультистраничный экспорт](#multi-page-export) в один файл; если установить <i>false</i>, придётся выполнить экспорт несколько раз, чтобы получить все данные диаграммы</li><li><b>fixed_headers</b> - (<i>boolean</i>) включает отображение заголовков сетки и временной шкалы на каждой странице; по умолчанию <i>false</i>. Работает только при включённой настройке <b>merge_pages</b></li><li><b>margins</b> - (<i>object</i>) объект с верхним, нижним, левым и правым полями для выходного PDF-файла. [Подробнее](guides/export.md#margins-of-the-output-pdf-file)</li><li><b>header</b> - (<i>string</i>) задаёт заголовок, который будет добавлен на каждую страницу выходного PDF-файла. [Подробнее](guides/export.md#headerfooter-of-the-output-file)</li><li><b>footer</b> - (<i>string</i>) задаёт нижний колонтитул, который будет добавлен на каждую страницу выходного PDF-файла. [Подробнее](guides/export.md#headerfooter-of-the-output-file)</li></ul> |
 
 ### Time restrictions
 
@@ -125,7 +86,7 @@ note Если вы используете версию Gantt старше 8.0, �
 Если процесс занимает более 20 секунд, экспорт будет отменён и возникнет следующая ошибка:
 
 ~~~html
-Error: Timeout trigger 20 seconds
+Error: Page render timeout: 20 seconds. Read more here: https://docs.dhtmlx.com/gantt/guides/export-common/#service-limits
 ~~~
 
 Если несколько пользователей экспортируют Gantt одновременно, процесс может занять больше времени, чем обычно. Но это нормально, потому что время, затраченное на экспорт запроса конкретного пользователя, учитывается отдельно.
@@ -258,3 +219,4 @@ gantt.exportToPDF({
 
 - [Export to PDF and PNG](guides/export.md)
 - [How-tos: How to add resource chart or custom styles in the exported PDF file](guides/how-to.md#how-to-add-resource-chart-or-custom-styles-in-the-exported-pdf-file)
+
