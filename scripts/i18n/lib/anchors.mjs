@@ -9,14 +9,21 @@ import { englishRoot, localeRoot, listPages, resolveLink, toPosix } from "./repo
 // Anchor links of one locale: a link `page.md#id` must name an id of the target page as served in
 // that locale - the translated page, or the English page when the locale has no translation.
 
-// Ids a page defines: explicit `{#id}`, Docusaurus slugs of the other headings, `<a id/name>`.
+// Ids a page defines: explicit `{#id}`, Docusaurus slugs of the other headings, `<a id/name>`, and
+// the `id` of any other HTML element, such as `<h3 id="promises">` (its text is a segment) or
+// `<my-widget id="x">`. A tag inside a code span or an HTML comment is text, not an element: the
+// `tag` tokens of `protect` leave both out.
 export function pageIds(page) {
   const headings = page.blocks.filter((b) => b.type === "heading");
   const generated = uniqueSlugs(headings.map((b) => page.segments[b.pieces[1].seg].source));
   const ids = new Set();
   headings.forEach((b, i) => ids.add(b.id ?? generated[i]));
   for (const segment of page.segments) {
-    for (const match of segment.source.matchAll(/<a\s+[^>]*(?:id|name)=["']([^"']+)["']/gu)) ids.add(match[1]);
+    for (const token of protect(segment.source).tokens) {
+      if (token.kind !== "tag") continue;
+      const attribute = /^<a\s/iu.test(token.value) ? /\s(?:id|name)=["']([^"']+)["']/gu : /\sid=["']([^"']+)["']/gu;
+      for (const match of token.value.matchAll(attribute)) ids.add(match[1]);
+    }
   }
   for (const block of page.blocks) {
     if (block.type === "html") for (const match of block.pieces[0].matchAll(/\s(?:id|name)=["']([^"']+)["']/gu)) ids.add(match[1]);

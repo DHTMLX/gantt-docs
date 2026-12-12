@@ -231,7 +231,23 @@ test("anchors finds a broken anchor and fixes it with the English id", () => wit
   assert.deepEqual(brokenAnchors(repo, "de"), []);
 }));
 
-const env = { ...process.env, GIT_AUTHOR_NAME: "i18n Test", GIT_AUTHOR_EMAIL: "i18n@example.invalid", GIT_COMMITTER_NAME: "i18n Test", GIT_COMMITTER_EMAIL: "i18n@example.invalid" };
+test("anchors accepts the id of an HTML heading whose text is translated", () => withFolder((repo) => {
+  put(repo, "docs/a.md", "# A\n\nSee [promises](#promises).\n\n<h3 id=\"promises\">Promises</h3>\n\nText with <span data-id=\"x\">a span</span>.\n");
+  put(repo, `${DE}/a.md`, "# A\n\nSiehe [Promises](#promises) und [x](#x).\n\n<h3 id=\"promises\">Versprechen</h3>\n\nText mit <span data-id=\"x\">einem Span</span>.\n");
+  assert.deepEqual(brokenAnchors(repo, "en"), []);
+  const broken = brokenAnchors(repo, "de");
+  assert.deepEqual(broken.map((b) => b.anchor), ["x"]);
+}));
+
+test("anchors takes no id from a tag in a code span and takes the id of a custom element", () => withFolder((repo) => {
+  const page = (see, text) => `# A\n\n${see} [ghost](#ghost), [widget](#widget), [inline](#inline). \`<h3 id="ghost">\` ${text}.\n\n<my-widget id="widget">${text}</my-widget>\n\n${text} <my-tag id="inline">${text}</my-tag>.\n`;
+  put(repo, "docs/a.md", page("See", "Text"));
+  put(repo, `${DE}/a.md`, page("Siehe", "Text auf Deutsch"));
+  assert.deepEqual(brokenAnchors(repo, "en").map((b) => b.anchor), ["ghost"]);
+  assert.deepEqual(brokenAnchors(repo, "de").map((b) => b.anchor), ["ghost"]);
+}));
+
+const env ={ ...process.env, GIT_AUTHOR_NAME: "i18n Test", GIT_AUTHOR_EMAIL: "i18n@example.invalid", GIT_COMMITTER_NAME: "i18n Test", GIT_COMMITTER_EMAIL: "i18n@example.invalid" };
 const git = (repo, args) => execFileSync("git", args, { cwd: repo, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 const commit = (repo, message) => {
   git(repo, ["add", "-A"]);
