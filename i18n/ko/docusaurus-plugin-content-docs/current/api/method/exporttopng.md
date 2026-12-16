@@ -55,7 +55,7 @@ gantt.exportToPNG({
 :::note
 Gantt 버전이 8.0 미만인 경우 온라인 내보내기 서비스를 활성화하려면 페이지에 `https://export.dhtmlx.com/gantt/api.js`를 포함해야 합니다. 예:
 
-~~~js
+~~~html
 <script src="codebase/dhtmlxgantt.js"></script>
 <script src="https://export.dhtmlx.com/gantt/api.js"></script>
 ~~~
@@ -64,59 +64,20 @@ Gantt 버전이 8.0 미만인 경우 온라인 내보내기 서비스를 활성�
 
 [exportToPNG](api/method/exporttopng.md) 메서드는 여러 선택적 속성을 포함하는 객체를 파라미터로 받습니다:
 
-<table class="webixdoc_links">
-	<tbody>
-  	<tr>
-			<td class="webixdoc_links0"><b>name</b></td>
-			<td>(<i>string</i>) 출력 파일의 이름</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>skin</b></td>
-			<td>(<i>'terrace', 'skyblue', 'meadow', 'broadway'</i>) 출력 Gantt 차트의 스킨</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>locale</b></td>
-			<td>(<i>string</i>) 출력 Gantt 차트에서 사용할 언어를 설정합니다</td>
-		</tr> 
-  <tr>
-			<td class="webixdoc_links0"><b>start</b></td>
-			<td>(<i>string</i>) 출력 Gantt 차트에 표시될 데이터 범위의 시작 날짜를 설정합니다. 날짜 형식은 [](api/config/date_format.md) 구성에서 정의됩니다</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>end</b></td>
-			<td>(<i>string</i>) 출력 Gantt 차트에 표시될 데이터 범위의 종료 날짜를 설정합니다. 날짜 형식은 [](api/config/date_format.md) 구성에서 정의됩니다</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>data</b></td>
-			<td>(<i>object</i>) 출력 Gantt 차트에 표시될 사용자 정의 데이터 소스를 설정합니다</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>header</b></td>
-			<td>(<i>string</i>) 출력 PNG 이미지에 추가될 헤더를 지정합니다. 주의: HTML을 사용할 수 있습니다</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>footer</b></td>
-			<td>(<i>string</i>) 출력 PNG 이미지에 추가될 푸터를 지정합니다. 주의: HTML을 사용할 수 있습니다</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>server</b></td>
-			<td>(<i>string</i>) 요청의 API 엔드포인트를 설정합니다. 로컬 설치의 export 서비스와 함께 사용할 수 있습니다. 기본값은 `https://export.dhtmlx.com/gantt`</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>raw</b></td>
-			<td>(<i>boolean</i>) 모든 Gantt 마크업을 그대로, 모든 커스텀 요소와 함께 내보낼지 여부를 정의합니다. 기본값은 <em>false</em>입니다. [자세한 내용](guides/export.md#exportingcustommarkupandstyles) </td>
-		</tr>
-		<tr>
-			<td class="webixdoc_links0"><b>callback</b></td>
-			<td>(<i>function</i>) 생성된 PNG 파일의 다운로드 URL을 받으려면 callback 속성을 사용할 수 있습니다. 이 콜백은 url 속성을 가진 JSON 객체를 수신합니다</td>
-		</tr>
-		<tr>
-			<td class="webixdoc_links0"><b>additional_settings</b></td>
-			<td>(<i>object</i>) 추가 설정이 담긴 객체입니다. 이 객체에는 다음 속성들이 포함될 수 있습니다:
-			<ul><li><b>width</b> - (<i>number|string</i>) 출력 페이지의 너비</li><li><b>height</b> - (<i>number|string</i>) 출력 페이지의 높이</li><li>width와 height 매개변수는 <b>slice_archive</b>가 지정되면 무시됩니다.</li><li><b>slice_archive</b> - (<i>boolean|object</i>) 조각으로 큰 차트를 저장하고 아카이브에서 얻을 수 있도록 합니다. 객체로 사용할 때는 <b>width</b>와 <b>height</b> 옵션을 취합니다. 조각 크기가 정의되지 않은 경우(예: <i>slice_archive: true</i>) 기본 크기는 1000×1000입니다.</li><li><b>slice_check</b> - (<i>boolean</i>) 아카이브에 HTML 페이지를 추가합니다. 이 페이지를 통해 모든 조각이 올바르게 내보내졌는지 확인할 수 있습니다.</li></ul></td>
-		</tr>
-  </tbody>
-</table>
+| 속성 | 설명 |
+| --- | --- |
+| **name** | (*string*) 출력 파일의 이름 |
+| **skin** | (*'terrace', 'skyblue', 'meadow', 'broadway'*) 출력 Gantt 차트의 스킨 |
+| **locale** | (*string*) 출력 Gantt 차트에서 사용할 언어를 설정합니다 |
+| **start** | (*string*) 출력 Gantt 차트에 표시될 데이터 범위의 시작 날짜를 설정합니다. 날짜 형식은 [](api/config/date_format.md) 구성에서 정의됩니다 |
+| **end** | (*string*) 출력 Gantt 차트에 표시될 데이터 범위의 종료 날짜를 설정합니다. 날짜 형식은 [](api/config/date_format.md) 구성에서 정의됩니다 |
+| **data** | (*object*) 출력 Gantt 차트에 표시될 사용자 정의 데이터 소스를 설정합니다 |
+| **header** | (*string*) 출력 PNG 이미지에 추가될 헤더를 지정합니다. 주의: HTML을 사용할 수 있습니다 |
+| **footer** | (*string*) 출력 PNG 이미지에 추가될 푸터를 지정합니다. 주의: HTML을 사용할 수 있습니다 |
+| **server** | (*string*) 요청의 API 엔드포인트를 설정합니다. 로컬 설치의 export 서비스와 함께 사용할 수 있습니다. 기본값은 `https://export.dhtmlx.com/gantt` |
+| **raw** | (*boolean*) 모든 Gantt 마크업을 그대로, 모든 커스텀 요소와 함께 내보낼지 여부를 정의합니다. 기본값은 *false*입니다. [자세한 내용](guides/export.md#exportingcustommarkupandstyles) |
+| **callback** | (*function*) 생성된 PNG 파일의 다운로드 URL을 받으려면 callback 속성을 사용할 수 있습니다. 이 콜백은 url 속성을 가진 JSON 객체를 수신합니다 |
+| **additional_settings** | (*object*) 추가 설정이 담긴 객체입니다. 이 객체에는 다음 속성들이 포함될 수 있습니다:<ul><li><b>width</b> - (<i>number\|string</i>) 출력 페이지의 너비</li><li><b>height</b> - (<i>number\|string</i>) 출력 페이지의 높이</li><b>width</b>와 <b>height</b> 매개변수는 <b>slice_archive</b>가 지정되면 무시됩니다.<li><b>slice_archive</b> - (<i>boolean\|object</i>) 조각으로 큰 차트를 저장하고 아카이브에서 얻을 수 있도록 합니다. 객체로 사용할 때는 <b>width</b>와 <b>height</b> 옵션을 취합니다. 조각 크기가 정의되지 않은 경우(예: <i>slice_archive: true</i>) 기본 크기는 1000×1000입니다.</li><li><b>slice_check</b> - (<i>boolean</i>) 아카이브에 HTML 페이지를 추가합니다. 이 페이지를 통해 모든 조각이 올바르게 내보내졌는지 확인할 수 있습니다.</li></ul> |
 
 ## 큰 Gantt 차트를 조각별로 내보내기
 
@@ -161,7 +122,7 @@ note 내보내기 서비스는 처리 시간 제한이 있습니다.
 내보내기가 20초 이상 걸리면 취소되며 다음 오류가 표시됩니다:
 
 ~~~html
-Error: Timeout trigger 20 seconds
+Error: Page render timeout: 20 seconds. Read more here: https://docs.dhtmlx.com/gantt/guides/export-common/#service-limits
 ~~~
 
 여러 사용자가 동시에 내보내기를 수행하면 처리 시간이 늘어날 수 있으나, 각 사용자의 내보내기 시간은 별도로 추적됩니다.

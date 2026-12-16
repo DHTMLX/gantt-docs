@@ -13,6 +13,7 @@ sidebar_label: "PDF/PNG/Excel 模块"
 默认情况下，此模块会将 MS Project 和 Primavera P6 请求转发到 `https://export.dhtmlx.com/msproject` 的在线导出服务。若要将它们发送到你自己的 MS Project 导出模块，请设置 `MSP_SERVICE_ENDPOINT` 环境变量。请参阅[两个模块如何协同工作](guides/export-modules.md#service-topology)。
 :::
 
+
 ## 安装指南
 
 首先，你需要下载并安装 Node.js。你可以在[其官方网站](https://nodejs.org/en/)上找到安装说明。
@@ -33,9 +34,9 @@ cd C:\export_module
 npm install
 ~~~
 
-你可以 [在没有图形界面的计算机上安装组件](#using-server-without-graphical-interface)。
+在 0.7.7 及更早版本中，你需要 [在没有图形界面的计算机上安装额外组件](#using-server-without-graphical-interface)。
 
-要在具有图形界面的服务器上运行，可以使用以下命令来启动 export module：
+要启动导出模块，请使用以下命令：
 
 ~~~
 npm start
@@ -46,6 +47,8 @@ npm start
 或者，您也可以访问主页 [http://localhost:3200](http://localhost:3200) 并点击 Test 链接。
 
 ## 无图形界面的服务器使用 {#using-server-without-graphical-interface}
+
+本节适用于 0.7.7 及更早版本，这些版本使用 Electron 渲染图表。0.8.0 及更高版本使用 Puppeteer 在无头 Chrome 中渲染图表，不需要 Xvfb。
 
 如果你计划在无头服务器上使用导出模块，需要安装额外的组件。以下是在基于 Deb 的发行版上的命令：
 
@@ -77,11 +80,11 @@ xvfb-run node index.js
 
 ### 旧版 Node.js
 
-该导出模块兼容 Node.js v20 及更新版本。如果你有较旧的版本，请更新 Node.js。
+导出模块兼容 Node.js v22.12 及更高版本。如果你使用的是旧版本，请更新 Node.js。
 
 ### 导出到 PDF 永远不结束
 
-如果你在 Windows 上使用自定义 DPI 设置或字体，Electron 组件存在一个 bug。要使其工作，需要安装较早的版本：
+如果你在 Windows 上使用自定义 DPI 设置或字体，0.6.7 及更早版本的 Electron 组件存在一个 bug。要使其正常工作，你需要安装较早的版本：
 
 ~~~
 npm install electron@6.1
@@ -89,13 +92,15 @@ npm install electron@6.1
 
 ### Mac M1 上的 PDF/PNG 不工作
 
-当前使用的 Electron 版本没有为 Darwin-ARM64 架构提供构建。作为变通办法，你可以尝试安装 Electron 11。
+该问题出现在 0.6.7 及更早版本中。要解决此问题，请更新导出模块。
+
+这些版本所使用的 Electron 版本没有为 Darwin-ARM64 架构提供构建。如果你无法更新模块，可以尝试安装 Electron 11 作为变通办法：
 
 ~~~
 npm install electron@11
 ~~~
 
-基本导出功能应能工作，但我们尚未检查该版本下所有功能是否正常：
+基本导出功能应能正常工作，但我们尚未检查该版本下的所有功能是否都能正确运行。
 
 ### 导出到 PDF 不工作
 
@@ -107,7 +112,14 @@ npm install electron@11
 
 * Electron crashed!
 
-很可能，这意味着导出模块正在无头服务器上工作。你将需要 [安装使用 PDF 和 PNG 导出所需的组件](#using-server-without-graphical-interface)。或者你可以构建一个 Docker 镜像。
+* Chrome launch failed
+
+最可能的原因是渲染图表的浏览器无法在你的服务器上启动：
+
+- 0.8.0 及更高版本使用 Puppeteer 渲染图表，并将 `Chrome launch failed` 写入其控制台输出。请检查服务器是否具有 Chrome 所需的系统库，参见 Puppeteer 文档中的 [Chrome doesn't launch on Linux](https://pptr.dev/troubleshooting#chrome-doesnt-launch-on-linux)。
+- 0.7.7 及更早版本使用 Electron 渲染图表。如果导出模块在无头服务器上运行，你需要 [安装用于 PDF 和 PNG 导出的必要组件](#using-server-without-graphical-interface)。
+
+或者，你可以构建 Docker 镜像：它包含导出模块所需的所有组件。
 
 ### 使用 Docker 镜像
 

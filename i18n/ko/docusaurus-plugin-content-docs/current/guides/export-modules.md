@@ -20,7 +20,7 @@ gantt.exportToPDF({
 | 모듈 | 구현 | 형식 | 요구사항 | 설치 | 버전 기록 |
 |---|---|---|---|---|---|
 | PDF/PNG/Excel 모듈 | Node.js, Docker 이미지로도 제공 | PDF, PNG, Excel(내보내기 및 가져오기), iCal, JSON | [시스템 요구사항](guides/export-requirements.md#pdfpngexcel-service) | [PDF, PNG, Excel 및 iCal용 내보내기 모듈](guides/pdf-export-module.md) | [새로운 기능](guides/pdf-export-module-whatsnew.md) |
-| MS Project/P6 모듈 | .NET (C#) | MS Project 및 Primavera P6(내보내기 및 가져오기) | [시스템 요구사항](guides/export-requirements.md#import-and-export-from-ms-project-and-primavera-p6) | [MS Project 및 Primavera P6용 내보내기 모듈](guides/msp-export-module.md) | [새로운 기능](guides/msp-export-module-whatsnew.md) |
+| MS Project/P6 모듈 | .NET (C#), Docker 이미지로도 제공 | MS Project 및 Primavera P6(내보내기 및 가져오기) | [시스템 요구사항](guides/export-requirements.md#import-and-export-from-ms-project-and-primavera-p6) | [MS Project 및 Primavera P6용 내보내기 모듈](guides/msp-export-module.md) | [새로운 기능](guides/msp-export-module-whatsnew.md) |
 
 두 모듈 모두 [클라이언트 영역](https://dhtmlx.com/clients/)의 다운로드 탭에서 다운로드할 수 있습니다.
 

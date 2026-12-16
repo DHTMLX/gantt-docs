@@ -7,6 +7,10 @@ image: /img/frameworks/vue.png
 
 Vue Gantt는 DHTMLX Gantt를 위한 공식 Vue 래퍼입니다. 이 래퍼는 Vue 3를 대상으로 하며 Gantt API에 대한 전체 접근성을 유지하면서 Vue 친화적인 props, 이벤트 및 컴포저블을 추가합니다.
 
+:::tip AI 지원 개발
+AI 코딩 어시스턴트를 사용하는 경우, [DHTMLX Vue Gantt 에이전트 스킬](integrations/ai-tools/agent-skills.md#available-skills)을 사용하면 어시스턴트가 올바른 래퍼 통합 패턴을 따를 수 있습니다. 즉, CSS 가져오기 일치, 명시적인 높이 체인 제공, 데이터 소유 모델 선택, 날짜 정규화(`data.save` / `data.batchSave` 기준), Gantt CSS 변수를 통한 앱 테마 매핑을 지원합니다. 실시간 API 참조를 위해서는 [DHTMLX MCP 서버](integrations/ai-tools/mcp-server.md)를 연결하십시오.
+:::
+
 ## 래퍼로 얻을 수 있는 것
 
 - props를 통한 선언적 설정 (`config`, `templates`, `plugins`, `theme`, `locale`)

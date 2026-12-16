@@ -7,6 +7,10 @@ image: /img/frameworks/vue.png
 
 Vue Gantt ist der offizielle Vue-Wrapper für DHTMLX Gantt. Er zielt auf Vue 3 ab und behält vollen Zugriff auf die Gantt-API, während er Vue-freundliche Props, Events und Composable-Funktionen hinzufügt. 
 
+:::tip KI-gestützte Entwicklung
+Wenn Sie einen KI-Coding-Assistenten verwenden, kann Ihnen der [DHTMLX Vue Gantt Agent-Skill](integrations/ai-tools/agent-skills.md#available-skills) dabei helfen, korrekte Muster für die Wrapper-Integration einzuhalten: passende CSS-Importe, eine explizite Höhenkette, die Wahl eines Datenbesitzmodells, die Normalisierung von Datumswerten um `data.save` / `data.batchSave` herum und die Abbildung des App-Designs über Gantt-CSS-Variablen. Für eine API-Referenz in Echtzeit verbinden Sie den [DHTMLX-MCP-Server](integrations/ai-tools/mcp-server.md).
+:::
+
 ## Was Sie mit dem Wrapper erhalten
 
 - Deklarative Einrichtung über Props (`config`, `templates`, `plugins`, `theme`, `locale`) 

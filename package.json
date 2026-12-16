@@ -11,7 +11,9 @@
     "clear": "docusaurus clear",
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
-    "write-heading-ids": "docusaurus write-heading-ids"
+    "write-heading-ids": "docusaurus write-heading-ids",
+    "i18n": "node scripts/i18n/i18n.mjs",
+    "test:i18n": "node --test scripts/i18n/i18n.test.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "^3.9.2",

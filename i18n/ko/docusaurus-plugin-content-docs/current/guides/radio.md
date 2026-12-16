@@ -9,7 +9,9 @@ sidebar_label: "라디오 버튼 컨트롤"
 
 ![라디오 버튼](/img/radiobutton_control.png)
 
-[라디오 컨트롤](https://docs.dhtmlx.com/gantt/samples/05_lightbox/02_radio.html)
+
+**관련 샘플**: [라디오 컨트롤](https://docs.dhtmlx.com/gantt/samples/05_lightbox/02_radio.html)
+
 
 ## 초기화
 
@@ -17,27 +19,29 @@ sidebar_label: "라디오 버튼 컨트롤"
 
 1) 라이트박스 구성에 섹션 추가:
 
-~~~js
+~~~js {9}
 var opts = [
-    {key: 1, label: "High"},
-    {key: 2, label: "Normal"},
-    {key: 3, label: "Low"}                                        
+    { key: 1, label: "High" },
+    { key: 2, label: "Normal" },
+    { key: 3, label: "Low" }
 ];
 
 gantt.config.lightbox.sections = [
-    {name: "description", height: 38, map_to: "text", type: "textarea", focus: true},
-    {name: "priority", height: 22, map_to: "priority", type: "radio", options: [opts]}, /*!*/
-    {name: "time", type: "duration", map_to: "auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "priority", height: 22, map_to: "priority", type: "radio", options: [opts] },
+    { name: "time", type: "duration", map_to: "auto" }
 ];
-~~~ 
+~~~
 
 2) 섹션의 레이블 설정:
 
 ~~~js
 gantt.locale.labels.section_priority = "Priority";
 ~~~
+  
 
-[라디오 컨트롤](https://docs.dhtmlx.com/gantt/samples/05_lightbox/02_radio.html)
+**관련 샘플**: [라디오 컨트롤](https://docs.dhtmlx.com/gantt/samples/05_lightbox/02_radio.html)
+
 
 ## 속성
 
@@ -58,12 +62,12 @@ gantt.locale.labels.section_priority = "Priority";
 일반적으로 **radio button** 컨트롤의 값을 설정하려면 [options](api/config/lightbox.md) 매개변수를 사용합니다:
 
 ~~~js
-gantt.config.lightbox.sections = [        
-    {name: "priority", map_to: "priority", type: "radio", options: [
-        {key: 1, label: "High"},
-        {key: 2, label: "Normal"},
-        {key: 3, label: "Low"},
-    ]}        
+gantt.config.lightbox.sections = [
+    { name: "priority", map_to: "priority", type: "radio", options: [
+        { key: 1, label: "High" },
+        { key: 2, label: "Normal" },
+        { key: 3, label: "Low" },
+    ] }
 ];
 ~~~
 
@@ -71,3 +75,4 @@ gantt.config.lightbox.sections = [
 
 - **key** - (*string*) 옵션 ID
 - **label** - (*string*) 옵션 레이블
+

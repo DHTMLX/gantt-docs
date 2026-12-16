@@ -26,5 +26,11 @@ gantt.config.smart_scales = true;
 
 Использование этой конфигурации значительно ускоряет отрисовку диаграммы, если у вас очень длинная временная шкала.
 
+:::note
+[Фиксированные метки шкалы](guides/configuring-time-scale.md#sticky-labels) требуют, чтобы была включена настройка **smart_scales**.
+
+:::
+
 ### Related Guides
 - [Производительность: Способы повышения производительности](guides/performance.md#common-techniques)
+- [Настройка шкалы: Фиксированные метки](guides/configuring-time-scale.md#sticky-labels)

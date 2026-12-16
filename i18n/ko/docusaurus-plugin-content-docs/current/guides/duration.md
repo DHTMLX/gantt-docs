@@ -9,14 +9,16 @@ sidebar_label: "지속 시간 제어"
 
 ![duration_control](/img/duration_control.png)
 
-~~~js
-gantt.config.lightbox.sections="["
-    {name:"description", height:70, map_to:"text", type:"textarea", focus:true},
-    {name:"time",        height:72, map_to:"auto", type:"duration"} /*!*/
+~~~js {3}
+gantt.config.lightbox.sections = [
+    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    { name: "time",        height: 72, map_to: "auto", type: "duration" }
 ];
 ~~~
 
-[Basic initialization](https://docs.dhtmlx.com/gantt/samples/01_initialization/01_basic_init.html)
+
+**관련 샘플**: [Basic initialization](https://docs.dhtmlx.com/gantt/samples/01_initialization/01_basic_init.html)
+
 
 ## 초기화
 
@@ -24,19 +26,20 @@ gantt.config.lightbox.sections="["
 
 1) 라이트박스 구성에 섹션을 추가합니다:
 
-~~~js
-gantt.config.lightbox.sections="["
-    {name:"description", height:70, map_to:"text", type:"textarea",focus:true},
-    {name:"time2",       height:72, map_to:"auto", type:"duration"}, /*!*/
-    {name:"time",        height:72, map_to:"auto", type:"duration"}
+~~~js {3}
+gantt.config.lightbox.sections = [
+    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    { name: "time2",       height: 72, map_to: "auto", type: "duration" },
+    { name: "time",        height: 72, map_to: "auto", type: "duration" }
 ];
 ~~~
-
+  
 2) 섹션의 레이블을 설정합니다:
 
 ~~~js
 gantt.locale.labels.section_time2 = "Actual duration";
 ~~~
+
 
 ## 속성
 
@@ -62,11 +65,10 @@ gantt.locale.labels.section_time2 = "Actual duration";
 
 "Time period" 섹션의 선택기를 구성하려면 [time_format](api/config/lightbox.md) 속성을 사용하십시오(참고로 [Date Format Specification](guides/date-format.md)을 확인하십시오):
 
-**Time period 섹션에 시간 선택기를 추가하기**
-~~~js
+~~~js {3} title="Adding the time selector to the 'Time period' section"
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"time",type:"duration",map_to:"auto",time_format:["%d","%m","%Y","%H:%i"]}/*!*/
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "time", type: "duration", map_to: "auto", time_format: ["%d","%m","%Y","%H:%i"] }
 ];
 ~~~
 
@@ -79,17 +81,17 @@ gantt.config.lightbox.sections = [
 
 배열의 이 멤버들의 순서와 숫자만 변경할 수 있고 데이터 표시 형식은 변경할 수 없습니다.
 
- 예를 들어 형식을 아래와 같이 변경할 수 있습니다:
+예를 들어 형식을 아래와 같이 변경할 수 있습니다:
 
 ~~~js
 // time goes first
-time_format:["%H:%i", "%m", "%d", "%Y"] 
+time_format: ["%H:%i", "%m", "%d", "%Y"] 
 // month goes first
-time_format:["%m","%d", "%Y", "%H:%i"]
+time_format: ["%m","%d", "%Y", "%H:%i"]
 // the year selector is removed
-time_format:["%H:%i", "%m", "%d"]
+time_format: ["%H:%i", "%m", "%d"]
 // incorrect
-time_format:["%H:%i", "%M", "%d", "%Y"] //"%m" was changed to "%M"
+time_format: ["%H:%i", "%M", "%d", "%Y"] // "%m" was changed to "%M"
 ~~~
 
 ## Custom start/end date-time 속성에 매핑
@@ -102,20 +104,20 @@ time_format:["%H:%i", "%M", "%d", "%Y"] //"%m" was changed to "%M"
 
 컨트롤을 특정 날짜 속성에 매핑하려면 **map_to** 속성의 객체 표기법을 사용합니다:
 
-~~~js
+~~~js {4,5}
 gantt.config.lightbox.sections = [
-    {name: "description", height: 72, type: "textarea", map_to:"text", focus: true},
-    {name: "time",           height: 72, type: "duration", map_to:"auto"},
-    {name: "baseline",    height: 72, type: "duration", /*!*/
-     map_to:{start_date:"planned_start",end_date:"planned_end"}} /*!*/
+    { name: "description", height: 72, type: "textarea", map_to: "text", focus: true },
+    { name: "time",        height: 72, type: "duration", map_to: "auto" },
+    { name: "baseline",    height: 72, type: "duration",
+     map_to: { start_date: "planned_start", end_date: "planned_end" } }
 ];
 ~~~
 
-[Display baselines](https://docs.dhtmlx.com/gantt/samples/04_customization/15_baselines.html)
+**관련 샘플**: [Display baselines](https://docs.dhtmlx.com/gantt/samples/04_customization/15_baselines.html)
 
 객체로서 **map_to**에는 3개의 속성이 있습니다:
 
-1. **start_date** - 시작 날짜를 저장할 데이터 속성의 이름
+1. **start_date** - 입력란에 설정된 시작 날짜를 저장할 데이터 속성의 이름
 2. **end_date** - 선택적으로 입력으로 설정된 끝 날짜를 저장할 데이터 속성의 이름
 3. **duration** - 선택적으로 입력으로 정의된 지속 시간을 저장할 데이터 속성의 이름
 
@@ -123,14 +125,15 @@ gantt.config.lightbox.sections = [
 일부 속성이 지정되지 않으면 컨트롤은 관련 필수 날짜 속성의 값을 사용합니다.
 :::
 
+
 ## 섹션 가시성 전환 {#switching-section-visibility}
 
 다음 구성에서 **type:"duration_optional"** 및 **button: true**를 지정하면 지속 시간 섹션의 가시성을 조작할 수 있습니다:
 
-~~~js
+~~~js {3}
 gantt.config.lightbox.sections = [
-  {name: "description", height: 70, map_to: "text", type: "textarea", focus: true},
-  {name: "time", map_to: "auto", button: true, type: "duration_optional"} /*!*/
+  { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+  { name: "time", map_to: "auto", button: true, type: "duration_optional" }
 ];
 ~~~
 
@@ -161,6 +164,7 @@ gantt.getTask(1);
 
 이 기능은 작업을 미지정 상태로 만들거나 UI에서 바로 기준선을 표시하지 않아야 하는 작업을 정의해야 할 때 도움이 됩니다. 관련 샘플을 확인하십시오:
 
-**Related sample** [Unscheduled tasks](https://snippet.dhtmlx.com/5/81f51a96d)
+**관련 샘플**: [Unscheduled tasks](https://snippet.dhtmlx.com/5/81f51a96d)
 
-**Related sample** [Baselines](https://snippet.dhtmlx.com/6qvjoa7i)
+**관련 샘플**: [Baselines](https://snippet.dhtmlx.com/6qvjoa7i)
+

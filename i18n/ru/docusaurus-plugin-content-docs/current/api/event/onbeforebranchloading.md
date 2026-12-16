@@ -24,7 +24,7 @@ description: "если включена динамическая подгруз�
 ~~~jsx
 gantt.attachEvent("onBeforeBranchLoading", function(settings){
     var task = gantt.getTask(settings.taskId);
-    config.url += "&value=" + encodeURIComponent(task.text);
+    settings.url += "&value=" + encodeURIComponent(task.text);
     return true;
 });
 ~~~
@@ -42,7 +42,7 @@ gantt.attachEvent("onBeforeBranchLoading", function(settings){
 
 URL запроса можно изменять из кода.
 
-Это событие срабатывает только тогда, когда включена [динамическая подгрузка](guides/loading.md).
+Это событие срабатывает перед запросом ветки, когда включена [динамическая загрузка](guides/dynamic-loading.md) с параметром [branch_loading](api/config/branch_loading.md).
 
 Событие можно блокировать, возвращение *false* отменит запрос динамической подгрузки.
 
@@ -52,4 +52,7 @@ URL запроса можно изменять из кода.
 - [branch_loading_property](api/config/branch_loading_property.md)
 
 ### Related Guides
+- [Динамическая загрузка (по требованию)](guides/dynamic-loading.md)
 - [Загрузка данных](guides/loading.md)
+- [Производительность](guides/performance.md)
+

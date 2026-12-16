@@ -6,19 +6,20 @@ sidebar_label: "부모 컨트롤"
 # 부모 컨트롤
 
 작업의 상위를 변경하기 위한 선택 상자입니다. 컨트롤은 간트 차트에 표시된 모든 작업을 로드하지만 필터링 규칙과 표시 가능한 값의 템플릿을 설정할 수 있습니다. 그 외의 부분은 [선택 컨트롤](guides/select.md)과 동일합니다.
+ 
 
 ![parent_control](/img/parent_control.png)
 
-~~~js
+~~~js {3}
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"parent", type:"parent", allow_root:"true", root_label:"No parent"}, /*!*/
-    {name:"time", height:72, type:"time", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "parent", type: "parent", allow_root: "true", root_label: "No parent" },
+    { name: "time", height: 72, type: "time", map_to: "auto" }
 ];
 ~~~
 
 
-[상위 선택자](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
+**관련 샘플**: [상위 선택자](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
 
 
 ## 초기화
@@ -27,11 +28,11 @@ gantt.config.lightbox.sections = [
 
 1) 라이트박스 구성에 섹션을 추가합니다:
 
-~~~js
+~~~js {3}
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea",focus:true},
-       {name:"parent", type:"parent", allow_root:"true", root_label:"No parent"},   /*!*/
-    {name:"time", height:72, type:"duration", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "parent", type: "parent", allow_root: "true", root_label: "No parent" },
+    { name: "time", height: 72, type: "duration", map_to: "auto" }
 ];
 ~~~
   
@@ -40,9 +41,8 @@ gantt.config.lightbox.sections = [
 ~~~js
 gantt.locale.labels["section_parent"] = "상위 작업";
 ~~~
-  
 
-[상위 선택자](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
+**관련 샘플**: [상위 선택자](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
   
 
 
@@ -66,22 +66,21 @@ gantt.locale.labels["section_parent"] = "상위 작업";
 
 **parent** 컨트롤에 표시되는 옵션을 필터링하려면 **filter** 속성을 사용하세요:
 
-**필터링. 1단계 수준의 태스크만 표시하기**
-~~~js
+~~~js {3-9} title="Filtering. Displaying only tasks of the 1st level"
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"parent", type:"parent",  filter:function(id, task){ /*!*/
-         if(task.$level > 1){         /*!*/
-            return false;     /*!*/
-        }else{  /*!*/
-            return true; /*!*/
-        } /*!*/
-    }},
-    {name:"time", height:72, type:"time", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "parent", type: "parent", filter: function(id, task){
+        if (task.$level > 1) {
+            return false;
+        } else {
+            return true;
+        }
+    } },
+    { name: "time", height: 72, type: "time", map_to: "auto" }
 ];
 ~~~
 
-[상위 선택자](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
+**관련 샘플**: [상위 선택자](https://docs.dhtmlx.com/gantt/samples/05_lightbox/08_parent_selector.html)
 
 
 **filter** 속성은 2개의 매개변수를 받는 필터링 함수를 설정합니다:
@@ -99,17 +98,16 @@ gantt.config.lightbox.sections = [
 
 **parent** 컨트롤에 표시되는 옵션을 정렬하려면 **sort** 속성을 사용합니다:
 
-**제목 길이로 작업 정렬하기**
-~~~js
-function sortByLength(a,b){
+~~~js {9} title="Sorting tasks by the title's length"
+function sortByLength(a, b){
     a = a.text.length();
     b = b.text.length();
-    return a>b?1:(a<b?-1:0);
+    return a > b ? 1 : (a < b ? -1 : 0);
 };
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"parent", type:"parent",  sort:sortByLength}, /*!*/
-    {name:"time", height:72, type:"time", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "parent", type: "parent", sort: sortByLength },
+    { name: "time", height: 72, type: "time", map_to: "auto" }
 ];
 ~~~
 
@@ -123,14 +121,14 @@ gantt.config.lightbox.sections = [
 
 **parent** 컨트롤의 옵션 템플릿을 설정하려면 **template** 속성을 사용합니다:
 
-~~~js
+~~~js {3-6}
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"parent", type:"parent",  template(start,end,ev){/*!*/
-        var title = ev.id+"."+ev.text;/*!*/
-        return title;/*!*/
-    }}, /*!*/
-    {name:"time", height:72, type:"time", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "parent", type: "parent", template(start, end, ev){
+        var title = ev.id + "." + ev.text;
+        return title;
+    } },
+    { name: "time", height: 72, type: "time", map_to: "auto" }
 ];
 ~~~
 
@@ -146,3 +144,4 @@ gantt.config.lightbox.sections = [
 :::note
 If the 'template' property isn't specified, the format of options will be defined by the [task_text](api/template/task_text.md) template.
 :::
+

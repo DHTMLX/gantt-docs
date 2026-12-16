@@ -9,7 +9,9 @@ sidebar_label: "Переключатель (Radio Button)"
 
 ![Радиокнопка](/img/radiobutton_control.png)
 
-[Управление радиокнопкой](https://docs.dhtmlx.com/gantt/samples/05_lightbox/02_radio.html)
+
+**Связанный пример**: [Управление радиокнопкой](https://docs.dhtmlx.com/gantt/samples/05_lightbox/02_radio.html)
+
 
 ## Инициализация
 
@@ -17,28 +19,28 @@ sidebar_label: "Переключатель (Radio Button)"
 
 1) Добавьте раздел в конфигурацию lightbox:
 
-~~~js
+~~~js {9}
 var opts = [
-    {key: 1, label: "High"},
-    {key: 2, label: "Normal"},
-    {key: 3, label: "Low"}                                        
+    { key: 1, label: "High" },
+    { key: 2, label: "Normal" },
+    { key: 3, label: "Low" }
 ];
 
 gantt.config.lightbox.sections = [
-    {name: "description", height: 38, map_to: "text", type: "textarea", focus: true},
-    {name: "priority", height: 22, map_to: "priority", type: "radio", options: [opts]}, /*!*/
-    {name: "time", type: "duration", map_to: "auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "priority", height: 22, map_to: "priority", type: "radio", options: [opts] },
+    { name: "time", type: "duration", map_to: "auto" }
 ];
-~~~ 
+~~~
 
 2) Задайте подпись для раздела:
 
 ~~~js
 gantt.locale.labels.section_priority = "Priority";
 ~~~
+  
 
-
-[Управление радиокнопкой](https://docs.dhtmlx.com/gantt/samples/05_lightbox/02_radio.html)
+**Связанный пример**: [Управление радиокнопкой](https://docs.dhtmlx.com/gantt/samples/05_lightbox/02_radio.html)
 
 
 ## Свойства
@@ -60,12 +62,12 @@ gantt.locale.labels.section_priority = "Priority";
 Обычно, чтобы задать значения для управления **радиокнопкой**, используйте параметр [options](api/config/lightbox.md):
 
 ~~~js
-gantt.config.lightbox.sections = [        
-    {name: "priority", map_to: "priority", type: "radio", options: [
-        {key: 1, label: "High"},
-        {key: 2, label: "Normal"},
-        {key: 3, label: "Low"},
-    ]}        
+gantt.config.lightbox.sections = [
+    { name: "priority", map_to: "priority", type: "radio", options: [
+        { key: 1, label: "High" },
+        { key: 2, label: "Normal" },
+        { key: 3, label: "Low" },
+    ] }
 ];
 ~~~
 
@@ -73,3 +75,4 @@ gantt.config.lightbox.sections = [
 
 - **key** - (*string*) идентификатор варианта
 - **label** - (*string*) подпись варианта
+

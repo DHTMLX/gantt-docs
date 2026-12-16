@@ -26,5 +26,11 @@ gantt.config.smart_scales = true;
 
 使用此配置可以显著加速图表渲染，尤其是在时间刻度非常长的情况下。
 
+:::note
+[粘性刻度标签](guides/configuring-time-scale.md#nianxingbiaoqian)需要启用 **smart_scales**。
+
+:::
+
 ### Related Guides
 - [性能：提升方法](guides/performance.md#common-techniques)
+- [设置时间刻度：粘性标签](guides/configuring-time-scale.md#nianxingbiaoqian)

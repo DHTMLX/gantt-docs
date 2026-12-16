@@ -9,14 +9,16 @@ sidebar_label: "Контрол 'Время'"
 
 ![time_control](/img/time_control.png)
 
-~~~js
-gantt.config.lightbox.sections="["
-    {name:"description", height:70, map_to:"text", type:"textarea", focus:true},
-    {name:"time",        height:72, map_to:"auto", type:"time"} /*!*/
+~~~js {3}
+gantt.config.lightbox.sections = [
+    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    { name: "time",        height: 72, map_to: "auto", type: "time" }
 ];
 ~~~
 
-[Управление временем](https://docs.dhtmlx.com/gantt/samples/05_lightbox/07_time.html)
+
+**Связанный пример**: [Управление временем](https://docs.dhtmlx.com/gantt/samples/05_lightbox/07_time.html)
+
 
 ## Инициализация
 
@@ -24,10 +26,10 @@ gantt.config.lightbox.sections="["
 
 1) Добавьте раздел в конфигурацию lightbox:
 
-~~~js
-gantt.config.lightbox.sections="["
-    {name:"description", height:70, map_to:"text", type:"textarea",focus:true},
-    {name:"period",      height:72, map_to:"auto", type:"time"}, /*!*/
+~~~js {3}
+gantt.config.lightbox.sections = [
+    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    { name: "period",      height: 72, map_to: "auto", type: "time" }
 ];
 ~~~
 
@@ -59,11 +61,10 @@ gantt.locale.labels.section_period = "Time period";
 
 Чтобы сконфигурировать селекторы раздела "duration" или "time", используйте свойство [time_format](api/config/lightbox.md) (см. [Спецификация форматов дат](guides/date-format.md)):
 
-**Добавление селектора времени в раздел 'Time period'**
-~~~js
+~~~js {3} title="Adding the time selector to the 'Time period' section"
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"time",type:"time", map_to:"auto", time_format:["%d","%m","%Y","%H:%i"]}/*!*/
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "time", type: "time", map_to: "auto", time_format: ["%d","%m","%Y","%H:%i"] }
 ];
 ~~~
 
@@ -76,17 +77,17 @@ gantt.config.lightbox.sections = [
 
 Можно изменять только порядок и количество этих элементов в массиве, но не формат представления данных.
 
- Например, формат можно изменить как:
+Например, формат можно изменить как:
 
 ~~~js
-// время идёт первым
-time_format:["%H:%i", "%m", "%d", "%Y"] 
-// месяц идёт первым
-time_format:["%m","%d", "%Y", "%H:%i"]
-// удалён селектор года
-time_format:["%H:%i", "%m", "%d"]
-// неверно
-time_format:["%H:%i", "%M", "%d", "%Y"] // "%m" изменён на "%M"
+// time goes first
+time_format: ["%H:%i", "%m", "%d", "%Y"] 
+// month goes first
+time_format: ["%m","%d", "%Y", "%H:%i"]
+// the year selector is removed
+time_format: ["%H:%i", "%m", "%d"]
+// incorrect
+time_format: ["%H:%i", "%M", "%d", "%Y"] // "%m" was changed to "%M"
 ~~~
 
 
@@ -100,17 +101,16 @@ time_format:["%H:%i", "%M", "%d", "%Y"] // "%m" изменён на "%M"
 
 Чтобы сопоставить элементы управления некоторым пользовательским свойствам даты (вместо 'start_date', 'end_date'), используйте объектную нотацию свойства **map_to**:
 
-~~~js
+~~~js {4,5}
 gantt.config.lightbox.sections = [
-    {name: "description", height: 72, type: "textarea", map_to:"text", focus: true},
-    {name: "time",           height: 72, type: "duration", map_to:"auto"},
-    {name: "deadline",    height: 72, type: "time", /*!*/
-     map_to:{start_date:"planned_start",end_date:"planned_end"}} /*!*/
+    { name: "description", height: 72, type: "textarea", map_to: "text", focus: true },
+    { name: "time",        height: 72, type: "duration", map_to: "auto" },
+    { name: "deadline",    height: 72, type: "time",
+     map_to: { start_date: "planned_start", end_date: "planned_end" } }
 ];
 ~~~
 
-
-[Отображение дедлайнов](https://docs.dhtmlx.com/gantt/samples/04_customization/14_deadline.html)
+**Связанный пример**: [Отображение дедлайнов](https://docs.dhtmlx.com/gantt/samples/04_customization/14_deadline.html)
 
 Как объект, у **map_to** три свойства: 
 
@@ -122,14 +122,15 @@ gantt.config.lightbox.sections = [
 Если какое-либо свойство не указано, управление принимает значение соответствующего обязательного свойства даты.
 :::
 
+
 ## Переключение видимости раздела {#switching-section-visibility}
 
 Можно управлять видимостью времени раздела, если указать **type:"time_optional"** и **button: true** при настройке раздела для lightbox:
 
-~~~js
+~~~js {3}
 gantt.config.lightbox.sections = [
-  {name: "description", height: 70, map_to: "text", type: "textarea", focus: true},
-  {name: "time", map_to: "auto", button: true, type: "time_optional"} /*!*/
+  { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+  { name: "time", map_to: "auto", button: true, type: "time_optional" }
 ];
 ~~~
 
@@ -160,4 +161,5 @@ gantt.getTask(1);
 
 Эта функциональность может быть полезной, если вам нужно сделать задачу незапланированной. См. соответствующий пример:
 
-**Связанный пример** [Незапланированные задачи]
+**Связанный пример**: [Незапланированные задачи](https://snippet.dhtmlx.com/5/81f51a96d)
+

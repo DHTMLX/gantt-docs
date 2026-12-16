@@ -20,7 +20,7 @@ gantt.exportToPDF({
 | 模块 | 构建技术 | 格式 | 要求 | 安装 | 版本历史 |
 |---|---|---|---|---|---|
 | PDF/PNG/Excel 模块 | Node.js，也提供 Docker 镜像 | PDF、PNG、Excel（导出和导入）、iCal、JSON | [系统要求](guides/export-requirements.md#pdfpngexcel-service) | [用于 PDF、PNG、Excel 和 iCal 的导出模块](guides/pdf-export-module.md) | [新功能](guides/pdf-export-module-whatsnew.md) |
-| MS Project/P6 模块 | .NET (C#) | MS Project 和 Primavera P6（导出和导入） | [系统要求](guides/export-requirements.md#import-and-export-from-ms-project-and-primavera-p6) | [用于 MS Project 和 Primavera P6 的导出模块](guides/msp-export-module.md) | [新功能](guides/msp-export-module-whatsnew.md) |
+| MS Project/P6 模块 | .NET (C#)，也提供 Docker 镜像 | MS Project 和 Primavera P6（导出和导入） | [系统要求](guides/export-requirements.md#import-and-export-from-ms-project-and-primavera-p6) | [用于 MS Project 和 Primavera P6 的导出模块](guides/msp-export-module.md) | [新功能](guides/msp-export-module-whatsnew.md) |
 
 你可以在[客户端区域](https://dhtmlx.com/clients/)的 Downloads 选项卡中下载这两个模块。
 

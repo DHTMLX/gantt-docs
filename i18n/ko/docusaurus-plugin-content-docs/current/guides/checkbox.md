@@ -13,23 +13,28 @@ sidebar_label: "체크박스 제어"
 
 ![체크박스 컨트롤](/img/checkbox_control.png)
 
-[체크박스 컨트롤](https://docs.dhtmlx.com/gantt/samples/05_lightbox/02_checkbox.html)
+
+**관련 샘플**: [체크박스 컨트롤](https://docs.dhtmlx.com/gantt/samples/05_lightbox/02_checkbox.html)
+
 
 - [분할 작업의 분할 모드와 트리 모드 간 전환](guides/split-tasks.md)
 
 ![분할 작업 체크박스](/img/split_task_checkbox.png)
 
-~~~js
+
+~~~js {3-5}
 gantt.config.lightbox.project_sections = [
-    {name: "description", height: 70, map_to: "text", type: "textarea", focus: true},
-    {name: "split", type:"checkbox", map_to: "render", options:[    /*!*/
-        {key:"split", label:"Split Task"}                            /*!*/                        
-    ]},                                                                /*!*/
-    {name: "time", type: "duration", readonly: true, map_to: "auto"}
+    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    { name: "split", type: "checkbox", map_to: "render", options: [
+        { key: "split", label: "Split Task" }
+    ] },
+    { name: "time", type: "duration", readonly: true, map_to: "auto" }
 ];
 ~~~
 
-[분할 작업](https://docs.dhtmlx.com/gantt/samples/04_customization/11_split_task.html)
+
+**관련 샘플**: [분할 작업](https://docs.dhtmlx.com/gantt/samples/04_customization/11_split_task.html)
+
 
 ## Initialization
 
@@ -37,15 +42,15 @@ Lightbox에 **checkbox** 컨트롤을 추가하려면 아래 단계를 따릅니
 
 1) Lightbox 구성에 섹션 추가:
 
-~~~js
+~~~js {6}
 var opts = [
-    {key:"split", label:"Split Task"}                                        
+    { key: "split", label: "Split Task" }
 ];
 
 gantt.config.lightbox.sections = [
-    {name: "description", height: 70, map_to: "text", type: "textarea", focus: true},
-    {name: "split", type:"checkbox", map_to: "render", options:opts},            /*!*/
-    {name: "time", type: "duration", readonly: true, map_to: "auto"}
+    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    { name: "split", type: "checkbox", map_to: "render", options: opts },
+    { name: "time", type: "duration", readonly: true, map_to: "auto" }
 ];
 ~~~
 
@@ -55,7 +60,8 @@ gantt.config.lightbox.sections = [
 gantt.locale.labels.section_split = "Display";
 ~~~
 
-[분할 작업](https://docs.dhtmlx.com/gantt/samples/04_customization/11_split_task.html)
+**관련 샘플**: [분할 작업](https://docs.dhtmlx.com/gantt/samples/04_customization/11_split_task.html)
+
 
 ## Properties
 
@@ -69,6 +75,8 @@ gantt.locale.labels.section_split = "Display";
     - **label** - (*string*) 옵션 레이블
 - **focus** - (*boolean*) true로 설정되면, 라이트박스를 열 때 해당 섹션에 포커스가 설정됩니다
 - **default_value** - (*any*) 섹션 컨트롤의 기본값. 입력 값이 정의되지 않은 경우에만 적용됩니다
+  
+
 
 ## 데이터로 컨트롤 채우기
 
@@ -76,9 +84,9 @@ gantt.locale.labels.section_split = "Display";
 
 ~~~js
 gantt.config.lightbox.sections = [
-    {name: "split", type:"checkbox", map_to: "render", options:[
-        {key:"split", label:"Split Task"}
-    ]}                                                                
+    { name: "split", type: "checkbox", map_to: "render", options: [
+        { key: "split", label: "Split Task" }
+    ] }
 ];
 ~~~
 
@@ -86,3 +94,4 @@ gantt.config.lightbox.sections = [
 
 - **key** - 옵션 ID
 - **label** - 옵션 레이블
+

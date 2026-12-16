@@ -9,9 +9,11 @@ sidebar_label: "Dynamisches Laden (auf Abruf)"
 Diese Funktionalität ist nur in der PRO Edition verfügbar
 :::
 
-Standardmäßig lädt dhtmlxGantt alle Daten auf einmal. Das kann problematisch werden, wenn Sie eine große Anzahl von Aufgaben haben.
+Standardmäßig lädt dhtmlxGantt alle übergebenen Aufgaben und Verknüpfungen auf einmal. Es unterstützt das vollständige Laden großer Datensätze, siehe [JavaScript Gantt benchmarks](https://github.com/DHTMLX/js-gantt-benchmarks) für veröffentlichte Leistungsmessungen.
 
-In einem solchen Fall können Sie den dynamischen Ladevorgang verwenden und Daten nach Verzweigungen (Unterprojekten) schichtweise laden, während der Benutzer sie öffnet.
+Dynamisches Laden ist eine optionale Methode, um Daten nach Zweigen (Unterprojekten) Ebene für Ebene zu laden, während der Benutzer sie öffnet. Verwenden Sie sie, um die anfängliche Datenübertragung und den Speicherbedarf im Browser zu verringern, wenn Benutzer nur einen Teil eines Projekts oder Portfolios benötigen.
+
+[Smart Rendering](guides/performance.md#smart-rendering) ist seit Version 6.2 standardmäßig aktiviert und rendert nur die Aufgaben und Verknüpfungen, die auf dem Bildschirm sichtbar sind. Das dynamische Laden steuert, welche Daten vom Server geladen werden; Smart Rendering steuert, welche geladenen Daten gerendert werden.
 
 ## Funktionsweise
 
@@ -20,7 +22,7 @@ Wenn dynamisches Laden aktiviert ist, sendet der Aufruf gantt.load("url") eine G
 Wenn der Benutzer auf das Expand-Symbol klickt, ruft gantt automatisch die [load](api/method/load.md) Methode auf und sendet die ID der angeklickten Aufgabe an den Server:
 
 ~~~js
-gantt.load("url?parent_id="123"");
+gantt.load("url?parent_id=123");
 ~~~
 
 Und erwartet die Antwort, die Unteraufgaben des erweiterten Elements enthält.
@@ -67,7 +69,7 @@ $gantt->render_table(
     "parent"
 );
 ~~~
-
+  
 **Verwandtes Beispiel**: [Unteraufgaben bei Bedarf laden (Branch Loading)](https://docs.dhtmlx.com/gantt/samples/02_extensions/06_dynamic_loading.html)
 
 Im Allgemeinen besitzt die Client-Seite keine Informationen über die Kind-Elemente der angezeigten Dateneinträge (da diese Kinder nicht von der Serverseite geladen wurden).
@@ -167,3 +169,4 @@ Sie können das dynamische Laden von Aufgaben so implementieren, dass neue Aufga
 - [branch_loading_property](api/config/branch_loading_property.md)
 - [onBeforeBranchLoading](api/event/onbeforebranchloading.md)
 - [onAfterBranchLoading](api/event/onafterbranchloading.md)
+

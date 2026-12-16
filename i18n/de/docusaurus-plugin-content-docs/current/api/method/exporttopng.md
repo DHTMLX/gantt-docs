@@ -53,68 +53,29 @@ Diese Methode ist in der **Export-Erweiterung** definiert, daher müssen Sie das
 :::note
 Wenn Sie die Gantt-Version älter als 8.0 verwenden, müssen Sie die Datei `https://export.dhtmlx.com/gantt/api.js` auf Ihrer Seite einbinden, um den Online-Export-Service zu aktivieren, z.B.:
 
-~~~js
+~~~html
 <script src="codebase/dhtmlxgantt.js"></script>
 <script src="https://export.dhtmlx.com/gantt/api.js"></script>
 ~~~
-
+ 
 :::
 
 Die [](api/method/exporttopng.md) Methode nimmt als Parameter ein Objekt mit einer Reihe von Eigenschaften (alle Eigenschaften sind optional):
 
-<table class="webixdoc_links">
-	<tbody>
-  	<tr>
-			<td class="webixdoc_links0"><b>name</b></td>
-			<td>(<i>string</i>) der Name der Ausgabedatei</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>skin</b></td>
-			<td>(<i>'terrace', 'skyblue', 'meadow', 'broadway'</i>) das Skin des Ausgabe-Gantt-Diagramms</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>locale</b></td>
-			<td>(<i>string</i>) legt die Sprache fest, die im Ausgabe-Gantt-Diagramm verwendet wird</td>
-		</tr> 
-  <tr>
-			<td class="webixdoc_links0"><b>start</b></td>
-			<td>(<i>string</i>) legt das Startdatum des Datenbereichs fest, der im Ausgabe-Gantt-Diagramm dargestellt wird. Das Datumsformat wird durch die [](api/config/date_format.md) config festgelegt</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>end</b></td>
-			<td>(<i>string</i>) legt das Enddatum des Datenbereichs fest, der im Ausgabe-Gantt-Diagramm dargestellt wird. Das Datumsformat wird durch die [](api/config/date_format.md) config festgelegt</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>data</b></td>
-			<td>(<i>object</i>) legt eine benutzerdefinierte Datenquelle fest, die im Ausgabe-Gantt-Diagramm präsentiert wird </td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>header</b></td>
-			<td>(<i>string</i>) legt den Header fest, der dem Ausgabe-PDF-Bild hinzugefügt wird. Hinweis: Hier können Sie beliebiges HTML verwenden</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>footer</b></td>
-			<td>(<i>string</i>) legt den Footer fest, der dem Ausgabe-PDF-Bild hinzugefügt wird. Hinweis: Hier können Sie beliebiges HTML verwenden</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>server</b></td>
-			<td>(<i>string</i>) legt den API-Endpunkt für die Anfrage fest. Kann mit der lokalen Installation des Export-Services verwendet werden. Der Standardwert ist `https://export.dhtmlx.com/gantt`</td>
-		</tr>
-  <tr>
-			<td class="webixdoc_links0"><b>raw</b></td>
-			<td>(<i>boolean</i>) definiert, dass sämtliches Gantt-Markup unverändert exportiert wird, einschließlich aller benutzerdefinierten Elemente. <em>false</em> standardmäßig. [Lesen Sie die Details](guides/export.md#exportingcustommarkupandstyles) </td>
-		</tr>
-		<tr>
-			<td class="webixdoc_links0"><b>callback</b></td>
-			<td>(<i>function</i>) Wenn Sie eine URL zum Herunterladen einer generierten PNG-Datei erhalten möchten, kann die Callback-Eigenschaft verwendet werden. Sie erhält ein JSON-Objekt mit der Eigenschaft url</td>
-		</tr>
-		<tr>
-			<td class="webixdoc_links0"><b>additional_settings</b></td>
-			<td>(<i>object</i>) Ein Objekt mit zusätzlichen Einstellungen. Das Objekt kann folgende Attribute enthalten:
-			<ul><li><b>width</b> - (<i>number|string</i>) die Breite der Ausgabeseite</li><li><b>height</b> - (<i>number|string</i>) die Höhe der Ausgabeseite</li>Die <b>width</b> und <b>height</b> Parameter werden ignoriert, wenn <b>slice_archive</b> angegeben ist.<li><b>slice_archive</b> - (<i>boolean|object</i>) ermöglicht das Speichern großer Diagramme in Teilen und deren Bezug im Archiv. Als Objekt nimmt das Attribut die Optionen <b>width</b> und <b>height</b> entgegen. Falls die Stückgröße nicht definiert ist (d.h. <i>slice_archive: true</i>), gelten die Standardgrößen 1000×1000. </li><li><b>slice_check</b> - (<i>boolean</i>) fügt dem Archiv eine HTML-Seite hinzu. Die Seite ermöglicht es zu prüfen, dass alle Teile korrekt exportiert wurden.</li></ul></td>
-		</tr>
-  </tbody>
-</table>
+| Property | Description |
+| --- | --- |
+| **name** | (*string*) der Name der Ausgabedatei |
+| **skin** | (*'terrace', 'skyblue', 'meadow', 'broadway'*) das Skin des ausgegebenen Gantt-Diagramms |
+| **locale** | (*string*) legt die Sprache fest, die im ausgegebenen Gantt-Diagramm verwendet wird |
+| **start** | (*string*) legt das Startdatum des Datenbereichs fest, der im ausgegebenen Gantt-Diagramm dargestellt wird. Das Datumsformat wird durch die [](api/config/date_format.md)-Konfiguration festgelegt |
+| **end** | (*string*) legt das Enddatum des Datenbereichs fest, der im ausgegebenen Gantt-Diagramm dargestellt wird. Das Datumsformat wird durch die [](api/config/date_format.md)-Konfiguration festgelegt |
+| **data** | (*object*) legt eine benutzerdefinierte Datenquelle fest, die im ausgegebenen Gantt-Diagramm dargestellt wird |
+| **header** | (*string*) legt die Kopfzeile fest, die dem ausgegebenen PDF-Bild hinzugefügt wird. Sie können hier beliebiges HTML verwenden |
+| **footer** | (*string*) legt die Fußzeile fest, die dem ausgegebenen PDF-Bild hinzugefügt wird. Sie können hier beliebiges HTML verwenden |
+| **server** | (*string*) legt den API-Endpunkt für die Anfrage fest. Kann mit der lokalen Installation des Exportdienstes verwendet werden. Der Standardwert ist `https://export.dhtmlx.com/gantt` |
+| **raw** | (*boolean*) legt fest, dass das gesamte Gantt-Markup so exportiert wird, wie es ist, einschließlich aller benutzerdefinierten Elemente. Standardmäßig *false*. [Details lesen](guides/export.md#exportingcustommarkupandstyles) |
+| **callback** | (*function*) Wenn Sie eine URL zum Herunterladen einer erzeugten PNG-Datei erhalten möchten, kann die Eigenschaft callback verwendet werden. Sie erhält ein JSON-Objekt mit der Eigenschaft url |
+| **additional_settings** | (*object*) ein Objekt mit zusätzlichen Einstellungen. Das Objekt kann die folgenden Attribute enthalten:<ul><li><b>width</b> - (<i>number\|string</i>) die Breite der Ausgabeseite</li><li><b>height</b> - (<i>number\|string</i>) die Höhe der Ausgabeseite</li>Die Parameter <b>width</b> und <b>height</b> werden ignoriert, wenn <b>slice_archive</b> angegeben ist.<li><b>slice_archive</b> - (<i>boolean\|object</i>) ermöglicht es, ein großes Diagramm in Teilen zu speichern und die Teile als Archiv zu erhalten. Als Objekt übernimmt das Attribut die Optionen <b>width</b> und <b>height</b>. Wenn die Größe der Teile nicht definiert ist (d. h. <i>slice_archive: true</i>), betragen die Standardgrößen 1000×1000.</li><li><b>slice_check</b> - (<i>boolean</i>) fügt dem Archiv eine HTML-Seite hinzu. Auf dieser Seite können Sie prüfen, ob alle Teile korrekt exportiert wurden.</li></ul> |
 
 ## Exportieren großer Gantt-Diagramme in Teilen
 
@@ -159,7 +120,7 @@ Der Export-Service unterliegt Zeitbeschränkungen.
 Wenn der Prozess länger als 20 Sekunden dauert, wird der Export abgebrochen und der folgende Fehler tritt auf:
 
 ~~~html
-Error: Timeout trigger 20 seconds
+Error: Page render timeout: 20 seconds. Read more here: https://docs.dhtmlx.com/gantt/guides/export-common/#service-limits
 ~~~
 
 Wenn mehrere Benutzer Gantt gleichzeitig exportieren, kann der Vorgang länger dauern als üblich. Das ist jedoch unproblematisch, da die Zeit, die für eine Export-Anfrage eines bestimmten Benutzers aufgewendet wird, separat gezählt wird.
@@ -183,3 +144,5 @@ Wenn Sie große Diagramme exportieren müssen, können Sie ein eigenständiges E
 ### Verwandte Guides
 
 - [Export nach PDF und PNG](guides/export.md)
+
+

@@ -33,32 +33,27 @@ Diese Methode ist in der **export**-Erweiterung definiert, daher müssen Sie das
 :::note
 Hinweis: Wenn Sie eine Gantt-Version verwenden, die älter als 8.0 ist, müssen Sie die Datei `https://export.dhtmlx.com/gantt/api.js` auf Ihrer Seite einbinden, um den Online-Exportdienst zu aktivieren, z. B.:
 
-~~~js
+~~~html
 <script src="codebase/dhtmlxgantt.js"></script>
 <script src="https://export.dhtmlx.com/gantt/api.js"></script>
 ~~~
  
 :::
 
+
 Die **exportToMSProject()** Methode nimmt als Parameter ein Objekt mit einer Reihe von Eigenschaften (alle Eigenschaften sind optional):
 
-- **name** - (*string*) der Dateiname der erzeugten Datei ('gantt.xml' standardmäßig).
-
-- **auto_scheduling** - (*boolean*) gibt den Planungsmodus für Aufgaben im exportierten Projekt an. **true** kennzeichnet Aufgaben als automatisch geplant, **false** als manuell geplant (der Standardzustand).
-
-- **skip_circular_links** - (*boolean*) gibt an, ob zirkuläre Verknüpfungen entfernt werden oder nicht (true – werden entfernt (Standardmodus), false – werden nicht entfernt).
-
-- **project** - (*object*) ermöglicht das Festlegen benutzerdefinierter Eigenschaften für das exportierte Projektobjekt.
-
-- **tasks** - (*object*) ermöglicht das Festlegen benutzerdefinierter Eigenschaften für die exportierten Aufgaben.
-
-- **data** - (*object*) Ermöglicht das Festlegen einer benutzerdefinierten Datenquelle, die im exportierten Gantt-Diagramm dargestellt wird. Es wird erwartet, dass die Eigenschaften **start_date** und **end_date** im Format angegeben werden, das Datum und Uhrzeit umfasst (*%d-%m-%Y %H:%i*).
-
-- **callback** - (*function*) Wenn Sie eine URL zum Herunterladen der generierten XML erhalten möchten, können Sie die Eigenschaft *callback* verwenden. Sie erhält ein JSON-Objekt mit der Eigenschaft *url*.
-
-- **resources** - (*array*) Ermöglicht den Export der Ressourcenliste in eine MS Project-Datei. Falls Ressourcenkalender verwendet werden, müssen Sie -1 für eine Aufgabe in der Eigenschaft CalendarUID während des Exports im **tasks**-Objekt angeben. Dann wird der Ressourcenkalender der Aufgabe verwendet.
-
-- **server** - (*string*) der API-Endpunkt für die Anfrage. Kann mit der lokalen Installation des Export-Dienstes verwendet werden. Der Standardwert ist `https://export.dhtmlx.com/gantt`.
+| Property | Description |
+| --- | --- |
+| **name** | (*string*) der Name der erzeugten Datei (standardmäßig 'gantt.xml'). |
+| **auto_scheduling** | (*boolean*) legt den Planungsmodus für Aufgaben im exportierten Projekt fest. **true** markiert Aufgaben als automatisch geplant, **false** markiert Aufgaben als manuell geplant (Standardzustand). |
+| **skip_circular_links** | (*boolean*) legt fest, ob zirkuläre Verknüpfungen entfernt werden (true – werden entfernt (Standardmodus), false – werden nicht entfernt). |
+| **project** | (*object*) ermöglicht das Festlegen benutzerdefinierter Eigenschaften für die exportierte Projektentität. |
+| **tasks** | (*object*) ermöglicht das Festlegen benutzerdefinierter Eigenschaften für die exportierten Aufgabenelemente. |
+| **data** | (*object*) ermöglicht das Festlegen einer benutzerdefinierten Datenquelle, die im ausgegebenen Gantt-Diagramm dargestellt wird. Die Eigenschaften **start_date** und **end_date** müssen in einem Format angegeben werden, das sowohl Datum als auch Uhrzeit enthält (*%d-%m-%Y %H:%i*). |
+| **callback** | (*function*) Wenn Sie eine URL zum Herunterladen des erzeugten XML erhalten möchten, kann die Eigenschaft *callback* verwendet werden. Sie erhält ein JSON-Objekt mit der Eigenschaft *url*. |
+| **resources** | (*array*) ermöglicht den Export der Ressourcenliste in eine MS-Project-Datei. Wenn Ressourcenkalender verwendet werden, müssen Sie beim Export für eine Aufgabe in der Eigenschaft *CalendarUID* (im Objekt **tasks**) den Wert -1 angeben. Dann verwendet die Aufgabe den Ressourcenkalender. |
+| **server** | (*string*) der API-Endpunkt für die Anfrage. Kann mit der lokalen Installation des Exportdienstes verwendet werden. Der Standardwert ist `https://export.dhtmlx.com/gantt`. |
 
 Check the detailed descriptions of the export settings in the [related section](guides/export-msproject.md#export-settings).
 
@@ -75,3 +70,4 @@ Check the detailed descriptions of the export settings in the [related section](
 
 ### Related Guides
 - [Export und Import aus MS Project](guides/export-msproject.md#export-to-ms-project)
+
