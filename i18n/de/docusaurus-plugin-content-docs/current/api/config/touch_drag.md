@@ -15,12 +15,12 @@ description: "definiert den Zeitraum in Millisekunden, der verwendet wird, um di
 ### Example
 
 ~~~jsx
-gantt.config.touch_drag = 75;
+gantt.config.touch_drag = 200;
 ...
 gantt.init("gantt_here");
 ~~~
 
-**Standardwert:** 500
+**Standardwert:** 75
 
 ### Details
 

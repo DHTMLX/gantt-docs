@@ -15,12 +15,12 @@ description: "定义用于区分长按手势与滚动手势的时间间隔（单
 ### Example
 
 ~~~jsx
-gantt.config.touch_drag = 75;
+gantt.config.touch_drag = 200;
 ...
 gantt.init("gantt_here");
 ~~~
 
-**默认值：** 500
+**默认值：** 75
 
 ### Details
 
