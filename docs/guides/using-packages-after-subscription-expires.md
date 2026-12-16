@@ -48,6 +48,22 @@ Reference the local `.tgz` files in your project's `package.json` instead of the
 
 Then run `npm install` as usual. npm resolves the dependency from the local file, so no registry access is required.
 
+For a PRO wrapper that depends on `@dhx/gantt`, back up both packages at the same version. List both tarballs so npm can resolve the core locally. For example, replace the filenames below with your React wrapper and core archives.
+
+~~~json
+"dependencies": {
+  "@dhx/react-gantt": "file:./lib/wrapper.tgz",
+  "@dhx/gantt": "file:./lib/core.tgz"
+}
+~~~
+
+With pnpm, also add this override to `pnpm-workspace.yaml` at the workspace root. Use the same core archive.
+
+~~~yaml
+overrides:
+  "@dhx/gantt": "file:./lib/core.tgz"
+~~~
+
 ## Publishing to your own private registry
 
 If you maintain your own npm registry, you can republish the backed-up packages there instead of referencing local files. Extract the package into a new folder (or copy it from `node_modules/@dhx/<package-name>`), open its `package.json`, and point `publishConfig` at your registry:

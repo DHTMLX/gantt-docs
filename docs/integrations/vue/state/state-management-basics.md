@@ -6,6 +6,8 @@ description: "Choose a data ownership model for Vue Gantt, wire save callbacks, 
 
 # Data Binding & State Management in Vue Gantt
 
+Community supports task and link data. Resource, assignment and baseline collections in the examples require PRO or an evaluation build. See the [wrapper availability table](guides/editions-comparison.md#wrappers).
+
 This guide helps you choose where your app owns Gantt data and how to keep chart edits synchronized. Pick one ownership model per page and keep it consistent.
 
 Vue Gantt supports two common models:

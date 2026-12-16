@@ -6,6 +6,8 @@ description: "Install agent skills for AI assistants working with DHTMLX Gantt"
 
 # Agent Skills
 
+For the Community edition, use `@dhtmlx/react-gantt-community` for React, `@dhtmlx/vue-gantt-community` for Vue or `@dhtmlx/angular-gantt-community` for Angular. See the [wrapper availability table](guides/editions-comparison.md#wrappers) before using PRO examples.
+
 AI coding assistants such as Claude Code or Codex can generate DHTMLX Gantt code, but they often make mistakes with specialized APIs: wrong prop names, missing CSS imports, incorrect callback signatures, or mixing incompatible data patterns. Agent skills address this by teaching the assistant the correct patterns and known pitfalls before it writes code.
 
 **GitHub:** [DHTMLX/skills](https://github.com/DHTMLX/skills)

@@ -8,8 +8,8 @@ description: "Overview of the official React wrapper: features, props, theming, 
 # React Gantt Overview
 
 :::note
-React Gantt is available under [Commercial, Enterprise and Ultimate licenses](https://dhtmlx.com/docs/products/licenses.shtml).
-If you're using the free Community edition (v10+), a legacy GPL edition (v9.x and earlier), or the Individual edition of Gantt, please refer to the [How to Start](integrations/react/js-gantt-react.md) article for React.
+The PRO wrapper is available under [Commercial, Enterprise and Ultimate licenses](https://dhtmlx.com/docs/products/licenses.shtml).
+For Community (MIT), see the [wrapper availability table](guides/editions-comparison.md#wrappers). If you're using a legacy GPL edition (v9.x and earlier), or the Individual edition of Gantt, please refer to the [How to Start](integrations/react/js-gantt-react.md) article for React.
 :::
 
 ## Overview
@@ -35,7 +35,9 @@ If you use an AI coding assistant, the [DHTMLX React Gantt agent skill](integrat
 
 ## Installation and NPM Access
 
-For up-to-date installation instructions for both the Evaluation and Professional builds, including npm registry configuration and offline examples, see the [Installation Guide](integrations/react/installation.md).
+For up-to-date installation instructions for the Community, Evaluation and Professional builds, including npm registry configuration and offline examples, see the [Installation Guide](integrations/react/installation.md).
+
+The Community package (`@dhtmlx/react-gantt-community`) installs `dhtmlx-gantt`. The PRO wrapper installs `@dhx/gantt`. The public npm trial includes the core.
 
 Once you have installed the package, you can import the wrapper in your React code as follows:
 

@@ -6,6 +6,10 @@ description: "Full reference of Angular Gantt inputs, outputs, callback contract
 
 # Using DHTMLX Gantt Properties in Angular Gantt
 
+**PRO only** (including evaluation builds) — the inputs `resources`, `resourceAssignments`, `baselines`, `resourceFilter`, `markers` and `groupTasks`. See the [wrapper availability table](guides/editions-comparison.md#wrappers).
+
+The Community component omits these inputs. With Angular template checking enabled, binding to one can produce `NG8002`. Remove the binding or use PRO. `GanttTaskFormService` also requires PRO. In Community, calendar settings have no effect and enabling a PRO plugin does not activate it.
+
 This page documents the public wrapper surface of `@dhtmlx/trial-angular-gantt` and `@dhx/angular-gantt`.
 
 ## Available Inputs

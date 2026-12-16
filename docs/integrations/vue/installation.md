@@ -1,24 +1,37 @@
 ---
 title: Installing Vue Gantt
 sidebar_label: Installation
-description: "How to install the evaluation or professional version of Vue Gantt via npm or yarn."
+description: "How to install the Community, evaluation or PRO version of Vue Gantt via npm or yarn."
 ---
 
 # Installing Vue Gantt
 
-Vue Gantt is available in two distributions:
+Vue Gantt has three distributions.
 
-1. **Evaluation version** publicly available on npm, includes a trial watermark, and can optionally be paired with a free evaluation period that grants access to technical support.
-2. **Professional (commercial) version** available from the private DHTMLX npm repository and intended for production use.
+1. **Community (MIT)** for the free edition.
+2. **Evaluation version** publicly available on npm, includes a trial watermark, and can optionally be paired with a free evaluation period that grants access to technical support.
+3. **Professional (commercial) version** available from the private DHTMLX npm repository and intended for production use.
 
-Both packages contain the same API.
+The evaluation and Professional packages have the same API. See the [wrapper availability table](guides/editions-comparison.md#wrappers) for features that require PRO.
+
+Install only the wrapper. The PRO package installs `@dhx/gantt` at the same version. The public npm trial includes the core. The private trial (`@dhx/trial-vue-gantt`) installs `@dhx/trial-gantt` at the same version.
+
+## Community Edition (MIT)
+
+Install the Community wrapper with npm.
+
+~~~bash
+npm install @dhtmlx/vue-gantt-community
+~~~
+
+It installs the matching version of `dhtmlx-gantt`. Use `@dhtmlx/vue-gantt-community` for component imports and `@dhtmlx/vue-gantt-community/dist/vue-gantt.css` for styles.
 
 ## Prerequisites
 
 - Vue 3 project (or a project where you plan to add Vue 3)
 - Node.js installed
 - npm or Yarn available
-- DHTMLX private npm access (professional package only)
+- DHTMLX private npm access (PRO and private trial packages)
 
 ## Install The Evaluation Package (Public npm)
 

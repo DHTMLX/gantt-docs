@@ -62,7 +62,7 @@ Browse the public Angular Gantt examples for runnable demos of the wrapper:
 
 Choose the integration path based on how much Angular integration you need:
 
-- Choose the **official wrapper** (`@dhtmlx/trial-angular-gantt` or `@dhx/angular-gantt`) when you want Angular inputs/outputs, lifecycle integration, and wrapper-managed synchronization.
+- Choose the **official wrapper** (`@dhtmlx/angular-gantt-community` for Community, `@dhtmlx/trial-angular-gantt` or `@dhx/angular-gantt`) when you want Angular inputs/outputs, lifecycle integration, and wrapper-managed synchronization.
 - Choose **low-level JS integration** only when you need fully manual control over the Gantt lifecycle and direct DOM integration.
 
 Use [dhtmlxGantt with Angular (Low-Level Integration)](integrations/angular/js-gantt-angular.md) for the low-level path.
