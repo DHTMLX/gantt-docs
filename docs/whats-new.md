@@ -11,7 +11,7 @@ Updating from an earlier version? Check the [migration guide](migration.md) for 
 
 ## 10.1.2
 
-<span class='release_date'>Bugfix release</span>
+<span class='release_date'>December 18, 2026. Bugfix release</span>
 
 ### Updates
 
