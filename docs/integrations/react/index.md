@@ -17,7 +17,7 @@ If you use an AI coding assistant, the [DHTMLX React Gantt agent skill](integrat
 
 If you're new to the wrapper, follow this order:
 
-1. [Installation](integrations/react/installation.md) - choose Evaluation (public npm) or Professional (private npm) version of React Gantt.
+1. [Installation](integrations/react/installation.md) - choose Community (MIT, `@dhtmlx/react-gantt-community`), Evaluation (public npm) or Professional (private npm) version of React Gantt.
 2. [Quick Start](integrations/react/quick-start.md) - render your first chart and verify the setup.
 3. [Configuration](integrations/react/overview.md) - learn how to work with props, templates, and event handlers.
 

@@ -5,6 +5,8 @@ sidebar_label: "How to Start with dhtmlxGantt"
 
 # How to Start with dhtmlxGantt 
 
+For the Community edition, use `@dhtmlx/react-gantt-community` for React, `@dhtmlx/vue-gantt-community` for Vue or `@dhtmlx/angular-gantt-community` for Angular. See the [wrapper availability table](guides/editions-comparison.md#wrappers) before using PRO examples.
+
 ## How to Start with Gantt and Front-End
 
 Here's the overview of guides which tell you about basic Gantt initialization with popular front-end frameworks.

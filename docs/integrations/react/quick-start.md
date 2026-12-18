@@ -7,8 +7,8 @@ description: "Step-by-step guide to using the React Gantt component"
 # Quick Start with React Gantt
 
 :::note
-This tutorial covers the React wrapper included in the **Commercial, Enterprise, and Ultimate** editions of DHTMLX Gantt. 
-If you are using the free **Community** edition (v10+), a legacy **GPL** edition (v9.x and earlier), or the **Individual** edition, follow the alternative guide: 
+This tutorial uses the trial wrapper. To use the Community edition (MIT), replace `@dhtmlx/trial-react-gantt` with `@dhtmlx/react-gantt-community` in the install command and imports, including the CSS path. See the [wrapper availability table](guides/editions-comparison.md#wrappers).
+If you are using a legacy **GPL** edition (v9.x and earlier) or the **Individual** edition, follow the alternative guide:
 [How to Start with React](integrations/react/js-gantt-react.md).
 :::
 

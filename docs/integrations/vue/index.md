@@ -50,7 +50,7 @@ Use this order if you are new to the wrapper:
 
 Pick the integration path based on how much lifecycle and sync logic you want to manage yourself.
 
-- Use the **official wrapper** (`@dhtmlx/trial-vue-gantt` or `@dhx/vue-gantt`) for Vue props/events, wrapper-managed synchronization, and typed helper APIs.
+- Use the **official wrapper** (`@dhtmlx/vue-gantt-community` for Community, `@dhtmlx/trial-vue-gantt` or `@dhx/vue-gantt`) for Vue props/events, wrapper-managed synchronization, and typed helper APIs.
 - Use **low-level JS integration** only when you want direct control over instance lifecycle and manual API orchestration.
 
 For the low-level path, use [dhtmlxGantt with Vue.js (Low-Level Integration)](integrations/vue/js-gantt-vue.md).

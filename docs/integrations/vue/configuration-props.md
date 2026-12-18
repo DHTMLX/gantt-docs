@@ -6,6 +6,10 @@ description: "Reference for VueGantt props, data/lifecycle contracts, and export
 
 # Using DHTMLX Gantt Properties in VueGantt
 
+**PRO only** (including evaluation builds) — the props `resources`, `resourceAssignments`, `baselines`, `resourceFilter`, `markers` and `groupTasks`. See the [wrapper availability table](guides/editions-comparison.md#wrappers).
+
+Community ignores these attributes in camelCase and kebab-case and warns once per feature. In Community, `data.load` and `data.batchSave` support only tasks and links. `useResourceAssignments`, `useEffortDriven`, `useWBS` and `useTaskForm` require PRO, as do `undo` and `redo` on `useGanttActions`. In Community, `useWorkTime` ignores calendars and enabling a PRO plugin does not activate it.
+
 This page documents the public Vue wrapper surface for `@dhtmlx/trial-vue-gantt` and `@dhx/vue-gantt`.
 
 Use it as a reference after [Overview](integrations/vue/overview.md) or [Quick Start](integrations/vue/quick-start.md).
@@ -365,7 +369,7 @@ From `@dhtmlx/trial-vue-gantt` or `@dhx/vue-gantt`:
 
 ### Type Exports
 
-Import every type from the wrapper package itself (`@dhx/vue-gantt` or `@dhtmlx/trial-vue-gantt`). The wrapper bundles the underlying Gantt engine and re-exports its types alongside the Vue-specific ones - there is no separate `@dhx/gantt` package to install or import from.
+Import types from the Vue wrapper you installed. It re-exports core types alongside the Vue-specific types. The PRO wrapper installs `@dhx/gantt` as a dependency.
 
 **Wrapper-owned types**
 
@@ -386,7 +390,7 @@ Import every type from the wrapper package itself (`@dhx/vue-gantt` or `@dhtmlx/
 
 **Frequently used types from the Gantt engine**
 
-The wrapper re-exports every type from the underlying Gantt engine. The ones below come up most often in wrapper code - each row maps a core type to where it shows up in the Vue API.
+The wrapper re-exports types from the underlying Gantt engine. The ones below come up most often in wrapper code - each row maps a core type to where it shows up in the Vue API.
 
 | Export | Where it appears in wrapper code |
 |--------|------------|

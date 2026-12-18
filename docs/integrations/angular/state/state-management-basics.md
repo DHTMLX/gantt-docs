@@ -6,6 +6,8 @@ description: "Choose the right data ownership model, implement callback contract
 
 # Data Binding & State Management in Angular Gantt
 
+Community supports task and link data. Resource, assignment and baseline collections in the examples require PRO or an evaluation build. See the [wrapper availability table](guides/editions-comparison.md#wrappers).
+
 Angular Gantt supports two data ownership models:
 
 1. **Angular state/store as source of truth** (recommended for most applications).

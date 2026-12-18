@@ -7,7 +7,7 @@ sidebar_label: "Third Party Licenses"
 
 This page lists third-party software notices and license terms for components distributed as part of **DHTMLX React Gantt**.
 
-DHTMLX React Gantt is a bundled distribution that includes the DHTMLX Gantt JavaScript library. As a result, all third-party components redistributed with DHTMLX Gantt also apply to React Gantt.
+DHTMLX React Gantt uses the DHTMLX Gantt JavaScript library. The PRO wrapper installs the library as a dependency. As a result, all third-party components redistributed with DHTMLX Gantt also apply to React Gantt.
 
 This page additionally lists third-party components specific to the React wrapper and to the optional React samples application.
 

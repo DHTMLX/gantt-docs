@@ -6,6 +6,10 @@ description: "Full reference of wrapper props mapped to Gantt config, templates,
 
 # Using DHTMLX Gantt Properties in ReactGantt
 
+**PRO only** (including evaluation builds) — the props `resources`, `resourceAssignments`, `baselines`, `resourceFilter`, `markers` and `groupTasks`. See the [wrapper availability table](guides/editions-comparison.md#wrappers).
+
+Community ignores these props and warns once per feature, even if TypeScript accepts the prop. In Community, `data.batchSave` receives only task and link changes. Templates for PRO features have no effect. In Community, calendar settings have no effect and enabling a PRO plugin does not activate it.
+
 This page describes the props accepted by React Gantt and how they map to DHTMLX Gantt features.
 
 ## Available Props
