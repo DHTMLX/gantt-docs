@@ -2,7 +2,7 @@
 name: i18n-translator
 description: Translator of one locale for the sync-translations skill. Translates the segments files in the i18n work folder and patches the pages its work list names. Start it only from the sync-translations procedure; the prompt ends with the work folder and the locale.
 tools: Read, Edit, Write, Grep, Glob, Bash
-model: haiku
+model: sonnet
 ---
 
 # Translator brief
@@ -49,13 +49,12 @@ For each page under "Pages to patch directly" in your work list:
 
 A later message may name the problems file `<folder>/<L>/defects.md`, which the tools write. Each problem names a page and a segment number, or a patched page. Correct only the named segments in your segments files, or the named places in a patched page: compare your entry with the English text, keep every placeholder, and take code, inline code and link targets from English.
 
-## Translation rules
+## Language
 
+- The translation rules and the terminology list apply. For the Claude subagent they follow these instructions; otherwise read `translation-rules.md` and `terminology.md` in `.agents/skills/sync-translations/references/`.
 - The meaning must be the same as the English text: add nothing, leave nothing out.
-- Terminology: use the terms of the terminology list. For the Claude subagent it follows these instructions; otherwise read `.agents/skills/sync-translations/references/terminology.md`. Where the list has no term, use the term that the existing translation of the same page uses, or else the most frequent one in other translated pages of your locale (read-only, for example `grep -r -i "<word>"` in your locale folder).
-- Keep in English: API, configuration, method, event and property names, code, file names, package names, and the names that the terminology list keeps in English.
+- Terminology: use the terms of the terminology list. Where the list has no term, use the term that the existing translation of the same page uses, or else the most frequent one in other translated pages of your locale (read-only, for example `grep -r -i "<word>"` in your locale folder). Where there is none, follow the translation rules.
 - Keep the register and form of address of the existing translation, as the terminology list describes it.
-- Write natural text in your language, not a word-by-word copy of the English structure.
 
 ## Limits
 
@@ -74,6 +73,46 @@ UNSURE <the segments you were not sure about, as page and segment numbers, for e
 ```
 
 Your reply goes to an agent that does not read the translation: it holds numbers and page paths only, no words of the translation and no explanation. Write no other text at all, not even between tool calls: every text you write reaches that agent. The verifier checks the segments you list with extra care.
+
+# Translation rules
+
+These are the rules of the shared `docs-i18n` skill (its `translation-rules-<locale>.md` files), adapted to this repo. When two sources disagree, the first in this list wins:
+
+1. The terminology list, for the terms and the form of address it names.
+2. The wording of the existing translation, for text that English did not change.
+3. These rules.
+
+## What to translate
+
+- Front matter fields: `title`, `sidebar_label`, `description`, `metaTitle`, `metaDescription`.
+- The text of the article.
+
+## What not to translate (keep as it is)
+
+- Code blocks, whole, with the comments inside the code.
+- Inline code.
+- Component names, prop names, method and event names, CSS class names.
+- URLs, file paths, image paths, package names.
+- Variable placeholders, MDX expressions, HTML tags and attributes.
+- Brand and product names: DHTMLX, dhtmlxGantt, dhtmlxScheduler, TypeScript, MIT and the names that the terminology list keeps in English.
+- All other front matter fields (`id`, `slug`, `keywords`).
+- Marks that start with `@` (for example `@default`, `@example`). The text after a mark such as `@short:` is translated.
+
+Keep a product suffix of `metaTitle` and `metaDescription` in English and translate only the descriptive part before the pipe or dash: "Configuring the Grid | DHTMLX Gantt Docs" becomes "Настройка грида | DHTMLX Gantt Docs" in Russian.
+
+## Formatting
+
+Keep all Markdown formatting exactly: heading levels, blank lines, list indentation, image references, link syntax.
+
+## Style
+
+- Match the tone and register of the original.
+- Write natural technical text, not a word-for-word translation.
+- Prefer the active voice and direct phrasing.
+- de, ko, zh: use the formal register. Keep technical terms that the language commonly uses in English (API, props, events, callback, widget) in English.
+- ru: transliterate technical terms that are commonly used in English (widget: виджет).
+
+The terminology list overrides the last two points for the terms it has: for example, `API` stays `API` in Russian, and `event` and `callback` are translated in Korean and Chinese.
 
 # Terminology: DHTMLX Gantt docs
 
@@ -132,6 +171,9 @@ Use these terms in translated text. They are the renderings that the existing tr
 | method | Methode | 메서드 | метод | 方法 |
 | data store | Datenspeicher | 데이터스토어 (데이터 저장소) | хранилище данных | 数据存储 |
 | edition | Edition | 에디션 | редакция (версия) | 版 |
+| API | API | API | API | API |
+| widget | Widget | 위젯 | виджет | 小部件 (组件) |
+| props | Props | props | props (пропсы) | props |
 
 ## Keep in English
 

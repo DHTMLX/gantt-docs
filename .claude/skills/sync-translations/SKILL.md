@@ -1,6 +1,6 @@
 ---
 name: sync-translations
-description: Sync the de, ko, ru and zh translations of this docs repo with the English pages - find the out-of-date and missing translations, translate only the changed text with subagents, check, verify, and record the sync. Use when asked to "sync the translations", "update the translations", "translate page X", to check which translations are out of date, or after English pages changed.
+description: Sync the de, ko, ru and zh translations of this docs repo with the English pages - find the out-of-date and missing translations, translate only the changed text with subagents, check, verify, record the sync and build. Use when asked to "sync the translations", "update the translations", "translate page X", "validate the ru build", to check which translations are out of date, or after English pages changed. In this repo, use it instead of the shared docs-i18n skill, whose translation rules it follows.
 ---
 
 # Sync translations

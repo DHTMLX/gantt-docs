@@ -432,7 +432,7 @@ function translate(file, texts) {
 test("prepare, build and finish sync a stale page and a page with no translation", () => withFolder((repo) => {
   syncedRepo(repo);
   const work = join(repo, ".i18n-work");
-  const options = { repo, work: null, locales: ["de"], pages: [], missing: true, whole: false, reset: false };
+  const options = { repo, work: null, locales: ["de"], pages: [], staleOnly: false, whole: false, reset: false };
   assert.equal(quietly(() => prepare(options)), 0);
   const state = JSON.parse(readFileSync(join(work, "de", "state.json"), "utf8"));
   assert.deepEqual(state.pages.map((p) => [p.page, p.procedure, p.segments]), [["new.md", "whole", 2], ["page.md", "delta", 1]]);
@@ -459,7 +459,7 @@ test("prepare, build and finish sync a stale page and a page with no translation
 
 test("build reports segment errors and new checker defects, and finish waits for a clean build", () => withFolder((repo) => {
   syncedRepo(repo);
-  const options = { repo, work: null, locales: ["de"], pages: [], missing: false, whole: false, reset: false };
+  const options = { repo, work: null, locales: ["de"], pages: [], staleOnly: true, whole: false, reset: false };
   quietly(() => prepare(options));
   const seg = join(repo, ".i18n-work", "de", "segments", "page.md.seg");
   const defects = () => readFileSync(join(repo, ".i18n-work", "de", "defects.md"), "utf8");
@@ -486,7 +486,7 @@ test("build reports segment errors and new checker defects, and finish waits for
 
 test("prepare refuses uncommitted pages and an unfinished sync; build refuses changed English", () => withFolder((repo) => {
   syncedRepo(repo);
-  const options = { repo, work: null, locales: ["de"], pages: [], missing: false, whole: false, reset: false };
+  const options = { repo, work: null, locales: ["de"], pages: [], staleOnly: true, whole: false, reset: false };
   put(repo, `${DE}/page.md`, "# Titel\n\nEigene Änderung.\n");
   assert.throws(() => prepare(options), /uncommitted changes in pages to sync[\s\S]*page\.md/u);
   git(repo, ["checkout", "--", `${DE}/page.md`]);
@@ -502,7 +502,7 @@ test("a page that does not align is patched by hand; build keeps its line ending
   // An extra paragraph: the translation no longer aligns with English block by block.
   put(repo, `${DE}/page.md`, "# Titel\r\n\r\nErster Absatz ohne Code.\r\n\r\nNoch ein Absatz.\r\n\r\n## Verwendung {#usage}\r\n\r\nAlter Text.\r\n");
   commit(repo, "extra paragraph");
-  const options = { repo, work: null, locales: ["de"], pages: [], missing: false, whole: false, reset: false };
+  const options = { repo, work: null, locales: ["de"], pages: [], staleOnly: true, whole: false, reset: false };
   quietly(() => prepare(options));
   const state = JSON.parse(readFileSync(join(repo, ".i18n-work", "de", "state.json"), "utf8"));
   assert.equal(state.pages[0].procedure, "patch");
@@ -529,12 +529,13 @@ test("the Claude agent files carry the skill's briefs", () => {
   withFolder((repo) => {
     put(repo, ".agents/skills/sync-translations/references/translator-brief.md", "Brief.\n");
     put(repo, ".agents/skills/sync-translations/references/verifier-brief.md", "Verify.\n");
+    put(repo, ".agents/skills/sync-translations/references/translation-rules.md", "Rules.\n");
     put(repo, ".agents/skills/sync-translations/references/terminology.md", "Terms.\n");
     put(repo, ".claude/agents/i18n-translator.md", "---\nname: i18n-translator\n---\nOld.\n");
-    put(repo, ".claude/agents/i18n-verifier.md", "---\nname: i18n-verifier\n---\n\nVerify.\n\nTerms.\n");
+    put(repo, ".claude/agents/i18n-verifier.md", "---\nname: i18n-verifier\n---\n\nVerify.\n\nRules.\n\nTerms.\n");
     assert.deepEqual(checkAgents(repo).map((r) => r.state), ["differs", "ok"]);
     assert.deepEqual(checkAgents(repo, { write: true }).map((r) => r.state), ["written", "ok"]);
-    assert.equal(readFileSync(join(repo, ".claude/agents/i18n-translator.md"), "utf8"), "---\nname: i18n-translator\n---\n\nBrief.\n\nTerms.\n");
+    assert.equal(readFileSync(join(repo, ".claude/agents/i18n-translator.md"), "utf8"), "---\nname: i18n-translator\n---\n\nBrief.\n\nRules.\n\nTerms.\n");
   });
 });
 
@@ -546,7 +547,7 @@ test("without --repo the tool works on the docs repo that holds it, from any fol
 
 // ---------------------------------------------------------------- review round 1 (task 11)
 
-const batch = (repo, more = {}) => ({ repo, work: null, locales: ["de"], pages: [], missing: false, whole: false, reset: false, ...more });
+const batch = (repo, more = {}) => ({ repo, work: null, locales: ["de"], pages: [], staleOnly: true, whole: false, reset: false, ...more });
 const workFile = (repo, name) => readFileSync(join(repo, ".i18n-work", "de", name), "utf8");
 
 test("finish refuses a page whose English changed after the build, and records nothing", () => withFolder((repo) => {
@@ -675,7 +676,7 @@ test("generated git commands work with a space in the repo and work folder paths
   }
 }));
 
-test("prepare within limits takes the stale pages that fit and leaves whole pages out", () => withFolder((repo) => {
+test("prepare within limits takes the changed pages first, then the new ones, as long as they fit", () => withFolder((repo) => {
   syncedRepo(repo);
   put(repo, "docs/second.md", "# Second\n\nOld second text.\n");
   put(repo, `${DE}/second.md`, "# Zweite\n\nAlter zweiter Text.\n");
@@ -687,13 +688,19 @@ test("prepare within limits takes the stale pages that fit and leaves whole page
   const log = console.log;
   console.log = (line) => out.push(line);
   try {
-    assert.equal(prepare(batch(repo, { missing: true, maxPages: 1, maxSegments: 300 })), 0);
+    assert.equal(prepare(batch(repo, { staleOnly: false, maxPages: 1, maxSegments: 300 })), 0);
   } finally {
     console.log = log;
   }
   const state = JSON.parse(workFile(repo, "state.json"));
   assert.deepEqual(state.pages.map((p) => p.page), ["page.md"]);
-  assert.match(out.join("\n"), /not included: .*missing 1.*stale 1 over the limits/u);
+  // new.md sorts before page.md, but a changed page goes first.
+  assert.match(out.join("\n"), /not included: 2 over the limits/u);
+  quietly(() => prepare(batch(repo, { staleOnly: false, reset: true, maxPages: 3, maxSegments: 300 })));
+  assert.deepEqual(JSON.parse(workFile(repo, "state.json")).pages.map((p) => p.page).sort(), ["new.md", "page.md", "second.md"]);
+  // Replacing a translation needs the writer: it stays out.
+  quietly(() => prepare(batch(repo, { pages: ["page.md"], whole: true, reset: true, maxPages: 3, maxSegments: 300 })));
+  assert.deepEqual(JSON.parse(workFile(repo, "state.json")).pages, []);
 }));
 
 test("prepare names the stage of each locale of an unfinished sync", () => withFolder((repo) => {
@@ -717,3 +724,142 @@ test("sync mark drops the record of a translated page that was deleted or moved,
   quietly(() => syncMark({ repo, locale: "de", pages: ["page.md"], commit: null, write: true }));
   assert.deepEqual(Object.keys(readRecord(repo, "de").pages), ["orphan.md", "page.md"]);
 }));
+
+// ---------------------------------------------------------------- the same results as the shared docs-i18n skill
+
+const marker = (repo) => readFileSync(join(repo, DE, ".sync"), "utf8").trim();
+const headOf = (repo) => execFileSync("git", ["-C", repo, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+const LONG = "\n\nThis text stays as it is.\n\nSo does this longer text of the page.\n";
+const LONG_DE = "\n\nDieser Text bleibt, wie er ist.\n\nDieser längere Text der Seite auch.\n";
+
+// A German translation of docs/old/a.md, synced; then English changes with `change`.
+function movedRepo(repo, change, { synced = true } = {}) {
+  git(repo, ["init", "-q"]);
+  git(repo, ["config", "core.autocrlf", "false"]);
+  put(repo, "docs/keep.md", "# Keep\n");
+  put(repo, "docs/old/a.md", `# Title\n\nOld text.${LONG}`);
+  put(repo, `${DE}/keep.md`, "# Behalten\n");
+  put(repo, `${DE}/old/a.md`, `# Titel\n\nAlter Text.${LONG_DE}`);
+  commit(repo, "first");
+  quietly(() => syncMark({ repo, locale: "de", pages: synced ? ["keep.md", "old/a.md"] : ["keep.md"], commit: null, write: true }));
+  commit(repo, "record");
+  rmSync(join(repo, "docs/old"), { recursive: true });
+  change();
+  commit(repo, "change");
+}
+
+test("the translation of a renamed page moves and gets only the changed text", () => withFolder((repo) => {
+  movedRepo(repo, () => put(repo, "docs/new/b.md", `# Title\n\nNew text.${LONG}`));
+  // The writer may name the page by its old path.
+  for (const pages of [["old/a.md"], []]) {
+    quietly(() => prepare(batch(repo, { pages, reset: true })));
+    const state = JSON.parse(workFile(repo, "state.json"));
+    assert.deepEqual(state.pages.map((p) => [p.page, p.movedFrom, p.procedure, p.segments]), [["new/b.md", "old/a.md", "delta", 1]]);
+  }
+  const seg = join(repo, ".i18n-work", "de", "segments", "new/b.md.seg");
+  translate(seg, [""]);
+  assert.equal(quietly(() => build(batch(repo))), 1);
+  // A failed build leaves the translation where it was.
+  assert.match(readFileSync(join(repo, `${DE}/old/a.md`), "utf8"), /Alter Text/u);
+  assert.ok(!existsSync(join(repo, `${DE}/new`)));
+  writeFileSync(seg, formatSegments([{ index: 1, kind: "paragraph", text: "Neuer Text." }]), "utf8");
+  assert.equal(quietly(() => build(batch(repo))), 0);
+  assert.equal(quietly(() => build(batch(repo))), 0);
+  assert.equal(readFileSync(join(repo, `${DE}/new/b.md`), "utf8"), `# Titel\n\nNeuer Text.${LONG_DE}`);
+  assert.ok(!existsSync(join(repo, `${DE}/old`)));
+  assert.equal(quietly(() => finish(batch(repo))), 0);
+  assert.deepEqual(Object.keys(readRecord(repo, "de").pages), ["keep.md", "new/b.md"]);
+  assert.deepEqual(pageStatuses(repo, "de").map((s) => s.status), ["synced", "synced"]);
+}));
+
+test("a page that was only renamed needs no translator; one with an unknown state is translated whole", () => {
+  withFolder((repo) => {
+    movedRepo(repo, () => put(repo, "docs/new/b.md", `# Title\n\nOld text.${LONG}`));
+    quietly(() => prepare(batch(repo)));
+    assert.equal(JSON.parse(workFile(repo, "state.json")).pages[0].procedure, "code");
+    assert.equal(quietly(() => build(batch(repo))), 0);
+    assert.equal(readFileSync(join(repo, `${DE}/new/b.md`), "utf8"), `# Titel\n\nAlter Text.${LONG_DE}`);
+  });
+  withFolder((repo) => {
+    movedRepo(repo, () => put(repo, "docs/new/b.md", `# Title\n\nOld text.${LONG}`), { synced: false });
+    quietly(() => prepare(batch(repo)));
+    const [item] = JSON.parse(workFile(repo, "state.json")).pages;
+    assert.deepEqual([item.page, item.movedFrom, item.procedure, item.segments], ["new/b.md", "old/a.md", "whole", 4]);
+  });
+});
+
+test("a rename that changes only letter case keeps the translation", () => withFolder((repo) => {
+  movedRepo(repo, () => {
+    git(repo, ["config", "core.ignorecase", "false"]);
+    put(repo, "docs/Old/A.md", `# Title\n\nNew text.${LONG}`);
+  });
+  quietly(() => prepare(batch(repo)));
+  const [item] = JSON.parse(workFile(repo, "state.json")).pages;
+  assert.deepEqual([item.page, item.movedFrom, item.procedure], ["Old/A.md", "old/a.md", "delta"]);
+  translate(join(repo, ".i18n-work", "de", "segments", "Old/A.md.seg"), ["Neuer Text."]);
+  assert.equal(quietly(() => build(batch(repo))), 0);
+  assert.equal(quietly(() => build(batch(repo))), 0);
+  assert.equal(readFileSync(join(repo, `${DE}/Old/A.md`), "utf8"), `# Titel\n\nNeuer Text.${LONG_DE}`);
+  assert.equal(quietly(() => finish(batch(repo))), 0);
+  assert.deepEqual(Object.keys(readRecord(repo, "de").pages), ["Old/A.md", "keep.md"]);
+}));
+
+test("the translation of a deleted page goes; a page that English never had stays", () => withFolder((repo) => {
+  movedRepo(repo, () => {});
+  put(repo, `${DE}/own.md`, "# Eigene Seite\n");
+  commit(repo, "own page");
+  quietly(() => prepare(batch(repo)));
+  assert.deepEqual(JSON.parse(workFile(repo, "state.json")).pages.map((p) => [p.page, p.procedure]), [["old/a.md", "delete"]]);
+  assert.ok(existsSync(join(repo, `${DE}/old/a.md`)));
+  assert.equal(quietly(() => build(batch(repo))), 0);
+  assert.equal(quietly(() => build(batch(repo))), 0);
+  assert.equal(quietly(() => finish(batch(repo))), 0);
+  assert.ok(!existsSync(join(repo, `${DE}/old`)));
+  assert.ok(existsSync(join(repo, `${DE}/own.md`)));
+  assert.deepEqual(Object.keys(readRecord(repo, "de").pages), ["keep.md"]);
+}));
+
+test("build keeps a renamed or deleted page that was edited after prepare", () => withFolder((repo) => {
+  movedRepo(repo, () => {});
+  quietly(() => prepare(batch(repo)));
+  put(repo, `${DE}/old/a.md`, "# Titel\n\nEigene Änderung.\n");
+  assert.throws(() => build(batch(repo)), /edited after prepare: old\/a\.md/u);
+  assert.match(readFileSync(join(repo, `${DE}/old/a.md`), "utf8"), /Eigene/u);
+}));
+
+test("the .sync marker of docs-i18n is HEAD when nothing is missed, and older than every missed change", () => withFolder((repo) => {
+  syncedRepo(repo);
+  const changedOnly = () => execFileSync("git", ["-C", repo, "diff", "--name-only", marker(repo), "HEAD", "--", "docs"], { encoding: "utf8" }).trim().split("\n");
+  const options = batch(repo);
+  // page.md is synced, new.md (in the first commit, so no commit is older) has no translation.
+  quietly(() => prepare(options));
+  translate(join(repo, ".i18n-work", "de", "segments", "page.md.seg"), ["Neuer Text, siehe ⟦1⟧."]);
+  quietly(() => build(options));
+  quietly(() => finish(options));
+  assert.ok(!existsSync(join(repo, DE, ".sync")));
+
+  put(repo, `${DE}/new.md`, "# Neue Seite\n\nZuerst `init()` aufrufen.\n");
+  quietly(() => syncMark({ repo, locale: "de", pages: ["new.md"], commit: null, write: true }));
+  assert.equal(marker(repo), headOf(repo));
+  commit(repo, "translations");
+
+  // A commit that does not touch docs/ leaves the marker as it is.
+  const kept = marker(repo);
+  quietly(() => syncMark({ repo, locale: "de", pages: ["new.md"], commit: null, write: true }));
+  assert.equal(marker(repo), kept);
+
+  put(repo, "docs/new.md", "# New page\n\nCall `init()` before anything else.\n");
+  commit(repo, "missed change");
+  put(repo, "docs/page.md", "# Title\n\nFirst paragraph with `code()`.\n\n## Usage\n\nNewest text.\n");
+  put(repo, "docs/third.md", "# Third\n");
+  commit(repo, "ported change and a missed page");
+  quietly(() => syncMark({ repo, locale: "de", pages: ["page.md"], commit: null, write: true }));
+  assert.ok(["docs/new.md", "docs/third.md"].every((p) => changedOnly().includes(p)), changedOnly().join(", "));
+}));
+
+test("metaTitle and metaDescription are translated, other front matter is not", () => {
+  const text = "---\ntitle: A page\nmetaTitle: \"Configuring the Grid | DHTMLX Gantt Docs\"\nmetaDescription: How to configure it\nslug: a-page\nkeywords: grid\n---\n\nText.\n";
+  assert.deepEqual(extractSegments(text).map((e) => e.kind), ["title", "metaTitle", "metaDescription", "paragraph"]);
+  const kinds = checkPage(decoded(text), decoded(text.replace("metaDescription: How to configure it", "metaDescription:").replace("A page", "Eine Seite")), "de").map((f) => f.kind);
+  assert.ok(kinds.includes("front-matter"));
+});

@@ -15,7 +15,7 @@ Your task message ends with two lines: `Work folder: <folder>` and `Locale: <L>`
 For each changed item, judge only these three things:
 
 1. Meaning: the translation says what the English says. Nothing is added, left out or changed.
-2. Terminology: the terms are the ones of the terminology list (for the Claude subagent it follows these instructions; otherwise read `.agents/skills/sync-translations/references/terminology.md`), and the ones that the rest of the translation uses. Names that the list keeps in English stay in English.
+2. Terminology: the terms are the ones of the terminology list, and the ones that the rest of the translation uses. What the translation rules or the list keep in English stays in English. For the Claude subagent the rules and the list follow these instructions; otherwise read `translation-rules.md` and `terminology.md` in `.agents/skills/sync-translations/references/`.
 3. Language: the text reads naturally in the target language, with correct grammar, in the register and form of address of the rest of the page.
 
 Do not judge code, code-fence info strings, link targets, markup, structure, line endings or encoding: the tools have done that. Do not judge items that did not change. If a changed item uses a different term than the unchanged text around it, correct the changed item.

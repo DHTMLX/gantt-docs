@@ -1,8 +1,8 @@
-import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { checkPage } from "./check.mjs";
 import { decodePage, readPage } from "./text.mjs";
-import { historyByPath, commitsSince, resolveCommit, showFile } from "./git.mjs";
+import { git, historyByPath, commitsSince, resolveCommit, showFile } from "./git.mjs";
 import { englishRoot, localeRoot, listPages, locales, toPosix } from "./repo.mjs";
 
 // The per-page sync record of a locale: `.sync.json` in the locale's docs folder.
@@ -10,7 +10,10 @@ import { englishRoot, localeRoot, listPages, locales, toPosix } from "./repo.mjs
 // The commit is the English commit whose version of `docs/<page>` the translation matches; null
 // means "not known, needs a check". Docusaurus ignores the file (a dotfile, not Markdown).
 const RECORD = ".sync.json";
-const LEGACY_MARKER = ".sync";
+// The marker of the shared `docs-i18n` skill: one English commit for the whole locale. That skill
+// ports `git diff <commit>..HEAD -- docs`, and translates the whole locale again when the file is not
+// there. This tool only writes it, so that either skill can run on the repo.
+const SHARED_MARKER = ".sync";
 // Findings that make a recorded version doubtful: the page structure differs from that version.
 const STRUCTURAL = new Set(["headings", "code", "tables", "admonitions"]);
 
@@ -34,6 +37,48 @@ function writeRecord(repo, locale, pages) {
   const eol = readPage(join(englishRoot(repo), listPages(englishRoot(repo))[0])).eol;
   const text = `${JSON.stringify({ schema: 1, pages: sorted }, null, 2)}\n`;
   writeFileSync(recordFile(repo, locale), eol === "\n" ? text : text.replace(/\n/gu, eol), "utf8");
+  writeSharedMarker(repo, locale);
+}
+
+// Saves the record again for the translated pages there are now: after a sync that only deleted pages.
+export function pruneRecord(repo, locale) {
+  writeRecord(repo, locale, readRecord(repo, locale).pages);
+}
+
+// The newest commit that no missed English change is part of: HEAD when the locale misses none.
+// `unknown` and `untracked` pages do not count: the marker cannot express them. Null when a missed
+// change is in the first commit of the repo.
+export function sharedMarker(repo, locale) {
+  const history = historyByPath(repo, "docs");
+  const missed = new Set();
+  for (const s of pageStatuses(repo, locale)) {
+    if (s.status === "stale") for (const sha of s.newer) missed.add(sha);
+    else if (s.status === "missing" && history.has(s.page)) missed.add(history.get(s.page).at(-1).sha);
+    else if (s.status === "orphan" && history.has(s.page)) missed.add(git(repo, ["log", "-1", "--format=%H", "--", `docs/${s.page}`]).trim());
+  }
+  if (missed.size === 0) return resolveCommit(repo, "HEAD");
+  try {
+    return git(repo, ["merge-base", "--octopus", ...[...missed].map((sha) => `${sha}^`)]).trim();
+  } catch {
+    return null;
+  }
+}
+
+// Keeps a marker that already gives the same `docs/` as the new one, so that a sync with nothing to
+// record changes no file.
+function writeSharedMarker(repo, locale) {
+  const marker = sharedMarker(repo, locale);
+  if (marker === null) return;
+  const file = join(localeRoot(repo, locale), SHARED_MARKER);
+  if (existsSync(file)) {
+    const before = readFileSync(file, "utf8").trim();
+    try {
+      if (/^[0-9a-f]{7,40}$/u.test(before) && git(repo, ["diff", "--name-only", before, marker, "--", "docs"]) === "") return;
+    } catch {
+      // A commit this clone does not have: write the new one.
+    }
+  }
+  writeFileSync(file, `${marker}\n`, "utf8");
 }
 
 // Status of every English page in a locale: missing, untracked, unknown, stale or synced;
@@ -129,7 +174,7 @@ export function syncMark({ repo, locale, pages, commit, write, quiet = false }) 
 //   page are taken as not ported. With none, the value is the English page's last commit; otherwise
 //   it is the newest English commit older than the translation, or null when there is none;
 // - a page whose structure differs from its recorded English version gets null.
-// With `write`, saves the record and removes the legacy `.sync` marker.
+// With `write`, saves the record.
 export function syncBootstrap({ repo, locale, verified, commit, write }) {
   const until = resolveCommit(repo, commit ?? "HEAD");
   const english = historyByPath(repo, "docs", { until });
@@ -176,10 +221,5 @@ export function syncBootstrap({ repo, locale, verified, commit, write }) {
     return 0;
   }
   writeRecord(repo, locale, pages);
-  const legacy = join(localeRoot(repo, locale), LEGACY_MARKER);
-  if (existsSync(legacy)) {
-    rmSync(legacy);
-    console.log(`${locale}: removed the legacy ${LEGACY_MARKER} marker`);
-  }
   return 0;
 }

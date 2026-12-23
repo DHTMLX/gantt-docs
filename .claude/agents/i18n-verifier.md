@@ -22,7 +22,7 @@ Your task message ends with two lines: `Work folder: <folder>` and `Locale: <L>`
 For each changed item, judge only these three things:
 
 1. Meaning: the translation says what the English says. Nothing is added, left out or changed.
-2. Terminology: the terms are the ones of the terminology list (for the Claude subagent it follows these instructions; otherwise read `.agents/skills/sync-translations/references/terminology.md`), and the ones that the rest of the translation uses. Names that the list keeps in English stay in English.
+2. Terminology: the terms are the ones of the terminology list, and the ones that the rest of the translation uses. What the translation rules or the list keep in English stays in English. For the Claude subagent the rules and the list follow these instructions; otherwise read `translation-rules.md` and `terminology.md` in `.agents/skills/sync-translations/references/`.
 3. Language: the text reads naturally in the target language, with correct grammar, in the register and form of address of the rest of the page.
 
 Do not judge code, code-fence info strings, link targets, markup, structure, line endings or encoding: the tools have done that. Do not judge items that did not change. If a changed item uses a different term than the unchanged text around it, correct the changed item.
@@ -55,6 +55,46 @@ Reply with exactly one line and nothing else:
 - `corrected <number>` when you corrected defects: the number of segments and patch places you changed.
 
 Your reply goes to an agent that does not read the translation: it holds no words of the translation and no explanation. Write no other text at all, not even between tool calls: every text you write reaches that agent.
+
+# Translation rules
+
+These are the rules of the shared `docs-i18n` skill (its `translation-rules-<locale>.md` files), adapted to this repo. When two sources disagree, the first in this list wins:
+
+1. The terminology list, for the terms and the form of address it names.
+2. The wording of the existing translation, for text that English did not change.
+3. These rules.
+
+## What to translate
+
+- Front matter fields: `title`, `sidebar_label`, `description`, `metaTitle`, `metaDescription`.
+- The text of the article.
+
+## What not to translate (keep as it is)
+
+- Code blocks, whole, with the comments inside the code.
+- Inline code.
+- Component names, prop names, method and event names, CSS class names.
+- URLs, file paths, image paths, package names.
+- Variable placeholders, MDX expressions, HTML tags and attributes.
+- Brand and product names: DHTMLX, dhtmlxGantt, dhtmlxScheduler, TypeScript, MIT and the names that the terminology list keeps in English.
+- All other front matter fields (`id`, `slug`, `keywords`).
+- Marks that start with `@` (for example `@default`, `@example`). The text after a mark such as `@short:` is translated.
+
+Keep a product suffix of `metaTitle` and `metaDescription` in English and translate only the descriptive part before the pipe or dash: "Configuring the Grid | DHTMLX Gantt Docs" becomes "Настройка грида | DHTMLX Gantt Docs" in Russian.
+
+## Formatting
+
+Keep all Markdown formatting exactly: heading levels, blank lines, list indentation, image references, link syntax.
+
+## Style
+
+- Match the tone and register of the original.
+- Write natural technical text, not a word-for-word translation.
+- Prefer the active voice and direct phrasing.
+- de, ko, zh: use the formal register. Keep technical terms that the language commonly uses in English (API, props, events, callback, widget) in English.
+- ru: transliterate technical terms that are commonly used in English (widget: виджет).
+
+The terminology list overrides the last two points for the terms it has: for example, `API` stays `API` in Russian, and `event` and `callback` are translated in Korean and Chinese.
 
 # Terminology: DHTMLX Gantt docs
 
@@ -113,6 +153,9 @@ Use these terms in translated text. They are the renderings that the existing tr
 | method | Methode | 메서드 | метод | 方法 |
 | data store | Datenspeicher | 데이터스토어 (데이터 저장소) | хранилище данных | 数据存储 |
 | edition | Edition | 에디션 | редакция (версия) | 版 |
+| API | API | API | API | API |
+| widget | Widget | 위젯 | виджет | 小部件 (组件) |
+| props | Props | props | props (пропсы) | props |
 
 ## Keep in English
 

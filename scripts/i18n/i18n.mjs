@@ -61,7 +61,7 @@ const COMMANDS = {
     run: syncCommand
   },
   prepare: {
-    spec: { values: { "--repo": "repo", "--work": "work", "--max-pages": "maxPages", "--max-segments": "maxSegments" }, lists: { "--locale": "locales", "--page": "pages" }, flags: { "--missing": "missing", "--whole": "whole", "--reset": "reset" } },
+    spec: { values: { "--repo": "repo", "--work": "work", "--max-pages": "maxPages", "--max-segments": "maxSegments" }, lists: { "--locale": "locales", "--page": "pages" }, flags: { "--stale-only": "staleOnly", "--whole": "whole", "--reset": "reset" } },
     required: [],
     run: prepare
   },
@@ -87,13 +87,14 @@ const HELP = `usage: node scripts/i18n/i18n.mjs <command> [--repo <docs repo>] [
 --repo defaults to the docs repo that holds this script. See scripts/i18n/README.md.
 
 A translation sync (work folder: <repo>/.i18n-work/<locale>/, or --work <dir>):
-  prepare   [--locale <l>...] [--page <p>...] [--missing] [--whole] [--reset]
+  prepare   [--locale <l>...] [--page <p>...] [--stale-only] [--whole] [--reset]
             [--max-pages <n>] [--max-segments <n>]
-                                                       stale pages (and with --missing, pages with no translation;
-                                                       with --page, the named pages) -> segments files, work list;
+                                                       changed, new, renamed and deleted English pages (with --page,
+                                                       the named pages) -> segments files, work list;
+                                                       --stale-only: without the pages that have no translation;
                                                        --whole: translate the named pages whole;
-                                                       --max-pages/--max-segments: only the stale pages that fit
-                                                       (page translations, segments), no whole-page translation
+                                                       --max-pages/--max-segments: only the pages that fit
+                                                       (page translations, segments)
   build     [--locale <l>...]                          write the pages from the translated segments, repair anchors,
                                                        report new problems, write the verifier's input
   finish    [--locale <l>...]                          record the built pages as synced

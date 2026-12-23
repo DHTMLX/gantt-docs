@@ -1,14 +1,14 @@
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { brokenAnchors, fixAnchors } from "./anchors.mjs";
 import { checkPage } from "./check.mjs";
 import { applyDelta, deltaFor } from "./delta.mjs";
-import { git, resolveCommit, showFile } from "./git.mjs";
+import { git, historyByPath, renamesUnder, resolveCommit, showFile } from "./git.mjs";
 import { formatPairs, pairsFor } from "./pairs.mjs";
-import { englishRoot, localeRoot, locales, requireLocale, toPosix } from "./repo.mjs";
+import { englishRoot, listPages, localeRoot, locales, requireLocale, toPosix } from "./repo.mjs";
 import { assemble, extractSegments, formatSegments, parseSegments } from "./segments.mjs";
-import { pageStatuses, syncMark } from "./sync.mjs";
+import { pageStatuses, pruneRecord, readRecord, syncMark } from "./sync.mjs";
 import { decodePage, readPage, writePage } from "./text.mjs";
 
 // A translation sync in three steps, one work folder per locale (default `<repo>/.i18n-work/<locale>/`):
@@ -21,7 +21,9 @@ import { decodePage, readPage, writePage } from "./text.mjs";
 // The work folder holds every file a subagent reads or writes; the commands print counts and paths
 // only, so the agent that runs them never reads translated text.
 
-const PROCEDURES = ["delta", "code", "patch", "whole"];
+// A page's procedure. `delete`: the English page is gone, so the translated page goes. A renamed page
+// is a `delta`, `code` or `whole` page with `movedFrom`, the path the translation has now.
+const PROCEDURES = ["delta", "code", "patch", "whole", "delete"];
 const sha = (text) => createHash("sha256").update(text).digest("hex");
 const translatedPath = (locale, page) => `i18n/${locale}/docusaurus-plugin-content-docs/current/${page}`;
 
@@ -102,6 +104,7 @@ function dirtyPaths(repo, paths) {
 function englishDrift(repo, items, { committed }) {
   return items.filter((i) => {
     const file = join(englishRoot(repo), i.page);
+    if (i.procedure === "delete") return existsSync(file) || (committed && showFile(repo, "HEAD", `docs/${i.page}`) !== null);
     if (!existsSync(file)) return true;
     const raw = readFileSync(file, "utf8");
     if (sha(raw) !== i.english) return true;
@@ -118,7 +121,36 @@ function stage(state) {
 
 // ---------------------------------------------------------------- prepare
 
-function choosePages(repo, locale, { pages, missing, whole }) {
+// What happened to the English page of each translated page that has none: it was renamed (`moves`:
+// new path -> old path) or deleted (`deleted`). A translated page whose English page is not in the
+// history is neither: it stays an orphan for the writer.
+function movedAndDeleted(repo, locale) {
+  const english = new Set(listPages(englishRoot(repo)));
+  const translated = new Set(listPages(localeRoot(repo, locale)));
+  const orphans = [...translated].filter((p) => !english.has(p)).sort();
+  const moves = new Map();
+  const deleted = new Set();
+  if (orphans.length === 0) return { moves, deleted };
+  const renames = renamesUnder(repo, "docs");
+  const history = historyByPath(repo, "docs");
+  for (const old of orphans) {
+    const seen = new Set([old]);
+    let to = renames.get(old);
+    while (to && !english.has(to) && !seen.has(to)) {
+      seen.add(to);
+      to = renames.get(to);
+    }
+    if (to && english.has(to) && !translated.has(to) && !moves.has(to)) moves.set(to, old);
+    else if (history.has(old) || renames.has(old)) deleted.add(old);
+  }
+  return { moves, deleted };
+}
+
+function choosePages(repo, locale, { pages: list, staleOnly, whole }) {
+  const { moves, deleted } = movedAndDeleted(repo, locale);
+  // A renamed page may be named by its old path.
+  const newPath = new Map([...moves].map(([to, from]) => [from, to]));
+  const pages = [...new Set(list.map((p) => newPath.get(p) ?? p))];
   const named = pages.length > 0;
   if (named) {
     const translated = localeRoot(repo, locale);
@@ -130,6 +162,18 @@ function choosePages(repo, locale, { pages, missing, whole }) {
   const left = {};
   const notes = [];
   for (const s of pageStatuses(repo, locale, { pages: named ? pages : null })) {
+    if (deleted.has(s.page)) {
+      chosen.push({ page: s.page, procedure: "delete", status: "deleted", from: null });
+      continue;
+    }
+    if (moves.has(s.page)) {
+      const movedFrom = moves.get(s.page);
+      // Without a known English version there is nothing to compare: the page is translated whole.
+      const from = readRecord(repo, locale).pages[movedFrom] ?? null;
+      chosen.push({ page: s.page, movedFrom, procedure: from === null || (named && whole) ? "whole" : "delta", status: "moved", from });
+      continue;
+    }
+    if (newPath.has(s.page)) continue;
     if (s.status === "orphan") {
       if (named) notes.push(`${s.page}: no English page`);
       else left.orphan = (left.orphan ?? 0) + 1;
@@ -137,7 +181,7 @@ function choosePages(repo, locale, { pages, missing, whole }) {
     }
     if (named && whole) chosen.push({ page: s.page, procedure: "whole", status: s.status, from: s.commit ?? null });
     else if (s.status === "stale") chosen.push({ page: s.page, procedure: "delta", status: s.status, from: s.commit });
-    else if (s.status === "missing" && (named || missing)) chosen.push({ page: s.page, procedure: "whole", status: s.status, from: null });
+    else if (s.status === "missing" && (named || !staleOnly)) chosen.push({ page: s.page, procedure: "whole", status: s.status, from: null });
     else if (named) notes.push(s.status === "synced" ? `${s.page}: already synced, nothing to do` : `${s.page}: ${s.status}; pass --whole to translate the whole page again`);
     else if (s.status !== "synced") left[s.status] = (left[s.status] ?? 0) + 1;
   }
@@ -146,13 +190,21 @@ function choosePages(repo, locale, { pages, missing, whole }) {
 
 // A page to sync, worked out without writing anything: the state entry and the files to write.
 function planItem(repo, locale, c) {
-  const englishRaw = readFileSync(join(englishRoot(repo), c.page), "utf8");
-  const translatedFile = join(localeRoot(repo, locale), c.page);
+  const translatedFile = join(localeRoot(repo, locale), c.movedFrom ?? c.page);
   const originalRaw = existsSync(translatedFile) ? readFileSync(translatedFile, "utf8") : null;
-  const item = { page: c.page, procedure: c.procedure, from: c.from, english: sha(englishRaw), original: originalRaw !== null, segments: 0 };
+  const englishRaw = c.procedure === "delete" ? null : readFileSync(join(englishRoot(repo), c.page), "utf8");
+  const item = { page: c.page, procedure: c.procedure, from: c.from, english: englishRaw === null ? null : sha(englishRaw), original: originalRaw !== null, segments: 0 };
+  if (c.movedFrom) item.movedFrom = c.movedFrom;
   const files = { originalRaw, seg: null, ctx: null };
+  if (c.procedure === "delete") return { item, files, status: c.status };
+  let delta = null;
   if (c.procedure === "delta") {
-    const d = deltaFor(repo, locale, c.page, c.from);
+    delta = deltaFor(repo, locale, c.page, c.from, { translatedRaw: originalRaw, fromPage: c.movedFrom });
+    // A renamed page has no file at its new path that a translator could patch.
+    if (!delta.aligned && c.movedFrom) item.procedure = "whole";
+  }
+  if (item.procedure === "delta") {
+    const d = delta;
     if (!d.aligned) {
       item.procedure = "patch";
       item.reason = d.reason;
@@ -180,19 +232,23 @@ function toLimit(value, name) {
   return n;
 }
 
-// Within limits, for a run that cannot ask the writer: only stale pages (delta, code or patch), in
+// Within limits, for a run that cannot ask the writer: the changed pages, then the new ones, each in
 // path order across the locales, as long as the page translations and segments stay within both
-// limits. Whole-page translations need the writer's confirmation, so they are left out.
+// limits. Deleted pages need no translation and do not count. Replacing an existing translation
+// (`--whole`) needs the writer's confirmation, so it is left out.
 function applyLimits(plans, limits) {
+  const replaces = (e) => e.item.procedure === "whole" && e.status !== "missing" && e.status !== "moved";
   for (const plan of plans) {
-    for (const e of plan.entries.filter((x) => x.item.procedure === "whole")) plan.left[e.status] = (plan.left[e.status] ?? 0) + 1;
-    plan.entries = plan.entries.filter((x) => x.item.procedure !== "whole");
+    for (const e of plan.entries.filter(replaces)) plan.left[e.status] = (plan.left[e.status] ?? 0) + 1;
+    plan.entries = plan.entries.filter((e) => !replaces(e));
   }
   const taken = new Set();
   let used = { pages: 0, segments: 0 };
-  for (const page of [...new Set(plans.flatMap((p) => p.entries.map((e) => e.item.page)))].sort()) {
+  const isNew = new Set(plans.flatMap((p) => p.entries.filter((e) => e.status === "missing").map((e) => e.item.page)));
+  const inOrder = [...new Set(plans.flatMap((p) => p.entries.map((e) => e.item.page)))].sort();
+  for (const page of [...inOrder.filter((p) => !isNew.has(p)), ...inOrder.filter((p) => isNew.has(p))]) {
     const of = plans.flatMap((p) => p.entries.filter((e) => e.item.page === page));
-    const next = { pages: used.pages + of.length, segments: used.segments + of.reduce((n, e) => n + e.item.segments, 0) };
+    const next = { pages: used.pages + of.filter((e) => e.item.procedure !== "delete").length, segments: used.segments + of.reduce((n, e) => n + e.item.segments, 0) };
     if (next.pages > limits.pages || next.segments > limits.segments) break;
     used = next;
     taken.add(page);
@@ -204,10 +260,10 @@ function applyLimits(plans, limits) {
   }
 }
 
-export function prepare({ repo, work, locales: list, pages, missing, whole, reset, maxPages = null, maxSegments = null }) {
+export function prepare({ repo, work, locales: list, pages, staleOnly = false, whole, reset, maxPages = null, maxSegments = null }) {
   const limits = maxPages != null || maxSegments != null ? { pages: toLimit(maxPages, "--max-pages"), segments: toLimit(maxSegments, "--max-segments") } : null;
   const head = resolveCommit(repo, "HEAD");
-  const plans = targetLocales(repo, work, list).map((locale) => ({ locale, f: folders(repo, work, locale), ...choosePages(repo, locale, { pages, missing, whole }) }));
+  const plans = targetLocales(repo, work, list).map((locale) => ({ locale, f: folders(repo, work, locale), ...choosePages(repo, locale, { pages, staleOnly, whole }) }));
 
   // Refuse before anything is written.
   const unfinished = [];
@@ -224,6 +280,10 @@ export function prepare({ repo, work, locales: list, pages, missing, whole, rese
     for (const { item } of entries) {
       paths.add(`docs/${item.page}`);
       paths.add(translatedPath(locale, item.page));
+      if (item.movedFrom) {
+        paths.add(`docs/${item.movedFrom}`);
+        paths.add(translatedPath(locale, item.movedFrom));
+      }
     }
   }
   const dirty = dirtyPaths(repo, paths);
@@ -239,7 +299,7 @@ export function prepare({ repo, work, locales: list, pages, missing, whole, rese
       if (files.ctx !== null) write(f.ctx(item.page), files.ctx);
     }
     const items = entries.map((e) => e.item);
-    const baseDefects = items.filter((i) => i.original).flatMap((i) => defectsOf(i.page, checkPage(decodePage(readFileSync(join(englishRoot(repo), i.page), "utf8")), decodePage(readFileSync(f.original(i.page), "utf8")), locale)));
+    const baseDefects = items.filter((i) => i.original && i.procedure !== "delete").flatMap((i) => defectsOf(i.page, checkPage(decodePage(readFileSync(join(englishRoot(repo), i.page), "utf8")), decodePage(readFileSync(f.original(i.page), "utf8")), locale)));
     write(f.file("check-base.json"), `${JSON.stringify(baseDefects, null, 1)}\n`);
     write(f.file("check-base.txt"), lines(baseDefects.map(defectLine)));
     write(f.file("anchors-base.txt"), lines(anchorLines(brokenAnchors(repo, locale))));
@@ -254,9 +314,10 @@ export function prepare({ repo, work, locales: list, pages, missing, whole, rese
     for (const note of notes) console.log(`${locale}: ${note}`);
     const by = Object.fromEntries(PROCEDURES.map((p) => [p, items.filter((i) => i.procedure === p)]));
     const segs = items.reduce((n, i) => n + i.segments, 0);
-    total = { pages: total.pages + items.length, segments: total.segments + segs };
-    const rest = Object.entries(left).map(([k, v]) => (k === OVER_LIMITS ? `stale ${v} ${OVER_LIMITS}` : `${k} ${v}`)).join(", ");
-    console.log(`${locale}: ${items.length} page(s), ${segs} segment(s): delta ${by.delta.length} (${by.delta.reduce((n, i) => n + i.segments, 0)} segments), whole ${by.whole.length} (${by.whole.reduce((n, i) => n + i.segments, 0)} segments), patch ${by.patch.length}, code only ${by.code.length}${rest ? `; not included: ${rest}` : ""}${items.length > 0 ? ` -> ${show.path(f.file("work.md"))}` : ""}`);
+    const moved = items.filter((i) => i.movedFrom).length;
+    total = { pages: total.pages + items.length - by.delete.length, segments: total.segments + segs };
+    const rest = Object.entries(left).map(([k, v]) => (k === OVER_LIMITS ? `${v} ${OVER_LIMITS}` : `${k} ${v}`)).join(", ");
+    console.log(`${locale}: ${items.length} page(s), ${segs} segment(s): delta ${by.delta.length} (${by.delta.reduce((n, i) => n + i.segments, 0)} segments), whole ${by.whole.length} (${by.whole.reduce((n, i) => n + i.segments, 0)} segments), patch ${by.patch.length}, code only ${by.code.length}, delete ${by.delete.length}${moved > 0 ? ` (${moved} of these renamed)` : ""}${rest ? `; not included: ${rest}` : ""}${items.length > 0 ? ` -> ${show.path(f.file("work.md"))}` : ""}`);
   }
   console.log(`total: ${total.pages} page translation(s), ${total.segments} segment(s) to translate`);
   return 0;
@@ -323,10 +384,30 @@ function fingerprint(repo, locale, f, items) {
 // an edit made in between, which a build would overwrite.
 function untouched(repo, locale, f, item) {
   const file = join(localeRoot(repo, locale), item.page);
-  if (!existsSync(file)) return !item.original;
+  if (item.procedure === "delete") return !existsSync(file) || readFileSync(file).equals(readFileSync(f.original(item.page)));
+  if (item.movedFrom) {
+    const original = readFileSync(f.original(item.page));
+    const old = join(localeRoot(repo, locale), item.movedFrom);
+    // With a rename that changes only letter case, both paths are one file on Windows and macOS.
+    const oneFile = item.movedFrom.toLowerCase() === item.page.toLowerCase();
+    if (oneFile && existsSync(file) && readFileSync(file).equals(original)) return true;
+    if (!oneFile && existsSync(old) && !readFileSync(old).equals(original)) return false;
+    if (!existsSync(file)) return true;
+  } else if (!existsSync(file)) return !item.original;
   const now = readFileSync(file);
-  if (item.original && now.equals(readFileSync(f.original(item.page)))) return true;
+  if (item.original && !item.movedFrom && now.equals(readFileSync(f.original(item.page)))) return true;
   return item.output !== undefined && item.output !== null && sha(now) === item.output;
+}
+
+// Removes a translated page and the folders that are empty without it.
+function removePage(root, page) {
+  rmSync(join(root, page), { force: true });
+  for (let dir = dirname(page); dir !== "."; dir = dirname(dir)) {
+    const folder = join(root, dir);
+    if (!existsSync(folder)) continue;
+    if (readdirSync(folder).length > 0) return;
+    rmdirSync(folder);
+  }
 }
 
 function buildLocale(repo, work, locale) {
@@ -340,13 +421,18 @@ function buildLocale(repo, work, locale) {
   const problems = [];
   const built = [];
   let eolRestored = 0;
+  const root = localeRoot(repo, locale);
   for (const item of state.pages) {
-    const target = join(localeRoot(repo, locale), item.page);
+    const target = join(root, item.page);
+    if (item.procedure === "delete") {
+      removePage(root, item.page);
+      continue;
+    }
     const original = item.original ? readFileSync(f.original(item.page), "utf8") : null;
     const english = readPage(join(englishRoot(repo), item.page));
     const restoreOriginal = () => {
-      if (original !== null) write(target, original);
-      else rmSync(target, { force: true });
+      if (item.movedFrom || original === null) removePage(root, item.page);
+      if (original !== null) write(join(root, item.movedFrom ?? item.page), original);
     };
     if (item.procedure === "patch") {
       const before = decodePage(original);
@@ -366,13 +452,12 @@ function buildLocale(repo, work, locale) {
     let segments = new Map();
     try {
       if (item.procedure !== "code") segments = parseSegments(readFileSync(f.seg(item.page), "utf8"));
-      if (item.procedure === "whole") {
-        const text = assemble(english.text, segments);
-        mkdirSync(dirname(target), { recursive: true });
-        writePage(target, text, english.eol);
-      } else {
-        applyDelta(repo, locale, item.page, item.from, segments, { translatedRaw: original });
-      }
+      // The old page goes first: after a rename that changes only letter case, removing it later could
+      // remove the new page. An error puts it back.
+      if (item.movedFrom) removePage(root, item.movedFrom);
+      mkdirSync(dirname(target), { recursive: true });
+      if (item.procedure === "whole") writePage(target, assemble(english.text, segments), english.eol);
+      else applyDelta(repo, locale, item.page, item.from, segments, { translatedRaw: original, fromPage: item.movedFrom });
       built.push({ item, changed: new Set(segments.keys()) });
     } catch (error) {
       restoreOriginal();
@@ -382,7 +467,7 @@ function buildLocale(repo, work, locale) {
 
   // Anchor repair covers the links of the pages of this sync and writes only those pages. A link
   // that needs a heading id on another page is left for the writer: no segment can correct it.
-  const only = new Set(state.pages.map((i) => i.page));
+  const only = new Set(state.pages.filter((i) => i.procedure !== "delete").map((i) => i.page));
   const fixed = fixAnchors(repo, locale, { apply: true, only, canWrite: (rel) => only.has(rel) });
   const outside = fixed.unresolved.filter((u) => u.outside);
   const anchorsNow = anchorLines(brokenAnchors(repo, locale));
@@ -416,7 +501,7 @@ function buildLocale(repo, work, locale) {
   const count = (p) => state.pages.filter((i) => i.procedure === p).length;
   const ids = [...new Set(outside.map((u) => `${u.outside.target}#${u.outside.id}`))];
   const left = ids.length > 0 ? `; left for the writer: ${ids.length} heading id(s) on pages outside this sync: ${ids.join(", ")} (anchors --locale ${locale} --fix shows the repair)` : "";
-  console.log(`${locale}: written ${built.length} of ${count("delta") + count("code") + count("whole")} page(s), patch ${count("patch")}${eolRestored ? ` (line endings restored on ${eolRestored})` : ""}; anchors: links rewritten ${fixed.relinked}, ids added ${fixed.idsAdded}; new problems: segments ${problems.length}, checker ${defects.length}, anchors ${newAnchors.length}${ok ? "" : ` -> ${show.path(f.file("defects.md"))}`}; verifier input ${show.path(f.file("verify.md"))}${left}`);
+  console.log(`${locale}: written ${built.length} of ${count("delta") + count("code") + count("whole")} page(s), deleted ${count("delete")}, patch ${count("patch")}${eolRestored ? ` (line endings restored on ${eolRestored})` : ""}; anchors: links rewritten ${fixed.relinked}, ids added ${fixed.idsAdded}; new problems: segments ${problems.length}, checker ${defects.length}, anchors ${newAnchors.length}${ok ? "" : ` -> ${show.path(f.file("defects.md"))}`}; verifier input ${show.path(f.file("verify.md"))}${left}`);
   return ok;
 }
 
@@ -424,7 +509,7 @@ function buildLocale(repo, work, locale) {
 // at the page's sync commit.
 function baseFor(repo, f, item, commit) {
   if (!item.original) return null;
-  const english = showFile(repo, item.from ?? commit, `docs/${item.page}`);
+  const english = showFile(repo, item.from ?? commit, `docs/${item.movedFrom ?? item.page}`);
   if (english === null) return null;
   return { english: decodePage(english), translated: decodePage(readFileSync(f.original(item.page), "utf8")) };
 }
@@ -481,9 +566,10 @@ export function finish({ repo, work, locales: list }) {
       console.log(`${locale}: already finished`);
       continue;
     }
-    const pages = state.pages.map((i) => i.page);
+    const pages = state.pages.filter((i) => i.procedure !== "delete").map((i) => i.page);
     if (pages.length > 0) syncMark({ repo, locale, pages, commit: null, write: true, quiet: true });
-    const notSynced = pageStatuses(repo, locale, { pages }).filter((s) => s.status !== "synced");
+    else if (state.pages.length > 0) pruneRecord(repo, locale);
+    const notSynced = pages.length === 0 ? [] : pageStatuses(repo, locale, { pages }).filter((s) => s.status !== "synced");
     if (notSynced.length > 0) throw new Error(`${locale}: not synced after mark: ${notSynced.map((s) => s.page).join(", ")}`);
     state.finished = new Date().toISOString();
     write(f.state, `${JSON.stringify(state, null, 1)}\n`);

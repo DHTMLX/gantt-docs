@@ -37,6 +37,20 @@ export function historyByPath(repo, prefix, { until = "HEAD" } = {}) {
   return map;
 }
 
+// Renames under `prefix` in the history, as git detects them: old path -> newest path it was renamed
+// to. Paths are relative to `prefix`.
+export function renamesUnder(repo, prefix) {
+  const out = git(repo, ["-c", "core.quotepath=off", "log", "--no-merges", "-M", "--diff-filter=R", "--format=", "--name-status", "--", prefix]);
+  const map = new Map();
+  for (const line of out.split("\n")) {
+    const [status, from, to] = line.split("\t");
+    if (!status.startsWith("R") || !to) continue;
+    const old = from.slice(prefix.length + 1);
+    if (!map.has(old)) map.set(old, to.slice(prefix.length + 1));
+  }
+  return map;
+}
+
 // Commits (no merges) after `commit` up to HEAD that touched `path`, newest first.
 export function commitsSince(repo, commit, path) {
   const out = git(repo, ["log", "--no-merges", "--format=%H %cs %s", `${commit}..HEAD`, "--", path]).trim();

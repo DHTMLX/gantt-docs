@@ -30,10 +30,11 @@ function alignment(oldEnglish, translated) {
   return { aligned: true, map: new Map(a.map((x, i) => [x.index, b[i].index])) };
 }
 
-// `translatedRaw`: the translated page to start from (default: the file on disk).
-function load(repo, locale, page, commit, { translatedRaw = null } = {}) {
-  const oldRaw = showFile(repo, commit, `docs/${page}`);
-  if (oldRaw === null) throw new Error(`docs/${page} does not exist at ${commit}`);
+// `translatedRaw`: the translated page to start from (default: the file on disk). `fromPage`: the
+// path of the English page at `commit`, when the page was renamed since.
+function load(repo, locale, page, commit, { translatedRaw = null, fromPage = page } = {}) {
+  const oldRaw = showFile(repo, commit, `docs/${fromPage}`);
+  if (oldRaw === null) throw new Error(`docs/${fromPage} does not exist at ${commit}`);
   const translatedFile = join(localeRoot(repo, locale), page);
   if (translatedRaw === null && !existsSync(translatedFile)) throw new Error(`${locale} has no page ${page}`);
   const english = readPage(join(englishRoot(repo), page));
@@ -79,8 +80,8 @@ function previousOf(j, match, oldList, newList) {
   return candidate.index;
 }
 
-export function deltaFor(repo, locale, page, commit) {
-  const data = load(repo, locale, page, commit);
+export function deltaFor(repo, locale, page, commit, options = {}) {
+  const data = load(repo, locale, page, commit, options);
   const p = plan(data);
   if (!p.aligned) return p;
   const { newPage, oldPage, trPage } = data;
@@ -115,8 +116,8 @@ function changedFrontMatterSegments(oldPage, newPage) {
   return [...frontMatterFields(newPage)].filter(([key, f]) => before.get(key)?.source !== f.source).map(([, f]) => f.seg);
 }
 
-export function applyDelta(repo, locale, page, commit, translatedSegments, { translatedRaw = null } = {}) {
-  const data = load(repo, locale, page, commit, { translatedRaw });
+export function applyDelta(repo, locale, page, commit, translatedSegments, options = {}) {
+  const data = load(repo, locale, page, commit, options);
   const p = plan(data);
   if (!p.aligned) throw new Error(`the ${locale} page does not align with English at ${commit} (${p.reason})`);
   const { newPage, oldPage, trPage } = data;

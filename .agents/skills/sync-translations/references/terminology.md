@@ -55,6 +55,9 @@ Use these terms in translated text. They are the renderings that the existing tr
 | method | Methode | 메서드 | метод | 方法 |
 | data store | Datenspeicher | 데이터스토어 (데이터 저장소) | хранилище данных | 数据存储 |
 | edition | Edition | 에디션 | редакция (версия) | 版 |
+| API | API | API | API | API |
+| widget | Widget | 위젯 | виджет | 小部件 (组件) |
+| props | Props | props | props (пропсы) | props |
 
 ## Keep in English
 

@@ -1,4 +1,4 @@
-import { parsePage } from "./blocks.mjs";
+import { parsePage, TRANSLATABLE_FRONT_MATTER } from "./blocks.mjs";
 import { inlineFacts, protect, PLACEHOLDER } from "./inline.mjs";
 import { normalizeCode, firstDifference } from "./code-compare.mjs";
 import { lcsPairs } from "./lcs.mjs";
@@ -72,12 +72,12 @@ function blankFrontMatterKeys(page) {
   // A value segment stands in as one non-blank character, so only keys without a value stay blank.
   const lines = block.pieces.map((p) => (typeof p === "string" ? p : "\u0001")).join("").split("\n");
   return lines.flatMap((line, i) => {
-    const m = line.match(/^(title|sidebar_label|description):[ \t]*$/u);
-    return m && !/^[ \t]/u.test(lines[i + 1] ?? "") ? [m[1]] : [];
+    const m = line.match(/^(\w+):[ \t]*$/u);
+    return m && TRANSLATABLE_FRONT_MATTER.has(m[1]) && !/^[ \t]/u.test(lines[i + 1] ?? "") ? [m[1]] : [];
   });
 }
 
-// Translatable front matter values (title, sidebar_label, description) of a parsed page.
+// Translatable front matter values (title, description and the others) of a parsed page.
 function frontMatterValues(page) {
   const block = page.blocks.find((b) => b.type === "frontmatter");
   const values = new Map();

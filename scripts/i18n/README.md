@@ -17,6 +17,8 @@ npm run i18n -- <command> [options]
 
 Each locale has `i18n/<locale>/docusaurus-plugin-content-docs/current/.sync.json`: for each translated page, the English commit whose version of the page the translation matches, or `null` when that is not known. Commit it with the translated pages. Docusaurus ignores it.
 
+Next to it is `.sync`, the marker of the shared `docs-i18n` skill: one English commit for the whole locale, older than every English change that the locale still lacks. The tool only writes it, whenever it writes the record, so that `docs-i18n` can also run on this repo; the state of a page comes from `.sync.json`. It cannot express `unknown` pages: `docs-i18n` takes them as synced. After a run of `docs-i18n`, record the pages that it brought up to date with `sync mark`.
+
 `sync status` compares the record with the git history of `docs/`:
 
 | state | meaning |
@@ -26,23 +28,25 @@ Each locale has `i18n/<locale>/docusaurus-plugin-content-docs/current/.sync.json
 | `missing` | no translated page |
 | `unknown` | the record is `null` |
 | `untracked` | the page has no record |
-| `orphan` | a translated page with no English page |
+| `orphan` | a translated page with no English page: it was renamed or deleted, or never existed |
 
 `sync status` without `--locale` prints one line per locale. `sync mark --locale <l> --page <p> --write` records a page as synced with the current English page; run it after you bring a page up to date by hand, and never after other edits. A write of the record also drops the record of a page that has no translated page any more (deleted or moved).
 
 ## A sync in three commands
 
 ```
-node scripts/i18n/i18n.mjs prepare        # every stale page, all locales
+node scripts/i18n/i18n.mjs prepare        # every page that English changed, all locales
 # translate the segments files listed in .i18n-work/<locale>/work.md
 node scripts/i18n/i18n.mjs build          # write the pages, check them
 # have the changed text verified and corrected (.i18n-work/<locale>/verify.md), then build again
 node scripts/i18n/i18n.mjs finish         # record the pages as synced
 ```
 
-`prepare [--locale <l>...] [--page <p>...] [--missing] [--whole] [--reset]` chooses the pages: by default every `stale` page; with `--missing` also the pages with no translation; with `--page` the named pages. A `stale` page gets the changed English segments only. A `missing` page, or a named page with `--whole`, is translated whole. A translated page that does not align block by block with its old English page is patched by hand: the work list gives the `git diff` of the English change. A change in code only needs no translation.
+`prepare [--locale <l>...] [--page <p>...] [--stale-only] [--whole] [--reset]` chooses the pages: by default every `stale` and `missing` page and every page whose English page was renamed or deleted; with `--stale-only` without the `missing` pages; with `--page` the named pages. A `stale` page gets the changed English segments only. A `missing` page, or a named page with `--whole`, is translated whole. A translated page that does not align block by block with its old English page is patched by hand: the work list gives the `git diff` of the English change. A change in code only needs no translation.
 
-With `--max-pages <n>` and `--max-segments <n>`, it takes only `stale` pages, in path order, as long as the page translations (pages times locales) and segments stay within both numbers; whole-page translations are left out. The skill uses them when it cannot ask the writer.
+A renamed or deleted English page is found in the git history (git's rename detection). `build` moves the translation of a renamed page to the new path and ports what changed in its text; it is translated whole when its record is `null` or it does not align with its old English page. `build` deletes the translation of a deleted page. A translated page whose English page was never in the history stays an `orphan` for the writer. Redirects from the old URLs (`docker/redirects.conf`) are not the tool's work.
+
+With `--max-pages <n>` and `--max-segments <n>`, it takes the changed pages, then the new ones, each in path order, as long as the page translations (pages times locales) and segments stay within both numbers; a page with `--whole` that has a translation is left out. The skill uses them when it cannot ask the writer.
 
 It writes the work folder `.i18n-work/<locale>/` (git ignores it; `--work <dir>` puts it elsewhere):
 
@@ -83,11 +87,11 @@ One entry per prose segment: a line `@@ <n> <kind> @@` (the segment number and i
 | `check --locale <l> [--page <p>...] [--base <commit>]` | structure, code, inline code, links, tables, front matter, line endings, BOM and text in another script, compared with English; exit 1 on a defect |
 | `anchors --locale <l> [--fix [--apply]]` | broken anchor links and links to another section than the English link; `--fix` repairs anchors |
 | `pairs --locale <l> --page <p>...` | the English and translated text side by side |
-| `agents [--write]` | checks that `.claude/agents/i18n-*.md` carry the skill's briefs and terminology |
+| `agents [--write]` | checks that `.claude/agents/i18n-*.md` carry the skill's briefs, translation rules and terminology |
 
 ## Changing the tool
 
-Run the tests: `node --test scripts/i18n/i18n.test.mjs` (or `npm run test:i18n`). They also check that the Claude agent files match the skill's reference files; after you edit a brief or `terminology.md`, run `node scripts/i18n/i18n.mjs agents --write`.
+Run the tests: `node --test scripts/i18n/i18n.test.mjs` (or `npm run test:i18n`). They also check that the Claude agent files match the skill's reference files; after you edit a brief, `translation-rules.md` or `terminology.md`, run `node scripts/i18n/i18n.mjs agents --write`.
 
 gantt-docs and scheduler-docs hold identical copies of `scripts/i18n/`. Make each change in both repos.
 

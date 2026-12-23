@@ -18,7 +18,7 @@ const QUOTE = /^(\s*>[ \t]?)(.*)$/u;
 const AT_NOTATION = /^@(\w+):(.*)$/u;
 const MODULE_LINE = /^(import|export)\s/u;
 const HTML_LINE = /^\s*<[!/A-Za-z]/u;
-const TRANSLATABLE_FRONT_MATTER = new Set(["title", "sidebar_label", "description"]);
+export const TRANSLATABLE_FRONT_MATTER = new Set(["title", "sidebar_label", "description", "metaTitle", "metaDescription"]);
 
 export function parsePage(text) {
   const lines = text.split("\n");

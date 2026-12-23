@@ -1,8 +1,8 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// The Claude subagent files carry the skill's fixed briefs in their body: the brief, then the
-// terminology. Every translator (and every verifier) then starts with the same system prompt, which
+// The Claude subagent files carry the skill's fixed briefs in their body: the brief, the translation
+// rules, then the terminology. Every translator (and every verifier) then starts with the same system prompt, which
 // the prompt cache serves after the first one. The reference files stay the source, for Codex and for
 // editing; this check keeps the agent files equal to them.
 const SKILL = ".agents/skills/sync-translations/references";
@@ -15,7 +15,7 @@ const lf = (text) => text.replace(/\r\n/gu, "\n");
 
 export function expectedBody(repo, brief) {
   const read = (name) => lf(readFileSync(join(repo, SKILL, name), "utf8")).trim();
-  return `\n${read(brief)}\n\n${read("terminology.md")}\n`;
+  return `\n${read(brief)}\n\n${read("translation-rules.md")}\n\n${read("terminology.md")}\n`;
 }
 
 function split(text) {

@@ -42,13 +42,12 @@ For each page under "Pages to patch directly" in your work list:
 
 A later message may name the problems file `<folder>/<L>/defects.md`, which the tools write. Each problem names a page and a segment number, or a patched page. Correct only the named segments in your segments files, or the named places in a patched page: compare your entry with the English text, keep every placeholder, and take code, inline code and link targets from English.
 
-## Translation rules
+## Language
 
+- The translation rules and the terminology list apply. For the Claude subagent they follow these instructions; otherwise read `translation-rules.md` and `terminology.md` in `.agents/skills/sync-translations/references/`.
 - The meaning must be the same as the English text: add nothing, leave nothing out.
-- Terminology: use the terms of the terminology list. For the Claude subagent it follows these instructions; otherwise read `.agents/skills/sync-translations/references/terminology.md`. Where the list has no term, use the term that the existing translation of the same page uses, or else the most frequent one in other translated pages of your locale (read-only, for example `grep -r -i "<word>"` in your locale folder).
-- Keep in English: API, configuration, method, event and property names, code, file names, package names, and the names that the terminology list keeps in English.
+- Terminology: use the terms of the terminology list. Where the list has no term, use the term that the existing translation of the same page uses, or else the most frequent one in other translated pages of your locale (read-only, for example `grep -r -i "<word>"` in your locale folder). Where there is none, follow the translation rules.
 - Keep the register and form of address of the existing translation, as the terminology list describes it.
-- Write natural text in your language, not a word-by-word copy of the English structure.
 
 ## Limits
 
