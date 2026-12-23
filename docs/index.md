@@ -52,8 +52,8 @@ You can use DHTMLX Gantt as a vanilla JavaScript widget or integrate it into a m
 
 React, Angular and Vue support two integration approaches:
 
-- Official [React Gantt](integrations/react/quick-start.md), [Angular Gantt](integrations/angular/quick-start.md), and [Vue Gantt](integrations/vue/quick-start.md) wrappers (recommended for PRO and evaluation projects)
-- Direct integration of the core JavaScript Gantt component with [React](integrations/react/js-gantt-react.md), [Angular](integrations/angular/js-gantt-angular.md), [Vue](integrations/vue/js-gantt-vue.md) (Community edition)
+- Official [React Gantt](integrations/react/quick-start.md), [Angular Gantt](integrations/angular/quick-start.md), and [Vue Gantt](integrations/vue/quick-start.md) wrappers for Community, evaluation and PRO projects. The Community packages are `@dhtmlx/react-gantt-community`, `@dhtmlx/vue-gantt-community` and `@dhtmlx/angular-gantt-community`.
+- Direct integration of the core JavaScript Gantt component with [React](integrations/react/js-gantt-react.md), [Angular](integrations/angular/js-gantt-angular.md), [Vue](integrations/vue/js-gantt-vue.md)
 
 ## Live demos
 

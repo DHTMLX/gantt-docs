@@ -11,7 +11,7 @@ It doesn't include the import/export functionality for the MS Project and Primav
 the [corresponding export module](guides/msp-export-module.md) or our online server.
 
 :::note
-By default, this module forwards MS Project and Primavera P6 requests to the online export service at `https://export.dhtmlx.com/msproject`. To send them to your own MS Project export module, set the `MSP_SERVICE_ENDPOINT` environment variable. See [How the two modules work together](guides/export-modules.md#service-topology).
+This module forwards MS Project and Primavera P6 requests to the address in the `MSP_SERVICE_ENDPOINT` environment variable. Starting from version 0.9.0, the variable has no default value: set it to the online export service at `https://export.dhtmlx.com/msproject` or to your own MS Project export module. Versions 0.8.4 and older use the online export service when the variable is not set. See [How the two modules work together](guides/export-modules.md#service-topology).
 :::
 
 
@@ -46,6 +46,26 @@ npm start
 To test how it works, you can open the following URL: **http://localhost:3200/test**.
 
 Or open the main page and click the Test link: **http://localhost:3200**.
+
+## Configuration
+
+The module reads its settings from environment variables, for example:
+
+~~~
+PAGE_RENDER_TIMEOUT=600000 npm start
+~~~
+
+In Docker, set the variables in the `environment` section of `docker-compose.yml` or with the `-e` option of `docker run`. The README file of the module describes all settings.
+
+Version 0.9.0 adds these settings or changes their defaults. Check them when you update the module:
+
+| Variable | Default | Description |
+|---|---|---|
+| `MSP_SERVICE_ENDPOINT` | none | The address for MS Project and Primavera P6 requests. See [MS Project and Primavera P6 requests](guides/pdf-export-module-migration.md#msp-service-endpoint) |
+| `PAGE_RENDER_TIMEOUT` | `300000` | The time limit of one render, in milliseconds. `0` turns it off. See [Render timeouts](guides/pdf-export-module-migration.md#render-timeouts) |
+| `PROTOCOL_TIMEOUT` | `600000` | The time limit of one command to Chrome, in milliseconds. `0` turns it off |
+| `EXPORT_MAX_QUEUE` | `100` | The number of requests that can wait for an export. `0` removes the limit. See [Queue limit](guides/pdf-export-module-migration.md#queue-limit) |
+| `EXPORT_MAX_RENDER_DIMENSION`, `EXPORT_MAX_SLICE_COUNT`, `EXPORT_MAX_PDF_PAGES`, `EXPORT_MAX_TASKS`, `EXPORT_MAX_LINKS`, `EXPORT_MAX_COLUMNS` | See [Export size limits](guides/pdf-export-module-migration.md#export-limits) | Limits for PDF and PNG export. `0` removes a limit |
 
 ## Using server without graphical interface
 
@@ -82,6 +102,22 @@ xvfb-run node index.js
 ### Old Node.js version
 
 The export module is compatible with Node.js v22.12 and newer. If you have an older version, update Node.js.
+
+### MS Project export returns "MSP service endpoint is not configured"
+
+Version 0.9.0 and newer doesn't send MS Project and Primavera P6 requests anywhere until you set the `MSP_SERVICE_ENDPOINT` environment variable. See [MS Project and Primavera P6 requests](guides/pdf-export-module-migration.md#msp-service-endpoint).
+
+### Export fails with "Page render timeout" or "Timeout trigger"
+
+The export took longer than `PAGE_RENDER_TIMEOUT`. Gantt export reports `Page render timeout`, Scheduler PDF and PNG export report `Timeout trigger`. In version 0.9.0 and newer, the default is 5 minutes when the variable is not set. For large charts, increase the value. A Gantt PDF export with `merge_pages` and a Gantt PNG export with `slice_archive` can return an incomplete file instead of the error. See [Render timeouts](guides/pdf-export-module-migration.md#render-timeouts).
+
+### Export fails with "exceeds the server limit"
+
+The PDF or PNG export has more tasks, links, grid columns, PDF pages, or PNG slices than the module allows. The error contains the name of the count, for example `Task count`. Find this name in the table of [Export size limits](guides/pdf-export-module-migration.md#export-limits) and increase the variable in the same row.
+
+### Export requests return HTTP 503
+
+The queue of waiting exports is full. Send the request again later, or increase `EXPORT_MAX_QUEUE`. See [Queue limit](guides/pdf-export-module-migration.md#queue-limit).
 
 ### Export to PDF never ends
 

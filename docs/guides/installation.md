@@ -16,6 +16,14 @@ If you're building with React, Angular, or Vue, use the dedicated wrapper packag
 - [Angular Gantt installation](integrations/angular/installation.md)
 - [Vue Gantt installation](integrations/vue/installation.md)
 
+| Framework | Community (MIT) | PRO | Public trial |
+| --- | --- | --- | --- |
+| React | `@dhtmlx/react-gantt-community` | `@dhx/react-gantt` | `@dhtmlx/trial-react-gantt` |
+| Vue | `@dhtmlx/vue-gantt-community` | `@dhx/vue-gantt` | `@dhtmlx/trial-vue-gantt` |
+| Angular | `@dhtmlx/angular-gantt-community` | `@dhx/angular-gantt` | `@dhtmlx/trial-angular-gantt` |
+
+Community wrappers install `dhtmlx-gantt` and PRO wrappers install `@dhx/gantt` at the wrapper version. Public trials include the core. Private trials (`@dhx/trial-react-gantt`, `@dhx/trial-vue-gantt`, `@dhx/trial-angular-gantt`) install the matching `@dhx/trial-gantt`.
+
 The rest of this guide covers the core JavaScript library.
 :::
 

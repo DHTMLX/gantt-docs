@@ -1,7 +1,7 @@
 ---
 title: Using React Gantt with Jotai
 sidebar_label: Jotai
-description: "How to store Gantt tasks, links, and resources in Jotai atoms and update them through save callback. A minimal, flexible approach to state management for React Gantt."
+description: "How to store Gantt tasks and links in Jotai atoms and update them through save callback. A minimal, flexible approach to state management for React Gantt."
 ---
 
 

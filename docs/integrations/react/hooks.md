@@ -6,6 +6,8 @@ description: "Built-in React hooks for DHTMLX Gantt - event subscriptions, resou
 
 # React Gantt Hooks
 
+**PRO only** — `useResourceAssignments`, `useEffortDriven`, `useWBS` and `useTaskForm`, plus `useUndoRedo` and the helper `getDefaultTaskFormSections`. In Community, use `useGanttDatastore` for tasks and links only. `useWorkTime` treats all time as working time. See the [wrapper availability table](guides/editions-comparison.md#wrappers).
+
 The `@dhx/react-gantt` wrapper provides a set of React hooks that bridge your components to Gantt's internal APIs without requiring direct access to the Gantt instance. These hooks handle lifecycle management automatically - subscriptions are created on mount and cleaned up on unmount.
 
 All hooks accept a `ganttRef` parameter - a React ref to the `ReactGantt` component:
@@ -70,6 +72,8 @@ function MyComponent({ ganttRef }) {
 If the event or target is not available (e.g., a plugin is not enabled), the hook silently does nothing.
 
 ## useResourceAssignments
+
+**PRO only.**
 
 Access Gantt's resource assignment and resource management methods.
 
@@ -159,6 +163,8 @@ function ResourceList({ ganttRef }) {
 ~~~
 
 ## useUndoRedo
+
+**PRO only.**
 
 Track undo/redo stack state and provide actions. Automatically subscribes to task and link change events to keep state current.
 
@@ -312,6 +318,8 @@ function TaskDetails({ ganttRef }) {
 
 ## useWBS
 
+**PRO only.**
+
 Use `useWBS(ganttRef)` to read and edit [stored WBS codes](guides/wbs-and-task-numbering.md) in the React wrapper. Enable the extension with `plugins={{ wbs: true }}`.
 
 ~~~tsx
@@ -368,6 +376,8 @@ function GanttWithWeekends() {
 ~~~
 
 ## useEffortDriven {#useeffortdriven}
+
+**PRO only.**
 
 Use `useEffortDriven(ganttRef)` with a chart configured for [effort-driven tasks](guides/effort-driven-tasks.md). Call the returned helpers from callbacks after the chart has mounted.
 

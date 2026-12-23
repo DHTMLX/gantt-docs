@@ -15,12 +15,12 @@ description: "определяет временной период в милли
 ### Example
 
 ~~~jsx
-gantt.config.touch_drag = 75;
+gantt.config.touch_drag = 200;
 ...
 gantt.init("gantt_here");
 ~~~
 
-**Значение по умолчанию:** 500
+**Значение по умолчанию:** 75
 
 ### Details
 

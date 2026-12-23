@@ -355,3 +355,25 @@ Starting from DHTMLX Gantt v10, the free edition is the **Community edition** di
   </tbody>
 </table>
 
+## React, Vue and Angular wrappers {#wrappers}
+
+Community wrappers use the MIT license. Evaluation builds include PRO features for trial use.
+
+| Framework | Community | PRO | Public trial |
+| --- | --- | --- | --- |
+| React | `@dhtmlx/react-gantt-community` | `@dhx/react-gantt` | `@dhtmlx/trial-react-gantt` |
+| Vue | `@dhtmlx/vue-gantt-community` | `@dhx/vue-gantt` | `@dhtmlx/trial-vue-gantt` |
+| Angular | `@dhtmlx/angular-gantt-community` | `@dhx/angular-gantt` | `@dhtmlx/trial-angular-gantt` |
+
+| Wrapper API | Community | PRO |
+| --- | --- | --- |
+| Tasks, links, events and filtering tasks | Supported | Supported |
+| Props and inputs for `resources`, `resourceAssignments`, `baselines`, `resourceFilter`, `markers` and `groupTasks` | Unavailable | Supported |
+| React hooks and Vue composables `useResourceAssignments`, `useEffortDriven`, `useWBS` and `useTaskForm` | Unavailable | Supported |
+| React `useUndoRedo` and the `undo` and `redo` methods of Vue’s `useGanttActions` | Unavailable | Supported |
+| Angular `GanttTaskFormService` and the `getDefaultTaskFormSections` helper in all three frameworks | Unavailable | Supported |
+| Calendars and React or Vue `useWorkTime` | All time counts as working time | Uses working calendars |
+
+Community warns once per feature when you supply a non-empty calendar list or enable a PRO plugin such as `auto_scheduling`, `critical_path`, `grouping`, `marker`, `multiselect`, `overlay`, `task_form`, `undo` or `wbs`. A plugin flag cannot enable a missing feature.
+
+React and Vue ignore PRO props and warn once per feature for values other than `undefined`, `null` or `false`, including empty arrays. Angular omits the corresponding inputs, so template checking can reject the binding. To use these features, switch to the [PRO wrapper](guides/installation.md).

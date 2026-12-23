@@ -1490,7 +1490,8 @@ module.exports = {
                                     label: "Version history",
                                     items: [
                                         "guides/pdf-export-module-whatsnew",
-                                        "guides/msp-export-module-whatsnew"
+                                        "guides/msp-export-module-whatsnew",
+                                        "guides/pdf-export-module-migration"
                                     ]
                                 }
                             ]

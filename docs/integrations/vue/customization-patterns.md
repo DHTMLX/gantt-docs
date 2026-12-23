@@ -321,6 +321,8 @@ For modal-style replacement, prefer [`customLightbox`](#replace-the-task-form-cu
 
 ## useWBS
 
+**PRO only.** See the [wrapper availability table](guides/editions-comparison.md#wrappers).
+
 Use `useWBS(ganttRef)` to read and edit [stored WBS codes](guides/wbs-and-task-numbering.md) in the Vue wrapper. Enable the extension with the `plugins` prop.
 
 ~~~vue

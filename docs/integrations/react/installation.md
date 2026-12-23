@@ -1,17 +1,30 @@
 ---
 title: Installing React Gantt
 sidebar_label: Installation
-description: "How to install the evaluation or commercial version of React Gantt via npm."
+description: "How to install the Community, evaluation or PRO version of React Gantt via npm."
 ---
 
 # Installing React Gantt
 
-React Gantt is available in two distributions: 
+React Gantt has three distributions.
 
-1. **Evaluation version** publicly available on npm, includes a trial watermark, and can optionally be paired with a free evaluation period that grants access to technical support.
-2. **Professional (commercial) version** available from the private DHTMLX npm repository and intended for production use.
+1. **Community (MIT)** for the free edition.
+2. **Evaluation version** publicly available on npm, includes a trial watermark, and can optionally be paired with a free evaluation period that grants access to technical support.
+3. **Professional (commercial) version** available from the private DHTMLX npm repository and intended for production use.
 
-Both packages contain the same API.
+The evaluation and Professional packages have the same API. See the [wrapper availability table](guides/editions-comparison.md#wrappers) for features that require PRO.
+
+Install only the wrapper. The PRO package installs `@dhx/gantt` at the same version. The public npm trial includes the core. The private trial (`@dhx/trial-react-gantt`) installs `@dhx/trial-gantt` at the same version.
+
+## Community Edition (MIT)
+
+Install the Community wrapper with npm.
+
+~~~bash
+npm install @dhtmlx/react-gantt-community
+~~~
+
+It installs the matching version of `dhtmlx-gantt`. Use `@dhtmlx/react-gantt-community` for component imports and `@dhtmlx/react-gantt-community/dist/react-gantt.css` for styles.
 
 ## Installing the Evaluation Version (public npm)
 

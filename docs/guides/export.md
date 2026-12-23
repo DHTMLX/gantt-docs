@@ -407,6 +407,8 @@ gantt.exportToPDF({
 });
 ~~~
 
+An [export module](guides/export-modules.md) on your own server doesn't load stylesheets, fonts, and images from private and local network addresses by default (version 0.8.2 and newer). For a stylesheet, embed its CSS as shown above. The fonts and images that this CSS loads from such addresses are still blocked. To load resources from a server in your network, add its host to `EXPORT_ALLOWED_RESOURCE_HOSTS` in the module settings (then only the listed hosts load). See [Updating from 0.8.1 or older](guides/pdf-export-module-migration.md#from-081).
+
 :::note
 For more examples, check the [How to add resource chart or custom styles in the exported PDF file](guides/how-to.md#how-to-add-resource-chart-or-custom-styles-in-the-exported-pdf-file) article.
 :::
@@ -488,3 +490,5 @@ There are HTML elements which are not entirely allowed for export, such as `<can
 **Related sample**: [Exporting safe and insecure HTML elements to PDF](https://snippet.dhtmlx.com/hj6w4dk3?text="gantt")
 
 If you have an export module and you need to export HTML elements that are not supported by our online export server, you can submit a support request to get instructions on the changes you need to make in your module to remove restrictions. However, you should take into account that your server will be vulnerable to XSS-attacks.
+
+In the export module of version 0.9.0 and newer, scripts and inline event handlers, for example `onclick`, don't run in the exported content. See [Scripts in exported content](guides/pdf-export-module-migration.md#scripts-in-exported-content).

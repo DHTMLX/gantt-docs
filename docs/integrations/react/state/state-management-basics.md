@@ -6,6 +6,8 @@ description: "Overview of the two data binding models in React Gantt and the bas
 
 # Data Binding & State Management in React Gantt
 
+Community supports task and link data. Resource, assignment and baseline collections in the examples require PRO or an evaluation build. See the [wrapper availability table](guides/editions-comparison.md#wrappers).
+
 React Gantt supports **two data binding patterns**:
 
 1. **React state as the source of truth** - _recommended for most React apps_.

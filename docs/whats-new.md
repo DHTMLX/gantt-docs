@@ -9,6 +9,23 @@ sidebar_label: "What's New"
 Updating from an earlier version? Check the [migration guide](migration.md) for required changes and update steps.
 :::
 
+## 10.1.2
+
+<span class='release_date'>December 18, 2026. Bugfix release</span>
+
+### Updates
+
+- Add MIT-licensed [Community wrappers for React, Vue, and Angular](guides/editions-comparison.md#wrappers)
+- The PRO and private evaluation wrappers now install the matching Gantt core as a dependency. The public npm trials still bundle the core. See the [wrapper migration notes](migration.md#wrapper-core-dependency)
+
+### Fixes
+
+- Fix the issue where horizontal scrolling hid the [tooltip](guides/tooltips.md) even when the pointer stayed over the same task
+- Fix the issue where React Gantt kept [external_render](api/config/external_render.md) portals after Gantt removed their containers
+- Fix the issue where a [task layer](api/method/addtasklayer.md) or [link layer](api/method/addlinklayer.md) added after the first render remained invisible until the next `gantt.render()` call
+- Fix the issue where the tooltip stayed visible when the pointer left the Gantt container or browser window
+- Speed up task edits with [Auto Scheduling](guides/auto-scheduling.md) and [DataProcessor](api/other/dataprocessor.md) by avoiding redundant link repaints
+
 ## 10.1.1
 
 <span class='release_date'>December 2, 2026. Bugfix release</span>

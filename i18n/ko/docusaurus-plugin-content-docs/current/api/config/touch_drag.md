@@ -15,12 +15,12 @@ description: "긴 터치 제스처를 스크롤 제스처와 구분하는 데 �
 ### Example
 
 ~~~jsx
-gantt.config.touch_drag = 75;
+gantt.config.touch_drag = 200;
 ...
 gantt.init("gantt_here");
 ~~~
 
-**Default value:** 500
+**Default value:** 75
 
 ### Details
 

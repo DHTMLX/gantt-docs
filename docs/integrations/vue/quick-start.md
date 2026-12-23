@@ -7,8 +7,8 @@ description: "Step-by-step guide to render the official Vue Gantt wrapper in a V
 # Quick Start with Vue Gantt
 
 :::note
-This tutorial covers the Vue wrapper included in the **Commercial, Enterprise, and Ultimate** editions of DHTMLX Gantt. 
-If you are using the free **Community** edition (v10+), a legacy **GPL** edition (v9.x and earlier), or the **Individual** edition, follow the alternative guide: 
+This tutorial uses the trial wrapper. To use the Community edition (MIT), replace `@dhtmlx/trial-vue-gantt` with `@dhtmlx/vue-gantt-community` in the install command and imports, including the CSS path. See the [wrapper availability table](guides/editions-comparison.md#wrappers).
+If you are using a legacy **GPL** edition (v9.x and earlier) or the **Individual** edition, follow the alternative guide:
 [How to Start with Vue](integrations/vue/js-gantt-vue.md).
 :::
 

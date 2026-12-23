@@ -5,6 +5,16 @@ sidebar_label: "Migration from Older Versions"
 
 # Migration from Older Versions
 
+## 10.1.1 -> 10.1.2
+
+### Wrapper dependencies {#wrapper-core-dependency}
+
+The React, Vue and Angular PRO and private evaluation wrappers now install the matching core package as a dependency. Keep your existing JavaScript and CSS imports. The public npm trial still includes the core.
+
+If you install from [backup archives](guides/using-packages-after-subscription-expires.md), list the matching `@dhx/gantt` tarball alongside the wrapper tarball in `package.json`. With pnpm, also set an override for `@dhx/gantt` in `pnpm-workspace.yaml`.
+
+Run `npm ls @dhx/gantt @dhx/trial-gantt dhtmlx-gantt` to check for a second copy. If your application also depends directly on the core, use the same edition and version as the wrapper.
+
 ## 10.0 -> 10.1
 
 ### Removal of the legacy scheduling engine {#legacy-scheduling-engine}

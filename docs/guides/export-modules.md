@@ -28,16 +28,16 @@ You can download both modules in the [Client's Area](https://dhtmlx.com/clients/
 
 Each module handles only its own formats:
 
-- The PDF/PNG/Excel module creates PDF, PNG, Excel, iCal, and JSON files and imports Excel files. It cannot convert MS Project and Primavera P6 files. When it receives an MS Project or Primavera P6 request, it forwards the request to an MS Project service.
+- The PDF/PNG/Excel module creates PDF, PNG, Excel, iCal, and JSON files and imports Excel files. It cannot convert MS Project and Primavera P6 files. When it receives an MS Project or Primavera P6 request, it forwards the request to the MS Project service at the address in `MSP_SERVICE_ENDPOINT`. Starting from version 0.9.0, if this variable is not set, the module returns an error and forwards nothing.
 - The MS Project/P6 module handles only MS Project and Primavera P6 requests. Other requests, for example, `gantt.exportToPDF({server: "msp-module-url"})`, do not work.
 
 | Methods | What the PDF/PNG/Excel module does with the request |
 |---|---|
 | `exportToPDF()`, `exportToPNG()`, `exportToExcel()`, `importFromExcel()`, `exportToICal()`, `exportToJSON()` | Handles it itself |
-| `exportToMSProject()`, `importFromMSProject()`, `exportToPrimaveraP6()`, `importFromPrimaveraP6()` | Forwards it to the address in the `MSP_SERVICE_ENDPOINT` environment variable. The default address is the online service `https://export.dhtmlx.com/msproject` |
+| `exportToMSProject()`, `importFromMSProject()`, `exportToPrimaveraP6()`, `importFromPrimaveraP6()` | Forwards it to the address in the `MSP_SERVICE_ENDPOINT` environment variable. Starting from version 0.9.0, the variable has no default value, and the request fails until you set it |
 
 :::warning
-By default, a PDF/PNG/Excel module on your server sends all MS Project and Primavera P6 data to the online export service at `https://export.dhtmlx.com/msproject`. To keep this data in your network, install the MS Project/P6 module and set `MSP_SERVICE_ENDPOINT` to its address.
+Set `MSP_SERVICE_ENDPOINT` to the address of your MS Project/P6 module to keep the MS Project and Primavera P6 data in your network. If you set it to the online export service at `https://export.dhtmlx.com/msproject`, the PDF/PNG/Excel module sends this data to DHTMLX servers. Versions 0.8.4 and older of the PDF/PNG/Excel module send the data to the online export service when the variable is not set. See [MS Project and Primavera P6 requests](guides/pdf-export-module-migration.md#msp-service-endpoint).
 :::
 
 You can also send MS Project and Primavera P6 requests to the MS Project/P6 module directly: set the `server` parameter of `exportToMSProject()`, `importFromMSProject()`, `exportToPrimaveraP6()`, and `importFromPrimaveraP6()` to its address.

@@ -6,6 +6,25 @@ sidebar_label: "PDF/PNG/Excel module"
 What's New in the PDF Export Module
 ===================================
 
+## 0.9.0
+
+Version 0.9.0 changes several defaults. Before you update, read [Migrating the PDF/PNG/Excel Module](guides/pdf-export-module-migration.md#08---09).
+
+- **Breaking change**: MS Project and Primavera P6 import and export are no longer sent to the online export service by default. To keep using it, set `MSP_SERVICE_ENDPOINT=https://export.dhtmlx.com/msproject`, or set the address of your own MS Project export module
+- Render timeouts no longer depend on the request. When they are not set, `PAGE_RENDER_TIMEOUT` is 5 minutes and `PROTOCOL_TIMEOUT` is 10 minutes on every install. Set `0` to turn a timeout off
+- Added limits for PDF and PNG export (`EXPORT_MAX_*` variables). An export with too many tasks, links, grid columns, PDF pages or PNG slices fails with an error. A requested width or height, and a single PNG image, larger than the size limit (10000 px by default) are cut to it
+- `EXPORT_MAX_QUEUE` now defaults to `100` when it is not set. When the queue is full, new export requests get HTTP `503`
+- Scripts and inline event handlers in exported content no longer run
+- Improved HTML sanitizing in Gantt PDF and PNG export. Grid cells allow more formatting markup
+- Improved validation of the Scheduler `mode` and `zoom` parameters and of stored export download paths. Links to earlier stored exports keep working
+- Gantt Excel export and import show the same timeout message as Gantt PDF and PNG export
+- Fixed Excel export and import using the timeout of an earlier request
+- Fixed numbers returned by column templates being empty in Excel export. They are written as text
+- Fixed right-to-left (RTL) layout not being applied in Scheduler PDF and PNG export
+- Fixed iCal export of event fields with special characters, and the `TZID=undefined` value
+- Updated dependency packages
+- Included since 0.8.2, but not announced before: blocking of external resources on private, loopback, link-local and cloud metadata addresses; Chrome sandbox with an automatic fallback; longer stored export ids; the `docker-compose` data volume at `FILES_ROOT`; a fix for a memory leak under load
+
 ## 0.8.4
 
 - Fixed Scheduler PDF export with a watermark making the page about twice as tall as the Scheduler, with a blank area below it
