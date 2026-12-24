@@ -40,6 +40,8 @@ Ab Version v6.2 ist das Smart Rendering standardmäßig aktiviert, da es in die 
 Wenn Sie die Datei *dhtmlxgantt_smart_rendering.js*, die aus der alten Version stammt, einbinden, wird sie die Verbesserungen der neuen integrierten **smart_rendering**-Erweiterung überschreiben.
 :::
 
+Wenn Sie den Smart-Rendering-Modus deaktivieren müssen, können Sie den entsprechenden Konfigurationsparameter auf false setzen:
+
 ~~~js
 gantt.config.smart_rendering = false;
 ~~~

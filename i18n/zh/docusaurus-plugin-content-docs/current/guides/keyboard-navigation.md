@@ -74,7 +74,9 @@ Left 和 Right Arrow 可以从一个面板跨到下一个面板，Home 和 End �
 在分配网格中，**Ctrl+Enter** 或 **Cmd+Enter** 会将焦点移到 **Save**。从 Save 按 Shift+Tab 可到达 Cancel。为 Start、End 和 Duration 列配置编辑器后，这些列即可编辑。请参阅[资源分配](guides/resource-assignments.md)。
 
 :::note
-你可以在相关的文章 [如何复制粘贴任务](guides/how-to.md#how-to-copy-and-paste-tasks) 中找到通过 **Ctrl+C/Ctrl+V** 组合实现复制/粘贴任务的示例。
+当焦点设置在网格单元格/行上时，如果点击甘特图内部的自定义 HTML 元素，焦点将返回到该网格单元格/行。
+
+从 v7.1.13 起，您可以为自定义元素添加 *'no_keyboard_navigation'* 类，使焦点不再恢复到网格单元格/行上。
 :::
 
 ## 快捷键作用域 {#scopes}

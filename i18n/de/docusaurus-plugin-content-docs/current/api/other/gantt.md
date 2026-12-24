@@ -14,6 +14,8 @@ Diese Funktionalität ist in der Gantt PRO-Version unter kommerziellen Lizenzen 
 
 @short: A factory object that can be used to create new instances of dhtmlxGantt chart
 
+@signature: Gantt: object
+
 ### Example
 
 ~~~jsx

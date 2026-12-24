@@ -8,6 +8,7 @@ sidebar_label: "작업 불러오기 및 저장"
 ![gantt_basic](/img/gantt_basic.png)
 
 - [데이터 불러오기](guides/loading.md)
+- [데이터 모델](guides/data-model.md)
 - [필요 시 동적 불러오기](guides/dynamic-loading.md)
 - [지원되는 데이터 형식](guides/supported-data-formats.md)
 - [서버 측 통합](guides/server-side.md)

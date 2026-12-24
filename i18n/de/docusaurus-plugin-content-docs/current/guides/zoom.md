@@ -14,6 +14,7 @@ Die Zoom-Erweiterung verwendet eine Reihe von Skaleneinstellungen und ermöglich
 `ZoomLevel` ist ein Objekt, das die Skaleneinstellungen enthält. Es besitzt die folgenden Eigenschaften:
 
 - <span class="subproperty">**name**</span> - (*string*) - der Name der Stufe
+- <span class="subproperty">**label?**</span> - (*string*) - eine Beschriftung der Stufe für Zoom-Steuerelemente (ein Dropdown, eine Reihe von Schaltflächen). Wird vom Diagramm selbst nicht verwendet
 - <span class="subproperty">**scale_height?**</span> - (*number*) - die Höhe der Skala
 - <span class="subproperty">**height?**</span> - (*number*) - die Höhe der Skala
 - <span class="subproperty">**min_column_width?**</span> - (*number*) - die minimale Breite einer Spalte. Sie hat eine höhere Priorität als minColumnWidth und maxColumnWidth
@@ -255,6 +256,8 @@ gantt.ext.zoom.init({
 
 gantt.ext.zoom.zoomToFit();
 ~~~
+
+**Zugehöriges Beispiel**: [Zoom to fit](https://docs.dhtmlx.com/gantt/samples/03_scales/13_zoom_to_fit.html)
 
 ## Events
 

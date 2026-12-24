@@ -100,7 +100,7 @@ gantt.exportToPrimaveraP6({
 });
 ~~~
 
-- **skip_circular_links** - (boolean) 순환 링크를 제거할지 여부를 나타냅니다(참/참조: 기본값은 제거). 
+- **skip_circular_links** - (boolean) 순환 링크를 제거할지 여부를 나타냅니다(true - 제거됨(기본 모드), false - 제거되지 않음). 
 
 ~~~js
 gantt.exportToPrimaveraP6({
@@ -465,6 +465,8 @@ gantt.attachEvent("onTaskLoading", function(task) {
     return true;
 });
 ~~~
+
+**관련 샘플**: [Gantt. Import and export Primavera P6 files with additional project, task and resource properties and entities](https://snippet.dhtmlx.com/z1ewe48v)
 
 #### 작업 유형 얻기
 

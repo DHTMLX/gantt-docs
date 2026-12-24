@@ -170,7 +170,7 @@ dhtmlxGantt 提供了通过 [gantt.config.columns](api/config/columns.md) 配置
 
 #### 网格行中文本的颜色
 
-您可以为任务的文本定义一个特殊的颜色，具体如下：
+您可以根据任务的优先级为任务的文本定义一个特殊的颜色，具体如下：
 
 ~~~jsx
 gantt.config.columns = [
@@ -546,6 +546,8 @@ gantt.getLink(2).color = "blue";
     border-right-color: yellowgreen !important;
 }
 ~~~
+
+**相关示例**: [Link color on hover](https://snippet.dhtmlx.com/z3friavt)
 
 ![link_hover_color](/img/link_hover_color.png)
 

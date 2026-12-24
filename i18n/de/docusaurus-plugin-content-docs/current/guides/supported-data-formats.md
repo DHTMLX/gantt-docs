@@ -15,7 +15,11 @@ dhtmlxGantt kann Daten in den folgenden Formaten laden:
 Sie können außerdem beliebige benutzerdefinierte Eigenschaften zu den Gantt-Daten hinzufügen.
 
 
+Eine feldweise Übersicht über die Struktur der serialisierten Daten, einschließlich Ressourcen, Zuweisungen und Baselines, finden Sie unter [Datenmodell](guides/data-model.md).
+
 ## JSON
+
+Die folgenden Beispiele zeigen serialisierte Nutzdaten von Aufgaben und Links. Die nur zur Laufzeit vorhandenen `$...`-Felder gehören zum clientseitigen Objektzustand und sind nicht Teil des JSON-Formats.
 
 ### Tasks and links
 

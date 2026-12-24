@@ -14,6 +14,7 @@ Zoom 扩展使用一组缩放设置，并允许在它们之间快速切换。
 `ZoomLevel` 是一个包含缩放设置的对象。它具有以下属性：
 
 - <span class="subproperty">**name**</span> - (*string*) - 该级别的名称
+- <span class="subproperty">**label?**</span> - (*string*) - 该级别在缩放控件（下拉列表、一组按钮）中显示的标题。图表本身不使用它
 - <span class="subproperty">**scale_height?**</span> - (*number*) - 该缩放的高度
 - <span class="subproperty">**height?**</span> - (*number*) - 该缩放的高度
 - <span class="subproperty">**min_column_width?**</span> - (*number*) - 列的最小宽度。它的优先级高于 minColumnWidth 和 maxColumnWidth

@@ -14,7 +14,11 @@ dhtmlxGantt는 다음 형식으로 데이터를 로드할 수 있습니다:
 
 또한 [add any custom properties to the Gantt data](guides/supported-data-formats.md#custom-properties-in-data)를 Gantt 데이터에 추가할 수 있습니다.
 
+리소스, 할당, 기준선을 포함한 직렬화된 데이터 형태를 필드별로 살펴보려면 [데이터 모델](guides/data-model.md)을 참조하십시오.
+
 ## JSON
+
+아래 예제는 직렬화된 작업 및 링크 페이로드를 보여줍니다. 런타임 전용 `$...` 필드는 클라이언트 측 객체 상태에 속하며 JSON 형식의 일부가 아닙니다.
 
 ### 작업 및 연결
 

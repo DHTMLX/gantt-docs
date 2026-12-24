@@ -468,7 +468,11 @@ gantt.attachEvent("onTaskLoading", function(task) {
 });
 ~~~
 
+**Zugehöriges Beispiel**: [Gantt. Import und Export von Primavera P6-Dateien mit zusätzlichen Eigenschaften und Entitäten für Projekte, Aufgaben und Ressourcen](https://snippet.dhtmlx.com/z1ewe48v)
+
 #### Abholen von Aufgabentypen
+
+In einem Gantt-Diagramm gibt es drei vordefinierte Aufgabentypen: reguläre Aufgaben (Standard), Projektaufgaben und Meilensteine. Außerdem können Sie im Objekt `types` benutzerdefinierte Typen definieren. Eine ausführliche Beschreibung finden Sie im zugehörigen Leitfaden [Aufgabentypen](/guides/task-types).
 
 Die folgende Logik ermöglicht das Erhalten des Aufgabentyps: Aufgaben des Typs Project haben die Eigenschaft Summary: "1" und Aufgaben des Typs Milestone haben die Eigenschaft Milestone: "1". Wir müssen die Daten mit diesen Eigenschaften importieren und dann den Aufgabentyp basierend auf diesen Eigenschaften setzen.
 

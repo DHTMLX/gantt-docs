@@ -580,6 +580,8 @@ Es ist möglich, die Farbe eines Links beim Hover über CSS zu ändern:
 }
 ~~~
 
+**Related sample**: [Link color on hover](https://snippet.dhtmlx.com/z3friavt)
+
 ![link_hover_color](/img/link_hover_color.png)
 
 Für weitere Informationen lesen Sie den zugehörigen Artikel [Links Coloring and Styling](guides/colouring-lines.md).
