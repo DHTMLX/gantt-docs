@@ -7,8 +7,9 @@ description: "Пошаговое руководство по рендеринг�
 # Быстрый старт с Vue Gantt
 
 :::note
-Этот гид охватывает Vue-обертку, включенную в версии **Commercial, Enterprise и Ultimate** DHTMLX Gantt. 
-Если вы используете бесплатную версию **Community** (v10+), устаревшую **GPL** версию (v9.x и ранее) или **Individual** версию, следуйте альтернативному руководству: [Как начать с Vue](integrations/vue/js-gantt-vue.md).
+Этот учебник использует пробную обертку. Чтобы использовать редакцию Community (MIT), замените `@dhtmlx/trial-vue-gantt` на `@dhtmlx/vue-gantt-community` в команде установки и в импортах, включая путь к CSS. См. [таблицу доступности в обертках](guides/editions-comparison.md#wrappers).
+Если вы используете устаревшую **GPL** версию (v9.x и ранее) или **Individual** версию, следуйте альтернативному руководству:
+[Как начать с Vue](integrations/vue/js-gantt-vue.md).
 :::
 
 Компонент **Vue Gantt** — официальная обертка для **DHTMLX Gantt**. 

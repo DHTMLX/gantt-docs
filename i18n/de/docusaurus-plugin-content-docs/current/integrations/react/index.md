@@ -17,7 +17,7 @@ Wenn Sie einen KI-Codierassistenten verwenden, kann der [DHTMLX React Gantt-Agen
 
 Wenn Sie neu mit dem Wrapper sind, folgen Sie dieser Reihenfolge:
 
-1. [Installation](integrations/react/installation.md) – Wählen Sie die Evaluation (öffentliches npm) oder Professional (privates npm) Version von React Gantt.
+1. [Installation](integrations/react/installation.md) – Wählen Sie die Community (MIT, `@dhtmlx/react-gantt-community`), Evaluation (öffentliches npm) oder Professional (privates npm) Version von React Gantt.
 2. [Schneller Einstieg](integrations/react/quick-start.md) – Rendern Sie Ihr erstes Diagramm und überprüfen Sie die Einrichtung.
 3. [Konfiguration](integrations/react/overview.md) – lernen Sie, wie Sie mit Props, Vorlagen und Ereignishandlern arbeiten.
 

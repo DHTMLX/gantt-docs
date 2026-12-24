@@ -5,10 +5,11 @@ sidebar_label: "Wie man mit dhtmlxGantt startet"
 
 # Wie man mit dhtmlxGantt startet
 
+Verwenden Sie für die Community-Edition `@dhtmlx/react-gantt-community` für React, `@dhtmlx/vue-gantt-community` für Vue oder `@dhtmlx/angular-gantt-community` für Angular. Siehe die [Tabelle zur Wrapper-Verfügbarkeit](guides/editions-comparison.md#wrappers), bevor Sie PRO-Beispiele verwenden.
+
 ## Erste Schritte mit Gantt und Front-End
 
 Im Folgenden finden Sie eine Zusammenfassung von Anleitungen, die die Grundlagen zur Initialisierung eines Gantt-Diagramms mit beliebten Front-End-Frameworks abdecken.
-
 
 <table cellspacing="0" cellpadding="5" border="0">
   <tbody>
@@ -34,6 +35,7 @@ Im Folgenden finden Sie eine Zusammenfassung von Anleitungen, die die Grundlagen
   </tr>
   </tbody>
 </table>
+
 
 ## Erste Schritte mit Gantt auf der Serverseite {#how-to-start-with-gantt-on-server-side}
 

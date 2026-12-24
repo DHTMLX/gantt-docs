@@ -5,6 +5,8 @@ sidebar_label: "dhtmlxGantt 시작하기"
 
 # dhtmlxGantt 시작하기 
 
+Community 에디션의 경우 React에는 `@dhtmlx/react-gantt-community`, Vue에는 `@dhtmlx/vue-gantt-community`, Angular에는 `@dhtmlx/angular-gantt-community`를 사용하십시오. PRO 예제를 사용하기 전에 [래퍼 기능 지원 표](guides/editions-comparison.md#wrappers)를 확인하십시오.
+
 ## Gantt 및 프런트 엔드 시작하기
 
 다음은 인기 있는 프런트엔드 프레임워크에서의 기본 Gantt 초기화를 다루는 가이드들의 개요입니다.

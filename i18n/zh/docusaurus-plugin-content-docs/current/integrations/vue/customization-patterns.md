@@ -6,7 +6,7 @@ description: "Vue Gantt 的自定义模式：模板、自定义灯箱、内联�
 
 # Vue Gantt 自定义
 
-本指南覆盖 Vue 封装中的主要自定义层，以及在何时使用每一个层级。请在你能够渲染包装器且需要应用程序特定的 UI 或行为时再使用它。
+本指南覆盖 Vue 包装器中的主要自定义层，以及在何时使用每一个层级。请在你能够渲染包装器且需要应用程序特定的 UI 或行为时再使用它。
 
 本页配合使用：  
 
@@ -268,6 +268,7 @@ h3 {
 
 ~~~  
 
+
 ## 用路由替换灯箱
 
 当任务编辑器需要独立的页面、可深度链接的 URL，或不适合放在模态框中的布局时，使用此模式。不要提供 `customLightbox`，改为拦截灯箱事件并路由到单独的 Vue Router 视图。
@@ -320,7 +321,9 @@ const data = {
 
 ## useWBS
 
-使用 `useWBS(ganttRef)` 在 Vue 封装中读取和编辑[已存储的 WBS 编码](guides/wbs-and-task-numbering.md)。通过 `plugins` prop 启用该扩展。
+**仅限 PRO。** 请参阅 [包装器可用性表](guides/editions-comparison.md#wrappers)。
+
+使用 `useWBS(ganttRef)` 在 Vue 包装器中读取和编辑[已存储的 WBS 编码](guides/wbs-and-task-numbering.md)。通过 `plugins` prop 启用该扩展。
 
 ~~~vue
 <script setup lang="ts">

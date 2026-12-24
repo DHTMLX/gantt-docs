@@ -62,7 +62,7 @@ export class AppComponent {
 
 필요한 Angular 통합 수준에 따라 통합 경로를 선택하십시오:
 
-- Angular 입력/출력, 라이프사이클 통합 및 래퍼 관리 동기화를 원하면 **공식 래퍼**(`@dhtmlx/trial-angular-gantt` 또는 `@dhx/angular-gantt`)를 선택하십시오.
+- Angular 입력/출력, 라이프사이클 통합 및 래퍼 관리 동기화를 원하면 **공식 래퍼**(Community의 경우 `@dhtmlx/angular-gantt-community`, 또는 `@dhtmlx/trial-angular-gantt` 또는 `@dhx/angular-gantt`)를 선택하십시오.
 - Gantt 라이프사이클에 대해 완전히 수동 제어와 직접 DOM 통합이 필요한 경우에만 **저수준 JS 통합**을 선택하십시오.
 
 저수준 경로에 대해 [dhtmlxGantt with Angular (Low-Level Integration)](integrations/angular/js-gantt-angular.md)를 사용하십시오.

@@ -16,6 +16,14 @@ React, Angular 또는 Vue로 빌드하는 경우 핵심 라이브러리 대신 �
 - [Angular Gantt 설치](integrations/angular/installation.md)
 - [Vue Gantt 설치](integrations/vue/installation.md)
 
+| 프레임워크 | Community (MIT) | PRO | 공개 평가판 |
+| --- | --- | --- | --- |
+| React | `@dhtmlx/react-gantt-community` | `@dhx/react-gantt` | `@dhtmlx/trial-react-gantt` |
+| Vue | `@dhtmlx/vue-gantt-community` | `@dhx/vue-gantt` | `@dhtmlx/trial-vue-gantt` |
+| Angular | `@dhtmlx/angular-gantt-community` | `@dhx/angular-gantt` | `@dhtmlx/trial-angular-gantt` |
+
+Community 래퍼는 `dhtmlx-gantt`를, PRO 래퍼는 `@dhx/gantt`를 래퍼와 동일한 버전으로 설치합니다. 공개 평가판에는 코어가 포함되어 있습니다. 비공개 평가판(`@dhx/trial-react-gantt`, `@dhx/trial-vue-gantt`, `@dhx/trial-angular-gantt`)은 일치하는 `@dhx/trial-gantt`를 설치합니다.
+
 이 가이드의 나머지 부분은 핵심 JavaScript 라이브러리를 다룹니다.
 :::
 
@@ -52,6 +60,17 @@ npm install @dhx/gantt
 ~~~
 
 구독이 만료된 후에도 활성 기간 동안 이용할 수 있었던 패키지 버전은 계속 설치할 수 있습니다. 최신 버전을 받으려면 구독을 갱신하십시오. 자세한 내용은 [구독 만료 후 패키지 사용하기](guides/using-packages-after-subscription-expires.md)를 참조하십시오.
+
+## 평가 패키지에서 상용 패키지로의 전환 {#moving-from-the-trial-package-to-the-commercial-one}
+
+대부분의 프로젝트는 평가 패키지로 시작하고 상용 라이선스가 준비되면 전환합니다. 두 패키지는 동일한 API를 공유하므로 전환은 대부분 기계적인 작업입니다:
+
+1. 상용 자격 증명으로 [비공개 레지스트리를 구성하고 로그인](#npmevaluationandproversions)하십시오.
+2. `package.json`에서 `@dhx/trial-gantt` 의존성을 `@dhx/gantt`로 교체하십시오(필요한 버전은 그대로 유지).
+3. 코드에 있는 모든 `@dhx/trial-gantt` 참조를 `@dhx/gantt`로 변경하십시오. 설정에서 CSS를 별도로 임포트하는 경우 스타일시트 임포트도 포함됩니다.
+4. `npm install`을 실행하고 다시 빌드하십시오.
+
+프로젝트에서 남아 있는 `@dhx/trial-gantt` 언급을 검색하십시오. CSS 임포트를 잊기 가장 쉽습니다. 평가판 파일이 남아 있지 않은지 확인하는 방법은 [Uninstall trial version](#uninstall-trial-version)을 참조하십시오. 워터마크가 사라지고 UI가 동일하게 동작하면 전환이 완료된 것입니다.
 
 ## npm - Community edition
 
@@ -92,7 +111,7 @@ CDN에서 포함할 수 있는 전체 링크 목록은 dhtmlxGantt의 버전에 
 
 버전 10 이전의 무료 에디션은 **GPL** 라이선스 하에 배포되었습니다. 이들 버전(v9.x 및 그 이전)은 여전히 사용 가능하며 GPL v2가 여전히 적용됩니다; 이들은 [주 저장소의 메인 GitHub 저장소](https://github.com/DHTMLX/gantt)의 전용 브랜치에 존재하지만 더 이상 적극적으로 유지되지 않습니다.
 
-### PRO 버전 {#adding-pro-edition-into-project}
+### PRO 버전
 
 컴포넌트의 PRO 버전이 있다면 [Client Area](https://dhtmlx.com/clients/)로 이동하여 거기에서 PRO 패키지를 다운로드해야 합니다.
 
@@ -105,7 +124,7 @@ CDN에서 포함할 수 있는 전체 링크 목록은 dhtmlxGantt의 버전에 
 ~~~
 
 
-## PRO Edition을 프로젝트에 추가
+## PRO Edition을 프로젝트에 추가 {#adding-pro-edition-into-project}
 
 ### **PRO 버전 설치**
 

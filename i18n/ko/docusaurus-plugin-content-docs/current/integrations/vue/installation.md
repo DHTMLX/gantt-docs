@@ -1,24 +1,37 @@
---- 
+---
 title: Vue Gantt 설치
 sidebar_label: 설치
-description: "npm 또는 yarn을 통해 Vue Gantt의 평가판 또는 전문 버전을 설치하는 방법."
+description: "npm 또는 yarn을 통해 Vue Gantt의 Community, 평가 또는 PRO 버전을 설치하는 방법."
 ---
 
 # Vue Gantt 설치
 
-Vue Gantt는 두 가지 배포판으로 제공됩니다:
+Vue Gantt는 세 가지 배포판으로 제공됩니다.
 
-1. **평가 버전**은 npm에서 공개되며, 트라이얼 워터마크가 포함되어 있고 기술 지원에 접근할 수 있는 무료 평가 기간과 함께 사용할 수 있습니다.
-2. **전문(상용) 버전**은 비공개 DHTMLX npm 저장소에서 제공되며 프로덕션 사용을 위한 용도입니다.
+1. 무료 에디션을 위한 **Community (MIT)**.
+2. **평가 버전**은 npm에서 공개되며, 트라이얼 워터마크가 포함되어 있고 기술 지원에 접근할 수 있는 무료 평가 기간과 함께 사용할 수 있습니다.
+3. **전문(상용) 버전**은 비공개 DHTMLX npm 저장소에서 제공되며 프로덕션 사용을 위한 용도입니다.
 
-두 패키지는 동일한 API를 포함합니다.
+평가판과 Professional 패키지는 동일한 API를 제공합니다. PRO가 필요한 기능은 [래퍼 기능 지원 표](guides/editions-comparison.md#wrappers)를 참조하십시오.
+
+래퍼만 설치하십시오. PRO 패키지는 동일한 버전의 `@dhx/gantt`를 설치합니다. 공개 npm 평가판에는 코어가 포함되어 있습니다. 비공개 평가판(`@dhx/trial-vue-gantt`)은 동일한 버전의 `@dhx/trial-gantt`를 설치합니다.
+
+## Community 에디션 (MIT) {#community-edition-mit}
+
+npm으로 Community 래퍼를 설치합니다.
+
+~~~bash
+npm install @dhtmlx/vue-gantt-community
+~~~
+
+일치하는 버전의 `dhtmlx-gantt`가 함께 설치됩니다. 컴포넌트 import에는 `@dhtmlx/vue-gantt-community`를, 스타일에는 `@dhtmlx/vue-gantt-community/dist/vue-gantt.css`를 사용하십시오.
 
 ## 사전 준비
 
 - Vue 3 프로젝트(또는 Vue 3를 추가할 계획이 있는 프로젝트)
 - Node.js 설치
 - npm 또는 Yarn 사용 가능
-- DHTMLX 비공개 npm 접근(전문 패키지에 한함)
+- DHTMLX 비공개 npm 접근(PRO 및 비공개 평가판 패키지)
 
 ## 평가 패키지 설치(공개 npm)
 

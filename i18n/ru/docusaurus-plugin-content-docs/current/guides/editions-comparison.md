@@ -354,3 +354,26 @@ PRO-издание включает все функциональные возм
   </tr>
   </tbody>
 </table>
+
+## Обёртки для React, Vue и Angular {#wrappers}
+
+Обёртки Community распространяются под лицензией MIT. Оценочные сборки включают функциональность PRO для пробного использования.
+
+| Фреймворк | Community | PRO | Публичная пробная версия |
+| --- | --- | --- | --- |
+| React | `@dhtmlx/react-gantt-community` | `@dhx/react-gantt` | `@dhtmlx/trial-react-gantt` |
+| Vue | `@dhtmlx/vue-gantt-community` | `@dhx/vue-gantt` | `@dhtmlx/trial-vue-gantt` |
+| Angular | `@dhtmlx/angular-gantt-community` | `@dhx/angular-gantt` | `@dhtmlx/trial-angular-gantt` |
+
+| API обёртки | Community | PRO |
+| --- | --- | --- |
+| Задачи, связи, события и фильтрация задач | Поддерживается | Поддерживается |
+| Пропсы и входы для `resources`, `resourceAssignments`, `baselines`, `resourceFilter`, `markers` и `groupTasks` | Недоступно | Поддерживается |
+| Хуки React и composables Vue `useResourceAssignments`, `useEffortDriven`, `useWBS` и `useTaskForm` | Недоступно | Поддерживается |
+| `useUndoRedo` в React, а также методы `undo` и `redo` у `useGanttActions` во Vue | Недоступно | Поддерживается |
+| `GanttTaskFormService` в Angular и вспомогательная функция `getDefaultTaskFormSections` во всех трёх фреймворках | Недоступно | Поддерживается |
+| Календари и `useWorkTime` в React или Vue | Всё время считается рабочим | Используются рабочие календари |
+
+Community выводит предупреждение один раз для каждой функции, когда вы передаёте непустой список календарей или включаете PRO-плагин, например `auto_scheduling`, `critical_path`, `grouping`, `marker`, `multiselect`, `overlay`, `task_form`, `undo` или `wbs`. Флаг плагина не может включить отсутствующую функцию.
+
+React и Vue игнорируют PRO-пропсы и выводят предупреждение один раз для каждой функции при значениях, отличных от `undefined`, `null` или `false`, включая пустые массивы. В Angular соответствующие входы отсутствуют, поэтому проверка шаблонов может отклонить привязку. Чтобы использовать эти функции, перейдите на [PRO-обёртку](guides/installation.md).

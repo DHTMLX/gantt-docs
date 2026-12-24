@@ -50,7 +50,7 @@ import "@dhtmlx/trial-vue-gantt/dist/vue-gantt.css";
 
 생명주기 및 동기화 로직을 얼마나 직접 관리하고 싶은지에 따라 통합 경로를 선택하세요.
 
-- Vue props/events, wrapper-managed 동기화 및 타입이 보장된 보조 API를 위한 **공식 래퍼** (`@dhtmlx/trial-vue-gantt` 또는 `@dhx/vue-gantt`)를 사용하세요.
+- Vue props/events, 래퍼 관리 동기화 및 타입이 보장된 보조 API를 위한 **공식 래퍼** (Community의 경우 `@dhtmlx/vue-gantt-community`, 또는 `@dhtmlx/trial-vue-gantt` 또는 `@dhx/vue-gantt`)를 사용하세요.
 - 인스턴스 생명주기 및 수동 API 오케스트레이션에 대한 직접 제어가 필요할 때만 **로우-레벨 JS 통합**을 사용하세요.
 
 로우-레벨 경로의 경우, [dhtmlxGantt with Vue.js (Low-Level Integration)](integrations/vue/js-gantt-vue.md)를 사용하세요.

@@ -1,8 +1,9 @@
 ---
 title: 使用 React Gantt 与 Jotai
 sidebar_label: Jotai
-description: "如何将 Gantt 任务、连线和资源存储在 Jotai 原子中，并通过 save 回调进行更新。为 React Gantt 提供一个最小、灵活的状态管理方案。"
+description: "如何将 Gantt 任务和链接存储在 Jotai atom 中，并通过 save 回调更新它们。一种用于 React Gantt 的简洁、灵活的状态管理方法。"
 ---
+
 
 # React Gantt - Jotai 教程
 
@@ -455,6 +456,7 @@ npm run dev
 ~~~bash
 yarn dev 
 ~~~ 
+
 
 ## 总结
 

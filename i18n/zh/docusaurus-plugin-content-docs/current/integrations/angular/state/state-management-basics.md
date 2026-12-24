@@ -6,6 +6,8 @@ description: "在 Angular Gantt 中选择正确的数据所有权模型、实现
 
 # Angular Gantt 中的数据绑定与状态管理
 
+Community 版支持任务和链接数据。示例中的资源、分配和基线集合需要 PRO 版或评估版构建。请参阅 [包装器可用性表](guides/editions-comparison.md#wrappers)。
+
 Angular Gantt 支持两种数据所有权模型：
 
 1. **将 Angular state/store 作为真实数据源**（大多数应用推荐）。
@@ -18,7 +20,7 @@ Angular Gantt 支持两种数据所有权模型：
 在这种模型中：
 
 - 你的组件状态或 RxJS store 拥有 `tasks` 和 `links`，
-- 包装组件通过 inputs 接收数组，
+- 包装器组件通过 inputs 接收数组，
 - 图表变更通过 `data.save` 或 `data.batchSave` 捕获，
 - 回调更新你的状态/存储，新的数组再流回到 `<dhx-gantt>`。
 

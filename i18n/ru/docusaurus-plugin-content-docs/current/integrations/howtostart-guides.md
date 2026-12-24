@@ -5,6 +5,8 @@ sidebar_label: "Как начать работу с dhtmlxGantt"
 
 # Как начать работу с dhtmlxGantt 
 
+Для редакции Community используйте `@dhtmlx/react-gantt-community` для React, `@dhtmlx/vue-gantt-community` для Vue или `@dhtmlx/angular-gantt-community` для Angular. Прежде чем использовать примеры PRO, см. [таблицу доступности в обёртках](guides/editions-comparison.md#wrappers).
+
 ## Как начать работу с Gantt и фронтендом
 
 Ниже представлен обзор руководств, рассказывающих об базовой инициализации Gantt с использованием популярных фреймворков фронтенда.

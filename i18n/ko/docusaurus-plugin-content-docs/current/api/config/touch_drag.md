@@ -30,3 +30,4 @@ gantt.init("gantt_here");
 - [touch](api/config/touch.md)
 - [touch_feedback](api/config/touch_feedback.md)
 - [touch_feedback_duration](api/config/touch_feedback_duration.md)
+

@@ -6,6 +6,8 @@ description: "Обзор двух моделей привязки данных �
 
 # Привязка данных и управление состоянием в React Gantt
 
+Community поддерживает данные задач и связей. Коллекции ресурсов, назначений и базовых линий в примерах требуют PRO или оценочной сборки. См. [таблицу доступности в обёртках](guides/editions-comparison.md#wrappers).
+
 React Gantt поддерживает **две модели привязки данных**:
 
 1. **React state как источник истины** - _рекомендуется для большинства React-приложений_.
@@ -232,6 +234,7 @@ export default function GanttTemplatesDemo() {
 
 Этот паттерн очень похож на использование менеджера состояния — единственное различие состоит в том, где хранится состояние.
 
+
 ### Менеджеры состояний (Redux Toolkit, Zustand, MobX, Jotai, XState, Valtio) {#statemanagers}
 
 Во многих продакшн-приложениях данные Gantt живут в глобальном хранилище, а не внутри компонента.
@@ -268,6 +271,7 @@ const tasks = useGanttStore((state) => state.tasks);
 - [Использование React Gantt с XState](integrations/react/state/xstate.md)
 - [Использование React Gantt с Jotai](integrations/react/state/jotai.md)
 - [Использование React Gantt с Valtio](integrations/react/state/valtio.md)
+
 
 ### Загрузка данных из API {#loadingfromapi}
 
@@ -374,6 +378,7 @@ React остаётся ответственным за компоновку, м�
 
 Gantt может загружать всё напрямую из вашего бэкенда через REST-эндпоинты:
 
+
 ~~~tsx
 <Gantt
   data={{
@@ -428,6 +433,7 @@ Gantt изначально присваивает временные ID созд
 { "id": "<database id>"}
 ~~~
 
+
 Например:
 
 ~~~ts
@@ -474,6 +480,40 @@ data.save = async (entity, action, item, id) => {
 gantt.changeTaskId(tempId, realId);
 gantt.changeLinkId(tempId, realId);
 ~~~
+
+## Хранение порядка задач {#storingtaskorder}
+
+Gantt отображает задачи в том порядке, в котором они поступают в массиве `tasks`. Если ваше приложение позволяет пользователям менять порядок задач перетаскиванием строк, этот порядок нужно сохранять, чтобы при последующих загрузках задачи возвращались в правильной последовательности.
+
+Стандартный подход — хранить числовой столбец `sortorder` в хранилище на бэкенде и сортировать по нему задачи при выдаче данных. На стороне клиента включите изменение порядка:
+
+~~~js
+gantt.config.order_branch = true;
+gantt.config.order_branch_free = true;
+~~~
+
+Когда пользователь перетаскивает задачу на новую позицию, Gantt добавляет свойство `target` в объект задачи, который передаётся в ваш колбэк `data.save` (или `data.batchSave`). Это значение сообщает бэкенду, куда была перемещена задача:
+
+- `target="taskId"` - поместить эту задачу **перед** указанной задачей
+- `target="next:taskId"` - поместить эту задачу **после** указанной задачи
+
+Ваш обработчик сохранения должен передать это значение на бэкенд, чтобы тот мог пересчитать `sortorder` для затронутых строк:
+
+~~~ts
+save: (entity, action, item, id) => {
+  if (entity === "task" && action === "update") {
+    // item.target contains the drop position, e.g. "14" or "next:14"
+    await fetch(`/api/task/${id}`, {
+      method: "PUT",
+      body: JSON.stringify(item), // includes target
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+  // ...
+}
+~~~
+
+Полную схему реализации на бэкенде (схема базы данных, начальные значения, логика изменения порядка) см. в разделе [Хранение порядка задач](guides/server-side.md#storingtheorderoftasks) руководства по серверной интеграции.
 
 ## Что дальше
 

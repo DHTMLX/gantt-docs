@@ -50,7 +50,7 @@ Verwenden Sie diese Reihenfolge, wenn Sie neu beim Wrapper sind:
 
 Wählen Sie den Integrationspfad basierend darauf aus, wie viel Lebenszyklus- und Synchronisierungslogik Sie selbst verwalten möchten.
 
-- Verwenden Sie den **offiziellen Wrapper** (`@dhtmlx/trial-vue-gantt` oder `@dhx/vue-gantt`) für Vue-Props/Events, wrapperverwaltete Synchronisierung und typisierte Hilfs-APIs.
+- Verwenden Sie den **offiziellen Wrapper** (`@dhtmlx/vue-gantt-community` für Community, `@dhtmlx/trial-vue-gantt` oder `@dhx/vue-gantt`) für Vue-Props/Events, wrapperverwaltete Synchronisierung und typisierte Hilfs-APIs.
 - Verwenden Sie die **Low-Level JS-Integration** nur, wenn Sie direkte Kontrolle über den Instanzlebenszyklus und manuelle API-Orchestrierung wünschen.
 
 Für den Low-Level-Pfad verwenden Sie [dhtmlxGantt with Vue.js (Low-Level Integration)](integrations/vue/js-gantt-vue.md).

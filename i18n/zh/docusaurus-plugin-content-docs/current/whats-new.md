@@ -9,6 +9,23 @@ sidebar_label: "更新日志"
 从较早版本更新？请参阅 [迁移指南](migration.md) 了解所需变更和更新步骤。
 :::
 
+## 10.1.2
+
+<span class='release_date'>2026年12月18日。缺陷修复版本</span>
+
+### 更新
+
+- 新增采用 MIT 许可的 [用于 React、Vue 和 Angular 的 Community 版封装](guides/editions-comparison.md#wrappers)
+- PRO 版和私有评估版封装现在会将匹配的 Gantt 核心库作为依赖项安装。公开的 npm 试用版仍内置核心库。请参阅 [封装迁移说明](migration.md#wrapper-core-dependency)
+
+### 修复
+
+- 修复即使指针停留在同一任务上，水平滚动也会隐藏 [工具提示](guides/tooltips.md) 的问题
+- 修复 React Gantt 在 Gantt 移除 [external_render](api/config/external_render.md) 门户的容器后仍保留这些门户的问题
+- 修复首次渲染后添加的 [任务图层](api/method/addtasklayer.md) 或 [链接图层](api/method/addlinklayer.md) 在下一次调用 `gantt.render()` 之前一直不可见的问题
+- 修复当指针离开 Gantt 容器或浏览器窗口时工具提示仍然可见的问题
+- 通过避免多余的链接重绘，加快启用 [自动排程](guides/auto-scheduling.md) 和 [DataProcessor](api/other/dataprocessor.md) 时的任务编辑速度
+
 ## 10.1.1
 
 <span class='release_date'>2026年12月2日。缺陷修复版本</span>
@@ -181,10 +198,12 @@ sidebar_label: "更新日志"
 - 修复对没有链接的任务不触发 [onBeforeTaskAutoSchedule](api/event/onbeforetaskautoschedule.md) 事件的问题，因此它们无法在排程中被排除
 - 修复 Start-to-Finish 和 Start-to-Start 链路的总松弛时间（Total Slack）及关键路径计算错误
 - 修复当前驱任务被负滞后链接使后继任务提前完成时，前驱未被高亮为关键路径的问题
+- 修复在禁用 [自动排程](guides/auto-scheduling.md) 且后继任务早于其前驱任务结束时，未为前驱任务计算 [关键路径](guides/critical-path.md) 的问题
 - 修复当项目仅包含单个父任务且无子任务时，`getTotalSlack` 抛出的 `invalid end_date argument` 错误
 - 修复当子任务具有 ASAP 行为且同级存在 MSO/MFO 约束、父项目通过 Finish-to-Finish 或 Start-to-Finish 链接连接时，在每次 Auto Scheduling 运行中子任务在日期之间来回跳动的问题
 - 修复启用 auto_scheduling_compatibility 时，Auto Scheduling 仍对 MSO/MFO 任务应用约束逻辑的问题
 - 修复当其链接使用的负滞后大于后继任务的持续时间且父项目通过 Finish-to-Finish 或 Start-to-Finish 链接连接时，相关子任务的排程不正确的问题
+- 修复在链接更改后重新排程父项目时，已链接子项目中各子任务的相对位置未被保留的问题
 
 其他修复：
 

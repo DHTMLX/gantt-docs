@@ -48,6 +48,22 @@ npm pack
 
 然后像往常一样运行 `npm install`。npm 将从本地文件解析依赖，因此无需访问注册表。
 
+对于依赖 `@dhx/gantt` 的 PRO 版封装，请备份同一版本的两个软件包。请同时列出两个 tarball，以便 npm 能在本地解析核心库。例如，将下面的文件名替换为你的 React 封装和核心库归档文件。
+
+~~~json
+"dependencies": {
+  "@dhx/react-gantt": "file:./lib/wrapper.tgz",
+  "@dhx/gantt": "file:./lib/core.tgz"
+}
+~~~
+
+使用 pnpm 时，还需在工作区根目录的 `pnpm-workspace.yaml` 中添加此覆盖项。请使用同一个核心库归档文件。
+
+~~~yaml
+overrides:
+  "@dhx/gantt": "file:./lib/core.tgz"
+~~~
+
 ## 发布到您自己的私有注册表
 
 如果您维护自己的 npm 注册表，您可以将备份的软件包重新发布到那里，而不是引用本地文件。将软件包提取到一个新文件夹中（或从 `node_modules/@dhx/<package-name>` 复制），打开其 `package.json`，并将 `publishConfig` 指向您的注册表：

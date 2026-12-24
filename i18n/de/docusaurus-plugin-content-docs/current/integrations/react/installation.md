@@ -1,17 +1,30 @@
 ---
 title: React Gantt installieren
 sidebar_label: Installation
-description: "Wie man die Evaluierungs- oder kommerzielle Version von React Gantt über npm installiert."
+description: "Wie man die Community-, Evaluierungs- oder PRO-Version von React Gantt über npm installiert."
 ---
 
 # React Gantt installieren
 
-React Gantt ist in zwei Distributionen erhältlich:
+React Gantt gibt es in drei Distributionen.
 
-1. **Evaluierungs-Version** öffentlich über npm verfügbar, enthält ein Test-Wasserzeichen und kann optional mit einer kostenlosen Evaluierungsphase gekoppelt werden, die Zugriff auf technischen Support gewährt.
-2. **Professionelle (kommerzielle) Version** erhältlich aus dem privaten DHTMLX npm-Repository und für den Produktionseinsatz vorgesehen.
+1. **Community (MIT)** für die kostenlose Edition.
+2. **Evaluierungs-Version** öffentlich über npm verfügbar, enthält ein Test-Wasserzeichen und kann optional mit einer kostenlosen Evaluierungsphase gekoppelt werden, die Zugriff auf technischen Support gewährt.
+3. **Professionelle (kommerzielle) Version** erhältlich aus dem privaten DHTMLX npm-Repository und für den Produktionseinsatz vorgesehen.
 
-Beide Pakete enthalten dieselbe API.
+Die Evaluierungs- und die Professional-Pakete haben dieselbe API. Welche Funktionen PRO erfordern, sehen Sie in der [Tabelle zur Wrapper-Verfügbarkeit](guides/editions-comparison.md#wrappers).
+
+Installieren Sie nur den Wrapper. Das PRO-Paket installiert `@dhx/gantt` in derselben Version. Die öffentliche npm-Testversion enthält die Kernbibliothek. Die private Testversion (`@dhx/trial-react-gantt`) installiert `@dhx/trial-gantt` in derselben Version.
+
+## Community Edition (MIT)
+
+Installieren Sie den Community-Wrapper mit npm.
+
+~~~bash
+npm install @dhtmlx/react-gantt-community
+~~~
+
+Dabei wird die passende Version von `dhtmlx-gantt` installiert. Verwenden Sie `@dhtmlx/react-gantt-community` für Komponenten-Imports und `@dhtmlx/react-gantt-community/dist/react-gantt.css` für Stile.
 
 ## Installation der Evaluierungs-Version (öffentliches npm)
 
@@ -89,13 +102,15 @@ import "@dhx/react-gantt/dist/react-gantt.css";
 
 Suchen Sie im Projekt nach verbleibenden Verweisen auf `@dhtmlx/trial-react-gantt`, einschließlich des CSS-Importpfads – der Pfad wird leicht übersehen. Ersetzen Sie die Abhängigkeit in `package.json`, führen Sie dann `npm install` aus und starten Sie die Anwendung. Wenn das Wasserzeichen verschwunden ist und die restliche Benutzeroberfläche identisch funktioniert, ist der Wechsel abgeschlossen.
 
-### Verwendung des Registrys in CI- oder gemeinsam genutzten Build-Umgebungen
+## Verwendung des Registrys in CI- oder gemeinsam genutzten Build-Umgebungen
 
 `npm login` funktioniert gut auf einem Entwicklerrechner, aber CI-Läufer und andere gemeinsame Build-Umgebungen können in der Regel kein interaktives Login durchführen. Für diese Fälle erstellen Sie ein nicht interaktives Zugriffstoken von einem angemeldeten Rechner:
 
 ~~~bash
 npm token create --registry=https://npm.dhtmlx.com
 ~~~
+
+npm fragt nach einem Kennwort. Verwenden Sie dasselbe Kennwort, mit dem Sie sich beim privaten Repository angemeldet haben, also das Kennwort aus dem Kundenbereich.
 
 Das Token wird einmal in der Terminalausgabe angezeigt – kopieren Sie es, bevor Sie die Sitzung schließen, da es später nicht abgerufen werden kann. Geben Sie es dann durch eine `.npmrc`-Datei frei, die vom Build gelesen werden kann:
 

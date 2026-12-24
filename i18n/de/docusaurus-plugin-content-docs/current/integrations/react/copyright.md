@@ -7,7 +7,7 @@ sidebar_label: "Lizenzen von Drittanbietern"
 
 Diese Seite listet Hinweise zu Drittanbietersoftware sowie Lizenzbedingungen für Komponenten, die als Teil von **DHTMLX React Gantt** verteilt werden.
 
-DHTMLX React Gantt ist eine gebundene Distribution, die die DHTMLX Gantt JavaScript-Bibliothek enthält. Folglich gelten alle Drittanbieter-Komponenten, die zusammen mit DHTMLX Gantt verteilt werden, auch für React Gantt.
+DHTMLX React Gantt verwendet die DHTMLX Gantt JavaScript-Bibliothek. Der PRO-Wrapper installiert die Bibliothek als Abhängigkeit. Folglich gelten alle Drittanbieter-Komponenten, die zusammen mit DHTMLX Gantt verteilt werden, auch für React Gantt.
 
 Diese Seite listet zudem Drittanbieter-Komponenten auf, die speziell für das React-Wrapping und für die optionale React-Beispiele-Anwendung gelten.
 
@@ -116,6 +116,7 @@ CC0: http://creativecommons.org/publicdomain/zero/1.0/
 ====
 
 Dateien, die sich in den Verzeichnissen node_modules und vendor befinden, sind extern gewartete Bibliotheken, die von dieser Software verwendet werden und eigene Lizenzen haben; wir empfehlen, dass Sie sie lesen, da deren Bedingungen von den oben genannten abweichen können.
+
 
 ## Komponenten, die in der React Gantt-Beispiele-Anwendung verwendet werden
 

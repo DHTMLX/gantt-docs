@@ -1,17 +1,32 @@
 ---
 title: Angular Gantt 설치
 sidebar_label: 설치
-description: "Angular Gantt의 평가판이나 전문 버전을 설치하고 Angular 프로젝트에 가져오기를 연결하는 방법."
+description: "Angular Gantt의 Community, 평가 또는 PRO 버전을 설치하고 Angular 프로젝트에서 import를 연결하는 방법."
 ---
 
 # Angular Gantt 설치
 
-Angular Gantt는 두 가지 배포판으로 제공됩니다:
+Angular Gantt는 세 가지 배포판으로 제공됩니다.
 
-1. **평가 버전** 공개적으로 npm에서 제공되며, 평가 워터마크가 포함되고 기술 지원에 접근할 수 있는 무료 평가 기간과 함께 사용할 수 있습니다.
-2. **전문(상용) 버전** 비공개 DHTMLX npm 저장소에서 이용 가능하며 프로덕션 용도로 의도되었습니다.
+1. 무료 에디션을 위한 **Community (MIT)**.
+2. **평가 버전**은 공개적으로 npm에서 제공되며, 평가 워터마크가 포함되고 기술 지원에 접근할 수 있는 무료 평가 기간과 함께 사용할 수 있습니다.
+3. **전문(상용) 버전**은 비공개 DHTMLX npm 저장소에서 이용 가능하며 프로덕션 용도로 의도되었습니다.
 
-두 패키지는 동일한 API를 포함합니다.
+평가판과 Professional 패키지는 동일한 API를 제공합니다. PRO가 필요한 기능은 [래퍼 기능 지원 표](guides/editions-comparison.md#wrappers)를 참조하십시오.
+
+래퍼만 설치하십시오. PRO 패키지는 동일한 버전의 `@dhx/gantt`를 설치합니다. 공개 npm 평가판에는 코어가 포함되어 있습니다. 비공개 평가판(`@dhx/trial-angular-gantt`)은 동일한 버전의 `@dhx/trial-gantt`를 설치합니다.
+
+Angular CLI에서 초기 번들이 예산을 초과한다고 보고하면 빌드 출력에서 번들 크기를 확인하십시오. 해당 크기가 애플리케이션에서 허용 가능하면 `angular.json`의 `initial` 예산을 조정하십시오.
+
+## Community 에디션 (MIT) {#community-edition-mit}
+
+npm으로 Community 래퍼를 설치합니다.
+
+~~~bash
+npm install @dhtmlx/angular-gantt-community
+~~~
+
+일치하는 버전의 `dhtmlx-gantt`가 함께 설치됩니다. 컴포넌트 import에는 `@dhtmlx/angular-gantt-community`를, 스타일에는 `@dhtmlx/angular-gantt-community/dist/angular-gantt.css`를 사용하십시오.
 
 ## 평가 패키지 설치(공개 npm)
 
@@ -83,6 +98,7 @@ Wrapper 피어 의존성은 현재 다음을 필요로 합니다:
 - `@angular/core >= 19.0.0`
 - `rxjs >= 6.0.0`
 
+
 ## Import Matrix
 
 설치한 패키지 채널에 맞는 import를 사용하세요.
@@ -101,7 +117,7 @@ Wrapper 피어 의존성은 현재 다음을 필요로 합니다:
 - **전역 임포트:** 위의 매트릭스에서 래퍼 CSS 경로를 `src/styles.css`에 임포트하거나 `angular.json`의 `styles`에 등록합니다. 특별한 컴포넌트 캡슐화 설정이 필요하지 않습니다.
 - **컴포넌트 스타일시트 임포트:** 같은 CSS를 컴포넌트의 `styleUrl`에 임포트할 수 있지만, 그 경우 Angular의 기본 `ViewEncapsulation.Emulated`가 선택자를 스코프화하여 Gantt 내부의 `.dhx-*` 스타일/오버라이드를 의도대로 적용되지 않게 할 수 있습니다.
 
-다음과 같이 설정할 수 있습니다:
+컴포넌트 스타일시트에서 Gantt CSS를 임포트하거나 해당 스타일시트에서 Gantt 내부 클래스(예: `.dhx-gantt-root`)의 오버라이드를 정의하는 경우 다음과 같이 설정하십시오:
 
 ~~~ts
 import { Component, ViewEncapsulation } from '@angular/core';

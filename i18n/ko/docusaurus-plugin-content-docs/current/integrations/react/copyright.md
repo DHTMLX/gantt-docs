@@ -7,7 +7,7 @@ sidebar_label: "제3자 라이선스"
 
 이 페이지에는 **DHTMLX React Gantt** 구성 요소의 일부분으로 배포되는 타사 소프트웨어 공지 및 라이선스 조항이 나와 있습니다.
 
-DHTMLX React Gantt는 DHTMLX Gantt 자바스크립트 라이브러리를 포함하는 번들 배포판입니다. 그 결과, DHTMLX Gantt와 함께 재배포되는 모든 타사 구성 요소도 React Gantt에 적용됩니다.
+DHTMLX React Gantt는 DHTMLX Gantt 자바스크립트 라이브러리를 사용합니다. PRO 래퍼는 이 라이브러리를 종속성으로 설치합니다. 그 결과, DHTMLX Gantt와 함께 재배포되는 모든 타사 구성 요소도 React Gantt에 적용됩니다.
 
 이 페이지는 또한 React 래퍼 및 선택적 React 샘플 애플리케이션에 특정한 타사 구성 요소를 추가로 나열합니다.
 
@@ -40,7 +40,7 @@ DEFINITIONS
 "Author"는 Font Software에 기여한 디자이너, 엔지니어, 프로그래머, 기술 작가 또는 기타 사람을 가리킵니다.
 
 PERMISSION & CONDITIONS
-다음 조건에 따라 Font Software의 사본을 얻는 모든 사람에게 무료로 사용할 수 있는 허가가 부여됩니다:
+Font Software의 사본을 얻는 모든 사람에게 다음 조건에 따라 Font Software를 무료로 사용, 연구, 복사, 병합, 임베드, 수정, 재배포할 수 있고, 수정된 사본과 수정되지 않은 사본을 판매할 수 있는 권한이 부여됩니다:
 
 1) Original Version 또는 Modified Version의 Font Software 자체를 독립적으로 판매할 수 없습니다.
 

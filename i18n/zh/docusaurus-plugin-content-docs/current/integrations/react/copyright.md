@@ -7,7 +7,7 @@ sidebar_label: "第三方许可"
 
 此页面列出作为 **DHTMLX React Gantt** 一部分分发的组件所包含的第三方软件通知和许可条款。
 
-DHTMLX React Gantt 是一个捆绑发行版，其中包含 DHTMLX Gantt JavaScript 库。因此，与 DHTMLX Gantt 重新分发的所有第三方组件同样适用于 React Gantt。
+DHTMLX React Gantt 使用 DHTMLX Gantt JavaScript 库。PRO 版包装器将该库作为依赖项安装。因此，随 DHTMLX Gantt 重新分发的所有第三方组件同样适用于 React Gantt。
 
 本页还列出特定于 React 包装器以及可选的 React 样例应用程序的第三方组件。
 

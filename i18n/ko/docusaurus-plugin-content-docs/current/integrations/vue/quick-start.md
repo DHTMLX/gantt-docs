@@ -7,8 +7,8 @@ description: "Vue 3 + Vite 앱에서 공식 Vue Gantt 래퍼를 렌더링하는 
 # Vue Gantt 빠른 시작
 
 :::note
-이 튜토리얼은 DHTMLX Gantt의 Commercial, Enterprise, 및 Ultimate 에디션에 포함된 Vue 래퍼를 다룹니다.
-만약 무료 Community 에디션(v10+)이나 구 버전 GPL 에디션(v9.x 및 이하), 또는 Individual 에디션을 사용 중이라면 대체 가이드를 따라가세요:
+이 튜토리얼은 평가판 래퍼를 사용합니다. Community 에디션(MIT)을 사용하려면 설치 명령과 import(CSS 경로 포함)에서 `@dhtmlx/trial-vue-gantt`를 `@dhtmlx/vue-gantt-community`로 바꾸십시오. [래퍼 기능 지원 표](guides/editions-comparison.md#wrappers)를 참조하십시오.
+구 버전 **GPL** 에디션(v9.x 및 이하) 또는 **Individual** 에디션을 사용 중이라면 대체 가이드를 따라가세요:
 [How to Start with Vue](integrations/vue/js-gantt-vue.md).
 :::
 

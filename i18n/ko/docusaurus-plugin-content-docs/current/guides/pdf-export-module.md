@@ -10,7 +10,7 @@ sidebar_label: "PDF/PNG/Excel 모듈"
 MS Project 및 Primavera 파일에 대한 가져오기/내보내기 기능은 포함되어 있지 않습니다. 이러한 기능이 필요하면 [해당 내보내기 모듈](guides/msp-export-module.md)이나 온라인 서버를 사용해야 합니다.
 
 :::note
-기본적으로 이 모듈은 MS Project 및 Primavera P6 요청을 `https://export.dhtmlx.com/msproject`의 온라인 내보내기 서비스로 전달합니다. 요청을 자체 MS Project 내보내기 모듈로 보내려면 `MSP_SERVICE_ENDPOINT` 환경 변수를 설정하십시오. [두 모듈의 상호 작용 방식](guides/export-modules.md#service-topology)을 참조하십시오.
+이 모듈은 MS Project 및 Primavera P6 요청을 `MSP_SERVICE_ENDPOINT` 환경 변수에 지정된 주소로 전달합니다. 버전 0.9.0부터는 이 변수에 기본값이 없으므로 `https://export.dhtmlx.com/msproject`의 온라인 내보내기 서비스 또는 자체 MS Project 내보내기 모듈로 설정하십시오. 0.8.4 이하 버전은 변수가 설정되어 있지 않으면 온라인 내보내기 서비스를 사용합니다. [두 모듈의 상호 작용 방식](guides/export-modules.md#service-topology)을 참조하십시오.
 :::
 
 
@@ -45,6 +45,26 @@ npm start
 작동을 테스트하려면 다음 URL을 열 수 있습니다: **http://localhost:3200/test**.
 
 또는 메인 페이지를 열고 Test 링크를 클릭하세요: **http://localhost:3200**.
+
+## 구성 {#configuration}
+
+모듈은 환경 변수에서 설정을 읽습니다. 예를 들면 다음과 같습니다:
+
+~~~
+PAGE_RENDER_TIMEOUT=600000 npm start
+~~~
+
+Docker에서는 `docker-compose.yml`의 `environment` 섹션에서 변수를 설정하거나 `docker run`의 `-e` 옵션으로 설정하십시오. 모듈의 README 파일에 모든 설정이 설명되어 있습니다.
+
+버전 0.9.0에서는 다음 설정이 추가되거나 기본값이 변경됩니다. 모듈을 업데이트할 때 확인하십시오:
+
+| 변수 | 기본값 | 설명 |
+|---|---|---|
+| `MSP_SERVICE_ENDPOINT` | 없음 | MS Project 및 Primavera P6 요청을 보낼 주소입니다. [MS Project 및 Primavera P6 요청](guides/pdf-export-module-migration.md#msp-service-endpoint)을 참조하십시오 |
+| `PAGE_RENDER_TIMEOUT` | `300000` | 렌더링 한 번의 시간 제한(밀리초)입니다. `0`으로 끕니다. [렌더링 타임아웃](guides/pdf-export-module-migration.md#render-timeouts)을 참조하십시오 |
+| `PROTOCOL_TIMEOUT` | `600000` | Chrome에 보내는 명령 하나의 시간 제한(밀리초)입니다. `0`으로 끕니다 |
+| `EXPORT_MAX_QUEUE` | `100` | 내보내기를 대기할 수 있는 요청 수입니다. `0`은 제한을 제거합니다. [대기열 제한](guides/pdf-export-module-migration.md#queue-limit)을 참조하십시오 |
+| `EXPORT_MAX_RENDER_DIMENSION`, `EXPORT_MAX_SLICE_COUNT`, `EXPORT_MAX_PDF_PAGES`, `EXPORT_MAX_TASKS`, `EXPORT_MAX_LINKS`, `EXPORT_MAX_COLUMNS` | [내보내기 크기 제한](guides/pdf-export-module-migration.md#export-limits)을 참조하십시오 | PDF 및 PNG 내보내기 제한입니다. `0`은 제한을 제거합니다 |
 
 ## 그래픽 인터페이스 없이 서버 사용 {#using-server-without-graphical-interface}
 
@@ -81,6 +101,22 @@ xvfb-run node index.js
 ### 구버전 Node.js
 
 내보내기 모듈은 Node.js v22.12 이상과 호환됩니다. 이전 버전을 사용 중이라면 Node.js를 업데이트하십시오.
+
+### MS Project 내보내기가 "MSP service endpoint is not configured"를 반환함 {#ms-project-export-returns-msp-service-endpoint-is-not-configured}
+
+버전 0.9.0 이상은 `MSP_SERVICE_ENDPOINT` 환경 변수를 설정하기 전까지 MS Project 및 Primavera P6 요청을 어디에도 보내지 않습니다. [MS Project 및 Primavera P6 요청](guides/pdf-export-module-migration.md#msp-service-endpoint)을 참조하십시오.
+
+### "Page render timeout" 또는 "Timeout trigger" 오류로 내보내기가 실패함 {#export-fails-with-page-render-timeout-or-timeout-trigger}
+
+내보내기가 `PAGE_RENDER_TIMEOUT`보다 오래 걸렸습니다. Gantt 내보내기는 `Page render timeout`을, Scheduler PDF 및 PNG 내보내기는 `Timeout trigger`를 보고합니다. 버전 0.9.0 이상에서는 변수가 설정되어 있지 않으면 기본값이 5분입니다. 대용량 차트의 경우 값을 늘리십시오. `merge_pages`를 사용한 Gantt PDF 내보내기와 `slice_archive`를 사용한 Gantt PNG 내보내기는 오류 대신 불완전한 파일을 반환할 수 있습니다. [렌더링 타임아웃](guides/pdf-export-module-migration.md#render-timeouts)을 참조하십시오.
+
+### "exceeds the server limit" 오류로 내보내기가 실패함 {#export-fails-with-exceeds-the-server-limit}
+
+PDF 또는 PNG 내보내기에 모듈이 허용하는 것보다 많은 작업, 링크, 그리드 열, PDF 페이지 또는 PNG 조각이 있습니다. 오류에는 개수 항목의 이름이 포함됩니다(예: `Task count`). [내보내기 크기 제한](guides/pdf-export-module-migration.md#export-limits)의 표에서 이 이름을 찾아 같은 행의 변수를 늘리십시오.
+
+### 내보내기 요청이 HTTP 503을 반환함 {#export-requests-return-http-503}
+
+대기 중인 내보내기 대기열이 가득 찼습니다. 나중에 요청을 다시 보내거나 `EXPORT_MAX_QUEUE`를 늘리십시오. [대기열 제한](guides/pdf-export-module-migration.md#queue-limit)을 참조하십시오.
 
 ### PDF로 내보내기가 끝나지 않음
 

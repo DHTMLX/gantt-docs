@@ -7,8 +7,8 @@ description: "Schritt-für-Schritt-Anleitung zum Rendern des offiziellen Vue Gan
 # Schnellstart mit Vue Gantt
 
 :::note
-Diese Anleitung behandelt den Vue-Wrapper, der in den **Commercial, Enterprise und Ultimate**-Editionen von DHTMLX Gantt enthalten ist. 
-Wenn Sie die kostenlose **Community**-Edition (v10+) verwenden, eine Legacy **GPL**-Edition (v9.x und älter) oder die **Individual**-Edition, folgen Sie der alternativen Anleitung: 
+Dieses Tutorial verwendet den Trial-Wrapper. Um die Community-Edition (MIT) zu verwenden, ersetzen Sie `@dhtmlx/trial-vue-gantt` durch `@dhtmlx/vue-gantt-community` im Installationsbefehl und in den Imports, einschließlich des CSS-Pfads. Siehe die [Tabelle zur Wrapper-Verfügbarkeit](guides/editions-comparison.md#wrappers).
+Wenn Sie eine ältere **GPL**-Edition (v9.x und früher) oder die **Individual**-Edition verwenden, folgen Sie der alternativen Anleitung:
 [Wie man mit Vue beginnt](integrations/vue/js-gantt-vue.md).
 :::
 
@@ -117,7 +117,6 @@ const data: VueGanttDataConfig = {
   </div>
 </template>
 ~~~
-
 
 Wenn Sie das Professional-Paket verwenden, ersetzen Sie beide Imports:
 

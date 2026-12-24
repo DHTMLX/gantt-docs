@@ -28,16 +28,16 @@ gantt.exportToPDF({
 
 Каждый модуль обрабатывает только свои форматы:
 
-- Модуль PDF/PNG/Excel создаёт файлы PDF, PNG, Excel, iCal и JSON и импортирует файлы Excel. Он не может преобразовывать файлы MS Project и Primavera P6. Получив запрос MS Project или Primavera P6, он пересылает его в сервис MS Project.
+- Модуль PDF/PNG/Excel создаёт файлы PDF, PNG, Excel, iCal и JSON и импортирует файлы Excel. Он не может преобразовывать файлы MS Project и Primavera P6. Получив запрос MS Project или Primavera P6, он пересылает его в сервис MS Project по адресу из `MSP_SERVICE_ENDPOINT`. Начиная с версии 0.9.0, если эта переменная не задана, модуль возвращает ошибку и ничего не пересылает.
 - Модуль MS Project/P6 обрабатывает только запросы MS Project и Primavera P6. Другие запросы, например, `gantt.exportToPDF({server: "msp-module-url"})`, не работают.
 
 | Методы | Что делает модуль PDF/PNG/Excel с запросом |
 |---|---|
 | `exportToPDF()`, `exportToPNG()`, `exportToExcel()`, `importFromExcel()`, `exportToICal()`, `exportToJSON()` | Обрабатывает его сам |
-| `exportToMSProject()`, `importFromMSProject()`, `exportToPrimaveraP6()`, `importFromPrimaveraP6()` | Пересылает его по адресу из переменной окружения `MSP_SERVICE_ENDPOINT`. Адрес по умолчанию — онлайн-сервис `https://export.dhtmlx.com/msproject` |
+| `exportToMSProject()`, `importFromMSProject()`, `exportToPrimaveraP6()`, `importFromPrimaveraP6()` | Пересылает его по адресу из переменной окружения `MSP_SERVICE_ENDPOINT`. Начиная с версии 0.9.0, у переменной нет значения по умолчанию, и запрос завершается ошибкой, пока вы её не зададите |
 
 :::warning
-По умолчанию модуль PDF/PNG/Excel на вашем сервере отправляет все данные MS Project и Primavera P6 в онлайн-сервис экспорта по адресу `https://export.dhtmlx.com/msproject`. Чтобы хранить эти данные в своей сети, установите модуль MS Project/P6 и задайте в `MSP_SERVICE_ENDPOINT` его адрес.
+Задайте в `MSP_SERVICE_ENDPOINT` адрес вашего модуля MS Project/P6, чтобы хранить данные MS Project и Primavera P6 в своей сети. Если задать в этой переменной адрес онлайн-сервиса экспорта `https://export.dhtmlx.com/msproject`, модуль PDF/PNG/Excel будет отправлять эти данные на серверы DHTMLX. Версии 0.8.4 и более ранние модуля PDF/PNG/Excel отправляют данные в онлайн-сервис экспорта, когда переменная не задана. См. [Запросы MS Project и Primavera P6](guides/pdf-export-module-migration.md#msp-service-endpoint).
 :::
 
 Запросы MS Project и Primavera P6 можно также отправлять в модуль MS Project/P6 напрямую: задайте в параметре `server` методов `exportToMSProject()`, `importFromMSProject()`, `exportToPrimaveraP6()` и `importFromPrimaveraP6()` его адрес.

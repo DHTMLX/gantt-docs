@@ -6,6 +6,8 @@ description: "Wählen Sie ein Datenbesitz-Modell für Vue Gantt, richten Sie Sav
 
 # Datenbindung & Zustandsverwaltung in Vue Gantt
 
+Die Community-Version unterstützt Daten für Aufgaben und Links. Die Sammlungen für Ressourcen, Zuweisungen und Baselines in den Beispielen erfordern PRO oder einen Evaluation-Build. Siehe die [Tabelle zur Wrapper-Verfügbarkeit](guides/editions-comparison.md#wrappers).
+
 Diese Anleitung hilft Ihnen dabei zu entscheiden, wo Ihre Anwendung die Gantt-Daten besitzt und wie Sie Diagrammbearbeitungen synchronisieren. Wählen Sie pro Seite ein Eigentumsmodell und bleiben Sie konsistent.
 
 Vue Gantt unterstützt zwei gängige Modelle:

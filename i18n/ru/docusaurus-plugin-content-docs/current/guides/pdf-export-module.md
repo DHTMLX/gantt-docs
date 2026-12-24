@@ -10,7 +10,7 @@ sidebar_label: "Модуль PDF/PNG/Excel"
 Он не включает функциональность импорта/экспорта для файлов MS Project и Primavera. Если вам нужна такая функциональность, следует использовать соответствующий экспортный модуль ([соответствующий экспортный модуль](guides/msp-export-module.md)) или наш онлайн-сервер.
 
 :::note
-По умолчанию этот модуль пересылает запросы MS Project и Primavera P6 в онлайн-сервис экспорта по адресу `https://export.dhtmlx.com/msproject`. Чтобы отправлять их в собственный модуль экспорта MS Project, задайте переменную окружения `MSP_SERVICE_ENDPOINT`. См. [Как два модуля работают вместе](guides/export-modules.md#service-topology).
+Этот модуль пересылает запросы MS Project и Primavera P6 по адресу из переменной окружения `MSP_SERVICE_ENDPOINT`. Начиная с версии 0.9.0, у переменной нет значения по умолчанию: задайте в ней адрес онлайн-сервиса экспорта `https://export.dhtmlx.com/msproject` или своего модуля экспорта MS Project. Версии 0.8.4 и более ранние используют онлайн-сервис экспорта, когда переменная не задана. См. [Как два модуля работают вместе](guides/export-modules.md#service-topology).
 :::
 
 
@@ -45,6 +45,26 @@ npm start
 Чтобы проверить, как это работает, можно открыть следующий URL: **http://localhost:3200/test**.
 
 Или откройте главную страницу и нажмите ссылку Test: **http://localhost:3200**.
+
+## Конфигурация {#configuration}
+
+Модуль считывает свои настройки из переменных окружения, например:
+
+~~~
+PAGE_RENDER_TIMEOUT=600000 npm start
+~~~
+
+В Docker задайте переменные в секции `environment` файла `docker-compose.yml` или с помощью опции `-e` команды `docker run`. Все настройки описаны в файле README модуля.
+
+В версии 0.9.0 добавлены эти настройки или изменены их значения по умолчанию. Проверьте их при обновлении модуля:
+
+| Переменная | По умолчанию | Описание |
+|---|---|---|
+| `MSP_SERVICE_ENDPOINT` | нет | Адрес для запросов MS Project и Primavera P6. См. [Запросы MS Project и Primavera P6](guides/pdf-export-module-migration.md#msp-service-endpoint) |
+| `PAGE_RENDER_TIMEOUT` | `300000` | Ограничение времени одной отрисовки в миллисекундах. `0` отключает его. См. [Тайм-ауты отрисовки](guides/pdf-export-module-migration.md#render-timeouts) |
+| `PROTOCOL_TIMEOUT` | `600000` | Ограничение времени одной команды для Chrome в миллисекундах. `0` отключает его |
+| `EXPORT_MAX_QUEUE` | `100` | Количество запросов, которые могут ожидать экспорта. `0` снимает ограничение. См. [Ограничение очереди](guides/pdf-export-module-migration.md#queue-limit) |
+| `EXPORT_MAX_RENDER_DIMENSION`, `EXPORT_MAX_SLICE_COUNT`, `EXPORT_MAX_PDF_PAGES`, `EXPORT_MAX_TASKS`, `EXPORT_MAX_LINKS`, `EXPORT_MAX_COLUMNS` | См. [Ограничения размера экспорта](guides/pdf-export-module-migration.md#export-limits) | Ограничения для экспорта в PDF и PNG. `0` снимает ограничение |
 
 ## Использование сервера без графического интерфейса {#using-server-without-graphical-interface}
 
@@ -81,6 +101,22 @@ xvfb-run node index.js
 ### Старая версия Node.js
 
 Модуль экспорта совместим с Node.js v22.12 и новее. Если у вас более старая версия, обновите Node.js.
+
+### Экспорт MS Project возвращает "MSP service endpoint is not configured" {#ms-project-export-returns-msp-service-endpoint-is-not-configured}
+
+Версия 0.9.0 и новее никуда не отправляет запросы MS Project и Primavera P6, пока вы не зададите переменную окружения `MSP_SERVICE_ENDPOINT`. См. [Запросы MS Project и Primavera P6](guides/pdf-export-module-migration.md#msp-service-endpoint).
+
+### Экспорт завершается ошибкой "Page render timeout" или "Timeout trigger" {#export-fails-with-page-render-timeout-or-timeout-trigger}
+
+Экспорт занял больше времени, чем `PAGE_RENDER_TIMEOUT`. Экспорт Gantt сообщает `Page render timeout`, экспорт Scheduler в PDF и PNG — `Timeout trigger`. В версии 0.9.0 и новее значение по умолчанию составляет 5 минут, когда переменная не задана. Для больших диаграмм увеличьте значение. Экспорт Gantt в PDF с `merge_pages` и экспорт Gantt в PNG с `slice_archive` могут вернуть неполный файл вместо ошибки. См. [Тайм-ауты отрисовки](guides/pdf-export-module-migration.md#render-timeouts).
+
+### Экспорт завершается ошибкой "exceeds the server limit" {#export-fails-with-exceeds-the-server-limit}
+
+В экспорте PDF или PNG больше задач, связей, столбцов грида, страниц PDF или фрагментов PNG, чем допускает модуль. Ошибка содержит имя счётчика, например `Task count`. Найдите это имя в таблице раздела [Ограничения размера экспорта](guides/pdf-export-module-migration.md#export-limits) и увеличьте переменную в той же строке.
+
+### Запросы экспорта возвращают HTTP 503 {#export-requests-return-http-503}
+
+Очередь ожидающих экспортов заполнена. Отправьте запрос позже или увеличьте `EXPORT_MAX_QUEUE`. См. [Ограничение очереди](guides/pdf-export-module-migration.md#queue-limit).
 
 ### Экспорт в PDF никогда не завершается
 

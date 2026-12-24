@@ -1,17 +1,32 @@
 --- 
 title: Installation von Angular Gantt
 sidebar_label: Installation
-description: "Wie man die Evaluierungs- oder Profiversion von Angular Gantt installiert und Importe in Angular-Projekten einbindet."
+description: "Wie man die Community-, Evaluierungs- oder PRO-Version von Angular Gantt installiert und Importe in Angular-Projekten einbindet."
 ---
 
 # Angular Gantt installieren
 
-Angular Gantt ist in zwei Distributionen erhältlich:
+Angular Gantt gibt es in drei Distributionen.
 
-1. **Evaluationsversion** öffentlich verfügbar auf npm, enthält ein Test-Wasserzeichen und kann optional mit einer kostenlosen Evaluierungsperiode kombiniert werden, die Zugang zum technischen Support gewährt.
-2. **Professionelle (kommerziell) Version** verfügbar aus dem privaten DHTMLX npm-Repository und für den Produktionseinsatz gedacht.
+1. **Community (MIT)** für die kostenlose Edition.
+2. **Evaluationsversion** öffentlich verfügbar auf npm, enthält ein Test-Wasserzeichen und kann optional mit einer kostenlosen Evaluierungsperiode kombiniert werden, die Zugang zum technischen Support gewährt.
+3. **Professionelle (kommerzielle) Version** verfügbar aus dem privaten DHTMLX npm-Repository und für den Produktionseinsatz gedacht.
 
-Beide Pakete enthalten dieselbe API.
+Die Evaluierungs- und die Professional-Pakete haben dieselbe API. Welche Funktionen PRO erfordern, sehen Sie in der [Tabelle zur Wrapper-Verfügbarkeit](guides/editions-comparison.md#wrappers).
+
+Installieren Sie nur den Wrapper. Das PRO-Paket installiert `@dhx/gantt` in derselben Version. Die öffentliche npm-Testversion enthält die Kernbibliothek. Die private Testversion (`@dhx/trial-angular-gantt`) installiert `@dhx/trial-gantt` in derselben Version.
+
+Wenn Angular CLI meldet, dass das initiale Bundle sein Budget überschreitet, prüfen Sie die Bundle-Größe in der Build-Ausgabe. Passen Sie das Budget `initial` in `angular.json` an, wenn diese Größe für Ihre Anwendung akzeptabel ist.
+
+## Community Edition (MIT)
+
+Installieren Sie den Community-Wrapper mit npm.
+
+~~~bash
+npm install @dhtmlx/angular-gantt-community
+~~~
+
+Dabei wird die passende Version von `dhtmlx-gantt` installiert. Verwenden Sie `@dhtmlx/angular-gantt-community` für Komponenten-Imports und `@dhtmlx/angular-gantt-community/dist/angular-gantt.css` für Stile.
 
 ## Installation des Evaluierungspakets (Public npm)
 
@@ -180,13 +195,15 @@ Und aktualisieren Sie den CSS-Import in `src/styles.css`:
 
 Durchsuchen Sie das Projekt nach verbleibenden Verweisen auf `@dhtmlx/trial-angular-gantt`, einschließlich des CSS-Importpfads – letzteres ist am einfachsten zu vergessen. Ersetzen Sie die Abhängigkeit in `package.json`, installieren Sie dann erneut (`npm install`) und führen Sie die App aus. Wenn das Wasserzeichen verschwunden ist und der Rest der UI identisch funktioniert, ist der Wechsel abgeschlossen.
 
-### Verwendung des Registries aus CI- oder Shared-Build-Umgebungen
+## Verwendung des Registries aus CI- oder Shared-Build-Umgebungen
 
 `npm login` funktioniert gut auf einem Entwicklermaschine, aber CI-Runnern und anderen gemeinsamen Build-Umgebungen ist in der Regel eine interaktive Anmeldung nicht möglich. Dafür generieren Sie einen nicht interaktiven Zugriffstoken von einer angemeldeten Maschine:
 
 ~~~bash
 npm token create --registry=https://npm.dhtmlx.com
 ~~~
+
+npm fragt nach einem Passwort. Verwenden Sie dasselbe Passwort, mit dem Sie sich beim privaten Repository angemeldet haben, also das Passwort aus dem Client's Area.
 
 Der Token wird einmal im Terminal-Ausgabe angezeigt – kopieren Sie ihn vor dem Schließen der Sitzung, da er später nicht erneut abgerufen werden kann. Dann geben Sie ihn über eine `.npmrc`-Datei an, die der Build lesen kann:
 

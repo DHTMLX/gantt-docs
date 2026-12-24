@@ -9,6 +9,23 @@ sidebar_label: "Was gibt es Neues"
 Aktualisieren Sie von einer früheren Version? Prüfen Sie die [Migrationshinweise](migration.md) auf erforderliche Änderungen und Update-Schritte.
 :::
 
+## 10.1.2
+
+<span class='release_date'>18. Dezember 2026. Bugfix-Release</span>
+
+### Updates
+
+- [Community-Wrapper für React, Vue und Angular](guides/editions-comparison.md#wrappers) unter der MIT-Lizenz hinzugefügt
+- Die PRO- und die privaten Evaluierungs-Wrapper installieren jetzt die passende Gantt-Kernbibliothek als Abhängigkeit. Die öffentlichen npm-Testversionen bündeln die Kernbibliothek weiterhin. Siehe die [Migrationshinweise zu den Wrappern](migration.md#wrapper-core-dependency)
+
+### Fixes
+
+- Das Problem behoben, dass horizontales Scrollen den [Tooltip](guides/tooltips.md) ausblendete, selbst wenn der Mauszeiger über derselben Aufgabe blieb
+- Das Problem behoben, dass React Gantt [external_render](api/config/external_render.md)-Portale beibehielt, nachdem Gantt ihre Container entfernt hatte
+- Das Problem behoben, dass ein nach dem ersten Rendern hinzugefügter [Task-Layer](api/method/addtasklayer.md) oder [Link-Layer](api/method/addlinklayer.md) bis zum nächsten Aufruf von `gantt.render()` unsichtbar blieb
+- Das Problem behoben, dass der Tooltip sichtbar blieb, wenn der Mauszeiger den Gantt-Container oder das Browserfenster verließ
+- Aufgabenänderungen mit [Auto Scheduling](guides/auto-scheduling.md) und [DataProcessor](api/other/dataprocessor.md) beschleunigt, indem unnötiges Neuzeichnen von Links vermieden wird
+
 ## 10.1.1
 
 <span class='release_date'>2. Dezember 2026. Bugfix-Release</span>
@@ -184,8 +201,17 @@ Die überarbeitete [Auto Scheduling]-Engine behebt eine Reihe von seit langem be
 - Behebung des Problems, bei dem Unteraufgaben auf ein zukünftiges Datum verschoben wurden, wenn ihr verknüpfter Vorgänger Nicht-Arbeitszeit hatte und die Unteraufgabe einen Vollzeitskalender verwendete
 - Behebung des Problems, bei dem Unteraufgaben mit eigenem Kalender auf ein zukünftiges Datum terminiert wurden, wenn [inherit_calendar](api/config/inherit_calendar.md) in Mehrfach-Ebenen-Projekten aktiviert war
 - Behebung des Problems, bei dem Aufgaben zeitlich über das `project_end`-Datum hinaus geplant wurden während des rückwärts gerichteten [Auto Scheduling]
+- Behebung des Problems, bei dem [Auto Scheduling](guides/auto-scheduling.md) die Größe von Aufgaben nicht anpasste, deren `end_date` sich nach einer Änderung der Einstellungen für die [Arbeitszeit](api/method/setworktime.md) geändert hatte, selbst wenn die Aufgabe nicht verschoben werden musste
+- Behebung des Fehlers, der ausgelöst wurde, wenn eine Aufgabe eine [Beschränkung](guides/constraint.md) hatte, ihre Eigenschaft `auto_scheduling` aber auf `false` gesetzt war
+- Behebung des Problems, bei dem das Event [onBeforeTaskAutoSchedule](api/event/onbeforetaskautoschedule.md) für Aufgaben ohne Links nicht ausgelöst wurde, sodass sie nicht von der Planung ausgeschlossen werden konnten
+- Behebung der falschen Berechnung von Total Slack und [kritischem Pfad](guides/critical-path.md) bei **Start-to-Finish**- und **Start-to-Start**-Links
+- Behebung des Problems, bei dem ein Vorgänger nicht als kritisch hervorgehoben wurde, wenn sein Nachfolger durch einen Link mit negativer Verzögerung früher endete als der Vorgänger
+- Behebung des Problems, bei dem der [kritische Pfad](guides/critical-path.md) für Vorgängeraufgaben nicht berechnet wurde, wenn [Auto Scheduling](guides/auto-scheduling.md) deaktiviert war und eine Nachfolgeaufgabe früher endete als ihr Vorgänger
+- Behebung des Fehlers `invalid end_date argument`, den [getTotalSlack](api/method/gettotalslack.md) auslöste, wenn ein Projekt nur eine einzige übergeordnete Aufgabe ohne Unteraufgaben enthielt
+- Behebung des Problems, bei dem eine Unteraufgabe mit dem **ASAP**-Verhalten bei jedem Lauf von [Auto Scheduling](guides/auto-scheduling.md) zwischen Daten hin- und hersprang, wenn eine Geschwisteraufgabe eine [MSO/MFO-Beschränkung](guides/constraint.md) hatte und das übergeordnete Projekt über einen **Finish-to-Finish**- oder **Start-to-Finish**-Link verbunden war
 - Behebung des Problems, bei dem [Auto Scheduling] die Logik der Beschränkung weiterhin auf MSO/MFO-Aufgaben anwandte, obwohl auto_scheduling_compatibility aktiviert war
 - Behebung des Problems, bei dem eine verknüpfte Unteraufgabe falsch geplant wurde, wenn ihr Link eine negative Verzögerung hatte, größer als die Dauer des Nachfolgers war und das elterliche Projekt mit einem Finish-to-Finish- oder Start-to-Finish-Link verbunden war
+- Behebung des Problems, bei dem die relativen Positionen der Unteraufgaben eines verknüpften Teilprojekts nicht erhalten blieben, wenn das übergeordnete Projekt nach einer Änderung der Links neu geplant wurde
 
 Andere Fixes:
 

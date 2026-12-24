@@ -16,6 +16,14 @@ sidebar_label: "Установка"
 - [Установка Angular Gantt](integrations/angular/installation.md)
 - [Установка Vue Gantt](integrations/vue/installation.md)
 
+| Фреймворк | Community (MIT) | PRO | Публичная пробная версия |
+| --- | --- | --- | --- |
+| React | `@dhtmlx/react-gantt-community` | `@dhx/react-gantt` | `@dhtmlx/trial-react-gantt` |
+| Vue | `@dhtmlx/vue-gantt-community` | `@dhx/vue-gantt` | `@dhtmlx/trial-vue-gantt` |
+| Angular | `@dhtmlx/angular-gantt-community` | `@dhx/angular-gantt` | `@dhtmlx/trial-angular-gantt` |
+
+Обёртки Community устанавливают `dhtmlx-gantt`, а PRO-обёртки — `@dhx/gantt` той же версии, что и обёртка. Публичные пробные версии включают ядро. Приватные пробные версии (`@dhx/trial-react-gantt`, `@dhx/trial-vue-gantt`, `@dhx/trial-angular-gantt`) устанавливают соответствующий `@dhx/trial-gantt`.
+
 Остальная часть этого руководства посвящена основной JavaScript-библиотеке.
 :::
 
@@ -76,6 +84,7 @@ npm install dhtmlx-gantt
 С версии v10 открытый пакет `dhtmlx-gantt` является **Community edition** под **MIT лицензией**. Ранние версии пакета (v9.x и ниже) являются устаревшим выпуском **GPL**; GPL v2 по-прежнему применяется к этим версиям.
 :::
 
+
 ## CDN
 
 Чтобы подключить файлы JS/CSS через CDN, следует задать прямые ссылки на файлы **dhtmlxgantt.js** и **dhtmlxgantt.css**:
@@ -102,6 +111,7 @@ npm install dhtmlx-gantt
 
 Бесплатное издание до версии v10 распространялось по лицензии **GPL**. Эти версии (v9.x и ранее) остаются доступны, и GPL v2 по-прежнему применяется к ним; они находятся в отдельной ветке [основного репозитория GitHub](https://github.com/DHTMLX/gantt), но больше не поддерживаются активно.
 
+
 ### PRO версия
 
 Если у вас есть PRO-версия компонента, перейдите в [Личный кабинет](https://dhtmlx.com/clients/) и скачайте PRO-пакет оттуда.
@@ -123,7 +133,7 @@ npm install dhtmlx-gantt
 :::
 
 Сборки Professional и Evaluation устанавливаются из описанного выше [приватного npm-реестра](#npmevaluationandproversions). Если это недоступно, есть два других способа добавить Pro-версию:
-
+ 
 - вы можете добавить Pro-версию в ваш проект вручную
 - вы можете установить Pro-версию в ваш проект через npm из локального каталога
 

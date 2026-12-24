@@ -1,8 +1,9 @@
---- 
-title: React Gantt를 Jotai와 함께 사용하기  
-sidebar_label: Jotai  
-description: "Gantt 작업, 선, 리소스를 Jotai 원자에 저장하고 save 콜백을 통해 이를 업데이트하는 방법. React Gantt를 위한 최소한의 유연한 상태 관리 접근 방식." 
 ---
+title: React Gantt를 Jotai와 함께 사용하기
+sidebar_label: Jotai
+description: "Gantt 작업과 링크를 Jotai atom에 저장하고 save 콜백을 통해 업데이트하는 방법. React Gantt의 상태 관리를 위한 간결하고 유연한 접근 방식입니다."
+---
+
 
 # React Gantt - Jotai 튜토리얼
 
@@ -58,6 +59,7 @@ yarn add @dhtmlx/trial-react-gantt
 
 Professional 패키지를 이미 사용 중인 경우 명령과 import에서 `@dhtmlx/trial-react-gantt`를 `@dhx/react-gantt`로 교체하십시오.
 
+
 이제 dev 서버를 시작합니다:
 
 ~~~bash
@@ -78,7 +80,7 @@ Gantt가 본문 전체 공간을 차지하도록 하려면 src 폴더에 있는 
 } 
 ~~~  
 :::
-  
+
 ## 샘플 데이터 및 구성 설정
 
 간트 차트용 초기 데이터를 포함하는 샘플 데이터를 `src/seed/Seed.ts`에 생성합니다:
@@ -453,6 +455,7 @@ npm run dev
 ~~~bash
 yarn dev 
 ~~~  
+
 
 ## 요약
 

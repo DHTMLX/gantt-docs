@@ -5,6 +5,8 @@ sidebar_label: "如何开始使用 dhtmlxGantt"
 
 # 如何开始使用 dhtmlxGantt
 
+对于 Community 版，React 请使用 `@dhtmlx/react-gantt-community`，Vue 请使用 `@dhtmlx/vue-gantt-community`，Angular 请使用 `@dhtmlx/angular-gantt-community`。在使用 PRO 示例之前，请参阅 [包装器可用性表](guides/editions-comparison.md#wrappers)。
+
 ## 如何与 Gantt 一起在前端开始
 
 以下是关于在流行的前端框架中进行基本 Gantt 初始化的指南概览。

@@ -6,6 +6,8 @@ description: "Installieren Sie Agenten-Fähigkeiten für KI-Assistenten, die mit
 
 # Agenten-Fähigkeiten
 
+Verwenden Sie für die Community-Edition `@dhtmlx/react-gantt-community` für React, `@dhtmlx/vue-gantt-community` für Vue oder `@dhtmlx/angular-gantt-community` für Angular. Siehe die [Tabelle zur Wrapper-Verfügbarkeit](guides/editions-comparison.md#wrappers), bevor Sie PRO-Beispiele verwenden.
+
 KI-Codierassistenten wie Claude Code oder Codex können DHTMLX Gantt-Code generieren, aber sie machen oft Fehler bei spezialisierten APIs: falsche Eigenschaftsnamen, fehlende CSS-Imports, falsche Callback-Signaturen oder das Mischen inkompatibler Datenmuster. Agenten-Fähigkeiten helfen dabei, dem Assistenten die richtigen Muster und bekannte Fallstricke beizubringen, bevor er Code schreibt.
 
 Im Gegensatz zum [MCP-Server](integrations/ai-tools/mcp-server.md), der eine Echtzeit-API-Dokumentation bereitstellt, konzentrieren sich Fähigkeiten auf Integrationsmuster, Entscheidungspunkte und Fehlervermeidung.

@@ -17,7 +17,7 @@ AI 코딩 도우미를 사용하는 경우, [DHTMLX React Gantt 에이전트 스
 
 래퍼를 처음 사용하는 경우, 아래 순서를 따르세요:
 
-1. [설치](integrations/react/installation.md) - React Gantt의 Evaluation(공개 npm) 또는 Professional(비공개 npm) 버전을 선택합니다.
+1. [설치](integrations/react/installation.md) - React Gantt의 Community(MIT, `@dhtmlx/react-gantt-community`), Evaluation(공개 npm) 또는 Professional(비공개 npm) 버전을 선택합니다.
 2. [빠른 시작](integrations/react/quick-start.md) - 첫 차트를 렌더링하고 설정을 확인합니다.
 3. [구성](integrations/react/overview.md) - 프롭스(props), 템플릿 및 이벤트 핸들러를 다루는 방법을 배웁니다.
 

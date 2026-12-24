@@ -52,8 +52,8 @@ DHTMLX Gantt를 바닐라 JavaScript 위젯으로 사용하거나 현대 프레�
 
 React, Angular 및 Vue는 두 가지 통합 방식으로 지원됩니다:
 
-- 공식 [React Gantt](integrations/react/quick-start.md), [Angular Gantt](integrations/angular/quick-start.md), 및 [Vue Gantt](integrations/vue/quick-start.md) 래퍼( PRO 및 평가 프로젝트에 권장 )
-- 핵심 JavaScript Gantt 컴포넌트의 직접 통합과 [React](integrations/react/js-gantt-react.md), [Angular](integrations/angular/js-gantt-angular.md), [Vue](integrations/vue/js-gantt-vue.md) (Community 에디션)
+- 공식 [React Gantt](integrations/react/quick-start.md), [Angular Gantt](integrations/angular/quick-start.md) 및 [Vue Gantt](integrations/vue/quick-start.md) 래퍼는 Community, 평가 및 PRO 프로젝트에 사용할 수 있습니다. Community 패키지는 `@dhtmlx/react-gantt-community`, `@dhtmlx/vue-gantt-community` 및 `@dhtmlx/angular-gantt-community`입니다.
+- 핵심 JavaScript Gantt 컴포넌트를 [React](integrations/react/js-gantt-react.md), [Angular](integrations/angular/js-gantt-angular.md), [Vue](integrations/vue/js-gantt-vue.md)에 직접 통합
 
 ## 라이브 데모
 

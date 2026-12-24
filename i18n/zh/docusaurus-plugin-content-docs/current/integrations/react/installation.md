@@ -1,17 +1,30 @@
 ---
 title: 安装 React Gantt
 sidebar_label: 安装
-description: "如何通过 npm 安装 React Gantt 的评估版或商业版。"
+description: "如何通过 npm 安装 React Gantt 的 Community 版、评估版或 PRO 版。"
 ---
 
 # 安装 React Gantt
 
-React Gantt 提供两种发行版本：
+React Gantt 提供三种发行版本。
 
-1. **评估版**（Evaluation version）公开在 npm 上提供，包含试用水印，并可选配一个免费评估期，获得技术支持。  
-2. **专业版（商业版本）** 通过私有的 DHTMLX npm 仓库提供，面向生产使用。
+1. **Community（MIT）**，即免费版。
+2. **评估版**（Evaluation version）公开在 npm 上提供，包含试用水印，并可选配一个免费评估期，获得技术支持。  
+3. **专业版（商业版本）** 通过私有的 DHTMLX npm 仓库提供，面向生产使用。
 
-两个包包含相同的 API。
+评估版和专业版软件包具有相同的 API。有关需要 PRO 版的功能，请参阅 [包装器可用性表](guides/editions-comparison.md#wrappers)。
+
+只需安装包装器。PRO 版软件包会安装相同版本的 `@dhx/gantt`。公开的 npm 试用版内置核心库。私有试用版（`@dhx/trial-react-gantt`）会安装相同版本的 `@dhx/trial-gantt`。
+
+## Community 版（MIT） {#community-edition-mit}
+
+使用 npm 安装 Community 版包装器。
+
+~~~bash
+npm install @dhtmlx/react-gantt-community
+~~~
+
+它会安装匹配版本的 `dhtmlx-gantt`。组件导入请使用 `@dhtmlx/react-gantt-community`，样式请使用 `@dhtmlx/react-gantt-community/dist/react-gantt.css`。
 
 ## 安装评估版本（公共 npm）
 
@@ -89,13 +102,15 @@ import "@dhx/react-gantt/dist/react-gantt.css";
 
 在项目中搜索还残留有 `@dhtmlx/trial-react-gantt` 的引用，包括 CSS 导入路径——这是最容易忘记的一个。替换 `package.json` 中的依赖项，然后执行 `npm install` 并运行应用程序。如果水印不再出现，且其余 UI 行为相同，则切换完成。
 
-### 通过 CI 或共享构建环境使用注册表
+## 通过 CI 或共享构建环境使用注册表
 
 `npm login` 在开发者机器上工作良好，但 CI 运行程序和其他共享构建环境通常无法执行交互式登录。对于这些环境，请从已登录的机器生成一个非交互式访问令牌：
 
 ~~~bash
 npm token create --registry=https://npm.dhtmlx.com
 ~~~
+
+npm 会提示输入密码。请使用登录私有仓库时所用的同一密码，即 Client's Area 中的密码。
 
 令牌只在终端输出中打印一次——在结束会话前请复制，因为稍后无法检索。然后通过一个构建可读取的 `.npmrc` 文件暴露它：
 

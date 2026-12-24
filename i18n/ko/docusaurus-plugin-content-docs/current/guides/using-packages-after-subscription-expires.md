@@ -48,6 +48,22 @@ npm pack
 
 그런 다음 평소대로 `npm install`을 실행합니다. npm이 로컬 파일에서 의존성을 해결하므로 레지스트리에 접근할 필요가 없습니다.
 
+`@dhx/gantt`에 의존하는 PRO 래퍼의 경우, 두 패키지를 동일한 버전으로 백업하십시오. npm이 코어를 로컬에서 해결할 수 있도록 두 tarball을 모두 나열하십시오. 예를 들어 아래의 파일 이름을 사용 중인 React 래퍼 및 코어 아카이브로 바꾸십시오.
+
+~~~json
+"dependencies": {
+  "@dhx/react-gantt": "file:./lib/wrapper.tgz",
+  "@dhx/gantt": "file:./lib/core.tgz"
+}
+~~~
+
+pnpm을 사용하는 경우, 워크스페이스 루트의 `pnpm-workspace.yaml`에도 이 override를 추가하십시오. 동일한 코어 아카이브를 사용하십시오.
+
+~~~yaml
+overrides:
+  "@dhx/gantt": "file:./lib/core.tgz"
+~~~
+
 ## 나만의 비공개 레지스트리에 게시하기
 
 직접 관리하는 npm 레지스트리가 있다면 로컬 파일을 참조하는 대신 백업한 패키지를 거기에 재게시할 수 있습니다. 패키지를 새로운 폴더로 추출합니다(또는 `node_modules/@dhx/<package-name>`에서 복사). 그 패키지의 `package.json`을 열고 `publishConfig`를 레지스트리로 지정합니다:

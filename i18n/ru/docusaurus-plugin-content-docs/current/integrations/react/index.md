@@ -17,7 +17,7 @@ React Gantt — официальная обёртка React для DHTMLX Gantt.
 
 Если вы новичок в обёртке, следуйте такому порядку:
 
-1. [Установка](integrations/react/installation.md) - выберите версию React Gantt: Evaluation (публичный npm) или Professional (приватный npm).
+1. [Установка](integrations/react/installation.md) - выберите версию React Gantt: Community (MIT, `@dhtmlx/react-gantt-community`), Evaluation (публичный npm) или Professional (приватный npm).
 2. [Быстрый старт](integrations/react/quick-start.md) - отрисуйте ваш первый график и проверьте настройку.
 3. [Настройка](integrations/react/overview.md) - узнайте, как работать со props, шаблонами и обработчиками событий.
 
@@ -46,7 +46,7 @@ React Gantt поддерживает два подхода к привязке �
 
 ## Примеры и ресурсы для оценки
 
-Ознакомьтесь с общедоступными примерами React Gantt, чтобы увидеть работоспособные примеры обертки:
+Ознакомьтесь с общедоступными примерами React Gantt, чтобы увидеть работоспособные примеры обёртки:
 
 - [Живой пример](https://dhtmlx.github.io/react-gantt-examples/)
 - [GitHub-репозиторий](https://github.com/DHTMLX/react-gantt-examples)

@@ -17,7 +17,7 @@ React Gantt 是 DHTMLX Gantt 的官方 React 封装。它使你能够将甘特�
 
 如果你是该封装的新用户，请按以下顺序操作：
 
-1. [安装](integrations/react/installation.md) - 选择 React Gantt 的 Evaluation（公开 npm）或 Professional（私有 npm）版本。
+1. [安装](integrations/react/installation.md) - 选择 React Gantt 的 Community（MIT，`@dhtmlx/react-gantt-community`）、Evaluation（公开 npm）或 Professional（私有 npm）版本。
 2. [快速入门](integrations/react/quick-start.md) - 渲染你的第一个甘热图并验证设置。
 3. [配置](integrations/react/overview.md) - 了解如何使用 props、模板和事件处理程序。
 
@@ -46,7 +46,7 @@ React Gantt 支持两种数据绑定方法：
 
 ## 示例与评估资源
 
-浏览公开的 React Gantt 示例，以查看包装器的可运行演示：
+浏览公开的 React Gantt 示例，以查看封装的可运行演示：
 
 - [实时演示](https://dhtmlx.github.io/react-gantt-examples/)
 - [GitHub 仓库](https://github.com/DHTMLX/react-gantt-examples)

@@ -30,3 +30,4 @@ Hinweis: Wenn Sie den Parameter auf *false* setzen, kann der Benutzer Aufgaben n
 - [touch](api/config/touch.md)
 - [touch_feedback](api/config/touch_feedback.md)
 - [touch_feedback_duration](api/config/touch_feedback_duration.md)
+
