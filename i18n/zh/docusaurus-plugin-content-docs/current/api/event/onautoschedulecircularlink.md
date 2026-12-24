@@ -1,24 +1,24 @@
 ---
 sidebar_label: onAutoScheduleCircularLink
 title: onAutoScheduleCircularLink 事件
-description: "在自动调度过程中发现某些依赖循环时触发"
+description: "在自动排程过程中发现某些依赖循环时触发"
 ---
 
 # onAutoScheduleCircularLink
 :::info
- 该功能仅在PRO版本中可用。 
+该功能仅在PRO版本中可用。 
 :::
-### Description
+### Description {#description}
 
-@short: 在自动调度过程中发现某些依赖循环时触发
+@short: 在自动排程过程中发现某些依赖循环时触发
 
 @signature: onAutoScheduleCircularLink: (groups: any[]) =\> void;
 
-### Parameters
+### Parameters {#parameters}
 
 - `groups` - (required) *array* - 在甘特图中发现的依赖循环的数组
 
-### Example
+### Example {#example}
 
 ~~~jsx
 gantt.attachEvent("onAutoScheduleCircularLink",function(groups){
@@ -26,16 +26,16 @@ gantt.attachEvent("onAutoScheduleCircularLink",function(groups){
 });
 ~~~
 
-### Related samples
-- [- [Auto Scheduling 扩展](https://docs.dhtmlx.com/gantt/samples/02_extensions/12_auto_scheduling.html)]
+### Related samples {#related-samples}
+- [自动排程扩展](https://docs.dhtmlx.com/gantt/samples/02_extensions/12_auto_scheduling.html)
 
-### Details
+### Details {#details}
 
 :::note
-该方法需要激活 [auto_scheduling](guides/extensions-list.md#autoscheduling) 插件。
+该方法需要激活 [auto_scheduling](guides/extensions-list.md#autoscheduling) 插件。 
 :::
 
-当此事件发生时，任务保持不变。
+当此事件发生时，任务保持不变。 
 
 *groups* 参数包含一个数组，数组中是甘特图中发现的依赖循环。  
 数组中的每个元素代表一组形成循环的任务和链接。
@@ -50,9 +50,6 @@ gantt.attachEvent("onAutoScheduleCircularLink",function(groups){
 ~~~
 
 请查看下面的示例:
-
-![on_autoschedule_circular_link](/img/on_autoschedule_circular_link.png)
-
 
 - 任务 #3 的 id = 10
 - 任务 #4.1 的 id = 12
@@ -70,7 +67,7 @@ gantt.attachEvent("onAutoScheduleCircularLink",function(groups){
 ]
 ~~~
 
-### Related API
+### Related API {#related-api}
 - [auto_scheduling](api/config/auto_scheduling.md)
 - [auto_scheduling_descendant_links](api/config/auto_scheduling_descendant_links.md)
 - [auto_scheduling_initial](api/config/auto_scheduling_initial.md)
@@ -86,8 +83,9 @@ gantt.attachEvent("onAutoScheduleCircularLink",function(groups){
 - [onBeforeTaskAutoSchedule](api/event/onbeforetaskautoschedule.md)
 - [onCircularLinkError](api/event/oncircularlinkerror.md)
 
-### Related Guides
-- [自动调度](guides/auto-scheduling.md)
+### Related Guides {#related-guides}
+- [自动排程](guides/auto-scheduling.md)
 
-### Change log
+### Change log {#change-log}
 - 已在版本 4.1 中添加
+

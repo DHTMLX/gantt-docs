@@ -269,7 +269,7 @@ const tasksStore = gantt.getDatastore("task");
 该方法将数据存储的名称作为参数。
 
 :::note
-如果你使用内置的资源视图，甘特图可以自动为它们创建数据存储。[阅读详细信息](guides/resource-management.md#shiyongziyuanshitumianban)。
+如果你使用内置的资源视图，甘特图可以自动为它们创建数据存储。[阅读详细信息](guides/resource-management.md#working-with-resource-view-panel)。
 :::
 
 ### 动态禁用/启用调整大小器 {#enable_disable_resizers}

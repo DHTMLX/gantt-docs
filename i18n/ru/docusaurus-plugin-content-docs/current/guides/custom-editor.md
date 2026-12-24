@@ -1,6 +1,6 @@
---- 
-title: "Создание пользовательского элемента управления" 
-sidebar_label: "Создание пользовательского элемента управления" 
+---
+title: "Создание пользовательского элемента управления"
+sidebar_label: "Создание пользовательского элемента управления"
 ---
 
 # Создание пользовательского элемента управления
@@ -46,9 +46,11 @@ render:function(){
 }
 ~~~
 
-[Пользовательский контроль в лайтбоксе](https://docs.dhtmlx.com/gantt/samples/05_lightbox/04_custom_editor.html)
 
-Контроль лайтбокса имеет следующие типы:
+[Пользовательский контрол в лайтбоксе](https://docs.dhtmlx.com/gantt/samples/05_lightbox/04_custom_editor.html)
+
+
+Контрол лайтбокса имеет следующие типы:
 
 - <span class="submethod">**render (sns): string**</span> - функция, возвращающая строку с HTML-элементами секции
     - **_sns_** - (*LightboxSection*) - объект конфигурации секции
@@ -65,7 +67,7 @@ render:function(){
     - **_node_** - (*HTMLElement*) - HTML-объект, связанный с вышеопределённым HTML
 
 
-## Пользовательский редактор с двумя полями ввода
+## Пользовательский редактор с двумя полями ввода {#custom-editor-with-two-inputs}
 
 Рассмотрим, как создать следующий пользовательский редактор:
 
@@ -77,7 +79,7 @@ gantt.form_blocks["my_editor"] = {
     render: function (sns) {
         return "<div class='dhx_cal_ltext' style='height:60px;'>"+
             "Text&nbsp;<input class='editor_description' type='text'>"+
-            
+            "
 
 Holders&nbsp;<input class='editor_holders' type='text'>"+
             "</div>";
@@ -103,23 +105,23 @@ gantt.config.lightbox.sections = [
 ~~~
 
 
-[Пользовательский контроль в лайтбоксе](https://docs.dhtmlx.com/gantt/samples/05_lightbox/04_custom_editor.html)
+[Пользовательский контрол в лайтбоксе](https://docs.dhtmlx.com/gantt/samples/05_lightbox/04_custom_editor.html)
 
 
 ## Пользовательский редактор от сторонних разработчиков {#customthirdpartyeditor}
 
-Вы можете создать пользовательский мультитеговый контрол для выбора нескольких значений. 
+Вы можете создать пользовательский контрол множественного выбора для выбора нескольких значений. 
 
-Например, можно сделать управление на основе плагина jQuery Chosen, чтобы присваивать несколько ресурсов задаче.
-В отличие от стандартного контроля ресурсов в диаграмме Ганта, он позволяет просто назначать ресурсы задаче без указания их количества. Однако он может быть полезен, если нужен довольно простой контрол.
+Например, можно сделать контрол на основе [плагина jQuery Chosen](https://harvesthq.github.io/chosen/), чтобы присваивать несколько ресурсов задаче.
+В отличие от стандартного [контроля ресурсов](guides/resources.md) в диаграмме Ганта, он позволяет просто назначать ресурсы задаче без указания их количества. Однако он может быть полезен, если нужен довольно простой контрол.
 
-![Custom resources control](/img/custom_resources_control.png)
+![Пользовательский контрол ресурсов](/img/custom_resources_control.png)
 
 
 [3rd party multiselect control](https://docs.dhtmlx.com/gantt/samples/05_lightbox/14_jquery_multiselect.html)
 
 
-Чтобы использовать управление на основе jQuery Chosen в диаграмме Ганта:
+Чтобы использовать контрол на основе jQuery Chosen в диаграмме Ганта:
 
 - включите его исходные файлы на страницу
 
@@ -134,7 +136,7 @@ gantt.config.lightbox.sections = [
     href="https://cdnjs.cloudflare.com/ajax/libs/chosen/1.8.7/chosen.css?v="5.2.4"">
 ~~~
 
-- описать логику управления
+- опишите логику контрола
 
 ~~~js
 gantt.form_blocks["multiselect"] = {
@@ -153,7 +155,7 @@ gantt.form_blocks["multiselect"] = {
 }
   html += "</select></div>";
   return html;
-}, 
+},
 
 set_value: function (node, value, ev, sns) {
     node.style.overflow = "visible";
@@ -189,9 +191,9 @@ focus: function (node) {
     $(node.firstChild).focus();
  }
 };
-~~~ 
+~~~
 
-- используйте управление как секцию лайтбокса с типом *type:"multiselect"*
+- используйте контрол как секцию лайтбокса с типом *type:"multiselect"*
 
 ~~~js
 gantt.config.lightbox.sections = [
@@ -200,21 +202,21 @@ gantt.config.lightbox.sections = [
         map_to:"owner_id", unassigned_value:5 },
     {name: "time", type: "duration", map_to: "auto"}
 ];
-~~~ 
+~~~
 
-Свойство *unassigned_value* в объекте управления используется для скрытия ресурсов, которые не должны быть доступны для выбора в контроле. Необходимо задать значение соответствующего ресурса как идентификатор этого свойства.
+Свойство *unassigned_value* в объекте контрола используется для скрытия ресурсов, которые не должны быть доступны для выбора в контроле. В качестве значения этого свойства необходимо задать идентификатор соответствующего ресурса.
 В приведённом выше примере ресурс с id="5" не отображается в качестве варианта в контроле.
 
-## Пользовательский третий сторонний Datepicker
+## Пользовательский Datepicker сторонних разработчиков {#custom-third-party-datepicker}
 
 Можно добавить пользовательский Datepicker в лайтбокс для задания продолжительности задачи, указав даты начала и конца задачи.
 
 
-### jQuery Datepicker в лайтбоксе
+### jQuery Datepicker в лайтбоксе {#jquery-datepicker-in-the-lightbox}
 
 Например, можно создать контрол Datepicker на основе jQuery UI Datepicker.
 
-![Custom Datepicker control](/img/custom_datepicker.png)
+![Пользовательский контрол Datepicker](/img/custom_datepicker.png)
 
 **Связанный пример** [3rd party Datepicker control](https://snippet.dhtmlx.com/ux7u9fqp)
 
@@ -229,7 +231,7 @@ gantt.config.lightbox.sections = [
     href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
 ~~~
 
-- описать логику управления:
+- опишите логику контрола:
 
 ~~~js
 (function () {
@@ -303,22 +305,22 @@ gantt.config.lightbox.sections = [
         }
     }
 })();
-~~~ 
+~~~
 
-- используйте контроль как секцию лайтбокса с типом:"datepicker":
+- используйте контрол как секцию лайтбокса с типом:"datepicker":
 
 ~~~js
 gantt.config.lightbox.sections = [
   { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
   { name: "time", height: 72, map_to: "auto", type: "datepicker" }
 ];
-~~~ 
+~~~
 
-### Bootstrap Datepicker в лайтбоксе
+### Bootstrap Datepicker в лайтбоксе {#bootstrap-datepicker-in-the-lightbox}
 
 Bootstrap Datepicker можно добавить в лайтбокс аналогично jQuery Datepicker.
 
-![Bootstrap Datepicker control](/img/bootstrap_datepicker.png)
+![Контрол Bootstrap Datepicker](/img/bootstrap_datepicker.png)
 
 **Связанный пример** [Bootstrap Datepicker control](https://snippet.dhtmlx.com/azx7vhli)
 
@@ -326,7 +328,7 @@ Bootstrap Datepicker можно добавить в лайтбокс анало�
 
 - включите исходные файлы библиотеки Bootstrap на страницу;
 
-- описать логику управления:
+- опишите логику контрола:
 
 ~~~js
 (function () {
@@ -400,27 +402,27 @@ Bootstrap Datepicker можно добавить в лайтбокс анало�
         }
     }
 })();
-~~~ 
+~~~
 
-- используйте контроль как секцию лайтбокса с типом:"datepicker": 
+- используйте контрол как секцию лайтбокса с типом:"datepicker":
 
 ~~~js
 gantt.config.lightbox.sections = [
   { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
   { name: "time", height: 45, map_to: "auto", type: "datepicker" }
 ];
-~~~ 
+~~~
 
-## Пользовательский третий сторонний Duration контроль
+## Пользовательский контрол Duration сторонних разработчиков {#custom-third-party-duration-control}
 
-Возможно, вам также понадобится добавить пользовательский контроль Duration в лайтбокс для указания даты начала задачи и количества дней.
+Возможно, вам также понадобится добавить пользовательский контрол Duration в лайтбокс для указания даты начала задачи и количества дней.
 
-![Custom Duration control](/img/custom_duration_control.png)
+![Пользовательский контрол Duration](/img/custom_duration_control.png)
 
 **Связанный пример** [3rd party Duration control](https://snippet.dhtmlx.com/snb64bz6)
 
 
-Рассмотрим, как добавить пользовательский контроль Duration на основе jQuery:
+Рассмотрим, как добавить пользовательский контрол Duration на основе jQuery:
 
 - включите исходные файлы библиотеки jQuery на страницу:
 
@@ -429,9 +431,9 @@ gantt.config.lightbox.sections = [
 <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
 <link  rel="stylesheet" type="text/css" 
     href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
-~~~ 
+~~~
 
-- описать логику управления:
+- опишите логику контрола:
 
 ~~~js
 (function () {
@@ -519,9 +521,9 @@ gantt.config.lightbox.sections = [
         }
     }
 })();
-~~~ 
+~~~
 
-- используйте контроль как секцию лайтбокса с типом:"datepicker_duration":
+- используйте контрол как секцию лайтбокса с типом:"datepicker_duration":
 
 ~~~js
 gantt.config.lightbox.sections = [

@@ -6,11 +6,15 @@ description: "definiert die Inkrementgröße der Zeitskala (X-Achse)"
 
 # step
 
-### Description
+:::warning
+Die Eigenschaft ist veraltet.
+:::
 
-@short: Bestimmt den Schritt der Zeitachse (X-Achse)
+### Description {#description}
 
-### Example
+@short: Bestimmt den Schritt der Zeitskala (X-Achse)
+
+### Example {#example}
 
 ~~~jsx
 gantt.config.scale_unit = "year";
@@ -20,13 +24,13 @@ gantt.config.date_scale = "%Y";
 gantt.init("gantt_here");
 ~~~
 
-### Related samples
+### Related samples {#related-samples}
 - [Schritt-Konfiguration für die Quartals-Skala](https://docs.dhtmlx.com/gantt/samples/03_scales/03_full_year.html)
 
-### Details
+### Details {#details}
 
 :::note
-Die **step**-Eigenschaft ist veraltet. Verwenden Sie stattdessen die **step**-Eigenschaft der [scales](api/config/scales.md):
+Die **step**-Eigenschaft ist veraltet. Verwenden Sie stattdessen die **step**-Eigenschaft der [scales](api/config/scales.md): 
 :::
 
 ~~~js
@@ -39,12 +43,13 @@ gantt.config.scales = [
 
 **Standardwert:** 1
 
-### Related API
+### Related API {#related-api}
 - [scale_unit](api/config/scale_unit.md)
 - [date_scale](api/config/date_scale.md)
 
-### Related Guides
+### Related Guides {#related-guides}
 - [Einrichten der Skala](guides/configuring-time-scale.md#timestep)
 
-### Change log
+### Change log {#change-log}
 - seit v6.2 veraltet
+

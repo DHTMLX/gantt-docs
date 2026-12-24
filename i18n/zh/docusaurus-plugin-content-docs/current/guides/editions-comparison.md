@@ -73,7 +73,7 @@ PRO 版包含 Community 版的所有功能，并且还包含其他有用的特�
   <td style="text-align:center;">✔️</td>
   </tr>
   <tr>
-  <td>[将日历分配给项目](guides/working-time.md#assigningcalendartoproject)</td>
+  <td>[将日历分配给项目](guides/working-time.md#assigning-calendar-to-project)</td>
   <td style="text-align:center;">❌</td>
   <td style="text-align:center;">✔️</td>
   </tr>

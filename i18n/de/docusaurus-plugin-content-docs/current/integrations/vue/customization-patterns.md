@@ -1,36 +1,36 @@
 ---
 title: Vue Gantt Anpassung
 sidebar_label: Anpassung
-description: "Anpassungsmuster für Vue Gantt: Vorlagen, benutzerdefinierte Lightbox, Inline-Editoren, Modale Fenster, Ereignisse, Bereit-Hook und Template-Wrapping."
+description: "Anpassungsmuster für Vue Gantt: Vorlagen, benutzerdefinierte Lightbox, Inline-Editoren, modale Fenster, Ereignisse, Ready-Hook und Template-Wrapping."
 ---
 
 # Vue Gantt Anpassung
 
-Diese Anleitung behandelt die wichtigsten Anpassungsebenen im Vue-Wrapper und wann man welche verwendet. Verwenden Sie sie, nachdem Sie den Wrapper rendern können und eine anwendungsspezifische UI oder Verhalten benötigen.
+Diese Anleitung behandelt die wichtigsten Anpassungsebenen im Vue-Wrapper und wann man welche verwendet. Verwenden Sie sie, nachdem Sie den Wrapper rendern können und eine anwendungsspezifische UI oder ein anwendungsspezifisches Verhalten benötigen.
 
 Verwenden Sie diese Seite zusammen mit:
 
-- [Vue Gantt Overview](integrations/vue/overview.md)
-- [Configuration Reference](integrations/vue/configuration-props.md)
+- [Vue Gantt Überblick](integrations/vue/overview.md)
+- [Konfigurationsreferenz](integrations/vue/configuration-props.md)
 
-## Wählen Sie die richtige Anpassungsebene
+## Wählen Sie die richtige Anpassungsebene {#choose-the-right-customization-layer}
 
 Beginnen Sie mit der kostengünstigsten Option, die die Aufgabe löst:
 
 - Verwenden Sie `config` und `templates` für visuelle Ausgabe und eingebaute Verhaltensänderungen
-- Verwenden Sie `theme` und `locale` für chart-weite Optik- und Sprachumschaltungen
-- Geben Sie eine Vue `VNode` aus `h()` in jeder Template-Funktion zurück - `templates.task_text`, `templates.tooltip_text`, Skalierungs-/Timeline-Zellen-Templates und Spalten-`template`/`label` - wann immer Sie ein interaktives oder zusammensetzbares Vue-Element statt eines Strings benötigen
+- Verwenden Sie `theme` und `locale` für chart-weite Skin- und Sprachwechsel
+- Geben Sie aus einer beliebigen Template-Funktion eine Vue `VNode` von `h()` zurück - `templates.task_text`, `templates.tooltip_text`, Skalierungs-/Timeline-Zellen-Templates und Spalten-`template`/`label` - wann immer Sie ein interaktives oder zusammensetzbares Vue-Element statt eines Strings benötigen
 - Verwenden Sie `events` und `@ready` für Interaktionsregeln und Start-Orchestrierung
-- Verwenden Sie `modals` für eine Delete-Bestätigungssteuerung
+- Verwenden Sie `modals` zur Steuerung der Löschbestätigung
 - Verwenden Sie `customLightbox`, wenn die Bearbeitungsoberfläche anwendungsspezifisch sein muss und in ein Modal passt
 - Verwenden Sie `events.onBeforeLightbox` mit Rückgabewert `false` + `vue-router`, wenn der Editor eine eigene Route oder eine Vollbild-UI benötigt
-- Verwenden Sie `inlineEditors`, wenn Rasterzellen benutzerdefinierte Editier-Widgets benötigen
+- Verwenden Sie `inlineEditors`, wenn Grid-Zellen benutzerdefinierte Editier-Widgets benötigen
 
 Behalten Sie ein einziges Daten-Ownership-Modell bei, während Sie die UI anpassen. Falls das Diagramm Daten bearbeitet, stellen Sie sicher, dass Ihre Vue-State-Strategie dazu passt.
 
-## Template-Driven Visual Customization
+## Vorlagenbasierte visuelle Anpassung {#template-driven-visual-customization}
 
-Verwenden Sie `templates` für Aufgabentext, CSS-Klassen, Skalenbeschriftungen und Rasterausgabe.
+Verwenden Sie `templates` für Aufgabentext, CSS-Klassen, Skalenbeschriftungen und Grid-Ausgabe.
 
 ~~~vue
 <script setup lang="ts">
@@ -45,16 +45,16 @@ const templates = {
 </template>
 ~~~
 
-Verwenden Sie dies, wenn Ihre Änderungen sauber auf die nativen Gantt-Template-APIs abbilden.
+Verwenden Sie dies, wenn sich Ihre Änderungen sauber auf die nativen Gantt-Template-APIs abbilden lassen.
 
-## Themen, Lokalisierungen, und Vue-Komponenten innerhalb von Templates
+## Themes, Locales und Vue-Komponenten innerhalb von Templates {#themes-locales-and-vue-components-inside-templates}
 
-Verwenden Sie die Props `theme` und `locale` für chart-weite Skin- und Sprachwechsel. Verwenden Sie `h()`, um Vue `VNode`s aus jeder Template-Funktion zurückzugeben – sowohl die timeline-seitige `templates`-Eigenschaft (`task_text`, `tooltip_text`, `timeline_cell_content`, ...) als auch Spalten-`template`/`label`. Der Wrapper montiert das Ergebnis an der richtigen Stelle – der Timeline-Leiste, der Skalen-Zelle, der Raster-Zelle oder dem Tooltip.
+Verwenden Sie die Props `theme` und `locale` für chart-weite Skin- und Sprachwechsel. Verwenden Sie `h()`, um Vue `VNode`s aus jeder Template-Funktion zurückzugeben – sowohl die timeline-seitige `templates`-Prop (`task_text`, `tooltip_text`, `timeline_cell_content`, ...) als auch Spalten-`template`/`label`. Der Wrapper montiert das Ergebnis an der richtigen Stelle – dem Timeline-Balken, der Skalen-Zelle, der Grid-Zelle oder dem Tooltip.
 
 - `theme` akzeptiert die eingebauten Skin-Namen (zum Beispiel `"terrace"`, `"dark"`)
 - `locale` akzeptiert einen Locale-Code (`"en"`, `"es"`, `"de"`, `"cn"`, ...) oder ein vollständiges Locale-Objekt
 - Jede Template-Funktion kann entweder eine einfache Zeichenkette/HTML (die native Gantt-Template-Form) oder `h(Component, props)` für eine Vue-Komponente zurückgeben
-- Verknüpfen Sie Interaktionen (`onToggle`, `onClick`, ...) über Vue-Event-Props am gerenderten Component, genauso wie Sie es in einer Template tun würden
+- Verknüpfen Sie Interaktionen (`onToggle`, `onClick`, ...) über Vue-Event-Props an der gerenderten Komponente, genauso wie Sie es in einem Template tun würden
 
 ~~~vue
 <script setup lang="ts">
@@ -101,7 +101,7 @@ const config = computed<Partial<GanttConfigOptions>>(() => ({
 </script>
 
 <template>
-  <button @click="toggleTheme">Theme wechseln</button>
+  <button @click="toggleTheme">Switch Theme</button>
   <VueGantt
     ref="ganttRef"
     :tasks="tasks"
@@ -115,10 +115,10 @@ const config = computed<Partial<GanttConfigOptions>>(() => ({
 ~~~
 
 :::note
-Der native `GanttTemplates`-Typ deklariert Timeline-Template-Rückgaben als `string | number | void`. Der Wrapper akzeptiert zur Laufzeit eine Vue `VNode`, aber aktuell ist eine `as any`-Umwandlung (oder eine Funktions-spezifische Umwandlung) erforderlich, um TypeScript zufrieden zu stellen. Templates, die einfache Strings zurückgeben, können weiterhin `defineGanttTemplates(...)` für vollständige Typinferenz verwenden.
+Der native `GanttTemplates`-Typ deklariert Timeline-Template-Rückgaben als `string | number | void`. Der Wrapper akzeptiert zur Laufzeit eine Vue `VNode`, aber aktuell ist eine `as any`-Umwandlung (oder eine funktionsspezifische Umwandlung) erforderlich, um TypeScript zufrieden zu stellen. Templates, die einfache Strings zurückgeben, können weiterhin `defineGanttTemplates(...)` für vollständige Typinferenz verwenden.
 :::
 
-Für Bulk-Operationen am Live-Dantt (Alle aus- oder einklappen, ein Flag bei jeder Aufgabe umschalten), greifen Sie auf die Instanz zu und rufen Sie anschließend `render()` auf:
+Für Bulk-Operationen am Live-Diagramm (alle aus- oder einklappen, ein Flag bei jeder Aufgabe umschalten) greifen Sie auf die Instanz zu und rufen Sie anschließend `render()` auf:
 
 ~~~ts
 const collapseAll = () => {
@@ -131,11 +131,11 @@ const collapseAll = () => {
 };
 ~~~
 
-Kombinieren Sie dies mit der `filter`-Eigenschaft für grid-seitige Filterung, gesteuert durch den Toolbar-Status.
+Kombinieren Sie dies mit der `filter`-Prop für grid-seitige Filterung, gesteuert durch den Toolbar-Status.
 
-## Ersetzen Sie die Aufgaben-Formular (`customLightbox`) {#replace-the-task-form-customlightbox}
+## Ersetzen Sie das Aufgabenformular (`customLightbox`) {#replace-the-task-form-customlightbox}
 
-Verwenden Sie `customLightbox`, wenn die integrierte Lightbox nicht ausreicht und Sie eine Vue-Komponente zum Task-Editing benötigen.
+Verwenden Sie `customLightbox`, wenn die integrierte Lightbox nicht ausreicht und Sie eine Vue-Komponente zum Bearbeiten von Aufgaben benötigen.
 
 ~~~vue
 <script setup lang="ts">
@@ -192,15 +192,15 @@ const save = () => {
 <template>
   <div class="lightbox-backdrop" data-cy="custom-lightbox">
     <div class="lightbox-panel" role="dialog" aria-modal="true">
-      <h3>Aufgabe bearbeiten</h3>
+      <h3>Edit Task</h3>
       <label class="field">
-        <span>Aufgabentext</span>
+        <span>Task Text</span>
         <input data-cy="custom-lightbox-text" type="text" v-model="text" />
       </label>
       <div class="actions">
-        <button data-cy="custom-lightbox-save" type="button" @click="save">Speichern</button>
-        <button data-cy="custom-lightbox-cancel" type="button" @click="props.onCancel?.()">Abbrechen</button>
-        <button data-cy="custom-lightbox-delete" type="button" @click="props.onDelete?.()">Löschen</button>
+        <button data-cy="custom-lightbox-save" type="button" @click="save">Save</button>
+        <button data-cy="custom-lightbox-cancel" type="button" @click="props.onCancel?.()">Cancel</button>
+        <button data-cy="custom-lightbox-delete" type="button" @click="props.onDelete?.()">Delete</button>
       </div>
     </div>
   </div>
@@ -269,14 +269,14 @@ h3 {
 ~~~
 
 
-## Ersetzen Sie die Lightbox durch eine Route
+## Ersetzen Sie die Lightbox durch eine Route {#replace-the-lightbox-with-a-route}
 
-Verwenden Sie dieses Muster, wenn der Editor eine eigene Seite, eine tief verlinkbare URL oder ein Layout benötigt, das in einem Modal nicht passt. Anstatt `customLightbox` zu liefern, fangen Sie Lightbox-Ereignisse ab und leiten zu einer separaten Vue Router-Ansicht weiter.
+Verwenden Sie dieses Muster, wenn der Aufgaben-Editor eine eigene Seite, eine tief verlinkbare URL oder ein Layout benötigt, das nicht in ein Modal passt. Anstatt `customLightbox` zu liefern, fangen Sie Lightbox-Ereignisse ab und leiten zu einer separaten Vue Router-Ansicht weiter.
 
 Zwei Ereignisse erledigen die Arbeit:
 
 - `onBeforeLightbox(taskId)` - feuert, bevor der integrierte Editor geöffnet wird. Geben Sie `false` zurück, um ihn zu unterdrücken und zu Ihrer Editor-Route zu navigieren.
-- `onTaskCreated(task)` - feuert, wenn der Benutzer eine neue Zeile hinzufügt. Legen Sie den neuen Task im Store ab (damit die Editor-Route ihn lesen kann), navigieren Sie und geben Sie `false` zurück.
+- `onTaskCreated(task)` - feuert, wenn der Benutzer eine neue Zeile hinzufügt. Legen Sie die neue Aufgabe im Store ab (damit die Editor-Route sie lesen kann), navigieren Sie und geben Sie `false` zurück.
 
 ~~~vue title="GanttView.vue"
 <script setup lang="ts">
@@ -309,7 +309,7 @@ const data = {
 </template>
 ~~~
 
-Der Editorpfad liest und verändert denselben Store, mit dem das Diagramm verbunden ist (typischerweise geteilt über `provide`/`inject` oder Pinia), sodass das Diagramm nach `save`/`delete` automatisch neu gerendert wird.
+Die Editor-Route liest und verändert denselben Store, mit dem das Diagramm verbunden ist (typischerweise geteilt über `provide`/`inject` oder Pinia), sodass das Diagramm nach `save`/`delete` automatisch neu gerendert wird.
 
 Verwenden Sie dies anstelle von `customLightbox`, wenn:
 
@@ -319,7 +319,9 @@ Verwenden Sie dies anstelle von `customLightbox`, wenn:
 
 Für eine Modal-ähnliche Ersetzung bevorzugen Sie [`customLightbox`](#replace-the-task-form-customlightbox).
 
-## useWBS
+## useWBS {#usewbs}
+
+**Nur PRO.** Siehe die [Tabelle zur Wrapper-Verfügbarkeit](guides/editions-comparison.md#wrappers).
 
 Verwenden Sie `useWBS(ganttRef)`, um [gespeicherte WBS-Codes](guides/wbs-and-task-numbering.md) im Vue-Wrapper zu lesen und zu bearbeiten. Aktivieren Sie die Erweiterung mit der Prop `plugins`.
 
@@ -342,9 +344,9 @@ const { available, generate } = useWBS(ganttRef);
 
 `available` und `lastOperation` sind Vue-Refs. `lastOperation` wird aktualisiert, wenn eine angewendete WBS-Operation Codes ändert. Das Composable stellt außerdem Nachschlagefunktionen für Gliederungsnummern bereit. Verwenden Sie die Gantt-Instanz, um Zeilennummern zu lesen.
 
-## Custom Grid Inline Editors
+## Benutzerdefinierte Inline-Editoren im Grid {#custom-grid-inline-editors}
 
-Verwenden Sie `inlineEditors`, wenn Benutzer benutzerdefinierte Bearbeitungs-Widgets für Rasterzellen benötigen.
+Verwenden Sie `inlineEditors`, wenn Benutzer benutzerdefinierte Bearbeitungs-Widgets für Grid-Zellen benötigen.
 
 ~~~vue
 <script setup lang="ts">
@@ -472,15 +474,15 @@ defineExpose({
 </style>
 ~~~
 
-Verwenden Sie dies, wenn die Rasterbearbeitung zentral für den Arbeitsablauf ist und integrierte Editoren nicht ausreichen.
+Verwenden Sie dies, wenn die Bearbeitung im Grid zentral für den Arbeitsablauf ist und integrierte Editoren nicht ausreichen.
 
-## Benutzerdefinierte Bestätigungsmodale beim Löschen
+## Benutzerdefinierte Bestätigungsmodale beim Löschen {#custom-delete-confirmation-modals}
 
 Verwenden Sie `modals`, um eingebaute Lösch-Bestätigungen für Aufgaben/Links zu ersetzen.
 
 Der Handler erhält `{ task, callback, message, title, ganttInstance }` für das Löschen von Aufgaben (und `{ link, ... }` für das Löschen von Links). Die Löschung wird erst fortgesetzt, wenn Sie `callback()` aufrufen – überspringen Sie den Aufruf und die Löschung wird abgebrochen.
 
-### Schneller Weg: `window.confirm`
+### Schneller Weg: `window.confirm` {#quick-path-windowconfirm}
 
 Ausreichend für Prototypen und interne Tools:
 
@@ -495,9 +497,9 @@ const modals = {
 };
 ~~~
 
-### Produktionsweg: Benutzerdefinierte Vue-Dialog-Komponente
+### Produktionsweg: Benutzerdefinierte Vue-Dialog-Komponente {#production-path-custom-vue-dialog-component}
 
-In echten Apps benötigen Sie in der Regel einen gebrandeten Modal, der zum restlichen UI passt. Der Handler kann eine Vue-Komponente nicht synchron anzeigen – der Benutzer muss zuerst klicken – daher erfassen Sie das `callback` im Komponentenzustand, öffnen den Dialog und rufen den Callback (oder nicht) auf, wenn der Benutzer eine Entscheidung trifft.
+In echten Apps benötigen Sie in der Regel ein gebrandetes Modal, das zum restlichen UI passt. Der Handler kann eine Vue-Komponente nicht synchron anzeigen – der Benutzer muss zuerst klicken – daher erfassen Sie das `callback` im Komponentenzustand, öffnen den Dialog und rufen den Callback (oder nicht) auf, wenn der Benutzer eine Entscheidung trifft.
 
 ~~~vue
 <script setup lang="ts">
@@ -542,15 +544,15 @@ const modals = {
 </template>
 ~~~
 
-`TaskDeleteDialog.vue` ist eine beliebige Vue-Dialog-Komponente Ihrer Wahl – ein Vuetify-`v-dialog`, ein Element Plus `el-dialog`, ein selbstgebautes `<Teleport>`-Overlay usw. Der Vertrag besteht lediglich aus `modelValue` (oder einer beliebigen offenen/geschlossenen Eigenschaft), einer `confirm`-Aktion und einer `cancel`-Aktion.
+`TaskDeleteDialog.vue` ist eine beliebige Vue-Dialog-Komponente Ihrer Wahl – ein Vuetify-`v-dialog`, ein Element-Plus-`el-dialog`, ein selbstgebautes `<Teleport>`-Overlay usw. Der Vertrag besteht lediglich aus `modelValue` (oder einer beliebigen Prop zum Öffnen/Schließen), einer `confirm`-Aktion und einer `cancel`-Aktion.
 
 Siehe die ausführbare Vue-Version in der Route `templates` von [`vue-gantt-examples`](https://github.com/DHTMLX/vue-gantt-examples).
 
-Die Typen `OnBeforeTaskDeleteConfirmArgs` und `OnBeforeLinkDeleteConfirmArgs` sind in der [Configuration Reference](integrations/vue/configuration-props.md#type-exports) aufgelistet.
+Die Typen `OnBeforeTaskDeleteConfirmArgs` und `OnBeforeLinkDeleteConfirmArgs` sind in der [Konfigurationsreferenz](integrations/vue/configuration-props.md#type-exports) aufgelistet.
 
-## Verhalten orchestrieren mit `events` + `@ready`
+## Verhalten orchestrieren mit `events` + `@ready` {#orchestrate-behavior-with-events--ready}
 
-Verwenden Sie `events` für Logik der Interaktion und `@ready` für einmalige Setup-Schritte, die eine `instance` benötigen.
+Verwenden Sie `events` für die Interaktionslogik und `@ready` für einmalige Setup-Schritte, die eine `instance` benötigen.
 
 ~~~vue
 <script setup lang="ts">
@@ -573,9 +575,9 @@ const onReady = (instance: GanttStatic) => {
 </template>
 ~~~
 
-## Continue With
+## Weiter mit {#continue-with}
 
-- [Vue Gantt Overview](integrations/vue/overview.md)
-- [Configuration Reference](integrations/vue/configuration-props.md)
-- [Data Binding and State Management Basics](integrations/vue/state/state-management-basics.md)
-- [Using Vue Gantt with Pinia](integrations/vue/state/pinia.md)
+- [Vue Gantt Überblick](integrations/vue/overview.md)
+- [Konfigurationsreferenz](integrations/vue/configuration-props.md)
+- [Datenbindung und Grundlagen der Zustandsverwaltung](integrations/vue/state/state-management-basics.md)
+- [Vue Gantt mit Pinia verwenden](integrations/vue/state/pinia.md)

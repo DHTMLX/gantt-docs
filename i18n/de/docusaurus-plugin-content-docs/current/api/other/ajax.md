@@ -1,18 +1,18 @@
 ---
 sidebar_label: ajax
 title: Ajax-Konfiguration
-description: "Gantt Ajax-Modul"
+description: "Gantt-Ajax-Modul"
 ---
 
 # ajax
 
-### Description
+### Description {#description}
 
-@short: Gantt ajax Modul
+@short: Gantt-Ajax-Modul
 
 @signature: ajax: any
 
-### Example
+### Example {#example}
 
 ~~~jsx
 // angenommen, die Antwort sieht so aus
@@ -43,9 +43,9 @@ xhr.post({
 });
 ~~~
 
-### API-Referenz
+### API-Referenz {#api-reference}
 
-Alle Methoden können als Parameter entweder:
+Alle Methoden können als Parameter entweder Folgendes annehmen:
 
 1) RequestConfig - ein Objekt mit Optionen der Anfrage-Konfiguration, das wie folgt aussieht:
 
@@ -64,24 +64,24 @@ wobei:
 
 - url - die URL zum Server
 - method - optional, die Methode, die zum Senden der Anfrage verwendet wird, standardmäßig "GET"
-- data - optional, die an den Server durch die POST-Anforderung gesendeten Daten. Die POST- und PUT-Methoden akzeptieren sowohl einen String als auch ein Objekt mit Daten
+- data - optional, die durch die POST-Anfrage an den Server gesendeten Daten. Die POST- und PUT-Methoden akzeptieren sowohl einen String als auch ein Objekt mit Daten
 - async - optional, der Modus zum Senden von Daten an einen Server, standardmäßig true
 - callback - optional, eine Funktion, die nach dem Laden der Antwort aufgerufen wird
-- headers - optional, eine Menge von Headers, definiert als Paare "key":"value", die mit einer Anfrage gesendet werden sollten
+- headers - optional, eine Reihe von Headern, definiert als Paare "key":"value", die mit einer Anfrage gesendet werden sollten
 
 oder:
 
 2) Drei Parameter (außer für die **query()**-Methode, die nur das *RequestConfig*-Objekt akzeptieren kann): 
 
 - url - die URL zum Server
-- data - optional, die an den Server durch die POST-Anforderung gesendeten Daten
+- data - optional, die durch die POST-Anfrage an den Server gesendeten Daten
 - callback - optional, eine Funktion, die nach dem Laden der Antwort aufgerufen wird
 
 Die Liste der ajax-Modul-API ist unten aufgeführt:
 
-#### Callback-Optionen
+#### Callback-Optionen {#callback-options}
 
-Alle Methoden unterstützen sowohl Callbacks als auch [promises](#promises) zur Verarbeitung der Antwort.
+Alle Methoden unterstützen sowohl Callbacks als auch [Promises](#promises) zur Verarbeitung der Antwort.
 
 Ein ajax-Promise gibt ein fertiges XmlHttpRequest zurück:
 
@@ -112,7 +112,8 @@ gantt.ajax.post({
 });
 ~~~
 
-#### query
+
+#### query {#query}
 
 die allgemeine Methode zum Senden von Anfragen. Ermöglicht das Senden jeder Art von Anfrage (Sie müssen lediglich die gewünschte Anfrage in den Parametern angeben)
 
@@ -126,9 +127,10 @@ gantt.ajax.query({
 }).then(function(response){
     alert(response.responseText);
 });
+
 ~~~
 
-#### get
+#### get {#get}
 
 sendet eine GET-Anfrage
 
@@ -136,7 +138,7 @@ sendet eine GET-Anfrage
 gantt.ajax.get("some.php", function(){
     // Ihr Code hier
 });
- // oder
+// oder
 gantt.ajax.get({
     url: "https://…",
     callback: function() {…},
@@ -144,7 +146,7 @@ gantt.ajax.get({
 });
 ~~~
 
-#### put
+#### put {#put}
 
 sendet eine PUT-Anfrage
 
@@ -152,7 +154,7 @@ sendet eine PUT-Anfrage
 gantt.ajax.put("server.php", "keep_alive=1&version=std", function(){
     // Ihr Code hier
 });
- // oder
+// oder
 gantt.ajax.put({
    url: "https://…",
    callback: function() {…},
@@ -161,7 +163,7 @@ gantt.ajax.put({
 });
 ~~~
 
-#### del
+#### del {#del}
 
 sendet eine DELETE-Anfrage 
 
@@ -169,7 +171,7 @@ sendet eine DELETE-Anfrage
 gantt.ajax.del("server.php", function(){
     // Ihr Code hier
 });
- // oder
+// oder
 gantt.ajax.del({
    url: "https://…",
    callback: function() {…},
@@ -177,7 +179,7 @@ gantt.ajax.del({
 });
 ~~~
 
-#### post
+#### post {#post}
 
 sendet eine POST-Anfrage
 
@@ -185,7 +187,7 @@ sendet eine POST-Anfrage
 gantt.ajax.post("server.php", "keep_alive=1&version=std", function(){
     // Ihr Code hier
 });
- // oder
+// oder
 gantt.ajax.post({
       url: "https://…",
       callback: function() {…},
@@ -194,12 +196,12 @@ gantt.ajax.post({
 });
 ~~~
 
-### Senden von Daten mit POST/PUT-Methoden
+### Senden von Daten mit POST/PUT-Methoden {#sending-data-with-postput-methods} 
 
-Sie können ein Objekt mit Daten anstelle eines Strings in die **post**- und **put**-Methoden übergeben. Falls ein Objekt übergeben wird, serialisiert das ajax-Modul es automatisch. 
+Sie können ein Objekt mit Daten anstelle eines Strings an die **post**- und **put**-Methoden übergeben. Falls ein Objekt übergeben wird, serialisiert das ajax-Modul es automatisch. 
 Ein einfaches Objekt wird als Formulardaten (&param=value) serialisiert, verschachtelte Strukturen werden mithilfe von JSON.stringify() serialisiert.
 
-Beispiel des folgenden Objekts:
+Zum Beispiel das folgende Objekt:
 
 ~~~js
 {
@@ -211,9 +213,9 @@ Beispiel des folgenden Objekts:
 
 wird in eine Zeichenkette konvertiert, die wie `id=1&text=My%20Task&users=%5B1%2C2%2C3%5D` aussieht.
 
-### Promises
+### Promises {#promises}
 
-dhtmlxGantt unterstützt die Verwendung von promises (einschließlich IE8+). Für die Arbeit mit promises verwendet Gantt die [Bluebird](https://github.com/petkaantonov/bluebird) Promise-Bibliothek. 
+dhtmlxGantt unterstützt die Verwendung von Promises (einschließlich IE8+). Für die Arbeit mit Promises verwendet Gantt die [Bluebird](https://github.com/petkaantonov/bluebird)-Promise-Bibliothek. 
 Um ein Promise zu erstellen, verwenden Sie den folgenden Konstruktor:
 
 ~~~js
@@ -222,13 +224,13 @@ var promise = new gantt.Promise(function(resolve, reject) {...});
 
 Promise wird innerhalb von Gantt deklariert, nicht global für die Anwendung.
 
-Das AJAX-Modul gibt ein Promise zurück, das die Verwendung der Promise-Schnittstelle statt des Callbacks ermöglicht. So statt zu verwenden
+Das AJAX-Modul gibt ein Promise zurück, das die Verwendung der Promise-Schnittstelle statt des Callbacks ermöglicht. Anstatt also Folgendes zu verwenden
 
 ~~~js
 gantt.ajax.post(url, params, callback);
 ~~~
 
-können Sie beim Senden einer POST-Anfrage Folgendes verwenden:
+können Sie zum Beispiel beim Senden einer POST-Anfrage die folgende Schreibweise verwenden:
 
 ~~~js
 gantt.ajax.post(url, params).then(function(){…});
@@ -249,5 +251,5 @@ gantt.Promise.all([
 });
 ~~~
 
-### Change log
+### Change log {#change-log}
 - hinzugefügt in Version 4.0

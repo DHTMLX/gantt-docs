@@ -9,11 +9,11 @@ sidebar_label: "리소스 할당 컨트롤"
 이 기능은 Gantt PRO 에디션에서만 사용할 수 있습니다.
 :::
 
-다수의 리소스와 해당 수량을 작업에 할당하기 위해 사용되는 확장 컨트롤입니다. [리소스 관리 가이드의 리소스 할당 섹션](guides/resource-management.md#assigningresources)을 참조하세요.
+[작업에 여러 리소스와 해당 수량을 할당](guides/resource-management.md#assigningresources)하는 데 사용되는 확장 컨트롤입니다.
 
 다음은 기본 구성으로 설정된 리소스 할당 컨트롤의 예시입니다: 
 
-![Resource Assignments control](/img/resource_assignments_control.png)
+![리소스 할당 컨트롤](/img/resource_assignments_control.png)
 
 ~~~js
 gantt.config.lightbox.sections = [
@@ -23,13 +23,13 @@ gantt.config.lightbox.sections = [
 ];
 ~~~
 
-[리소스 할당 컨트롤](https://docs.dhtmlx.com/gantt/samples/11_resources/07_assign_multiple_resources.html)
+**관련 샘플**: [리소스 할당 컨트롤](https://docs.dhtmlx.com/gantt/samples/11_resources/07_assign_multiple_resources.html)
 
-컨트롤의 필요 열 구성을 설정하고 필요한 리소스 옵션을 제공할 수 있습니다:
+[컨트롤의 리소스 그리드 열을 구성](#configuring-resource-grid-columns-in-the-lightbox)하고 필요한 리소스 옵션을 제공할 수 있습니다:
 
-![Resource Assignments control options](/img/resource_assignments_control_options.png)
+![리소스 할당 컨트롤 옵션](/img/resource_assignments_control_options.png)
 
-~~~js
+~~~js {38,39}
 // resource options
 const usageMap = [
     { key: 1, label: "wood", text: "wood", unit: "box" },
@@ -67,23 +67,24 @@ const resourceLightboxConfig = {
 gantt.config.lightbox.sections = [
     { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
     { name: "time", type: "duration", map_to: "auto" },
-    { name: "resource_selector", type: "resource_selector", map_to: "auto", /*!*/
-        config: resourceLightboxConfig } /*!*/
+    { name: "resource_selector", type: "resource_selector", map_to: "auto",
+        config: resourceLightboxConfig }
 ];
 
 gantt.locale.labels.section_resource_selector = "Resources";
 ~~~
-[Resource Assignments control](https://snippet.dhtmlx.com/id54i1b3)
+
+**관련 샘플**: [Resource Assignments control](https://snippet.dhtmlx.com/id54i1b3)
 
 :::note
- 또한 작업에 다수의 리소스를 할당하기 위한 커스텀 컨트롤을 만들 수 있습니다.[다중 리소스 할당용 커스텀 컨트롤 생성](guides/custom-editor.md#customthirdpartyeditor).
+ 또한 [작업에 여러 리소스를 할당하기 위한 커스텀 컨트롤](guides/custom-editor.md#customthirdpartyeditor)을 만들 수도 있습니다.
 :::
 
-## Initialization
+## 초기화 {#initialization}
 
-lightbox에 **resource_selector** 컨트롤을 추가하려면 아래 절차를 따르세요:
+라이트박스에 **resource_selector** 컨트롤을 추가하려면 아래 절차를 따르세요:
 
-1\. lightbox 구성에 섹션을 추가합니다:
+1\. 라이트박스 구성에 섹션을 추가합니다:
 
 ~~~js
 gantt.config.lightbox.sections = [
@@ -94,7 +95,7 @@ gantt.config.lightbox.sections = [
 ~~~
 
 :::note
-기본적으로 리소스 컨트롤은 config에 지정된 속성에 매핑되므로 **map_to** 옵션은 생략될 수 있습니다.
+기본적으로 리소스 컨트롤은 [](api/config/resource_property.md) 구성에 지정된 속성에 매핑되므로 **map_to** 옵션은 생략될 수 있습니다.
 :::
 
 2\. 섹션의 레이블을 설정합니다:
@@ -103,28 +104,28 @@ gantt.config.lightbox.sections = [
 gantt.locale.labels.section_resource_selector = "Resources";
 ~~~
 
-## 속성
+## 속성 {#properties}
 
 다음 속성은 **resource_selector** 컨트롤에 대해 가장 중요하고 일반적으로 설정됩니다:
 
-- **name** - (*string*) 섹션의 이름
+- **name** - (*string*) 섹션의 이름 
 - **map_to** - (*string*) 섹션에 매핑될 데이터 속성의 이름
 - **type** - (*string*) [섹션 컨트롤](guides/default-edit-form.md#lightboxcontrols)의 유형
 - **label** - (*string*) 섹션의 레이블
-- **config** - (*object*) 라이트박스에 표시할 필요한 열을 구성하는 리소스 그리드 구성
+- **config** - (*object*) 필요한 열을 표시하기 위한 라이트박스의 리소스 그리드 구성
 - **templates** - (*object*) 라이트박스의 리소스 그리드용 템플릿
     
 :::note
 초기 *start_date*, *end_date*, 및 *duration* 속성은 `null` 값을 가질 수 있습니다. 이 경우 작업 객체의 해당 값으로 초기화됩니다.
 :::
 
-## 라이트박스에서 리소스 그리드 열 구성
+## 라이트박스에서 리소스 그리드 열 구성 {#configuring-resource-grid-columns-in-the-lightbox}
 
 Hours/Day 열의 기본 너비는 90px이고 Delete 열은 60px입니다. Hours/Day 에디터는 숫자 입력을 유지하며, 스테퍼 너비가 90px보다 좁으면 증가 및 감소 버튼을 표시하지 않습니다.
 
-[노력 기반 스케줄링](guides/effort-driven-tasks.md)이 활성화된 경우, 할당의 `value`는 하루 전체 근무 시간당 작업 단위(기본값은 시간/일)를 나타냅니다. 지연 및 일시 중지가 할당의 작업 시간에 미치는 영향은 [할당과 리소스 부하](guides/resource-leveling.md#assignments-and-resource-load)를 참조하십시오.
+[노력 기반 스케줄링](guides/effort-driven-tasks.md)이 활성화된 경우, 할당의 `value`는 온전한 근무일 1일당 작업 단위(기본값은 시간/일)를 나타냅니다. 지연 및 일시 중지가 할당의 작업 시간에 미치는 영향은 [할당과 리소스 부하](guides/resource-leveling.md#assignments-and-resource-load)를 참조하십시오.
 
-리소스 테이블 열의 기본 구성을 아래에 제공합니다:
+라이트박스에 있는 리소스 테이블 열의 기본 구성은 아래와 같습니다:
 
 ~~~js
 // helper editors
@@ -178,7 +179,7 @@ const defaultResourceLightboxConfig = {
             }
         },
         {
-            name: "delete", label: "Delete", align: "center", width: 60, 
+            name: "delete", label: "Delete", align: "center", width: 60,
             template: function (assignment) {
                 return `<div
                     data-assignment-id='${assignment.id}'
@@ -200,7 +201,7 @@ const defaultResourceLightboxConfig = {
 };
 ~~~
 
-### Details
+### Details {#details}
 
 **columns** 배열의 각 객체는 단일 열을 정의합니다. 객체는 다음 속성을 가질 수 있습니다:
 
@@ -216,20 +217,20 @@ const defaultResourceLightboxConfig = {
 - **onrender? (assignment, node): any** - 선택적이며, 셀을 DOM에 렌더링하기 위한 콜백 함수입니다. 이 함수는 assignment 객체와 그 그리드 셀의 DOM 요소를 매개변수로 받아 프레임워크의 컴포넌트를 반환할 수 있습니다. 자세한 내용은 [여기](guides/specifying-columns.md#modifyingcellsafterrendering)를 참조하십시오.
     - **assignment** - (*Assignment*) - Assignment 객체;
     - **_node_** - (*HTMLElement*) - 그리드 셀의 HTML 요소;
-- **editor?** - (*object*) - 첨부된 [인라인 편집기](guides/inline-editing.md);
+- **editor?** - (*object*) - 연결된 [인라인 편집기](guides/inline-editing.md);
     - **_type_** - (*string*) 인라인 편집기의 유형;
     - **_map_to_** - (*string*) 인라인 편집기로 업데이트할 Assignment 속성;
-    - **_min?_** - (*Date | number*) 날짜 및 기간 유형의 최소값;
-    - **_max?_** - (*Date | number*) 날짜 및 기간 유형의 최대값;
-    - **_options?_** - (*Array &lt;any&gt;*) 선택형 타입의 옵션 배열;
-    - **_formatter?_** - (*DurationFormatter | LinkFormatter*) 날짜 및 선행 유형의 포맷터.
+    - **_min?_** - (*Date | number*) - 날짜 및 기간 유형의 최소값;
+    - **_max?_** - (*Date | number*) - 날짜 및 기간 유형의 최대값;
+    - **_options?_** - (*Array &lt;any&gt;*) - 선택형 타입의 옵션 배열;
+    - **_formatter?_** - (*DurationFormatter | LinkFormatter*) 날짜 및 선행 작업 유형의 포맷터.
 
-리소스 라이트박스 구성에서 기본 추가 할당(“Add Assignment” 버튼으로 추가될 할당)의 기본 값을 변경하려면 다음 속성을 설정합니다:
+리소스 라이트박스 구성에서 다음 속성을 지정하면 기본으로 추가되는 할당을 변경할 수 있습니다:
 
-- **resource_default_assignment** - (*object*) 기본 할당의 구성 객체(“Add Assignment” 버튼으로 추가될 것)
+- **resource_default_assignment** - (*object*) 기본 할당(“Add Assignment” 버튼으로 추가되는 할당)의 구성 객체
     - **start_date** - (*Date | string | null*) 할당 시작 예정일
     - **end_date** - (*Date | string | null*) 할당 완료 예정일
-    - **value** - (*number | string*)Task에 할당된 리소스의 수량
+    - **value** - (*number | string*) 작업에 할당된 리소스의 수량
     - **duration** - (*number | null*) 할당의 지속 시간
     - **mode** - (*string*) 리소스 할당의 시간 계산 모드: "default" | "fixedDates" | "fixedDuration"
 <br>
@@ -239,7 +240,7 @@ const defaultResourceLightboxConfig = {
 :::
 
 
-## 데이터로 컨트롤 채우기
+## 데이터로 컨트롤 채우기 {#populating-control-with-data}
 
 Gantt에서 생성된 기본 리소스 데이터스토어를 사용하는 경우, **resource_selector** 컨트롤은 **gantt.serverList("resourceOptions")** 컬렉션과 연결됩니다. 이 컬렉션은 리소스 데이터스토어의 리소스로 채워집니다. 옵션에 접근하려면 아래 코드를 사용하세요:
 
@@ -247,19 +248,19 @@ Gantt에서 생성된 기본 리소스 데이터스토어를 사용하는 경우
 const options = gantt.serverList("resourceOptions");
 ~~~
 
-리소스가 데이터스토어에 로드되기 전까지 options 배열은 비어 있을 수 있습니다.
+리소스가 데이터스토어에 로드되기 전에는 options 배열이 비어 있다는 점에 유의하세요.
 
-이 컬렉션은 아래와 같이 옵션 목록으로 업데이트할 수 있습니다:
+이 컬렉션은 아래와 같이 사용자 정의 옵션 목록으로 업데이트할 수 있습니다:
 
 ~~~js
 gantt.updateCollection("resourceOptions", [...]);
 ~~~
 
-참고로 그 이후에 gantt에 리소스를 로드하면 이 컬렉션이 업데이트되어 변경 사항이 덮어씌워질 수 있습니다.
+그 이후에 gantt에 리소스를 로드하면 gantt가 이 컬렉션을 업데이트하여 변경 사항을 덮어쓴다는 점에 유의하세요.
 
-## 서버에서 데이터로 컨트롤 채우기
+## 서버의 데이터로 컨트롤 채우기 {#populating-control-with-data-from-the-server}
 
-서버에서 컨트롤을 채우려면 리소스 편집기의 옵션에서 [serverList()](api/method/serverlist.md) 메서드를 사용합니다:
+서버의 데이터로 컨트롤을 채우려면 리소스 편집기의 옵션에서 [serverList()](api/method/serverlist.md) 메서드를 사용합니다:
 
 ~~~js
 const resourceEditor = { 
@@ -282,7 +283,7 @@ const defaultResourceLightboxConfig = {
 }
 ~~~
 
-`gantt.serverList("resourceOptions")`의 내용은 옵션이 사용할 수 있게 되었을 때 [updateCollection()](api/method/updatecollection.md) 메서드를 사용하여 정의할 수 있습니다:
+`gantt.serverList("resourceOptions")`의 내용은 옵션을 사용할 수 있게 되었을 때 [updateCollection()](api/method/updatecollection.md) 메서드를 사용하여 정의할 수 있습니다:
 
 ~~~js
 gantt.updateCollection("resourceOptions", [
@@ -299,3 +300,6 @@ gantt.updateCollection("resourceOptions", [
     { id: 10, text: "Floe", parent: 3 }
 ]);
 ~~~
+
+
+

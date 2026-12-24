@@ -9,8 +9,8 @@ sidebar_label: "Управление ресурсами"
 Эта функциональность доступна только в издании PRO.
 :::
 
-Gantt предоставляет предопределённые виды ресурсов для отображения загрузки ресурсов, методы разбиения проекта по ресурсу для балансировки нагрузки, 
-рабочие календари задач и ресурсов.
+Gantt предоставляет предопределённые представления ресурсов для отображения загрузки ресурсов, методы разбиения проекта по ресурсу для балансировки нагрузки,
+а также рабочие календари задач и ресурсов.
 
 ![resource_panel](/img/resource_panel.png)
 
@@ -24,11 +24,11 @@ dhtmlxGantt имеет два типа предопределённых маке
 
 ### Диаграмма загрузки ресурсов {#resourceloaddiagram}
 
-Она включает соответствующие представления для грида и таймлайна: "resourceGrid" и "resourceTimeline".
+Она включает соответствующие представления для грида и временной шкалы: "resourceGrid" и "resourceTimeline".
 
 ![resource_panel](/img/resource_panel.png)
 
-:::note
+:::info Примечание
 Вам нужно передать отдельную [конфигурацию](guides/layout-config.md#configs-and-templates-of-views) для представлений "resourceGrid" (для отображения столбцов ресурсов, а не задач) и "resourceTimeline", а также [шаблоны](guides/layout-config.md#configs-and-templates-of-views) для настройки отображения назначений ресурсов в панели.
 :::
 
@@ -68,30 +68,79 @@ gantt.config.layout = {
 ~~~
 
 
-**Related sample**: [Resource load diagram](https://docs.dhtmlx.com/gantt/samples/11_resources/04_resource_usage_diagram.html)
+**Связанный пример**: [Диаграмма загрузки ресурсов](https://docs.dhtmlx.com/gantt/samples/11_resources/04_resource_usage_diagram.html)
 
-После инициализации *resourceGrid* будет работать так же, как и представление по умолчанию для грида, но только в режиме чтения. *resourceTimeline* будет унаследовать конфигурацию масштаба от дефолтного таймлайна и будет иметь два слоя:
+После инициализации *resourceGrid* будет работать так же, как и представление по умолчанию для грида, но только в режиме чтения. *resourceTimeline* унаследует конфигурацию шкалы от временной шкалы по умолчанию и будет иметь два слоя:
 
 - фоновые строки, которые наследуют [task_row_class](api/template/task_row_class.md) и [timeline_cell_class](api/template/timeline_cell_class.md). Шаблоны *resourceTimeline* могут быть переопределены на уровне макета.
 - слой ресурсов - слой, специфичный для *resourceTimeline*. Он будет отображать блоки в ячейках, где ресурс имеет назначенные задачи. Стиль блока и содержимое можно шаблонизировать с использованием шаблонов
-  [resource_cell_class](api/template/resource_cell_class.md) и [resource_cell_value](api/template/resource_cell_value.md):
+[resource_cell_class](api/template/resource_cell_class.md) и [resource_cell_value](api/template/resource_cell_value.md):
 
 ~~~js
-gantt.templates.resource_cell_value = (startDate, endDate, resource, tasks, assignments) => 
+gantt.templates.resource_cell_value = function (start_date, end_date, resource, tasks) {
+    let result = 0;
+    // iterate all tasks
+    tasks.forEach(function (item) {
+        const assignments = gantt.getResourceAssignments(resource.id, item.id);
+        // add values from all assignments
+        assignments.forEach(function (assignment) {
+            const task = gantt.getTask(assignment.task_id);
+            result += assignment.value * 1;
+        });
+    });
+
+    if (result % 1) {
+        result = Math.round(result * 10) / 10;
+    }
+    return "<div>" + result + "</div>";
+};
+~~~
+
+В этом примере суммируются значения всех назначений, найденных для ресурса по каждой задаче в ячейке. Поскольку `getResourceAssignments` не ограничен диапазоном дат ячейки, итог отражает общее назначенное значение ресурса для задачи, а не значение, распределённое по ячейкам, которые охватывает задача, поэтому один и тот же итог отображается в каждой ячейке, которую затрагивает задача.
+
+Тот же шаблон можно использовать и для отрисовки полностью пользовательской разметки вместо числового значения, как показано ниже:
+
+~~~js
+gantt.templates.resource_cell_value = function (start_date, end_date, resource, tasks) {
+    // random bar heights, replace with real values in a production template
+    const capacity1 = `height: ${Math.round(Math.random(100) * 44)}px;`;
+    const capacity2 = `height: ${Math.round(Math.random(100) * 44)}px;`;
+
+    // half of the cell width so both bars fit side by side
+    const barWidth = `width: ${gantt.getScale().col_width / 2}px;`;
+
+    // two bars rendered inside the cell
+    var html = `
+        <div style="height:44px; display:flex; align-items: flex-end;">
+        <div style="background: plum; ${capacity1} ${barWidth}"></div>
+        <div style="background: orange; ${capacity2} ${barWidth}"></div>
+        </div>
+    `
+    return html;
+};
+~~~
+
+Если вы используете более раннюю версию Gantt, не поддерживающую назначения ресурсов, или просто хотите визуализировать загрузку ресурсов, не полагаясь на назначения ресурсов, можно использовать следующий подход:
+
+~~~js
+// assume each task takes 8 hours
+gantt.templates.resource_cell_value = (start_date, end_date, resource, tasks, assignments) => 
     `<div>${tasks.length * 8}h</div>`;
 ~~~
 
+В этом примере загрузка ресурса оценивается только по количеству задач в ячейке из расчёта фиксированной нагрузки 8 часов на задачу, без чтения фактических значений назначений.
 
-**Related sample**: [Templates of the Resource diagram](https://docs.dhtmlx.com/gantt/samples/11_resources/05_resource_usage_templates.html)
+
+**Связанный пример**: [Шаблоны диаграммы ресурсов](https://docs.dhtmlx.com/gantt/samples/11_resources/05_resource_usage_templates.html)
 
 
 ### Гистограмма ресурсов {#resource-histogram}
 
-Этот тип макета для отображения загрузки ресурсов Gantt включает представления "resourceGrid" и "resourceHistogram" для грида и таймлайна соответственно.
+Этот тип макета для отображения загрузки ресурсов в Gantt включает представления "resourceGrid" и "resourceHistogram" для грида и временной шкалы соответственно.
 
-![Resource histogram](/img/resource_histogram.png)
+![Гистограмма ресурсов](/img/resource_histogram.png)
 
-:::note
+:::info Примечание
 Вам нужно передать отдельную [конфигурацию](guides/layout-config.md#configs-and-templates-of-views) для представлений "resourceGrid" (для отображения столбцов ресурсов, а не задач) и "resourceHistogram" и [шаблоны](guides/layout-config.md#configs-and-templates-of-views) для настройки отображения назначений ресурсов в панели.
 :::
 
@@ -135,54 +184,99 @@ gantt.config.layout = {
 ~~~
 
 
-**Related sample**: [Resource histogram](https://docs.dhtmlx.com/gantt/samples/11_resources/09_resource_histogram.html)
+**Связанный пример**: [Гистограмма ресурсов](https://docs.dhtmlx.com/gantt/samples/11_resources/09_resource_histogram.html)
 
 
-То же самое, что и в диаграмме загрузки ресурсов, *resourceGrid* будет работать так же, как и стандартное представление грида, но в режиме чтения. *resourceHistogram* имеет следующие дополнительные шаблоны:
+Как и в диаграмме загрузки ресурсов, *resourceGrid* работает так же, как и стандартное представление грида, но в режиме только для чтения. *resourceHistogram* имеет следующие дополнительные шаблоны:
 
 - *histogram_cell_class* - CSS-класс, применяемый к ячейке панели ресурсов
 
 ~~~js
-gantt.templates.histogram_cell_class =
-    (start_date, end_date, resource, tasks, assignments) => "";
+gantt.templates.histogram_cell_class = function (start_date, end_date, resource, tasks) {
+    // total hours assigned to the resource within this cell
+    let result = 0;
+    tasks.forEach(function (item) {
+        const assignments = gantt.getResourceAssignments(resource.id, item.id);
+        assignments.forEach(function (assignment) {
+            result += assignment.value * 1;
+        });
+    });
+
+    return result > 8 ? "column_overload" : "";
+};
 ~~~
+
+Если ваша версия Gantt не поддерживает назначения ресурсов или вы предпочитаете не полагаться на них, можно использовать этот более простой шаблон:
+
+~~~js
+// assume each task takes 8 hours per day
+gantt.templates.histogram_cell_class = (start_date, end_date, resource, tasks, assignments) =>
+    tasks.length * 8 > 8 ? "column_overload" : "";
+~~~
+
+Этот вариант определяет то же состояние перегрузки только по количеству задач, предполагая, что каждая задача занимает 8 часов в день, вместо использования фактических значений назначений.
 
 - *histogram_cell_label* - метка внутри ячейки
 
 ~~~js
 gantt.templates.histogram_cell_label =
-    (start_date, end_date, resource, tasks, assignments) => tasks.length * 8;
+    function (start_date, end_date, resource, tasks, assignments) {
+        // total hours assigned to the resource within this cell
+        const hours = assignments.reduce((sum, assignment) => sum + assignment.value * 1, 0);
+        return `${hours}h`;
+    };
 ~~~
+
+Если вы работаете с более ранней версией Gantt, не поддерживающей назначения ресурсов, или просто хотите более простой расчёт, используйте этот подход:
+
+~~~js
+// assume each task takes 8 hours
+gantt.templates.histogram_cell_label = (start_date, end_date, resource, tasks, assignments) => tasks.length * 8;
+~~~
+
+При этом подходе метка вычисляется только по количеству задач, где каждая задача считается блоком в 8 часов, без получения фактических значений назначений.
 
 - *histogram_cell_allocated* - высота заполненной области в гистограмме. Значение может быть от 0 до *maxCapacity* *.
 
 ~~~js
 gantt.templates.histogram_cell_allocated =
-    (start_date, end_date, resource, tasks, assignments) => tasks.length * 8;
+    function (start_date, end_date, resource, tasks, assignments) {
+        // height of the filled area matches the resource's total assigned hours for the cell
+        return assignments.reduce((sum, assignment) => sum + assignment.value * 1, 0);
+    };
 ~~~
 
-- *histogram_cell_capacity* - высота линии, определяющей доступную мощность ресурса. Значение может быть от -1 до *maxCapacity* *. Значения меньше 0 не будут рисовать эту линию.
+Если ваша версия Gantt слишком старая и не поддерживает назначения ресурсов или вы предпочитаете не зависеть от них, высоту заполненной области можно приближённо вычислить так:
 
 ~~~js
-gantt.templates.histogram_cell_capacity =
-    (start_date, end_date, resource, tasks, assignments) => 24;
+// assume each task takes 8 hours
+gantt.templates.histogram_cell_allocated = (start_date, end_date, resource, tasks, assignments) => tasks.length * 8;
+~~~
+
+Этот альтернативный вариант определяет размер заполненной области исключительно по количеству задач, считая каждую задачу блоком в 8 часов независимо от того, что фактически назначено ресурсу.
+
+- *histogram_cell_capacity* - высота линии, определяющей доступную ёмкость ресурса. Значение может быть от -1 до *maxCapacity* *. При значениях меньше 0 линия не отрисовывается.
+
+~~~js
+gantt.templates.histogram_cell_capacity = (start_date, end_date, resource, tasks, assignments) => 24;
 ~~~
 
 **Что такое maxCapacity**
 
-Если рассматривать каждую строку гистограммы как часть диаграммы-баров, maxCapacity — высота шкалы Y этой диаграммы. На изображении ниже maxCapacity = 24:
+Если рассматривать каждую строку гистограммы как столбчатую диаграмму, maxCapacity — высота шкалы Y этой диаграммы. На изображении ниже maxCapacity = 24:
+
 
 ![maxCapacity](/img/maxcapacity.png)
 
-Таким образом, если шаблоны *histogram_cell_allocated* или *histogram_cell_capacity* устанавливаются в значение 24, это означает верхнюю точку строки.
+Таким образом, если для шаблонов *histogram_cell_allocated* или *histogram_cell_capacity* задано значение 24, это соответствует самой верхней точке строки.
 
-По умолчанию, **maxCapacity** равен 24 для всех ресурсов. Это означает, что если вы вернёте значение больше 24 в шаблоне *histogram_cell_capacity*, числа будут рассчитаны корректно, но площадь ячеек панели ресурсов может заполниться не так, как вы ожидали.
+По умолчанию **maxCapacity** равен 24 для всех ресурсов. Это означает, что если вы вернёте значение больше 24 в шаблоне *histogram_cell_capacity*, числа будут рассчитаны корректно, но площадь ячеек панели ресурсов может заполниться не так, как вы ожидали.
 
 ![filled_capacity](/img/filled_capacity.png)
 
 Но есть возможность задать **maxCapacity** сразу для всей гистограммы и отдельно для каждого ресурса. Пример ниже:
 
-**Related sample**: [Configuring maxCapacity](https://snippet.dhtmlx.com/glnqcsgq)
+**Связанный пример**: [Настройка maxCapacity](https://snippet.dhtmlx.com/glnqcsgq)
 
 **maxCapacity** можно определить либо на уровне гистограммы:
 
@@ -203,16 +297,17 @@ resourcesStore.parse([
 ~~~
 
 :::note
- емкость, определяемая на уровне ресурса, перекрывает глобальную емкость гистограммы для данного ресурса.
+Ёмкость, заданная на уровне ресурса, переопределяет общую ёмкость гистограммы для этого ресурса.
 :::
 
 ## Работа с панелью просмотра ресурсов {#working-with-resource-view-panel}
 
-По умолчанию обе панели (или "resourceGrid" и "resourceTimeline" или "resourceGrid" и "resourceHistogram") будут привязаны к хранилищу данных, указанному в конфигурации [gantt.config.resource_store].
+По умолчанию оба представления (или "resourceGrid" и "resourceTimeline", или "resourceGrid" и "resourceHistogram") будут привязаны к хранилищу данных, указанному в опции конфигурации
+[gantt.config.resource_store](api/config/resource_store.md).
 
-### Автогенерация хранилища данных
+### Автогенерация хранилища данных {#auto-creation-of-data-store}
 
-С версии v8.0 хранилище данных ресурсов будет создаваться автоматически во время инициализации Gantt и будет доступно к моменту вызова "onGanttReady". Чтобы использовать созданное Gantt-хранилище данных, применяйте метод [gantt.getDatastore](api/method/getdatastore.md).
+С версии v8.0 хранилище данных ресурсов будет создаваться автоматически во время инициализации Gantt и будет доступно к моменту вызова "onGanttReady". Чтобы использовать хранилище данных, созданное Gantt, применяйте метод [gantt.getDatastore](api/method/getdatastore.md).
 
 Если вам нужно предоставить дополнительную конфигурацию для хранилища ресурсов, вы можете использовать новую опцию [gantt.config.resources](api/config/resources.md):
 
@@ -247,7 +342,7 @@ gantt.attachEvent("onGanttReady", () => {
 });
 ~~~
 
-Контроль ресурсов в lightbox будет автоматически связан с списком ресурсов:
+Контрол ресурсов в lightbox будет автоматически связан со списком ресурсов:
 
 ~~~js
 gantt.config.lightbox = {
@@ -267,7 +362,7 @@ gantt.config.lightbox = {
 const resourcesStore = gantt.createDatastore({
     name: gantt.config.resource_store,
     // Используйте treeDatastore, если ресурсы иерархические (например, работники/отделы),
-    // пропустите поле "type", если структура является плоской
+    // пропустите поле "type", если структура плоская и вы не используете назначения или отрисовываете всё вручную
     type: "treeDatastore",
     initItem: item => {
         item.parent = item.parent || gantt.config.root_id;
@@ -316,7 +411,7 @@ resourcesStore.attachEvent("onParse", () => {
 
 Можно расширить панель ресурсов, чтобы отображать все задачи, назначенные конкретному ресурсу, включив свойство **fetchTasks** во время инициализации хранилища данных:
 
-![Expanded resource panel](/img/expanded_resource_panel.png)
+![Развёрнутая панель ресурсов](/img/expanded_resource_panel.png)
 
 ~~~js
 gantt.config.resources = {
@@ -350,48 +445,16 @@ gantt.$resourcesStore = gantt.createDatastore({
 ~~~
 
 
-**Related sample**: [Show all assigned tasks in the resource panel](https://docs.dhtmlx.com/gantt/samples/11_resources/11_resource_histogram_display_tasks.html)
+**Связанный пример**: [Отображение всех назначенных задач в панели ресурсов](https://docs.dhtmlx.com/gantt/samples/11_resources/11_resource_histogram_display_tasks.html)
 
 
-С включённым свойством **fetchTasks** в значение *true*, Gantt отрисует все задачи, назначенные определённому ресурсу, в панели просмотра ресурса. Эта функциональность работает как для диаграммы ресурсов, так и для типa макета гистограммы.
+Если свойству **fetchTasks** задано значение *true*, Gantt отрисует все задачи, назначенные определённому ресурсу, в панели просмотра ресурса. Эта функциональность работает как для макета с диаграммой ресурсов, так и для макета с гистограммой ресурсов.
 
-Существует сокращённый способ получить все задачи, назначенные ресурсу — [getResourceAssignments](api/method/getresourceassignments.md).
-
-~~~js
-gantt.getResourceAssignments("6"); 
-~~~
-
-Метод принимает в качестве параметра id ресурса и возвращает массив объектов с задачами, назначенными этому ресурсу:
+Существует сокращённый способ получить все задачи, назначенные ресурсу, — [getResourceAssignments](api/method/getresourceassignments.md).
 
 ~~~js
-[ 
-    { task_id: 5, resource_id: "6", value: 5, delay: 0, duration: 7, 
-        start_date: "03-04-2025 00:00", end_date: "12-04-2025 00:00", 
-        id: 1617258553240, mode: "default" },
-    { task_id: 18, resource_id: "6", value: 2, delay: 0, duration: 2, 
-        start_date: "05-04-2025 00:00", end_date: "09-04-2025 00:00", 
-        id: 1617258553250, mode: "default" },
-    { task_id: 19, resource_id: "6", value: 3, delay: 0, duration: 4, 
-        start_date: "09-04-2025 00:00", end_date: "13-04-2025 00:00", 
-        id: 1617258553251, mode: "default" },
-    { task_id: 21, resource_id: "6", value: 5, delay: 0, duration: 4, 
-        start_date: "03-04-2025 00:00", end_date: "09-04-2025 00:00", 
-        id: 1617258553254, mode: "default" }
-]
+gantt.getResourceAssignments("6");
 ~~~
-
-Каждый объект содержит следующие свойства:
-
-- *task_id* - id задачи
-- *resource_id* - id ресурса
-- *value* - количество ресурса, назначенное задаче
-- *delay* - разница между датой начала назначения и датой начала задачи
-- *duration* - продолжительность назначения
-- *start_date* - дата начала назначения
-- *end_date* - дата окончания назначения
-- *id* - id назначения
-- *mode* - режим расчета времени назначения ресурса: "default"|"fixedDates"|"fixedDuration"
-
 
 ## Назначение ресурсов {#assigningresources}
 
@@ -399,7 +462,7 @@ gantt.getResourceAssignments("6");
 
 При включённых [расчётах на основе трудозатрат](guides/effort-driven-tasks.md) значение `value` назначения задаёт распределение на полный рабочий день в настроенной единице работы, по умолчанию в часах в день.
 
-Связь с ресурсом определяется параметром конфигурации [resource_property](api/config/resource_property.md):
+Связь с ресурсом определяется опцией конфигурации [resource_property](api/config/resource_property.md):
 
 ~~~js
 gantt.config.resource_property = "user_id";
@@ -426,7 +489,7 @@ gantt.config.resource_property = "user_id";
 }
 ~~~
 
-Вы можете использовать этот формат с [пользовательским мультиселектом](guides/custom-editor.md#customthirdpartyeditor).
+Вы можете использовать этот формат с [пользовательским мультиселектом](guides/custom-editor.md#customthirdpartyeditor). 
 
 - назначение нескольких ресурсов с указанием их количества
 
@@ -437,10 +500,10 @@ gantt.config.resource_property = "user_id";
 }
 ~~~
 
-Ресурсы назначаются задаче Task1 следующим образом: ресурс с id="2" — в количестве 8 единиц, а ресурс с id="3" — в количестве 4 единиц.
-Этот формат поддерживается [Resources Control](guides/resources.md) и [Resource Assignments control](guides/resource-assignments.md) лайтбокса.
+Ресурсы назначаются задаче Task #1 следующим образом: ресурс с id="2" — в количестве 8 единиц, а ресурс с id="3" — в количестве 4 единиц.
+Этот формат поддерживается элементами lightbox [Контрол ресурсов](guides/resources.md) и [Контрол назначения ресурсов](guides/resource-assignments.md).
 
-Начиная с v8.0 вы также можете загружать назначения ресурсов отдельным списком, и gantt автоматически свяжет их с задачами:
+Начиная с v8.0 вы также можете загружать назначения ресурсов отдельным списком, и Gantt автоматически свяжет их с задачами:
 
 ~~~js
 gantt.parse({
@@ -473,8 +536,7 @@ gantt.config.resources = {
 
 На [приостановленной задаче](guides/resource-leveling.md#assignments-and-resource-load) задержка и фиксированная длительность назначения учитывают рабочее время, пропуская паузы. Неактивные задачи исключаются из расчётов загрузки ресурсов. См. [Неактивные задачи и связи](guides/inactive-tasks-links.md#how-gantt-determines-activity).
 
-
-Начиная с v7.1, объект назначения ресурса может принимать дополнительные необязательные параметры, позволяющие указывать даты назначения в пределах задачи.
+Начиная с v7.1, объект назначения ресурса может принимать дополнительные необязательные параметры, позволяющие указывать даты назначения в пределах задачи. 
 
 Дополнительные свойства:
 
@@ -513,7 +575,9 @@ gantt.config.resources = {
 }
 ~~~
 
+
 **Связанный пример**: [Assign resource values to specific days](https://docs.dhtmlx.com/gantt/samples/11_resources/13_resource_assignments_for_days.html)
+
 
 1. *Даты начала и окончания* назначения ресурса будут отражены в гистограмме и диаграмме ресурсов.
 
@@ -537,9 +601,10 @@ gantt.config.resources = {
 const assignment = gantt.getDatastore("resourceAssignments").getItem(5);
 ~~~
 
-:::note
+:::info Примечание
 Хранилище данных [«resourceAssignments»](api/config/resource_assignment_store.md) доступно только при включённой конфигурации [process_resource_assignments](api/config/process_resource_assignments.md).
 :::
+
 
 3. Работа остальных свойств определяется значением свойства **mode**:
 
@@ -557,13 +622,14 @@ const assignment = gantt.getDatastore("resourceAssignments").getItem(5);
 
 Если *mode* не указан или установлен в значение "default", *start_date* и *end_date* назначения вычисляются на основе дат задачи. По умолчанию дата начала назначения совпадает с датой начала задачи. Такой же подход применяется к дате окончания.
 
-Свойство *delay* работает аналогично свойству *Delay* в <a href="https://support.microsoft.com/en-us/office/assignment-delay-fields-427ac799-225c-4e10-9dcb-f58e524c8173">MS Project</a>.
+Свойство *delay* работает аналогично свойству *Delay* в <a href="https://support.microsoft.com/en-us/office/assignment-delay-fields-427ac799-225c-4e10-9dcb-f58e524c8173">MS Project</a>. 
 
-Если указан delay, *start_date* назначения вычисляется как
+Если указан delay, *start_date* назначения вычисляется как 
 
 `gantt.calculateEndDate({start_date:task.start_date, duration:assignment.delay, task:task})`.
 
 Назначение ресурса начнётся с указанной задержкой от начала задачи. Дата окончания назначения будет совпадать с датой окончания задачи.
+
 
 При обновлении объекта задачи даты начала/окончания назначения будут обновляться соответствующим образом.
 
@@ -604,6 +670,7 @@ const assignment = gantt.getDatastore("resourceAssignments").getItem(5);
 
 Поле *delay* не влияет на даты назначения при использовании режима *"fixedDates"*.
 
+
 Ниже приведена краткая сводка того, как вычисляются даты назначения в каждом режиме:
 
 - **default**
@@ -621,9 +688,10 @@ const assignment = gantt.getDatastore("resourceAssignments").getItem(5);
   - assignment.start_date = assignment.start_date
   - assignment.end_date = assignment.end_date
 
-### Получение задач, назначенных ресурсу
 
-Существует сокращённый способ получить все задачи, назначенные ресурсу — [getResourceAssignments](api/method/getresourceassignments.md).
+### Получение задач, назначенных ресурсу {#getting-tasks-a-resource-is-assigned-to} 
+
+Существует сокращённый способ получить все задачи, назначенные ресурсу, — [getResourceAssignments](api/method/getresourceassignments.md).
 
 ~~~js
 gantt.getResourceAssignments("6"); 
@@ -661,7 +729,7 @@ gantt.getResourceAssignments("6");
 - *mode* - режим расчёта времени назначения ресурса: "default"|"fixedDates"|"fixedDuration"
 
 
-### Получение назначений ресурса задачи
+### Получение назначений ресурсов задачи {#getting-resource-assignments-of-a-task}
 
 Метод [getTaskAssignments](api/method/gettaskassignments.md) позволяет получить разобранные назначения ресурсов конкретной задачи из хранилища:
 
@@ -684,8 +752,7 @@ gantt.getTaskAssignments(5);
 
 Возвращаемый объект содержит тот же набор свойств, что и возвращаемые объекты метода [getResourceAssignments](api/method/getresourceassignments.md).
 
-
-### Настройка связи через lightbox
+### Настройка связи через lightbox {#setting-connection-via-lightbox}
 
 Ресурсы можно назначать на любое свойство объекта задачи с использованием встроенного lightbox.
 
@@ -708,15 +775,14 @@ gantt.config.lightbox.sections = [
 ];
 ~~~
 
-Читайте о том, как настроить управление ресурсами lightbox в статьях [Resources Control](guides/resources.md) и [Resource Assignments control](guides/resource-assignments.md).
+Читайте о том, как настроить контрол ресурсов в lightbox, в статьях [Контрол ресурсов](guides/resources.md) и [Контрол назначения ресурсов](guides/resource-assignments.md).
 
-
-### Загрузка коллекций
+### Загрузка коллекций {#loading-collections}
 
 Коллекции, указанные как серверные списки, можно загружать и обновлять динамически после инициализации Gantt:
 
 ~~~js
-// инициализация lightbox с пустой коллекцией
+// инициализация lightbox с пустой коллекцией 
 gantt.locale.labels.section_owner = "Owner";
 
 gantt.config.lightbox.sections = [
@@ -726,7 +792,7 @@ gantt.config.lightbox.sections = [
     { name: "time", type: "duration", map_to: "auto" }
 ];
 
-// после загрузки опций
+// после загрузки опций 
 gantt.updateCollection("people", [
     { key: 1, label: "John" },
     { key: 2, label: "Mike" },
@@ -739,13 +805,12 @@ gantt.updateCollection("people", [
 ![resource_management](/img/resource_management.png)
 
 
-**Related sample**: [Assigning owners to tasks](https://docs.dhtmlx.com/gantt/samples/11_resources/01_assigning_resources.html)
+**Связанный пример**: [Assigning owners to tasks](https://docs.dhtmlx.com/gantt/samples/11_resources/01_assigning_resources.html)
 
 
 Если вы определяете ресурсы через коллекцию *serverList*, их можно [загрузить вместе с остальными данными](guides/supported-data-formats.md#jsonwithcollections), в противном случае их придётся загружать вручную.
 
-Читайте о том, как настроить управление ресурсами lightbox в статьях [Resources control](guides/resources.md) и [Resource Assignments control](guides/resource-assignments.md).
-
+Читайте о том, как настроить контрол ресурсов в lightbox, в статьях [Контрол ресурсов](guides/resources.md) и [Контрол назначения ресурсов](guides/resource-assignments.md).
 
 ## Загрузка ресурсов и назначений ресурсов {#loading-resources-and-resource-assignments}
 
@@ -824,16 +889,16 @@ gantt.parse({
 
 ## Управление назначениями ресурсов {#managingresourceassignments}
 
-### Разбор назначений ресурсов
+### Разбор назначений ресурсов {#parsing-resource-assignments}
 
-Начиная с версии v7.1, вы можете работать с [назначениями ресурсов](guides/resource-management.md#resourceassignmenttime) как с объектами хранилища данных.
+Начиная с версии v7.1, вы можете работать с [назначениями ресурсов](guides/resource-management.md#resourceassignmenttime) как с объектами хранилища данных. 
 
-Новое свойство [process_resource_assignments](api/config/process_resource_assignments.md) позволяет разбор значений из [gantt.config.resource_property](api/config/resource_property.md) задач во внутренние объекты назначений ресурсов.
+Новое свойство [process_resource_assignments](api/config/process_resource_assignments.md) включает разбор значений свойства [gantt.config.resource_property](api/config/resource_property.md) из задач во внутренние объекты назначений ресурсов.
 В результате вы сможете управлять назначениями через объект DataStore. Например, можно получить необходимый объект назначения или обновить его.
 
-**Примечание**, что эта функциональность необходима, если вы хотите задать желаемую продолжительность и время для ресурсов при построении диаграммы и гистограммы ресурсов.
+**Обратите внимание**, что эта функциональность необходима, если вы хотите [задать желаемую продолжительность и время для ресурсов](guides/resource-management.md#resourceassignmenttime) при построении диаграммы и гистограммы ресурсов.
 
-Процесс может вносить заметные задержки в производительность, и у больших проектов он может работать медленнее.
+Этот процесс может создавать заметные накладные расходы по производительности, и большие проекты могут начать работать медленнее.
 Поэтому, если вам не нужно задавать время или продолжительность назначения, можно отключить разбор назначений ресурсов с помощью конфигурации:
 
 ~~~js
@@ -842,9 +907,9 @@ gantt.config.process_resource_assignments = false;
 
 Когда конфигурация отключена, хранилище данных `gantt.getDatastore("resourceAssignments")` будет недоступно, а объекты назначений не будут иметь каких-либо динамических свойств. Диаграмма и гистограмма ресурсов будут считать, что ресурсы назначены на всю продолжительность задачи.
 
-### Обновление назначений ресурсов
+### Обновление назначений ресурсов {#updating-resource-assignments}
 
-Назначения ресурсов хранятся в [хранилище данных](api/config/resource_assignment_store.md), которое создаётся автоматически.
+Назначения ресурсов хранятся в [хранилище данных](api/config/resource_assignment_store.md), которое создаётся автоматически. 
 
 По умолчанию хранилище назначений заполняется данными задач. Это значит, что если вы изменяете свойство ресурсов задачи (например, task.users), изменения автоматически отражаются в хранилище.
 
@@ -875,16 +940,16 @@ assignmentStore.addItem({
 assignmentStore.removeItem(assignment.id);
 assignmentStore.updateItem(assignment.id);
 
-// после обновления назначений в хранилище,
- // нужно вызвать `updateTaskAssignments`, чтобы записать изменения в объект задачи:
+// после обновления назначений в хранилище, 
+// нужно вызвать `updateTaskAssignments`, чтобы записать изменения в объект задачи:
 gantt.updateTaskAssignments(taskId);
 ~~~
 
-### Повторная отрисовка назначений во время перетаскивания задачи
+### Повторная отрисовка назначений ресурсов во время перетаскивания задачи {#re-rendering-resource-assignments-during-task-drag}
 
-Когда задача перетаскивается, панель ресурсов перерисовывается, но назначения ресурсов не изменяются. Перерисовываются только те ячейки панели ресурсов, которые затрагиваются перемещением задачи (по умолчанию — только внутри дат задачи).
+Когда задача перетаскивается, панель ресурсов перерисовывается, но назначения ресурсов не изменяются. Перерисовываются только те ячейки панели ресурсов, которые затрагиваются перемещением задачи (по умолчанию — только внутри дат задачи). 
 
-Чтобы обновлять назначения во всех ячейках, необходимо либо отключить опцию [process_resource_assignments](api/config/process_resource_assignments.md), либо вручную обновить все назначения задачи, как показано в примере ниже:
+Чтобы обновлять назначения во всех ячейках, необходимо либо отключить опцию [process_resource_assignments](api/config/process_resource_assignments.md), либо вручную обновить все назначения задачи, как показано в примере ниже: 
 
 ~~~js
 gantt.attachEvent("onTaskDrag", (id, mode, task, original) => {
@@ -898,10 +963,10 @@ gantt.attachEvent("onTaskDrag", (id, mode, task, original) => {
 });
 ~~~
 
-## Отображение ресурса задачи
+## Отображение ресурса задачи {#showing-task-resource}
 
 Имя ресурса можно выводить как часть описания задачи или как метку одной из ячеек грида.
-Gantt не предоставляет готовый метод получения элемента, указанного в серверном списке по его id, поэтому нужно реализовать небольшого помощника:
+Gantt не предоставляет готовый метод получения элемента серверного списка по его id, поэтому нужно реализовать небольшую вспомогательную функцию:
 
 ~~~js
 const byId = (list, id) => {
@@ -925,10 +990,10 @@ gantt.templates.rightside_text =
 ~~~
 
 
-**Related sample**: [Assigning owners to tasks](https://docs.dhtmlx.com/gantt/samples/11_resources/01_assigning_resources.html)
+**Связанный пример**: [Assigning owners to tasks](https://docs.dhtmlx.com/gantt/samples/11_resources/01_assigning_resources.html)
 
 
-## Редактируемая диаграмма ресурсов
+## Редактируемая диаграмма ресурсов {#editable-resource-diagram}
 
 Чтобы сделать назначения ресурсов редактируемыми на диаграмме ресурсов, можно использовать следующую конфигурацию:
 
@@ -939,7 +1004,7 @@ gantt.config.resources = {
 ~~~
 
 
-**Related sample**: [Assign resource values to specific days](https://docs.dhtmlx.com/gantt/samples/11_resources/13_resource_assignments_for_days.html)
+**Связанный пример**: [Назначение значений ресурсов на конкретные дни](https://docs.dhtmlx.com/gantt/samples/11_resources/13_resource_assignments_for_days.html)
 
 
 Когда свойство **editable_resource_diagram** включено, Gantt автоматически назначит шаблоны [gantt.templates.resource_cell_value](api/template/resource_cell_value.md) и [gantt.templates.resource_cell_class](api/template/resource_cell_class.md), чтобы обеспечить возможность редактирования назначений ресурсов в gantt.
@@ -957,34 +1022,33 @@ gantt.templates.resource_cell_class = gantt.ext.resources.editableResourceCellCl
 
 В примере ниже приведён шаблон с редактируемыми ячейками. При необходимости его можно доработать:
 
-**Related sample**: [Customizable resource diagram template](https://snippet.dhtmlx.com/libwuna4?tag="gantt")
+**Связанный пример**: [Настраиваемый шаблон диаграммы ресурсов](https://snippet.dhtmlx.com/libwuna4?tag="gantt")
 
-
-## Пользовательское оформление ресурсов
+## Пользовательское оформление ресурсов {#custom-styling-of-resources}
 
 Для окраски обычно понадобятся следующие шаблоны:
 
 - [gantt.templates.grid_row_class](api/template/grid_row_class.md) - CSS-стиль строки левого грида
-- [gantt.templates.task_row_class](api/template/task_row_class.md) - фоновая строка на таймлайне (не вызывается, если включён smart_rendering)
+- [gantt.templates.task_row_class](api/template/task_row_class.md) - фоновая строка на временной шкале (не вызывается, если включён [smart_rendering](api/config/smart_rendering.md))
 - [gantt.templates.task_class](api/template/task_class.md) - CSS-класс элемента полосы задачи
 
 
 В зависимости от контекста вы можете 
 
-- либо использовать предопределённые классы для каждого ресурса (guides/colouring-tasks.md#redefiningthetaskstemplate)
-- либо загружать стили, например, настройки фона и цвета текста вместе с ресурсами. В таком случае вам потребуется динамически сгенерировать CSS на странице (guides/colouring-tasks.md#loadingcolorswithdata)
+- либо использовать [предопределённые классы для каждого ресурса](guides/colouring-tasks.md#redefiningthetaskstemplate)
+- либо загружать стили, например настройки фона и цвета текста, вместе с ресурсами. В таком случае вам потребуется [динамически сгенерировать CSS на странице](guides/colouring-tasks.md#loadingcolorswithdata)
 
 
-**Related sample**: [Assigning owners to tasks](https://docs.dhtmlx.com/gantt/samples/11_resources/01_assigning_resources.html)
+**Связанный пример**: [Assigning owners to tasks](https://docs.dhtmlx.com/gantt/samples/11_resources/01_assigning_resources.html)
 
 
-## Календари ресурсов
+## Календари ресурсов {#resource-calendars}
 
 Gantt поддерживает возможность использования пользовательских рабочих календарей. Рабочие календари могут быть привязаны к конкретным ресурсам.
 
 ![resource_calendars](/img/resource_calendars.png)
 
-Они отображаются к задачам через свойство значения в отношении «один к одному»:
+Они сопоставляются с задачами по значению свойства в отношении «один к одному»:
 
 ~~~js
 // значение ресурса будет взято из свойства `task.resource_id`
@@ -999,12 +1063,13 @@ gantt.config.resource_calendars = {
 
 Вы можете использовать любое свойство для назначения календарей ресурсам. Если свойство ресурса меняется динамически, Gantt автоматически пересчитает время задач с использованием нового календаря.
 
-**Related sample**: [Resource calendars](https://docs.dhtmlx.com/gantt/samples/11_resources/02_resource_calendars.html)
+
+**Связанный пример**: [Календари ресурсов](https://docs.dhtmlx.com/gantt/samples/11_resources/02_resource_calendars.html)
 
 
-Если несколько ресурсов могут быть назначены одной задаче, Gantt может автоматически сгенерировать общий календарь для всех назначенных ресурсов.
+Если несколько ресурсов могут быть назначены одной задаче, Gantt может [автоматически сгенерировать общий календарь](api/config/dynamic_resource_calendars.md) для всех назначенных ресурсов.
 
-Вы можете получить больше информации в соответствующей статье (guides/working-time.md#assigningcalendartoresource).
+Вы можете [получить больше информации в соответствующей статье](guides/working-time.md#assigningcalendartoresource).
 
 
 ## Балансировка загрузки ресурсов {#balancingresourceload}
@@ -1018,23 +1083,25 @@ gantt.config.resource_calendars = {
 Эта функция может использоваться для балансировки загрузки ресурсов в календаре.
 
 
-**Related sample**: [Break down by resources](https://docs.dhtmlx.com/gantt/samples/11_resources/03_break_down_by_resource.html)
+**Связанный пример**: [Разбивка по ресурсам](https://docs.dhtmlx.com/gantt/samples/11_resources/03_break_down_by_resource.html)
 
 
-Подробнее о группировке задач читайте в соответствующей статье (guides/grouping.md). 
+Подробнее о группировке задач читайте в [соответствующей статье](guides/grouping.md). 
 
-### Группировка задач по нескольким ресурсам 
+### Группировка задач по нескольким ресурсам {#grouping-tasks-by-multiple-resources} 
 
-Если вы назначаете на задачу несколько ресурсов, задачи будут сгруппированы по назначенным ресурсам. Это означает, что задача, назначенная двум людям, не будет продублирована для каждого из них. Вместо этого она будет отрисована один раз с обоими лицами, назначенными на неё. Обратите внимание, что сгруппированные задачи будут отсортированы по дате начала.
+Если вы назначаете на задачу несколько ресурсов, задачи будут сгруппированы по назначенным ресурсам. Это означает, что задача, назначенная двум людям, не будет продублирована для каждого из них. Вместо этого она будет отрисована один раз с обоими назначенными на неё людьми. Обратите внимание, что сгруппированные задачи будут отсортированы по дате начала.
 
-![Group resources](/img/grouping_resources.png)
+![Группировка ресурсов](/img/grouping_resources.png)
 
 
-**Related sample**: [Group by multiple resources](https://docs.dhtmlx.com/gantt/samples/11_resources/08_resource_usage_groups.html)
+**Связанный пример**: [Группировка по нескольким ресурсам](https://docs.dhtmlx.com/gantt/samples/11_resources/08_resource_usage_groups.html)
 
 
 - Если в загруженном наборе данных задача имеет несколько ресурсов, Gantt автоматически создаст для них группы. 
-- Для задач без назначенных ресурсов Gantt создаст группу по умолчанию Not assigned. В случае, если в наборе данных есть такая группа, передаваемая в метод groupBy(), она должна иметь конфигурацию *default:true*, чтобы предотвратить автоматическое создание такой группы.
+- Для задач без назначенных ресурсов Gantt создаст группу по умолчанию "Not assigned". Если такая группа уже есть в наборе данных, передаваемом в метод groupBy(), у неё должна быть задана конфигурация *default:true*, чтобы предотвратить автоматическое создание такой группы.
 
 :::note
-Пожалуйста, учтите, что перемещение задач, сгруппированных по нескольким ресурсам, невозможно.
+Пожалуйста, учтите, что перетаскивание задач, сгруппированных по нескольким ресурсам, невозможно.
+:::
+

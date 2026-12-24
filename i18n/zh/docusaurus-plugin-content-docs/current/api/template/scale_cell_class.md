@@ -6,22 +6,22 @@ description: "定义将分配给时间线区域时间刻度中单元格的CSS类
 
 # scale_cell_class
 
-### Description
+### Description {#description}
 
 @short: 定义将分配给时间线区域时间刻度中单元格的CSS类
 
 @signature: scale_cell_class: (date: Date) =\> string | void;
 
-### Parameters
+### Parameters {#parameters}
 
 - `date` - (required) *Date* - 表示单元格对应的具体日期
 
-### Returns
+### Returns {#returns}
 - ` text` - (string | void) - 要应用于相关项的CSS类
 
-### Example
+### Example {#example}
 
-~~~jsx
+~~~js
 <style>
 .weekend{ background: #f4f7f4 !important;}
 </style>
@@ -34,10 +34,10 @@ gantt.templates.scale_cell_class = function(date){
 };
 ~~~
 
-### Related samples
-- [Highlighting weekends](https://docs.dhtmlx.com/gantt/samples/04_customization/06_highlight_weekend.html)
+### Related samples {#related-samples}
+- [高亮显示周末](https://docs.dhtmlx.com/gantt/samples/04_customization/06_highlight_weekend.html)
 
-### Details
+### Details {#details}
 
 在使用[工作时间计算](guides/working-time.md)时，可以依赖 [isWorkTime](api/method/isworktime.md)，而不是使用固定值:
 
@@ -66,14 +66,14 @@ gantt.config.scales = [
 ];
 ~~~
 
-### Related API
+### Related API {#related-api}
 - [scale_row_class](api/template/scale_row_class.md)
 - [timeline_cell_class](api/template/timeline_cell_class.md)
 
-### Related Guides
+### Related Guides {#related-guides}
 - [时间线区域的模板](guides/timeline-templates.md)
 - [在时间刻度中隐藏时间单位](guides/custom-scale.md)
 - [高亮显示时间段](guides/highlighting-time-slots.md)
 - [工作时间计算](guides/working-time.md)
-- [设置时间刻度](guides/configuring-time-scale.md)
+- [设置时间刻度](guides/configuring-time-scale.md#styling)
 

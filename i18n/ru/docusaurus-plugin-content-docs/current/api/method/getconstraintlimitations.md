@@ -10,20 +10,20 @@ description: "возвращает наиболее ранние и наибол
 Эта функциональность доступна только в PRO-версии. 
 :::
 
-### Description
+### Description {#description}
 
 @short: Возвращает наиболее ранние и наиболее поздние даты, допускаемые ограничением, применяемым к задаче
 
 @signature: getConstraintLimitations: (task: Task) =\> any
 
-### Parameters
+### Parameters {#parameters}
 
-- `task` - (required) *Task* - объект задачи
+- `task` - (обязательно) *Task* - объект задачи
 
-### Returns
-- `constraintLimitations` - (object) - объект, содержащий даты ограничений
+### Returns {#returns}
+- ` constraintLimitations` - (object) - объект, содержащий даты ограничений
 
-### Example
+### Example {#example}
 
 ~~~jsx
 gantt.addTaskLayer(function draw_deadline(task) {
@@ -57,11 +57,23 @@ gantt.addTaskLayer(function draw_deadline(task) {
   }
   return false;
 });
+
+function renderDiv(task, date, className) {
+  const el = document.createElement('div');
+  el.className = className;
+  const sizes = gantt.getTaskPosition(task, date);
+  el.style.left = sizes.left + 'px';
+  el.style.top = sizes.top + 'px';
+  return el;
+}
 ~~~
 
-### Details
+### Related samples {#related-samples}
+- [Auto-Schedule From Project Start & Constraints](https://docs.dhtmlx.com/gantt/samples/02_extensions/19_constraints_scheduling.html)
 
-Возвращаемый объект включает следующие свойства:
+### Details {#details}
+
+Возвращаемое значение имеет следующую структуру: 
 
 ~~~js
 {
@@ -72,9 +84,7 @@ gantt.addTaskLayer(function draw_deadline(task) {
 }
 ~~~
 
-### Related samples
-- [Auto-Schedule From Project Start & Constraints](https://docs.dhtmlx.com/gantt/samples/02_extensions/19_constraints_scheduling.html)
-
-### Related API
+### Related API {#related-api}
 - [constraint_types](api/config/constraint_types.md)
 - [getConstraintType](api/method/getconstrainttype.md)
+

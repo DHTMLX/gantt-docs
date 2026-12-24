@@ -5,11 +5,11 @@ sidebar_label: "CSS 문서"
 
 # CSS 문서
 
-이 문서는 Gantt 차트 요소의 기본 색상 설정을 사용자가 정의한 색상으로 재정의하는 방법을 보여줍니다. 본 문서는 Gantt의 주요 클래스 선택자와 스타일링에 사용되는 템플릿을 다루며, 다음 부분들을 커스텀 색상으로 스타일링하는 방법을 다룹니다: [Grid 영역](guides/css-overview.md#styling-grid), [Timeline 영역](guides/css-overview.md#styling-timeline), [Resource 패널](guides/css-overview.md#resource-panel).
+이 문서는 Gantt 차트 요소의 기본 색상 설정을 사용자가 정의한 색상으로 재정의하는 방법을 보여줍니다. 본 문서는 Gantt의 다음 부분을 스타일링하기 위한 주요 클래스 선택자와 템플릿을 다룹니다: [그리드 영역](guides/css-overview.md#styling-grid), [타임라인 영역](guides/css-overview.md#styling-timeline), [리소스 패널](guides/css-overview.md#resource-panel).
 
-## Grid 스타일링 {#styling-grid}
+## 그리드 스타일링 {#styling-grid}
 
-이 섹션에서는 [grid 영역](guides/table.md)의 주요 요소를 스타일링하기 위한 CSS 선택자를 찾을 수 있습니다.
+이 섹션에서는 [그리드 영역](guides/table.md)의 주요 요소를 스타일링하기 위한 CSS 선택자를 찾을 수 있습니다.
 
 ![grid_area](/img/grid_area.png)
 
@@ -34,11 +34,11 @@ sidebar_label: "CSS 문서"
                 - .gantt_tree_content
 ~~~
 
-### Grid 헤더
+### 그리드 헤더 {#grid-header}
 
-`.gantt_grid_scale` 클래스 선택자를 통해 Grid 헤더 요소의 스타일을 변경할 수 있습니다.
+`.gantt_grid_scale` 클래스 선택자를 통해 그리드 헤더 요소의 스타일을 변경할 수 있습니다.
 
-다음은 Grid와 Timeline의 헤더에 공통 배경색과 글자 색상을 적용하는 예시입니다:
+다음은 그리드와 타임라인의 헤더에 공통 배경색과 글자 색상을 적용하는 예시입니다:
 
 ~~~css
 .gantt_grid_scale, .gantt_task_scale, .gantt_task_vscroll {
@@ -57,9 +57,9 @@ sidebar_label: "CSS 문서"
 
 **관련 샘플**: [Styling grid and timeline headers](https://snippet.dhtmlx.com/akr9tz4h)
 
-### Scale 높이 {#scale_height}
+### 스케일 높이 {#scale_height}
 
-그리드 헤더와 시간 축의 높이를 CSS로 변경하지 마십시오.
+그리드 헤더와 타임 스케일의 높이를 CSS로 변경하지 마십시오.
 
 스케일의 높이는 Gantt의 [scale_height](api/config/scale_height.md) 구성 속성을 통해 설정되어야 합니다:
 
@@ -102,21 +102,21 @@ gantt.config.columns = [
 
 - `.gantt_grid_head_cell[data-column-name="start_date"]` - 이름으로 특정 열을 선택합니다.
 
-### Grid 본문
+### 그리드 본문 {#grid-body}
 
-CSS 스타일을 `.gantt_grid_data` 선택자에 적용하여 Grid 본문 요소에 커스텀 색상을 추가할 수 있습니다.
+CSS 스타일을 `.gantt_grid_data` 선택자에 적용하여 그리드 본문 요소에 커스텀 색상을 추가할 수 있습니다.
 
 ![grid_body](/img/grid_body.png)
 
-### Grid 행 스타일링 {#styling_grid_rows}
+### 그리드 행 스타일링 {#styling_grid_rows}
 
 그리드 행의 스타일은 `.gantt_row`를 통해 수정됩니다.
 
 ![grid_row](/img/grid_row.png)
 
-#### 홀수/짝수 행
+#### 홀수/짝수 행 {#every-other-row}
 
-그리드의 홀수 행을 색상화하려면 `.gantt_row.odd` 선택자에 CSS 스타일을 지정해야 합니다. 예를 들면:
+그리드의 행에 한 줄씩 걸러 색상을 지정하려면 `.gantt_row.odd` 선택자에 CSS 스타일을 지정해야 합니다. 예를 들면:
 
 ~~~css
 .gantt_row.odd {
@@ -130,7 +130,7 @@ CSS 스타일을 `.gantt_grid_data` 선택자에 적용하여 Grid 본문 요소
 
 짝수 행이 화면에 강조 표시되고 홀수 행에는 적용되지 않는 것을 확인할 수 있습니다. 그러나 [행 인덱스](api/method/gettaskindex.md)를 확인하면 홀수 인덱스(1, 3, 5 등)에 스타일이 적용된다는 것을 알 수 있습니다.
 
-#### 선택된 행
+#### 선택된 행 {#selected-row}
 
 그리드에서 선택된 행은 `.gantt_row.gantt_selected` 선택자를 통해 스타일링할 수 있습니다:
 
@@ -144,9 +144,9 @@ CSS 스타일을 `.gantt_grid_data` 선택자에 적용하여 Grid 본문 요소
 
 **관련 샘플**: [Styling selected row](https://snippet.dhtmlx.com/c177qsgx)
 
-#### 작업 행, 프로젝트 행, 마일스톤 행
+#### 작업 행, 프로젝트 행, 마일스톤 행 {#task-rows-project-rows-and-milestones}
 
-작업, 프로젝트 또는 마일스톤의 행을 스타일링하려면 다음 선택기를 사용합니다:
+작업, 프로젝트 또는 마일스톤의 행을 스타일링하려면 다음 선택자를 사용합니다:
 
 - `.gantt_row.gantt_row_task`
 - `.gantt_row.gantt_row_project`
@@ -163,9 +163,9 @@ CSS 스타일을 `.gantt_grid_data` 선택자에 적용하여 Grid 본문 요소
 
 **관련 샘플**: [Styling rows of project tasks](https://snippet.dhtmlx.com/g5oxrq5v)
 
-#### 특정 행
+#### 특정 행 {#particular-rows}
 
-특정 행에 커스텀 클래스를 추가하려면 아래와 같이 [grid_row_class] 템플릿을 적용합니다:
+특정 행에 커스텀 클래스를 추가하려면 아래와 같이 [grid_row_class](api/template/grid_row_class.md) 템플릿을 적용합니다:
 
 ~~~css
 <style>
@@ -187,7 +187,7 @@ gantt.templates.grid_row_class = (startDate, endDate, task) => {
 
 **관련 샘플**: [Styling a particular row in the grid](https://snippet.dhtmlx.com/9o8pbq8z)
 
-#### 행 높이
+#### 행 높이 {#row-height}
 
 행 높이는 구성 설정인 [row_height](api/config/row_height.md)로 변경할 수 있습니다:
 
@@ -203,7 +203,7 @@ gantt.config.row_height = 40;
 
 CSS로 행 높이를 변경하려고 시도하면 레이아웃이 깨지므로 피하십시오.
 
-### Grid의 셀/열 스타일링 {#styling_grid_cells}
+### 그리드의 셀/열 스타일링 {#styling_grid_cells}
 
 그리드의 셀이나 열은 `.gantt_row .gantt_cell`를 통해 스타일링할 수 있습니다.
 
@@ -221,15 +221,15 @@ CSS로 행 높이를 변경하려고 시도하면 레이아웃이 깨지므로 �
 
 **관련 샘플**: [Styling a column in grid](https://snippet.dhtmlx.com/hq5q2hpz)
 
-참고로 `.gantt_grid_head_cell`와 `.gantt_cell`은 서로 다른 데이터 속성(`data-column-id`와 `data-column-name`)을 사용합니다. Gantt의 이 불일치는 향후 버전에서 CSS 규칙으로 수정될 예정입니다.
+참고로 `.gantt_grid_head_cell`와 `.gantt_cell`은 서로 다른 데이터 속성(`data-column-id`와 `data-column-name`)을 사용합니다. Gantt CSS 규칙의 이러한 불일치는 향후 버전에서 수정될 예정입니다.
 
 - 또는 동일한 결과를 얻기 위해 `.gantt_row .gantt_cell[data-column-index="1"]` 선택자를 사용할 수도 있습니다.
 
-## Timeline 스타일링 {#styling-timeline}
+## 타임라인 스타일링 {#styling-timeline}
 
-"Styling Timeline" 섹션은 [타임라인 영역](guides/time-scale.md) 요소들의 기본 스타일을 변경하는 데 적용할 수 있는 CSS 선택자들을 안내합니다.
+"타임라인 스타일링" 섹션은 [타임라인 영역](guides/time-scale.md) 요소들의 기본 스타일을 변경하는 데 적용할 수 있는 CSS 선택자들을 안내합니다.
 
-![timeline](/img/timeline.png)
+![타임라인](/img/timeline.png)
 
 타임라인 영역의 DOM 요소의 전반적인 구조는 아래와 같습니다:
 
@@ -259,7 +259,7 @@ CSS로 행 높이를 변경하려고 시도하면 레이아웃이 깨지므로 �
         - div - custom layers
 ~~~
 
-### 타임 스케일
+### 타임 스케일 {#time-scale}
 
 타임 스케일의 DOM 요소 구조는 다음과 같습니다:
 
@@ -269,11 +269,11 @@ CSS로 행 높이를 변경하려고 시도하면 레이아웃이 깨지므로 �
         - .gantt_scale_cell
 ~~~
 
-### Time scale 컨테이너 {#time_scale_container}
+### 타임 스케일 컨테이너 {#time_scale_container}
 
-`.gantt_task_scale` 선택자는 시간 축 컨테이너에 커스텀 CSS를 적용하는 데 사용됩니다.
+`.gantt_task_scale` 선택자는 타임 스케일 컨테이너에 커스텀 CSS를 적용하는 데 사용됩니다.
 
-예를 들어 시간 축의 글자 색상과 경계를 바꾸면 아래와 같습니다:
+예를 들어 타임 스케일의 글자 색상과 경계를 바꾸면 아래와 같습니다:
 
 ~~~css
 .gantt_grid_scale, .gantt_task_scale {
@@ -291,11 +291,11 @@ CSS로 행 높이를 변경하려고 시도하면 레이아웃이 깨지므로 �
 
 **관련 샘플**: [Styling text and borders of the time scale](https://snippet.dhtmlx.com/qt0ttw64)
 
-### Time scales {#time_scales}
+### 타임 스케일 {#time_scales}
 
-`.gantt_scale_line` 선택자는 전체 시간 축의 색상을 지정하는 데 사용됩니다. 순서별 특정 시간 축을 대상으로 하려면 `.gantt_scale_line:nth-child(n)` 선택자를 사용하면 됩니다.
+`.gantt_scale_line` 선택자는 전체 타임 스케일의 색상을 지정하는 데 사용됩니다. 순서에 따라 특정 타임 스케일을 대상으로 하려면 `.gantt_scale_line:nth-child(n)` 선택자를 사용하면 됩니다.
 
-다음은 시간 축의 배경색을 설정하는 예시입니다:
+다음은 타임 스케일의 배경색을 설정하는 예시입니다:
 
 ~~~css
 .gantt_scale_line:nth-child(1) {
@@ -310,7 +310,7 @@ CSS로 행 높이를 변경하려고 시도하면 레이아웃이 깨지므로 �
 
 **관련 샘플**: [Background color of the time scale](https://snippet.dhtmlx.com/jl1k7kxr)
 
-기본적으로 단위별로 시간 축을 타겟팅하는 CSS 클래스가 제공되지는 않지만, [scale_row_class](api/template/scale_row_class.md) 템플릿을 사용하여 이러한 클래스를 추가할 수 있습니다.
+기본적으로 단위별로 타임 스케일을 타겟팅하는 CSS 클래스가 제공되지는 않지만, [scale_row_class](api/template/scale_row_class.md) 템플릿을 사용하여 이러한 클래스를 추가할 수 있습니다.
 
 다음은 **month**, **week**, **day** 스케일에 서로 다른 스타일을 적용하는 예시입니다:
 
@@ -337,9 +337,9 @@ gantt.templates.scale_row_class = (scaleConfig) => `${scaleConfig.unit}_scale`;
 
 **관련 샘플**: [Styling different time scales](https://snippet.dhtmlx.com/g6ogfvvb)
 
-### Time scale 셀 {#timescale_cells}
+### 타임 스케일 셀 {#timescale_cells}
 
-시간 축의 셀에 커스텀 스타일을 추가하려면 `.gantt_scale_cell` 선택자를 사용합니다.
+타임 스케일의 셀에 커스텀 스타일을 추가하려면 `.gantt_scale_cell` 선택자를 사용합니다.
 예를 들어 셀의 글자 색상과 경계선을 변경할 수 있습니다:
 
 ~~~css
@@ -351,7 +351,7 @@ gantt.templates.scale_row_class = (scaleConfig) => `${scaleConfig.unit}_scale`;
 
 **관련 샘플**: [Styling text and borders of the scale cells](https://snippet.dhtmlx.com/dcfo1yek)
 
-시간 축의 특정 날짜를 색상으로 표시하려면, [gantt.config.scales](api/config/scales.md) 객체의 **css** 속성을 사용합니다. 아래 예시와 같이 설정합니다:
+타임 스케일의 [특정 날짜를 색상으로 표시](guides/configuring-time-scale.md#styling)하려면, 아래와 같이 [gantt.config.scales](api/config/scales.md) 객체의 **css** 속성을 사용합니다:
 
 ~~~js
 gantt.config.scales = [
@@ -375,9 +375,9 @@ gantt.config.scales = [
 
 **관련 샘플**: [Duration includes only working days](https://docs.dhtmlx.com/gantt/samples/09_worktime/02_working_days.html)
 
-필요 시 시간 축의 전체 열을 색칠하려면 아래와 같이 설명된대로 **timeline_cell_class** 템플릿을 사용합니다.
+열 전체에 색상을 지정해야 하는 경우, 아래 설명과 같이 **timeline_cell_class** 템플릿을 사용합니다.
 
-### 데이터 영역 {#data_area}
+### 데이터 영역 {#data-area}
 
 데이터 영역의 DOM 요소 구조는 아래와 같습니다:
 
@@ -403,13 +403,13 @@ gantt.config.scales = [
     - div - custom layers
 ~~~
 
-### Task {#task}
+### 작업(Task) {#task}
 
-#### Task 바
+#### 작업 바 {#task-bar}
 
 작업 바의 모양을 바꾸려면 `.gantt_task_line` 선택자에 커스텀 스타일을 선언해야 합니다.
 
-가장자 리 스타일을 변경하는 예시는 아래와 같습니다:
+바의 테두리 스타일을 변경하는 예시는 아래와 같습니다:
 
 ~~~css
 .gantt_task_line {
@@ -421,7 +421,7 @@ gantt.config.scales = [
 
 작업 바의 색상을 변경하려면 다음 두 가지 단계를 수행합니다:
 
-1. 작업 바에 적용된 커스텀 색상과 일치하도록 경계선과 진행 바의 스타일을 재정의합니다:
+1. 작업 바에 적용된 커스텀 색상과 일치하도록 경계선과 진행률 바의 스타일을 재정의합니다:
 
 ~~~css
 .gantt_task_line {
@@ -445,7 +445,118 @@ gantt.config.scales = [
 }
 ~~~
 
-다양한 색상으로 경계선과 진행 바를 적용하는 일반적인 예시는 [Task Coloring](guides/colouring-tasks.md#redefiningthetaskstemplate) 문서의 예제를 참조하십시오.
+색상이 서로 다른 작업 바에 공통 경계선 및 진행률 바 색상을 적용하는 예시는 [작업 색상 채색](guides/colouring-tasks.md#redefiningthetaskstemplate) 문서에서 확인할 수 있습니다.
+
+[작업](guides/task-types.md#regular-tasks), [프로젝트](guides/task-types.md#project-tasks) 또는 [마일스톤](guides/task-types.md#milestones)의 행에 색상을 지정하려면 관련 클래스 선택자에 커스텀 CSS를 추가해야 합니다:
+
+- `.gantt_task_line.gantt_bar_task`
+- `.gantt_task_line.gantt_bar_project`
+- `.gantt_task_line.gantt_bar_milestone`
+
+선택된 바를 스타일링하는 예시:
+
+~~~css
+.gantt_task_line.gantt_selected {
+    box-shadow: 0 2px 5px #000;
+}
+
+.gantt_task_line.gantt_bar_project.gantt_selected {
+    box-shadow: 0 2px 5px #000;
+}
+~~~
+
+**관련 샘플**: [선택된 바 스타일링](https://snippet.dhtmlx.com/9c6w6o78)
+
+[커스텀 타입](guides/task-types.md#creating-a-custom-type)의 작업에는 해당하는 클래스 이름이 지정됩니다:
+
+~~~js {3}
+{ id: 2, text: "Task #1", start_date: "02-04-2028", duration: 8, type: "custom_type" },
+~~~
+
+작업 바에는 `.gantt_task_line.gantt_bar_custom_type` CSS 클래스가 적용됩니다.
+
+#### 분할 작업 {#split-tasks}
+
+[분할 작업](guides/split-tasks.md)은 부모 항목의 하위 작업으로 정의되며, 배경의 연녹색 바는 추가 스타일이 적용된 해당 부모 항목의 바입니다.
+
+![](/img/split_parent_css.png)
+
+**관련 샘플**: [Expand and collapse split tasks](https://docs.dhtmlx.com/gantt/samples/04_customization/21_open_split_task.html)
+
+[예제](https://docs.dhtmlx.com/gantt/samples/04_customization/21_open_split_task.html)를 열고 'Task #2'를 펼치면 'Task #2' 요약 항목의 녹색 바가 보입니다.
+
+분할 작업이 한 행에 표시되는 경우에도 이 녹색 바는 동일한 위치에 렌더링되지만, opacity 및 z-index 값이 변경됩니다.
+
+[타임라인](guides/css-overview.md#styling-timeline)의 모든 바를 스타일링하는 것과 같은 방법으로 스타일링할 수 있으며, 다음 css를 사용하여 완전히 숨길 수 있습니다:
+
+~~~css
+.gantt_task_line.gantt_split_parent {
+    display: none;
+}
+~~~
+
+분할 작업이 하나만 있는 경우, 요약 항목(`type: "project"`)은 분할 작업에 완전히 가려지기 때문에 보이지 않게 됩니다. 분할 하위 작업이 없으면 요약 항목은 기본 날짜와 기간을 가집니다.
+
+#### 진행률 바 {#progress-bar}
+
+다음 선택자를 사용하여 진행률 바에 색상을 지정할 수 있습니다:
+
+- `.gantt_task_progress` - 진행률 바 채우기 색상을 변경합니다.
+- `.gantt_task_progress_drag` - 진행률 바의 드래그 핸들을 스타일링합니다.
+
+다음과 같이 CSS 규칙을 적용하여 작업 바와 진행률 바의 모양을 변경할 수 있습니다:
+
+- 배경색, 전경색, 진행률 색상을 변경하는 예시:
+
+~~~css
+/* task */
+
+/* background color of task bars*/
+.gantt_task_line {
+    background-color: #3db9d3;
+    border: 1px solid #2898b0;
+}
+
+/* text color */
+.gantt_task_line .gantt_task_content {
+    color: #fff;
+}
+
+/* progress fill */
+.gantt_task_progress {
+    background: #299cb4;
+}
+~~~
+
+- 프로젝트(요약) 바를 스타일링하는 예시:
+
+~~~css
+/* project */
+/* background color of project bars*/
+.gantt_task_line.gantt_bar_project {
+    background-color: #65c16f;
+    border: 1px solid #3c9445;
+}
+
+/* progress of project bars */
+.gantt_task_line.gantt_bar_project .gantt_task_progress {
+    background-color: #46ad51;
+}
+~~~
+
+- 마일스톤 바를 스타일링하는 예시:
+
+~~~css
+/* milestone */
+.gantt_task_line.gantt_milestone {
+    background-color: #d33daf;
+    border: 0 solid #61164f;
+}
+~~~
+
+**관련 샘플**: [배경색, 전경색, 진행률 색상. 프로젝트 및 마일스톤 바 스타일링.](https://snippet.dhtmlx.com/f2rmc1oc)
+
+#### 특정 작업 바의 커스텀 색상 {#custom-color-for-particular-task-bars}
 
 특정 작업 바에 색상을 적용하려면 [gantt.templates.task_class](api/template/task_class.md) 템플릿을 사용하여 해당 작업에 커스텀 클래스를 할당해야 합니다:
 
@@ -458,7 +569,7 @@ gantt.templates.task_class = (startDate, endDate, task) => {
 };
 ~~~
 
-그리고 이 커스텀 클래스를 셀렉터에서 사용합니다:
+그리고 이 커스텀 클래스를 선택자에서 사용합니다:
 
 ~~~css
 .highlighted_task.gantt_task_line {
@@ -475,7 +586,7 @@ gantt.templates.task_class = (startDate, endDate, task) => {
 
 **관련 샘플**: [Styling particular task bars](https://snippet.dhtmlx.com/yyoe31vo)
 
-#### Task 바 내 영역 강조
+#### 작업 바 내 영역 강조 {#highlighting-area-inside-the-task-bar}
 
 작업 바 내부의 특정 영역을 강조하려면, [gantt.templates.task_text](api/template/task_text.md) 템플릿을 사용해 바에 추가 요소를 주입해야 합니다:
 
@@ -512,7 +623,7 @@ gantt.templates.task_text = (startDate, endDate, task) => `
 
 **관련 샘플**: [Custom html content (Stackbar)](https://docs.dhtmlx.com/gantt/samples/04_customization/09_html_content.html)
 
-### Link {#link}
+### 링크 {#link}
 
 링크의 DOM 요소 구조는 아래와 같습니다:
 
@@ -548,15 +659,15 @@ gantt.templates.task_text = (startDate, endDate, task) => `
 
 링크 선의 두께는 [gantt.config.link_line_width](api/config/link_line_width.md) 설정으로 제어합니다.
 
-### Resizer {#resizer}
+### 리사이저 {#resizer}
 
-다음 선택자를 사용하여 Resizer의 DOM 요소를 스타일링할 수 있습니다:
+다음 선택자를 사용하여 리사이저의 DOM 요소를 스타일링할 수 있습니다:
 
 - `.gantt_task_drag`
 - `.gantt_task_drag.task_start_date`
 - `.gantt_task_drag.task_end_date`
 
-시작일 Resizer를 비활성화하는 예시는 아래와 같습니다:
+시작일 리사이저를 비활성화하는 예시는 아래와 같습니다:
 
 ~~~css
 .gantt_task_line:hover .gantt_task_drag.task_start_date {
@@ -566,7 +677,7 @@ gantt.templates.task_text = (startDate, endDate, task) => `
 
 **관련 샘플**: [Disabling resizer of the start date](https://snippet.dhtmlx.com/x8lpcu2d)
 
-종료일 Resizer를 비활성화하는 예시는 아래와 같습니다:
+종료일 리사이저를 비활성화하는 예시는 아래와 같습니다:
 
 ~~~css
 .gantt_task_line:hover .gantt_task_drag.task_end_date {
@@ -576,17 +687,17 @@ gantt.templates.task_text = (startDate, endDate, task) => `
 
 **관련 샘플**: [Disabling resizer of the end date](https://snippet.dhtmlx.com/9gtsg4s8)
 
-### Link 제어 {#link_control}
+### 링크 컨트롤 {#link_control}
 
-시작(종료) 시점의 원형 핸들 요소에 스타일을 적용하기 위해 사용할 수 있는 선택자들:
+시작(종료) 시점의 원형 핸들 요소에 스타일을 적용하려면 다음 선택자를 사용할 수 있습니다:
 
 - `.gantt_link_control .gantt_link_point`
 - `.gantt_link_control.task_start_date .gantt_link_point`
 - `.gantt_link_control.task_end_date .gantt_link_point`
 
-### Background grid {#background_grid}
+### 배경 그리드 {#background_grid}
 
-Backgrond grid의 DOM 요소 구조는 아래와 같습니다:
+배경 그리드의 DOM 요소 구조는 아래와 같습니다:
 
 ~~~js
 - .gantt_data_area
@@ -596,9 +707,9 @@ Backgrond grid의 DOM 요소 구조는 아래와 같습니다:
             - .gantt_task_cell
 ~~~
 
-#### Background 행들
+#### 배경 행 {#background-rows}
 
-배경 행의 기본 스타일 설정을 변경하려면 `.gantt_task_row` 선택자에 맞춰 스타일을 추가합니다. 예를 들면:
+배경 행의 기본 스타일 설정을 변경하려면 `.gantt_task_row` 선택자에 커스텀 스타일을 추가해야 합니다. 예를 들면:
 
 ~~~css
 .gantt_row,
@@ -608,9 +719,9 @@ Backgrond grid의 DOM 요소 구조는 아래와 같습니다:
 }
 ~~~
 
-홀수 배경 행에 색상을 적용하려면 `.gantt_task_row.odd` 선택자에 CSS를 정의합니다.
+배경 행에 한 줄씩 걸러 색상을 적용하려면 `.gantt_task_row.odd` 선택자에 커스텀 CSS 속성을 정의해야 합니다.
 
-선택된 행의 색상을 지정하는 예시는 다음과 같습니다:
+선택된 행에는 원하는 색상을 손쉽게 지정할 수 있습니다. 예를 들면:
 
 ~~~css
 .gantt_grid_data .gantt_row.gantt_selected,
@@ -625,7 +736,7 @@ Backgrond grid의 DOM 요소 구조는 아래와 같습니다:
 
 **관련 샘플**: [Styling selected row](https://snippet.dhtmlx.com/y393xnmv)
 
-#### Background 셀
+#### 배경 셀 {#background-cells}
 
 배경 셀의 기본 스타일 설정을 변경하려면 `.gantt_task_cell` 선택자에 커스텀 스타일을 지정합니다.
 
@@ -654,11 +765,11 @@ gantt.templates.timeline_cell_class = (task, date) => {
 
 **관련 샘플**: [Duration includes only working days](https://docs.dhtmlx.com/gantt/samples/09_worktime/02_working_days.html)
 
-## Resource 패널 {#resource-panel}
+## 리소스 패널 {#resource-panel}
 
-[Resource 패널](guides/resource-management.md#resourceviewpanel)은 메인 그랜트 영역과 유사한 그리드와 타임라인으로 구성됩니다.
+[리소스 패널](guides/resource-management.md#resourceviewpanel)은 메인 간트 영역과 유사한 그리드와 타임라인으로 구성됩니다.
 
-기본적으로, 리소스 뷰의 그리드와 타임라인은 전역 템플릿과 구성(config)을 사용합니다. 레이아웃 설정에 이를 전달하여 리소스 패널에 대해 다른 구성 및 템플릿을 사용할 수 있습니다( [layout config](guides/layout-config.md#configs-and-templates-of-views) 참조).
+기본적으로, 리소스 뷰의 그리드와 타임라인은 전역 템플릿과 구성(config)을 사용합니다. 원하는 구성과 템플릿을 [레이아웃 구성](guides/layout-config.md#configs-and-templates-of-views)에 전달하면 리소스 패널에 다른 구성과 템플릿을 사용할 수 있습니다.
 
 적절한 뷰 이름을 CSS 선택자에 사용하여 리소스 그리드와 타임라인을 타깃팅할 수 있습니다:
 
@@ -709,7 +820,7 @@ gantt.config.layout = {
 };
 ~~~
 
-### Resource 그리드 {#resource_grid}
+### 리소스 그리드 {#resource_grid}
 
 ![resource_grid](/img/resource_grid.png)
 
@@ -722,11 +833,11 @@ gantt.config.layout = {
 }
 ~~~
 
-### Resource 히스토그램 {#resource_histogram}
+### 리소스 히스토그램 {#resource_histogram}
 
 ![resource_histogram_css](/img/resource_histogram_css.png)
 
-Resource 히스토그램은 메인 타임라인과 동일한 요소를 가집니다. 기본적으로 메인 타임라인을 타깃팅하는 모든 선택자는 레이아웃 셀 클래스(`.timeline_cell`, `.resourceHistogram_cell`)를 선택자에 사용하지 않는 한 리소스 타임라인에도 적용됩니다. 
+리소스 히스토그램은 메인 타임라인과 동일한 요소를 가집니다. 기본적으로 메인 타임라인을 타깃팅하는 모든 선택자는 레이아웃 셀 클래스(`.timeline_cell`, `.resourceHistogram_cell`)를 선택자에 사용하지 않는 한 리소스 타임라인에도 적용됩니다.
 
 리소스 히스토그램을 타깃팅하는 선택자는 다음과 같습니다: `.resourceHistogram_cell`.
 
@@ -791,13 +902,27 @@ gantt.templates.histogram_cell_class = (startDate, endDate, resource, resourceTa
 }
 ~~~
 
-### Resource 다이어그램 {#resource_diagram}
+### 리소스 다이어그램 {#resource_diagram}
 
 ![resource_diagram](/img/resource_diagram.png)
 
-Resource 다이어그램은 메인 타임라인과 동일한 요소를 가집니다. 기본적으로 타깃팅하는 모든 선택자는 리소스 타임라인에도 적용됩니다. 레이아웃 셀 클래스(`.timeline_cell`, `.resourceTimeline_cell`)를 선택자에 사용하면 됩니다.
+리소스 다이어그램은 메인 타임라인과 동일한 요소를 가집니다. 기본적으로 메인 타임라인을 타깃팅하는 모든 선택자는 레이아웃 셀 클래스(`.timeline_cell`, `.resourceTimeline_cell`)를 선택자에 사용하지 않는 한 리소스 타임라인에도 적용됩니다.
 
-다음 선택자를 사용하여 리소스 다이어그램의 라벨 스타일링을 할 수 있습니다:
+다음 선택자로 리소스 다이어그램을 타깃팅할 수 있습니다: `.resourceTimeline_cell`.
+
+리소스 다이어그램 DOM 요소의 전반적인 구조는 아래와 같습니다:
+
+~~~js
+- .gantt_task_bg
+- .gantt_bars_area
+    - div
+        - .gantt_resource_marker
+            - div
+~~~
+
+최상위 선택자는 `.resourceTimeline_cell`입니다.
+
+리소스 다이어그램 라벨의 스타일 예시:
 
 ~~~css
 .gantt_resource_marker div {
@@ -833,5 +958,3 @@ gantt.templates.resource_cell_class = (startDate, endDate, resource, resourceTas
     return cssClasses.join(" ");
 };
 ~~~
-
-**관련 샘플**: [Styling resource markers](https://snippet.dhtmlx.com/yyoe31vo)

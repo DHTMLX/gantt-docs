@@ -6,6 +6,8 @@ description: "内置的 React 钩子，用于 DHTMLX Gantt：事件订阅、资�
 
 # React Gantt 钩子函数
 
+**仅限 PRO**——`useResourceAssignments`、`useEffortDriven`、`useWBS` 和 `useTaskForm`，以及 `useUndoRedo` 和辅助函数 `getDefaultTaskFormSections`。在 Community 版中，`useGanttDatastore` 仅用于任务和链接。`useWorkTime` 将所有时间视为工作时间。请参阅[包装器可用性表](guides/editions-comparison.md#wrappers)。
+
 `@dhx/react-gantt` 包装器提供了一组 React 钩子，用来将你的组件与 Gantt 的内部 API 连接，而无需直接访问 Gantt 实例。这些钩子会自动处理生命周期管理——订阅在挂载时创建，卸载时清理。
 
 所有钩子都接收一个 `ganttRef` 参数 —— 指向 `ReactGantt` 组件的 React ref：
@@ -20,9 +22,9 @@ function MyGanttApp() {
   // 将 ganttRef 传递给任意一个 Hook
   return <ReactGantt ref={ganttRef} tasks={tasks} links={links} />;
 }
-~~~  
+~~~
 
-## useGanttEvent {#useganttEvent}
+## useGanttEvent {#useganttevent}
 
 订阅 Gantt 事件，并自动处理生命周期管理。挂载时附加处理函数，卸载时分离。
 
@@ -67,9 +69,11 @@ function MyComponent({ ganttRef }) {
 }
 ~~~
 
-如果事件或目标不可用（例如未启用的插件），该钩子将静默地不执行任何操作。
+如果事件或目标不可用（例如某个插件未启用），该钩子将静默地不执行任何操作。
 
-## useResourceAssignments
+## useResourceAssignments {#useresourceassignments}
+
+**仅限 PRO。**
 
 访问 Gantt 的资源分配和资源管理方法。
 
@@ -112,7 +116,7 @@ function ResourcePanel({ ganttRef, taskId }) {
 }
 ~~~
 
-## useGanttDatastore
+## useGanttDatastore {#useganttdatastore}
 
 对任意 Gantt 数据存储进行只读访问 —— 任务、链接、资源、分配、基线或自定义存储。
 
@@ -156,11 +160,13 @@ function ResourceList({ ganttRef }) {
     </ul>
   );
 }
-~~~  
+~~~
 
-## useUndoRedo
+## useUndoRedo {#useundoredo}
 
-跟踪撤销/重做栈的状态并提供操作。自动订阅任务和连线的变更事件以保持状态同步。
+**仅限 PRO。**
+
+跟踪撤销/重做栈的状态并提供操作。自动订阅任务和链接的变更事件以保持状态同步。
 
 ~~~ts
 import { useUndoRedo } from '@dhx/react-gantt';
@@ -197,7 +203,7 @@ function UndoRedoButtons({ ganttRef }) {
 ~~~
 :::
 
-## useZoom
+## useZoom {#usezoom}
 
 管理时间线的缩放级别并跟踪当前的缩放状态。会自动初始化缩放扩展。
 
@@ -213,7 +219,7 @@ const zoom = useZoom(ganttRef, levels?)
 **参数（Parameters）：**
 
 - `ganttRef` - 指向 ReactGantt 组件的引用
-- `levels` - *(可选)* 缩放级别配置的数组。内置默认提供 5 个级别： Day、Week、Month、Quarter、Year。
+- `levels` - *(可选)* `ZoomLevel` 配置的数组。内置默认提供 5 个级别：Day、Week、Month、Quarter、Year。
 
 **返回（Returns）：**
 
@@ -263,9 +269,32 @@ const customLevels = [
 const zoom = useZoom(ganttRef, customLevels);
 ~~~
 
-## useSelection
+`levels` 参数是响应式的：当你传入一组不同的级别时，该钩子会将其重新应用到图表。如果新集合中包含具有相同 `name` 的级别，则保留当前活动级别，否则使用最接近的缩放深度：
 
-跟踪当前在 Gantt 图中被选中的任务。
+~~~tsx
+const [zoomLevels, setZoomLevels] = useState(quarterlyLevels);
+
+const { currentLevel, levels, setLevel } = useZoom(ganttRef, zoomLevels);
+
+// the chart switches to the new scales, "month" stays active if both sets define it
+<button onClick={() => setZoomLevels(monthlyLevels)}>Monthly scales</button>
+~~~
+
+:::tip
+在每次渲染时内联重建该数组是安全的——钩子按值比较级别定义，因此只有当它们实际发生变化时才会重置扩展。
+:::
+
+:::info
+`ZoomLevel` 与 [`zoom` 配置](guides/zoom.md#zoom-levels)使用的类型相同，因此级别数组可以在 `useZoom` 和 `config.zoom` 之间共享：
+
+~~~tsx
+import type { ZoomLevel } from '@dhx/react-gantt';
+~~~
+:::
+
+## useSelection {#useselection}
+
+跟踪当前在甘特图中被选中的任务。
 
 ~~~ts
 import { useSelection } from '@dhx/react-gantt';
@@ -281,15 +310,17 @@ import { useSelection } from '@dhx/react-gantt';
 function TaskDetails({ ganttRef }) {
   const { selectedId } = useSelection(ganttRef);
 
-  if (!selectedId) return <p>请选择一个任务以查看详情。</p>;
+  if (!selectedId) return <p>Select a task to see details.</p>;
 
-  return <p>选中的任务：{selectedId}</p>;
+  return <p>Selected task: {selectedId}</p>;
 }
 ~~~
 
-## useWBS
+## useWBS {#usewbs}
 
-使用 `useWBS(ganttRef)` 在 React 封装中读取和编辑[已存储的 WBS 编码](guides/wbs-and-task-numbering.md)。通过 `plugins={{ wbs: true }}` 启用该扩展。
+**仅限 PRO。**
+
+使用 `useWBS(ganttRef)` 在 React 包装器中读取和编辑[已存储的 WBS 编码](guides/wbs-and-task-numbering.md)。通过 `plugins={{ wbs: true }}` 启用该扩展。
 
 ~~~tsx
 import { useRef } from "react";
@@ -310,9 +341,9 @@ export function ProjectGantt() {
 }
 ~~~
 
-该钩子公开已存储编码的操作、大纲编号查找以及 `lastOperation`，当已应用的 WBS 操作更改编码时，`lastOperation` 会更新。请使用 Gantt 实例读取行号。
+该钩子公开已存储编码的操作、大纲编号查找以及 `lastOperation`，当已应用的 WBS 操作更改编码时，后者会更新。请使用 Gantt 实例读取行号。
 
-## useWorkTime
+## useWorkTime {#useworktime}
 
 桥接 Gantt 内置的工作时间计算函数。用于高亮非工作时间以及进行符合工作日历的日期运算。
 
@@ -345,6 +376,8 @@ function GanttWithWeekends() {
 ~~~
 
 ## useEffortDriven {#useeffortdriven}
+
+**仅限 PRO。**
 
 将 `useEffortDriven(ganttRef)` 与已配置[工作量驱动任务](guides/effort-driven-tasks.md)的图表一起使用。在图表挂载后，从回调中调用返回的辅助函数。
 
@@ -380,7 +413,7 @@ function EffortChart({ config, tasks, resources }: Pick<ReactGanttProps, "config
 
 此示例假定任务 `1` 存在，并且 `config.effort` 以小时为单位启用了工作量计算。
 
-## Composing hooks
+## 组合使用钩子 {#composing-hooks}
 
 通过组合内置钩子来构建领域特定的自定义钩子。例如，创建一个资源直方图钩子：
 
@@ -413,7 +446,7 @@ export function useResourceHistogram(ganttRef) {
 }
 ~~~
 
-## 直接访问 Gantt 实例
+## 直接访问 Gantt 实例 {#direct-access-to-gantt-instance}
 
 虽然钩子能够满足大部分高级需求，但你仍然可以通过 ref 直接访问整个 Gantt 实例：
 
@@ -435,5 +468,5 @@ function DirectRefExample({ tasks, links }) {
 ~~~
 
 :::note
-如果在直接 Gantt 实例上修改了 tasks 或 links，同时又通过 React props 提供它们，请保持同步。否则，下一次 React 重新渲染时可能会覆盖你手动的修改。
+如果通过直接访问的 Gantt 实例修改了任务或链接，同时又通过 React props 传入它们，请保持两者同步。否则，下一次 React 重新渲染时可能会覆盖你的手动修改。
 :::

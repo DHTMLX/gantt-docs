@@ -5,11 +5,11 @@ sidebar_label: "줌"
 
 # 줌
 
-dhtmlxGantt는 시간 축의 확대/축소를 편리하게 관리할 수 있는 내장 모듈을 제공합니다. 기본 줌 동작을 커스터마이즈하고 싶다면, 시간 축의 설정을 동적으로 변경하는 기능을 구현할 수 있게 해주는 [유연한 API](guides/zoom.md)가 있습니다.
+dhtmlxGantt는 시간 스케일의 확대/축소를 편리하게 관리할 수 있는 내장 모듈을 제공합니다. 기본 줌 동작을 커스터마이즈하고 싶다면, 시간 스케일의 설정을 동적으로 변경하는 기능을 구현할 수 있게 해주는 [유연한 API](guides/zoom.md)가 있습니다.
 
 ## 내장 줌 모듈 {#built-in-zooming-module}
 
-내장된 [줌 모듈](guides/zoom.md)은 `gantt.ext.zoom` 확장에 선언되어 있습니다. 모듈을 활성화하려면 `gantt.ext.zoom.init(zoomConfig)`를 호출하고, 축 확대 수준 배열을 포함하는 구성 설정을 가진 `zoomConfig` 객체를 전달해야 합니다. 예시는 아래와 같습니다:
+내장된 [줌 모듈](guides/zoom.md)은 `gantt.ext.zoom` 확장에 선언되어 있습니다. 모듈을 활성화하려면 `gantt.ext.zoom.init(zoomConfig)`를 호출하고, 줌 레벨 배열을 포함하는 구성 설정을 가진 `zoomConfig` 객체를 전달해야 합니다. 예시는 아래와 같습니다:
 
 ~~~js
 const zoomConfig = {
@@ -78,17 +78,17 @@ const zoomConfig = {
 };
 
 gantt.ext.zoom.init(zoomConfig);
-~~~  
+~~~
 
 :::note
-The detailed information about the zooming module and its API is given in the article [Zoom Extension](guides/zoom.md).
+줌 모듈과 그 API에 대한 자세한 정보는 [줌 확장](guides/zoom.md) 문서에 나와 있습니다.
 :::
 
 **Related sample**: [마우스 휠 확대/축소](https://docs.dhtmlx.com/gantt/samples/03_scales/14_scale_zoom_by_wheelmouse.html)
 
 ### 기본 줌 레벨 {#default-zoom-levels}
 
-만약 `levels` 설정 없이 `gantt.ext.zoom.init()`를 호출하면, 확장 기능은 준비된 이름이 있는 기본 레벨 세트를 사용합니다. - **"hour"**, **"day"**, **"week"**, **"month"**, 및 **"year"**. 이를 통해 한 번의 호출로 줌을 활성화하고 이름으로 축을 전환할 수 있습니다:
+`levels` 설정 없이 `gantt.ext.zoom.init()`를 호출하면, 확장 기능은 바로 사용할 수 있는 이름 있는 레벨 세트인 **"hour"**, **"day"**, **"week"**, **"month"**, **"year"**를 사용합니다. 이를 통해 한 번의 호출로 줌을 활성화하고 이름으로 스케일을 전환할 수 있습니다:
 
 ~~~js
 gantt.ext.zoom.init();
@@ -97,6 +97,25 @@ gantt.ext.zoom.setLevel("week");
 ~~~
 
 사용자 정의 스케일 또는 레이블이 필요하면 `levels` 배열을 제공합니다.
+
+### 런타임에 줌 레벨 변경하기 {#changing-the-zoom-levels-at-runtime}
+
+초기화 후에 레벨 세트를 교체하려면 새 구성으로 `gantt.ext.zoom.init()`를 다시 호출합니다. 확장 기능은 새 레벨을 적용하고 `activeLevelIndex`에 정의된 레벨(기본값은 첫 번째 레벨)을 활성화하므로, 특정 레벨이 계속 활성 상태를 유지해야 하는 경우에는 `activeLevelIndex`를 전달하거나 이후에 [`setLevel()`](guides/zoom.md#methods)를 호출합니다:
+
+~~~js
+const currentLevel = gantt.ext.zoom.getLevels()[gantt.ext.zoom.getCurrentLevel()].name;
+
+gantt.ext.zoom.init({ levels: newLevels });
+
+// keep the previously active level when the new set still contains it
+if (newLevels.some(level => level.name === currentLevel)) {
+    gantt.ext.zoom.setLevel(currentLevel);
+}
+~~~
+
+:::tip
+React, Vue, Angular 래퍼는 레벨이 변경되면 자동으로 다시 적용합니다 - [useZoom](integrations/react/hooks.md#usezoom)(활성 레벨도 유지함)과 `config` prop의 `zoom` 속성을 참조하십시오.
+:::
 
 ## 화면에 맞추기(Zoom to fit) {#zoom-to-fit}
 
@@ -114,7 +133,7 @@ gantt.ext.zoom.resetZoom();
 
 `zoomToFit()`은 적합한 레벨이 적용되면 `true`를 반환하고, 그렇지 않으면 (예: 빈 차트) `false`를 반환합니다.
 
-기본적으로 `zoomToFit()`은 **로드된 모든 작업**에 맞춥니다. 피팅 대상이나 선택 로직을 바꿀 수 있으며, init()의 `fit` 설정이나 `zoomToFit()`에 전달된 옵션을 통해 재정의할 수 있습니다:
+기본적으로 `zoomToFit()`은 **로드된 모든 작업**에 맞춥니다. 피팅 대상을 바꾸거나 선택 로직을 재정의할 수도 있으며, `init()`의 `fit` 설정이나 `zoomToFit()`에 전달하는 옵션을 통해 지정합니다:
 
 ~~~js
 gantt.ext.zoom.init({
@@ -135,20 +154,20 @@ gantt.ext.zoom.zoomToFit({ taskId: 5 });                      // 태스크와 �
 gantt.ext.zoom.zoomToFit({ range: { start_date, end_date } });// 명시적 날짜 범위 맞춤
 ~~~
 
-옵션의 전체 목록은 [Zoom Extension](guides/zoom.md#zoom-to-fit) 문서에 있습니다.
+옵션의 전체 목록은 [줌 확장](guides/zoom.md#zoom-to-fit) 문서에 있습니다.
 
 **Related sample**: [화면에 맞추기](https://docs.dhtmlx.com/gantt/samples/03_scales/13_zoom_to_fit.html)
 
-## 맞춤형 줌 설정
+## 맞춤형 줌 설정 {#custom-zooming-settings}
 
-줌 모듈을 사용하지 않고 축 설정을 수동으로 제어하는 방식을 원한다면, 해당 구성 옵션을 통해 구현할 수 있습니다.
+줌 모듈을 사용하지 않고 스케일 설정을 수동으로 제어하는 방식을 원한다면, 해당 구성 옵션을 통해 구현할 수 있습니다.
 
-사실, 줌 기능을 구현하려면 시간 축 구성의 여러 프리셋(줌 레벨)을 정의하고 사용자가 이들 사이를 전환할 수 있는 기능을 제공하는 것을 의미합니다.
+사실 줌 기능을 구현한다는 것은 시간 스케일 구성의 여러 프리셋(줌 레벨)을 정의하고 사용자가 이들 사이를 전환할 수 있는 기능을 제공하는 것을 의미합니다.
 
-시간 축을 구성하는 데 필요한 설정은 다음과 같습니다:
+시간 스케일을 구성하는 데 필요한 설정은 다음과 같습니다:
 
-- [`gantt.config.scales`](api/config/scales.md) - 원하는 수 만큼의 시간 축 행을 설정할 수 있음
-- [`gantt.config.min_column_width`](api/config/min_column_width.md), [`gantt.config.scale_height`](api/config/scale_height.md) - 시간 축 칸의 너비와 시간 축의 전체 높이
+- [`gantt.config.scales`](api/config/scales.md) - 원하는 수만큼의 시간 스케일 행을 설정할 수 있음
+- [`gantt.config.min_column_width`](api/config/min_column_width.md), [`gantt.config.scale_height`](api/config/scale_height.md) - 스케일 열의 너비와 시간 스케일의 전체 높이
 
 다음 프리셋을 고려해 보십시오:
 
@@ -194,7 +213,7 @@ const setScaleConfig = (level) => {
 };
 ~~~
 
-설명된 함수는 위의 "day"부터 "year"까지의 시간 축 중 네 가지 미리 정의된 구성 중 하나로 gantt 객체를 구성할 수 있습니다.
+설명된 함수는 "day"부터 "year"까지의 시간 스케일에 해당하는 네 가지 미리 정의된 구성 중 하나로 gantt 객체를 구성할 수 있습니다.
 구성 변경을 화면에 반영하려면 Gantt를 다시 그려야 합니다:
 
 ~~~js
@@ -205,10 +224,10 @@ gantt.init("gantt_here");
 그런 다음 사용자가 줌 레벨을 전환할 수 있는 UI를 구현할 수 있습니다:
 
 ~~~html
-<label><input type="radio" name="scale" value="day" checked/>일 축</label>
-<label><input type="radio" name="scale" value="week"/>주 축</label>
-<label><input type="radio" name="scale" value="month"/>월 축</label>
-<label><input type="radio" name="scale" value="year"/>연도 축</label>
+<label><input type="radio" name="scale" value="day" checked/>Day scale</label>
+<label><input type="radio" name="scale" value="week"/>Week scale</label>
+<label><input type="radio" name="scale" value="month"/>Month scale</label>
+<label><input type="radio" name="scale" value="year"/>Year scale</label>
 ~~~
 
 ~~~js

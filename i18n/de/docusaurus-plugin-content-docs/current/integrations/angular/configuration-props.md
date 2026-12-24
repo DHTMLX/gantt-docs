@@ -6,9 +6,13 @@ description: "Vollständige Referenz der Angular Gantt-Eingaben, Ausgaben, Callb
 
 # Verwendung der DHTMLX Gantt-Eigenschaften in Angular Gantt
 
+**Nur PRO** (einschließlich Evaluierungs-Builds) – die Eingaben `resources`, `resourceAssignments`, `baselines`, `resourceFilter`, `markers` und `groupTasks`. Siehe die [Tabelle zur Verfügbarkeit in den Wrappern](guides/editions-comparison.md#wrappers).
+
+Die Community-Komponente enthält diese Eingaben nicht. Ist die Template-Prüfung von Angular aktiviert, kann das Binden an eine davon `NG8002` erzeugen. Entfernen Sie die Bindung oder verwenden Sie PRO. `GanttTaskFormService` erfordert ebenfalls PRO. In Community haben Kalendereinstellungen keine Wirkung, und das Aktivieren eines PRO-Plugins aktiviert dieses nicht.
+
 Diese Seite dokumentiert die öffentliche Wrapper-Oberfläche von `@dhtmlx/trial-angular-gantt` und `@dhx/angular-gantt`.
 
-## Verfügbare Eingaben
+## Verfügbare Eingaben {#available-inputs}
 
 <table>
   <thead>
@@ -22,7 +26,7 @@ Diese Seite dokumentiert die öffentliche Wrapper-Oberfläche von `@dhtmlx/trial
     <tr>
       <td>tasks</td>
       <td>any[]</td>
-      <td>Aufgabensammlung, die im Diagramm/Gitter gerendert wird. Erforderlich.</td>
+      <td>Aufgabensammlung, die im Diagramm/Grid gerendert wird. Erforderlich.</td>
     </tr>
     <tr>
       <td>links</td>
@@ -32,7 +36,7 @@ Diese Seite dokumentiert die öffentliche Wrapper-Oberfläche von `@dhtmlx/trial
     <tr>
       <td>resources</td>
       <td>any[] | null</td>
-      <td>Ressourcensatz für Ressourcen-Layouts und Ressourcen-API-Methoden.</td>
+      <td>Ressourcendatensatz für Ressourcen-Layouts und Ressourcen-API-Methoden.</td>
     </tr>
     <tr>
       <td>resourceAssignments</td>
@@ -52,12 +56,12 @@ Diese Seite dokumentiert die öffentliche Wrapper-Oberfläche von `@dhtmlx/trial
     <tr>
       <td>templates</td>
       <td>AngularGanttTemplates | null</td>
-      <td>In <code>gantt.templates</code> zusammengeführt; Template-Funktionen können Angular-Template-Beschreibungen zurückgeben.</td>
+      <td>In <code>gantt.templates</code> zusammengeführt; Template-Funktionen können Angular-Template-Deskriptoren zurückgeben.</td>
     </tr>
     <tr>
       <td>plugins</td>
       <td>Record&lt;string, any&gt; | null</td>
-      <td>Plugin-Aktivierungskarte (zum Beispiel: [critical_path](/guides/critical-path/), [auto_scheduling](/guides/auto-scheduling/)).</td>
+      <td>Zuordnung zur Plugin-Aktivierung (zum Beispiel: [critical_path](/guides/critical-path/), [auto_scheduling](/guides/auto-scheduling/)).</td>
     </tr>
     <tr>
       <td>calendars</td>
@@ -67,7 +71,7 @@ Diese Seite dokumentiert die öffentliche Wrapper-Oberfläche von `@dhtmlx/trial
     <tr>
       <td>markers</td>
       <td>Marker[] | null</td>
-      <td>Vertikale Timeline-Markierungen, synchronisiert durch <code>id</code>.</td>
+      <td>Vertikale Timeline-Marker, synchronisiert über <code>id</code>.</td>
     </tr>
     <tr>
       <td>locale</td>
@@ -87,7 +91,7 @@ Diese Seite dokumentiert die öffentliche Wrapper-Oberfläche von `@dhtmlx/trial
     <tr>
       <td>events</td>
       <td>AngularGanttEvents | null</td>
-      <td>Ereignis-Name-zu-Handler-Zuordnung für Gantt-Ereignisse.</td>
+      <td>Zuordnung von Ereignisnamen zu Handlern für Gantt-Ereignisse.</td>
     </tr>
     <tr>
       <td>customLightbox</td>
@@ -112,14 +116,14 @@ Diese Seite dokumentiert die öffentliche Wrapper-Oberfläche von `@dhtmlx/trial
     <tr>
       <td>htmlTemplatePolicy</td>
       <td>HtmlTemplatePolicy</td>
-      <td>Steuert, wie Zeichenfolgen, die von Template-Funktionen zurückgegeben werden, gerendert werden. <code>"basic-sanitize"</code> (Standard) sanitized das zurückgegebene HTML über eine Allowlist: sicheres Formatieren, Klassen, eingeschränkte Inline-Stile, <code>data-*</code>-Attribute und <code>img</code> bleiben erhalten, während Skripte, Event-Handlern und gefährliche URLs entfernt werden. <code>"escape"</code> rendert die Zeichenfolge als Text; <code>"unsafe-html"</code> rendert die rohe Zeichenfolge (Verhalten vor Version 10); ein benutzerdefiniertes Sanitizer-Objekt (<code>mode: "sanitize"</code> mit einer <code>sanitize(html)</code>-Funktion) ermöglicht es Ihnen, eine Bibliothek wie DOMPurify zu verwenden. Für die pro-Template-Steuerung wickeln Sie einzelne Template-Funktionen mit dem exportierten <code>allowRawHTML()</code>-Helfer ein. See [Migration notes](/migration#91---100).</td>
+      <td>Steuert, wie Zeichenfolgen, die von Template-Funktionen zurückgegeben werden, gerendert werden. <code>"basic-sanitize"</code> (Standard) bereinigt das zurückgegebene HTML anhand einer Allowlist: sichere Formatierungen, Klassen, eingeschränkte Inline-Stile, <code>data-*</code>-Attribute und <code>img</code> bleiben erhalten, während Skripte, Event-Handler und gefährliche URLs entfernt werden. <code>"escape"</code> rendert die Zeichenfolge als Text; <code>"unsafe-html"</code> rendert die rohe Zeichenfolge (Verhalten vor Version 10); ein benutzerdefiniertes Sanitizer-Objekt (<code>mode: "sanitize"</code> mit einer <code>sanitize(html)</code>-Funktion) ermöglicht es Ihnen, eine Bibliothek wie DOMPurify zu verwenden. Zur Steuerung je Template umschließen Sie einzelne Template-Funktionen mit dem exportierten Helfer <code>allowRawHTML()</code>. Siehe [Migrationshinweise](/migration#91---100).</td>
     </tr>
   </tbody>
 </table>
 
-## Outputs und Instanzzugriff
+## Outputs und Instanzzugriff {#outputs-and-instance-access}
 
-### `(ready)`
+### `(ready)` {#ready}
 
 Der Wrapper gibt `ready` einmal nach der Initialisierung und der anfänglichen Synchronisierung aus.
 
@@ -133,7 +137,7 @@ Payload-Form des Events:
 <dhx-gantt [tasks]="tasks" [links]="links" (ready)="onReady($event)"></dhx-gantt>
 ~~~
 
-### `instance` via `@ViewChild`
+### `instance` über `@ViewChild` {#instance-via-viewchild}
 
 Verwenden Sie `@ViewChild(DhxGanttComponent)`, wenn Sie direkten imperativen Zugriff benötigen.
 
@@ -145,7 +149,7 @@ showToday(): void {
 }
 ~~~
 
-## Datensammlungen und Synchronisierung
+## Datensammlungen und Synchronisierung {#data-collections-and-synchronization}
 
 Verwenden Sie diese Eingaben, wenn der Angular-Zustand oder ein RxJS-Store Ihre Quelle der Wahrheit ist:
 
@@ -162,15 +166,15 @@ Verwenden Sie diese Eingaben, wenn der Angular-Zustand oder ein RxJS-Store Ihre 
 </dhx-gantt>
 ~~~
 
-Zusammenfassendes Synchronisierungsverhalten:
+Das Synchronisierungsverhalten im Überblick:
 
-- Aufgaben/Links-Updates basieren auf Differenzen (diff-basiert) für Routineänderungen,
-- der Wrapper kann bei Bedarf auf Reset/Neu-Parsen umschalten,
+- Aufgaben-/Link-Updates basieren bei Routineänderungen auf Differenzen (diff-basiert),
+- der Wrapper kann auf Reset/Neu-Parsen umschalten, wenn ein Diff nicht sicher bzw. nicht effektiv ist,
 - Ressourcen-/Zuweisungs-/Baseline-Speicher werden über Gantt-Datenspeicher aktualisiert.
 
 Verwenden Sie für Modellabwägungen [Datenbindung und Grundlagen der Zustandsverwaltung](integrations/angular/state/state-management-basics.md).
 
-## Konfiguration, Vorlagen, Plugins, Theme, Locale
+## Konfiguration, Vorlagen, Plugins, Theme, Locale {#config-templates-plugins-theme-locale}
 
 Verwenden Sie diese Eingaben für deklarative Diagrammkonfiguration statt imperativer `instance`-Aufrufe.
 
@@ -204,15 +208,33 @@ templates = {
 </dhx-gantt>
 ~~~
 
-### Laufzeit-Aktualisierungs-Verhalten
+### Aktualisierungsverhalten zur Laufzeit {#runtime-update-behavior}
 
 - `locale`, `theme`, `config`, `templates` und `plugins` können nach der Initialisierung aktualisiert werden.
 - Wenn sich die Form von `config.layout` ändert (nicht nur verschachtelte Werte), kann der Wrapper das Gantt-Layout neu initialisieren.
-- Behalten Sie die Objektidentität stabil, wenn sich nichts geändert hat, um unnötige Neu-Anwendungen zu vermeiden.
+- Halten Sie die Objektidentität stabil, wenn sich nichts geändert hat, um unnötige Neu-Anwendungen zu vermeiden.
 
-## `events`-Eingabe
+### Zoom-Stufen {#zoom-levels}
 
-Verwenden Sie eine einzige Ereignis-Karte statt vieler Angular-Outputs.
+Die Eigenschaft `zoom` von `config` wird an die [Zoom-Erweiterung](guides/zoom.md) übergeben: `levels` definiert die verfügbaren Skalen und `current` wählt die aktive aus. Beide werden angewendet, wenn sie sich ändern, sodass der Satz der Zoom-Stufen zur Laufzeit ersetzt werden kann:
+
+~~~ts
+zoomLevels: ZoomLevel[] = quarterlyLevels;
+
+config = { zoom: { levels: this.zoomLevels, current: "month" } };
+
+switchLevels(): void {
+  this.zoomLevels = monthlyLevels;
+  // pass a new config object so the change is detected
+  this.config = { zoom: { levels: this.zoomLevels, current: "month" } };
+}
+~~~
+
+Beim Ersetzen der Stufen wird die Erweiterung neu initialisiert, wodurch die aktive Stufe zurückgesetzt wird – behalten Sie `current` in der Konfiguration, damit der Wrapper sie erneut anwendet.
+
+## `events`-Eingabe {#events-input}
+
+Verwenden Sie eine einzige Event-Map statt vieler Angular-Outputs.
 
 ~~~ts
 import type { AngularGanttEvents } from '@dhtmlx/trial-angular-gantt';
@@ -232,11 +254,11 @@ events: AngularGanttEvents = {
 };
 ~~~
 
-Der Wrapper akzeptiert sowohl eine typisierte Teilmenge gemeinsamer Events als auch beliebige Event-Namen über dieselbe Map.
+Der Wrapper akzeptiert über dieselbe Map sowohl eine typisierte Teilmenge gängiger Events als auch beliebige Event-Namen.
 
-## Daten-Transport: `load`, `save`, `batchSave`
+## Daten-Transport: `load`, `save`, `batchSave` {#data-transport-load-save-batchsave}
 
-`data` Eingabeform:
+Form der `data`-Eingabe:
 
 ~~~ts
 interface AngularGanttDataConfig {
@@ -246,10 +268,10 @@ interface AngularGanttDataConfig {
 }
 ~~~
 
-### `load`
+### `load` {#load}
 
 - URL-Zeichenfolge -> Wrapper ruft `gantt.load(url)` auf.
-- Funktion -> Wrapper ruft sie mit der Gantt-Instanz auf und parsest das zurückgegebene Sync/Async-Dataset.
+- Funktion -> Wrapper ruft sie mit der Gantt-Instanz auf und parst das zurückgegebene Sync/Async-Dataset.
 
 ~~~ts
 dataConfig = {
@@ -261,9 +283,9 @@ dataConfig = {
 };
 ~~~
 
-`load` ist für das initiale Laden vorgesehen. Der Wrapper wendet sie einmal pro Komponentenlebenszyklus an.
+`load` ist für das initiale Laden vorgesehen. Der Wrapper wendet es einmal pro Komponentenlebenszyklus an.
 
-### `save`
+### `save` {#save}
 
 Callback pro Änderung oder Transport (verbunden über `gantt.createDataProcessor(save)`).
 
@@ -275,9 +297,9 @@ dataConfig = {
 };
 ~~~
 
-### `batchSave`
+### `batchSave` {#batchsave}
 
-Gegliederter Callback für Änderungen mit hohem Volumen (Auto-Zeitplanung, Massenditoren, verkettete Updates).
+Gebündelter Callback für Änderungen mit hohem Volumen (Auto-Scheduling, Massenbearbeitungen, verkettete Updates).
 
 ~~~ts
 import type { BatchChanges } from '@dhtmlx/trial-angular-gantt';
@@ -291,7 +313,7 @@ dataConfig = {
 };
 ~~~
 
-Verzögerungs-Verhalten (Queue-Verhalten) zusammengefasst:
+Das Warteschlangenverhalten im Überblick:
 
 - kurzfristiges Bündeln (kleines Entprellfenster),
 - Zusammenführen von `create` + `update` zu einem `create` mit dem neuesten Payload,
@@ -339,9 +361,9 @@ export class TaskChartComponent {
 }
 ~~~
 
-Lesen Sie `form.isOpen()`, um zu prüfen, ob das Formular geöffnet ist. Geben Sie Fehler zurück, die nach dem Namen des Abschnitts gekennzeichnet sind, oder geben Sie `null` zurück, um das Speichern zu erlauben. Um die klassische Lightbox auszuwählen, setzen Sie `config.lightbox.advanced` auf `false`. Layout-Optionen und Validierung finden Sie unter [Advanced Task Form](guides/advanced-task-form.md).
+Lesen Sie `form.isOpen()`, um zu prüfen, ob das Formular geöffnet ist. Geben Sie Fehler mit dem Abschnittsnamen als Schlüssel zurück, oder geben Sie `null` zurück, um das Speichern zu erlauben. Um die klassische Lightbox auszuwählen, setzen Sie `config.lightbox.advanced` auf `false`. Layout-Optionen und Validierung finden Sie unter [Erweitertes Aufgabenformular](guides/advanced-task-form.md).
 
-## `customLightbox` Eingabe
+## `customLightbox`-Eingabe {#customlightbox-input}
 
 Verwenden Sie `customLightbox`, um die integrierte Gantt-Lightbox durch eine Angular-Komponente zu ersetzen.
 
@@ -363,9 +385,9 @@ Die Instanz der benutzerdefinierten Komponente erhält diese Eingaben vom Wrappe
 - `onCancel()`
 - `onDelete()`
 
-## Vorlagen Und Angular-Komponenten
+## Vorlagen und Angular-Komponenten {#templates-and-angular-components}
 
-Template-Funktionen können reguläre Strings/HTML (natürliches Gantt-Verhalten) oder Angular-Komponentenbeschreibungen zurückgeben, erstellt mit `templateComponent(...)`.
+Template-Funktionen können reguläre Strings/HTML (natives Gantt-Verhalten) oder Angular-Komponentendeskriptoren zurückgeben, erstellt mit `templateComponent(...)`.
 
 ~~~ts
 import { templateComponent } from '@dhtmlx/trial-angular-gantt';
@@ -388,11 +410,11 @@ config = {
 };
 ~~~
 
-Verwenden Sie dies für Grid-Header/Zellen, Task-Text, Skalen und andere templatefähige Oberflächen, die von Gantt unterstützt werden.
+Verwenden Sie dies für Grid-Header/Zellen, Aufgabentext, Skalen und andere templatefähige Oberflächen, die von Gantt unterstützt werden.
 
-## Gruppierung, Ressourcen, Filter, Kalender, Marker
+## Gruppierung, Ressourcen, Filter, Kalender, Marker {#grouping-resources-filters-calendars-markers}
 
-Diese Eingaben werden typischerweise in fortgeschrittenen Zeitachsen- und Ressourcenansichten verwendet.
+Diese Eingaben werden typischerweise in fortgeschrittenen Timeline- und Ressourcenansichten verwendet.
 
 ~~~html
 <dhx-gantt
@@ -412,11 +434,11 @@ Diese Eingaben werden typischerweise in fortgeschrittenen Zeitachsen- und Ressou
 Hinweise:
 
 - `filter` akzeptiert eine Funktion `(task: any) => boolean` oder `null`. Wenn gesetzt, werden nur Aufgaben angezeigt, für die die Funktion `true` ergibt. Auf `null` setzen, um alle Aufgaben anzuzeigen.
-- `resourceFilter` arbeitet gegen den Ressourcen-Datenspeicher, der durch `config.resource_store` konfiguriert ist.
+- `resourceFilter` arbeitet mit dem Ressourcen-Datenspeicher, der durch `config.resource_store` konfiguriert ist.
 - `groupTasks` kann mit `false` oder einem Gruppierungskonfigurationsobjekt umgeschaltet werden.
-- `calendars` und `markers` werden durch `id` synchronisiert, halten Sie also die IDs stabil.
+- `calendars` und `markers` werden über `id` synchronisiert; halten Sie die IDs daher stabil.
 
-### Task-Filterung
+### Aufgabenfilterung {#task-filtering}
 
 Verwenden Sie die `filter`-Eingabe, um zu steuern, welche Aufgaben sichtbar sind. Der Wrapper hängt unter der Haube einen `onBeforeTaskDisplay`-Listener an und löst eine Neudarstellung aus, wenn sich die Referenz des Filters ändert.
 
@@ -442,9 +464,9 @@ resetFilter(): void {
 </dhx-gantt>
 ~~~
 
-Behalten Sie eine stabile Referenz, wenn sich die Filterlogik nicht geändert hat – der Wrapper vergleicht nach Identität und rendert neu nur dann, wenn sich die Referenz ändert.
+Behalten Sie eine stabile Referenz bei, wenn sich die Filterlogik nicht geändert hat – der Wrapper vergleicht nach Identität und rendert nur dann neu, wenn sich die Referenz ändert.
 
-## Exportierte Typen und Helpers
+## Exportierte Typen und Hilfsfunktionen {#exported-types-and-helpers}
 
 Nützliche öffentliche Exporte aus dem Wrapper-Paket:
 
@@ -463,18 +485,18 @@ Nützliche öffentliche Exporte aus dem Wrapper-Paket:
 - `Calendar`, `Marker`
 - `WBSConfig`, `WBSRequest`, `WBSResult`, `WBSOperationPlan` und verwandte WBS-Typen
 
-Um mit [gespeicherten WBS-Codes](guides/wbs-and-task-numbering.md) zu arbeiten, übergeben Sie `[plugins]="{ wbs: true }"` und rufen Sie `instance.ext.wbs` auf der bereitgestellten Gantt-Instanz auf.
+Um mit [gespeicherten WBS-Codes](guides/wbs-and-task-numbering.md) zu arbeiten, übergeben Sie `[plugins]="{ wbs: true }"` und rufen Sie `instance.ext.wbs` auf der einsatzbereiten Gantt-Instanz auf.
 
-### `SerializedTask` vs `Task`
+### `SerializedTask` vs. `Task` {#serializedtask-vs-task}
 
 Der Wrapper exportiert zwei aufgabenbezogene Typen:
 
-- **`SerializedTask`** - Verwendung für Daten, die Ihnen gehören: Zustand speichern, API-Antworten, anfängliche Literale, `batchSave`-Payloads. Daten können `Date`-Objekte oder Strings sein, die dem `date_format` entsprechen.
-- **`Task`** (re-exported from `@dhx/gantt`) - für Daten, die Gantt besitzt: innerhalb von Event-Handlern, nachdem Gantt geparst hat. Daten sind `Date`-Objekte. Verfügt über `$`-vorangestellte System-Properties.
+- **`SerializedTask`** - verwenden Sie ihn für Daten, die Ihnen gehören: Store-Zustand, API-Antworten, anfängliche Literale, `batchSave`-Payloads. Datumswerte können `Date`-Objekte oder Strings sein, die dem `date_format` entsprechen.
+- **`Task`** (reexportiert aus `@dhx/gantt`) - für Daten, die Gantt besitzt: innerhalb von Event-Handlern, nachdem Gantt geparst hat. Datumswerte sind `Date`-Objekte. Verfügt über Systemeigenschaften mit `$`-Präfix.
 
-`SerializedLink` ist das link-seitige Gegenstück von `SerializedTask`.
+`SerializedLink` ist das Gegenstück zu `SerializedTask` auf der Link-Seite.
 
-## Weiter Mit
+## Weiter mit {#continue-with}
 
 - [Angular Gantt Überblick](integrations/angular/overview.md)
 - [Datenbindung und Grundlagen der Zustandsverwaltung](integrations/angular/state/state-management-basics.md)

@@ -1,4 +1,4 @@
---- 
+---
 title: "网格中的内联编辑"
 sidebar_label: "网格中的内联编辑"
 ---
@@ -7,12 +7,12 @@ sidebar_label: "网格中的内联编辑"
 
 dhtmlxGantt 提供两种编辑内容的选项：
 
-- 通过使用 [Lightbox](guides/default-edit-form.md) 编辑表单
-- 通过在 Grid 区域中使用内联编辑器
+- 通过使用 [灯箱](guides/default-edit-form.md) 编辑表单
+- 通过在网格区域中使用内联编辑器
 
 内联编辑让你直接在网格中进行任何修改：创建与更新任务，设置它们之间的连接，定义开始和结束日期，或修改持续时间——全部通过内置编辑器完成。
 
-![Inline grid editing](/img/inline_grid_editing.png)
+![网格内联编辑](/img/inline_grid_editing.png)
 
 要启用内联编辑，你需要：
 
@@ -36,10 +36,12 @@ gantt.config.columns = [
 ];
 ~~~
 
+
 [Inline editing](https://docs.dhtmlx.com/gantt/samples/07_grid/11_inline_edit_basic.html)
 
+
 :::note
-请在 [Inline Editors Extension](guides/inline-editors-ext.md) 文章中查看 *inlineEditors* 对象 API 的详细信息。
+请在 [行内编辑器扩展](guides/inline-editors-ext.md) 文章中查看 *inlineEditors* 对象 API 的详细信息。
 :::
 
 你也可以查看视频指南，了解如何在网格中实现内联编辑。
@@ -60,9 +62,9 @@ gantt.config.columns = [
 { type: "duration", map_to: "duration", formatter: formatter }
 ~~~
 
-如果你需要指定包含数字和 [duration unit](api/config/duration_unit.md) 的持续时间，这种内联编辑器很有用。
+如果你需要指定包含数字和 [持续时间单位](api/config/duration_unit.md) 的持续时间，这种内联编辑器很有用。
 例如：`5 days`。
-默认使用 [Duration Formatter](guides/formatters-ext.md#durationformatter)。
+默认使用 [持续时间格式化器](guides/formatters-ext.md#durationformatter)。
 除了使用默认的持续时间格式化器，你也可以修改其配置或设置一个 [自定义格式化器](guides/formatters-ext.md#customformatter)。
 
 - **date** 或 **datepicker** 编辑器 - 用于通过日历编辑日期。支持 `format`、`min`、`max` 和 `placeholder`。
@@ -101,7 +103,8 @@ const editors = {
 };
 ~~~
 
-### Dates limits in the Date editor {#dateslimits}
+
+### 日期编辑器中的日期限制 {#dateslimits}
 
 从 v6.3 开始，**date** 内联编辑器的最小值和最大值没有默认限制。
 
@@ -116,9 +119,9 @@ const dateEditor = {
 };
 ~~~
 
-### Editor for inclusive end dates {#inclusiveenddate}
+### 包含式结束日期的编辑器 {#inclusiveenddate}
 
-如果你使用任务的 [包含结束日期的格式](api/template/task_end_date.md) 并希望使其在网格中的内联编辑工作正常，你需要为编辑包含结束日期的特殊编辑器，如下所示：
+如果你使用任务的 [包含结束日期的格式](api/template/task_end_date.md) 并希望它在网格的内联编辑中正常工作，就需要创建一个专门用于编辑任务包含式结束日期的编辑器，如下所示：
 
 ~~~js
 // 包含性结束日期编辑器
@@ -165,7 +168,7 @@ gantt.templates.grid_date_format = (date, column) =>
 
 **相关示例** [Inclusive end date editor](https://snippet.dhtmlx.com/ds28tk3c)
 
-有关结束日期格式化的更多细节，请参阅 [Task end date display & Inclusive end dates](guides/loading.md#taskenddatedisplayampinclusiveenddates) 文章。
+有关结束日期格式化的更多细节，请参阅 [任务结束日期显示与包容性结束日期](guides/loading.md#taskenddatedisplayampinclusiveenddates) 文章。
 
 ### 格式化前置任务和后续任务的值 {#linkformatter}
 
@@ -173,11 +176,11 @@ gantt.templates.grid_date_format = (date, column) =>
 编辑链接类型以及滞后/前导值需要付费版本。Community 版本提供用于编辑依赖引用的基础链接格式化器。
 :::
 
-从 v6.3 开始，Gantt 允许直接在内联编辑器中指定链接类型以及延迟/提前值。
+从 v6.3 开始，Gantt 允许直接在内联编辑器中指定链接类型以及滞后/前导值。 
 
 名为 `predecessors` 和 `successors` 的列默认使用对应的编辑器。每个编辑器使用 `map_to: "auto"`，并接受以逗号分隔的引用列表。在编辑器上设置 `delimiter` 可使用其他分隔符。清空该值会删除该方向上的链接。
 
-默认模板使用编辑器中提供的格式化器。若要在受支持的版本中使用大纲编号或行号，请设置[链接格式化器的 reference](guides/formatters-ext.md#task-references)。例如：
+默认模板使用编辑器中提供的格式化器。若要在受支持的版本中使用大纲编号或行号，请设置[链接格式化器参考](guides/formatters-ext.md#task-references)。例如：
 
 ~~~js
 {
@@ -190,7 +193,7 @@ gantt.templates.grid_date_format = (date, column) =>
 }
 ~~~
 
-若要在付费版本中配置链接类型以及滞后/前导格式，请将配置好的 [Link Formatter](guides/formatters-ext.md#linkformatter) 传给编辑器：
+若要在付费版本中配置链接类型以及滞后/前导格式，请将配置好的 [链接格式化器](guides/formatters-ext.md#linkformatter) 传给编辑器：
 
 ~~~js
 const formatter = gantt.ext.formatters.durationFormatter({
@@ -229,9 +232,9 @@ gantt.config.columns = [
 ~~~
 
 
-[Inline editing - keyboard navigation mode](https://docs.dhtmlx.com/gantt/samples/07_grid/12_inline_edit_key_nav.html)
+[内联编辑 - 键盘导航模式](https://docs.dhtmlx.com/gantt/samples/07_grid/12_inline_edit_key_nav.html)
 
-### 编辑存储的 WBS 编码
+### 编辑存储的 WBS 编码 {#editing-stored-wbs-codes}
 
 启用 [wbs 扩展](guides/wbs-and-task-numbering.md)后，请使用映射到存储编码字段的文本编辑器。对于默认字段名，该列为：
 
@@ -254,10 +257,11 @@ gantt.ext.inlineEditors.attachEvent("onBeforeSave", ({ columnName, newValue, id 
 });
 ~~~
 
+
 下面的章节为以下自定义编辑器提供代码示例：
 
-- [Simple numeric input](guides/inline-editing.md#custominlineeditor)
-- [JQuery Datepicker input](guides/inline-editing.md#jquery_datepicker)
+- [简单数字输入](guides/inline-editing.md#custominlineeditor)
+- [JQuery Datepicker 输入](guides/inline-editing.md#jquery_datepicker)
 
 ## 自定义内联编辑器 {#custominlineeditor}
 
@@ -333,15 +337,16 @@ gantt.config.editor_types.custom_editor = {
 - <span class="submethod">**focus? (node): void**</span> - 可选，当内联编辑器获得焦点时调用。
     - **_node_** - (*HTMLElement*) - 内联编辑器的 DOM 元素
 
+
 实现一个可复用编辑器时，需要记住的一些要点：
 
 - 通常，**`get_value`** 不会修改任务对象。该方法仅返回内联编辑器的当前值。如果该值被认为有效，Gantt 将自动用该值更新相关的任务。
 - 使用编辑器的 **`map_to`** 配置选项来指定编辑器应更新任务的哪个属性，但不要将其硬编码在编辑器中。这样可以使你在不同列之间重用编辑器。
 - 除非你使用的是复杂的 JavaScript 小部件，否则无需在 **`hide`** 函数中编写任何逻辑，可以将其留空。否则，可以在此方法中调用析构函数或清理在显示编辑器时附加的事件处理程序。
-- 确保实现 **`is_changed`** 和 **`is_valid`** 函数：
-  - 如果 **`is_changed`** 始终返回 *true*，编辑器将在每次编辑结束时触发更新（可能会发送给后端）。该方法应仅在输入值确实与初始状态不同的情况下返回 true；
+- 确保实现 **`is_changed`** 和 **`is_valid`** 函数： 
+  - 如果 **`is_changed`** 始终返回 *true*，编辑器将在每次编辑结束时触发更新（可能会发送给后端）。该方法应仅在输入值确实与初始状态不同的情况下返回 true； 
   - **`is_valid`** 用于阻止无效值的输入。
-- 如果你实现的编辑器比简单地将值写入任务属性更复杂——例如内置的 [predecessor editor](guides/inline-editing.md#types-of-editors)——你需要在 **`save`** 函数中实现所需逻辑，并将输入的 **`map_to`** 选项设为 `"auto"`。在这种情况下，Gantt 不会直接修改任务对象，而是在适用编辑器更改时调用 **`save`** 函数。
+- 如果你实现的编辑器比简单地将值写入任务属性更复杂——例如内置的 [前置任务编辑器](guides/inline-editing.md#types-of-editors)——你需要在 **`save`** 函数中实现所需逻辑，并将输入的 **`map_to`** 选项设为 *"auto"*。在这种情况下，Gantt 不会直接修改任务对象，而是在需要应用编辑器中所做的更改时调用 **`save`** 函数。
 
 下面是一个简单数字输入实现的示例。
 注意，**`hide`** 方法可以是空函数，**`save`** 方法也可以完全省略。
@@ -402,7 +407,7 @@ gantt.config.columns = [
 
 如果在内联编辑器中使用了复杂的小部件，你可能需要添加一个 **`hide`** 逻辑。
 
-例如，下面给出使用 jQuery 实现的 DatePicker 输入的示例。在从 DOM 分离后，我们需要销毁日期选择器小部件。
+例如，下面给出使用 jQuery 实现的 DatePicker 输入的示例。在这种情况下，我们需要在日期选择器小部件从 DOM 分离后将其销毁。
 
 前提条件：
 
@@ -453,17 +458,17 @@ gantt.config.columns = [
     { name: "duration", align: "center" },
     { name: "add", width: 44 }
 ];
-~~~ 
+~~~
 
 **相关示例** [在编辑器中使用 jQuery Datepicker](https://plnkr.co/edit/U3vHJvleRBJ1Js0N?preview)
 
-### editor.save
+### editor.save {#editorsave}
 
 仅在你的编辑器需要同时修改任务的多个属性，或想要修改的对象不是任务对象时，才需要使用 **`save`** 函数。
 
-在这种情况下，你可以保留对内置校验的正确实现的 **`get_value`**，但 Gantt 不会尝试将编辑器的值应用到任务上，而是改为调用 **`save`** 函数。
+在这种情况下，为了使用内置校验，你可以保留 **`get_value`** 的正确实现，但 Gantt 不会尝试将编辑器的值应用到任务上，而是改为调用 **`save`** 函数。
 
-在调用了 **`save`** 之后，你需要对输入值进行解释并通过自定义代码应用更改给 Gantt。
+在调用了 **`save`** 之后，你需要对输入值进行解释并通过自定义代码将更改应用到 Gantt。
 Gantt 将在完成 **`save`** 方法后触发 [onSave](guides/inline-editors-ext.md#events) 事件，但不会为修改的行调用 [gantt.updateTask](api/method/updatetask.md)。
 
 **注意！** 只有在配置编辑器时指定了 **`map_to:"auto"`** 时，才会调用 **`save`** 方法：
@@ -475,22 +480,25 @@ const editors = {
 };
 ~~~
 
-这样的控件一个很好的例子就是内置的前置编辑器。你可以在相关示例中找到它的简化实现：
+这样的控件一个很好的例子就是内置的前置任务编辑器。你可以在相关示例中找到它的简化实现：
 
-**Related sample** [Built-in predecessor editor](https://snippet.dhtmlx.com/xz6192wd)
+**相关示例** [内置前置任务编辑器](https://snippet.dhtmlx.com/xz6192wd)
+
 
 ## 内联编辑模式 {#inline-editing-modes}
 
-### 基本内联编辑
+### 基本内联编辑 {#basic-inline-editing} 
 
-本模式假设使用鼠标来设置单元格焦点，以及通过快捷键来导航单元格：
+本模式假设使用鼠标来设置单元格焦点，以及通过快捷键来导航单元格： 
 
 - Tab - 将焦点移动到下一个编辑器
 - Shift+Tab - 返回到上一个编辑器
 
+
 [Inline editing](https://docs.dhtmlx.com/gantt/samples/07_grid/11_inline_edit_basic.html)
 
-### 键盘导航模式
+
+### 键盘导航模式 {#keyboard-navigation-mode}
 
 在此模式下，键盘用于在网格单元之间导航和编辑，借助预定义的键或组合键。
 
@@ -501,7 +509,7 @@ const editors = {
 - Shift+Left Arrow Key - 将一个项目变为简单任务
 - Shift+Up Arrow Key - 将包含任务的分支折叠
 - Shift+Down Arrow Key - 将包含任务的分支展开
-
+ 
 要启用用于编辑的键盘导航，你需要：
 
 - 使用 [gantt.plugins](api/method/plugins.md) 方法启用 keyboard_navigation 插件。
@@ -539,9 +547,11 @@ gantt.config.placeholder_task = {
 gantt.config.auto_types = true;
 ~~~
 
-[Inline editing - keyboard navigation mode](https://docs.dhtmlx.com/gantt/samples/07_grid/12_inline_edit_key_nav.html)
 
-### 自定义内联编辑
+[内联编辑 - 键盘导航模式](https://docs.dhtmlx.com/gantt/samples/07_grid/12_inline_edit_key_nav.html)
+
+
+### 自定义内联编辑 {#custom-inline-editing}
 
 你也可以提供自定义的键盘映射，即描述用户打开编辑器的逻辑，指定编辑相关事件（编辑器打开、关闭、编辑开始与结束等）的处理程序，
 并将该对象传递给将应用你的映射方案的特殊方法：
@@ -569,9 +579,10 @@ gantt.ext.inlineEditors.setMapping(mapping);
 
 [Inline editing - Custom keyboard mapping](https://docs.dhtmlx.com/gantt/samples/07_grid/13_custom_mapping.html)
 
-### 自定义占位任务的映射
 
-设想你使用键盘导航、内联编辑和一个占位任务在你的甘特图中，并考虑以下两种现实场景。
+### 自定义占位任务的映射 {#custom-mapping-for-placeholder-task}
+
+设想你在甘特图中使用了键盘导航、内联编辑器和占位任务，并考虑以下两种现实场景。
 
 场景1。当你为一个新的占位任务输入名称后按 Tab，你希望 Gantt 打开该任务的下一个单元格。但实际上 Gantt 将焦点移动到下面的新的占位任务，而不会打开内联编辑器。
 
@@ -579,34 +590,35 @@ gantt.ext.inlineEditors.setMapping(mapping);
 
 自定义映射将帮助你处理上述问题。你只需指定内联编辑器在处理鼠标和键盘点击时应如何工作。请查看示例：
 
-**Related sample** [Gantt. Custom mapping for placeholder task](https://snippet.dhtmlx.com/xcgiommu)
+**相关示例** [Gantt. 占位任务的自定义映射](https://snippet.dhtmlx.com/xcgiommu)
 
-## 输入值的校验
+## 输入值的校验 {#validation-of-input-values}
 
-在网格中编辑单元格时，你可能会出错。
+在网格中编辑单元格时，你可能会出错。 
 
 为了避免保存错误的值，你需要在关闭编辑器前对输入值进行校验。你可以通过两种方式实现：
 
-- 通过 [自定义编辑器对象](guides/inline-editing.md#custominlineeditor) 的 is_valid 方法
-- 通过 [inlineEditors 对象](guides/inline-editors-ext.md) 的 onBeforeSave 事件
+-    通过 [自定义编辑器对象](guides/inline-editing.md#custominlineeditor) 的 is_valid 方法
+-    通过 [inlineEditors 对象](guides/inline-editors-ext.md) 的 onBeforeSave 事件  
 
 下面考虑在启用校验时编辑器的行为。
 
-例如，你已经通过鼠标在网格单元格中打开了编辑器。接下来的操作将如下应用：
+例如，你已经通过鼠标在网格单元格中打开了编辑器。接下来的操作将如下应用： 
 
-- 在编辑单元格后按 Escape 将关闭编辑器但不保存任何修改。
+- 在编辑单元格后按 Escape 将关闭编辑器但不保存任何修改。 
 - 按 Enter 将在值有效时确认并关闭编辑器；否则输入值将被丢弃。
-- 按 Tab 或使用鼠标在编辑单元格时，若输入有效，将保存该值并将焦点移到其他单元格；若输入无效，值将被重置并关闭编辑器。
+- 在编辑单元格时按 Tab 或使用鼠标操作，若输入有效，将保存该值并将焦点移到其他单元格；若输入无效，值将被重置并关闭编辑器。 
+
 
 :::note
-有关在客户端或服务器端执行校验的信息，请参阅 [Validation](guides/validation.md) 文章。
+有关在客户端或服务器端执行校验的信息，请参阅 [数据验证](guides/validation.md) 文章。
 :::
 
-### 防止编辑器自动关闭
+### 防止编辑器关闭 {#preventing-editor-from-closing}
 
-当对编辑器进行校验时，Gantt 不会保存不正确的输入值，而是重置它们并关闭编辑器。因此你需要重新打开单元格并再次修改。
+当对编辑器进行校验时，Gantt 不会保存不正确的输入值，而是重置它们并关闭编辑器。因此你需要重新打开单元格并再次修改。 
 
-一种防止编辑器关闭的好方法是在弹出对用户提供修改错误机会的提示框。这需要使用自定义键盘映射，如下所示：
+一种防止编辑器关闭的好方法是弹出一个提示框，让用户有机会修改错误的值。这需要使用自定义键盘映射，如下所示：
 
 ~~~js
 function customValidation() {
@@ -715,21 +727,21 @@ gantt.ext.inlineEditors.setMapping(mapping);
 gantt.init("gantt_here");
 ~~~
 
+**相关示例** [通过自定义映射验证内联编辑器](https://snippet.dhtmlx.com/efsftrq1)
 
-**Related sample** [Validation for inline editors via custom mapping](https://snippet.dhtmlx.com/efsftrq1)
+## 通过一次单击打开编辑器 {#opening-editor-with-one-click}
 
-## 通过一次单击打开编辑器
-
-在单选模式下，Gantt 在你单击任务后会打开内联编辑器。
+在单选模式下，Gantt 在你单击任务后会打开内联编辑器。 
 
 在 [多选模式](guides/multiselection.md) 下，单击一个未被选中的任务后，Gantt 会选中它，并且只有在第二次单击后才会打开内联编辑器。若你希望在第一次单击后就打开内联编辑器，请启用 [inline_editors_multiselect_open](api/config/inline_editors_multiselect_open.md) 配置。
 
 ~~~js
 gantt.plugins({
-  multiselect: true;
+  multiselect: true
 });
 
 ...
 
 gantt.config.inline_editors_multiselect_open = true;
 ~~~
+

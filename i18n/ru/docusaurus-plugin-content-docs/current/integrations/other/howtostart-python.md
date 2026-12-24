@@ -21,30 +21,30 @@ sidebar_label: "Python"
 Полный исходный код доступен на [GitHub](https://github.com/DHTMLX/gantt-howto-django).
 :::
 
-## Prerequisites
+## Требования {#prerequisites}
 
 Установите Django, если его нет:
 
 - [для Windows](https://docs.djangoproject.com/en/4.0/howto/windows/)
 - [для Linux](https://linuxhint.com/install_django_ubuntu/)
 
-## Шаг 1. Инициализация проекта
+## Шаг 1. Инициализация проекта {#step-1-initializing-a-project}
 
 Откройте папку проекта и создайте новый проект Django с помощью следующей команды:
 
-~~~ 
+~~~
 django-admin startproject gantt_rest_python
 ~~~
 
 После этого можно либо переместить содержимое папки **gantt_rest_python** в текущую папку, либо перейти в эту папку:
 
-~~~ 
+~~~
 cd gantt_rest_python
 ~~~
 
 Чтобы проверить, что базовое приложение работает корректно, выполните следующую команду в папке проекта:
 
-~~~ 
+~~~
 python manage.py runserver
 ~~~
 
@@ -52,11 +52,11 @@ python manage.py runserver
 
 ![start_page](/img/howtostart_django_startpage.png)
 
-## Шаг 2. Добавление Gantt на страницу
+## Шаг 2. Добавление Gantt на страницу {#step-2-adding-gantt-to-the-page}
 
 Теперь можно начать создание компонента Gantt. Выполните следующую команду:
 
-~~~ 
+~~~
 python manage.py startapp gantt
 ~~~
 
@@ -99,7 +99,9 @@ pip install djangorestframework-jsonapi
 
 ![folder_structure](/img/howtostart_django_folder.png)
 
+
 Откройте файл *views.py* в папке **gantt** и добавьте следующий код туда:
+
 
 ~~~py title="gantt/views.py"
 from django.shortcuts import render
@@ -108,7 +110,9 @@ def index(request):
     return render(request, 'gantt/index.html')
 ~~~
 
+
 Теперь нам нужно добавить маршрутизацию. Создайте файл *urls.py* в папке **gantt** и поместите в него следующий код:
+
 
 ~~~py title="gantt/urls.py"
 from django.urls import include, re_path
@@ -123,6 +127,7 @@ urlpatterns = format_suffix_patterns(urlpatterns)
 
 Откройте файл *urls.py* в папке **gantt_rest_python**. Нам нужно обновить `urlpatterns`. Обновленный код должен выглядеть так:
 
+
 ~~~py title="gantt_rest_python/urls.py"
 from django.urls import include, re_path
 from django.contrib import admin
@@ -134,11 +139,12 @@ urlpatterns = [
 
 Теперь нужно определить пути к папкам **templates** и **static** в настройках. Для этого откройте файл *settings.py* в папке **gantt_rest_python** и в начале файла добавьте следующую строку:
 
+
 ~~~py title="gantt_rest_python/settings.py"
 import os
 ~~~
 
-Найдите массив `TEMPLATES`. Там нужна свойство `DIRS`, которое имеет пустой массив:
+Найдите массив `TEMPLATES`. Там нам нужно свойство `DIRS`, содержащее пустой массив:
 
 ~~~
 'DIRS': [],
@@ -156,19 +162,22 @@ import os
 STATICFILES_DIRS = [os.path.join(BASE_DIR, "gantt/static")]
 ~~~
 
+
 Теперь можно запустить сервер командой:
 
 ~~~
 python manage.py runserver
-~~~
+~~~ 
 
 Если всё сделано правильно, вы должны увидеть страницу с пустым Gantt:
 
 ![init_gantt](/img/howtostart_django_initpage.png)
 
-## Шаг 3. Загрузка данных
+
+## Шаг 3. Загрузка данных {#step-3-loading-data}
 
 Откройте файл *gantt_rest_python/settings.py*. Добавьте в массив `INSTALLED_APPS` строки `'rest_framework'` и `'gantt.apps.GanttConfig'`. Затем добавьте конфигурацию `REST_FRAMEWORK`:
+
 
 ~~~py title="gantt_rest_python/settings.py"
 INSTALLED_APPS = [
@@ -190,11 +199,12 @@ REST_FRAMEWORK = {
 
 DHTMLX Gantt использует абсолютные даты, не привязанные к часовому поясу (позже это можно изменить), поэтому необходимо отключить параметр **USE_TZ**:
 
-~~~ 
+~~~
 USE_TZ = False
 ~~~
 
 Давайте создадим модели Task и Link в файле *gantt/models.py*:
+
 
 ~~~py title="gantt/models.py"
 from django.db import models
@@ -206,7 +216,7 @@ class Task(models.Model):
     end_date = models.DateTimeField()
     duration = models.IntegerField()
     progress = models.FloatField()
-    parent = models.CharField(max_length="100)
+    parent = models.CharField(max_length="100)"
 
 class Link(models.Model):
     id = models.AutoField(primary_key="True," editable="False)"
@@ -218,25 +228,25 @@ class Link(models.Model):
 
 Теперь нужно настроить базу данных. Чтобы создать миграции, используйте команду:
 
-~~~ 
+~~~
 python manage.py makemigrations gantt
 ~~~
 
 После этого можно создать таблицу в базе данных:
 
-~~~ 
+~~~
 python manage.py migrate
 ~~~
 
-Давайте посмотрим базу данных и добавим несколько записей. Сначала запустите команду:
+Давайте проверим базу данных и добавим несколько записей. Сначала запустите команду:
 
-~~~ 
+~~~
 python manage.py shell
 ~~~
 
 В интерактивной оболочке Python можно выполнить следующие команды, чтобы проверить базу данных:
 
-~~~ 
+~~~
 from gantt.models import Task
 Task.objects.all()
 
@@ -246,7 +256,7 @@ Link.objects.all()
 
 Вы должны увидеть следующий вывод:
 
-~~~ 
+~~~
 >>> from gantt.models import Task
 >>> Task.objects.all()
 <QuerySet []>
@@ -288,7 +298,7 @@ l1.save()
 
 Теперь, если запустить `Task.objects.all()` и `Link.objects.all()`, мы должны увидеть 6 объектов Task и 3 объекта Link в базе данных:
 
-~~~ 
+~~~
 >>> Task.objects.all()
 <QuerySet [<Task: Task object (1)>, <Task: Task object (2)>, <Task: Task object (3)>, 
 <Task: Task object (4)>, <Task: Task object (10)>, <Task: Task object (20)>]>
@@ -297,6 +307,7 @@ l1.save()
 ~~~
 
 Нам нужно обеспечить сериализацию и десериализацию экземпляров Task и Link. Для этого создайте файл *serializers.py* в папке **gantt** и добавьте следующий код:
+
 
 ~~~py title="gantt/serializers.py"
 from .models import Task
@@ -350,7 +361,129 @@ def data_list(request, offset):
 
 Теперь откройте файл *gantt/urls.py*. Здесь нужно добавить маршруты для загрузки данных:
 
+
 ~~~py title="gantt/urls.py"
+from django.urls import include, re_path
+from . import views
+from rest_framework.urlpatterns import format_suffix_patterns
+
+urlpatterns = [
+    re_path(r'^$', views.index, name='index'),
+    re_path(r'^data/(.*)$', views.data_list),
+]
+urlpatterns = format_suffix_patterns(urlpatterns)
+~~~
+
+Наконец, можно добавить следующую строку в файл *gantt/templates/gantt/index.html*, чтобы загрузить данные с сервера:
+
+
+~~~js title="gantt/templates/gantt/index.html"
+gantt.load("/data/", "json");
+~~~
+
+Теперь, если выполнить команду `python manage.py runserver`, мы увидим наш Gantt с задачами и связями.
+
+![gantt](/img/howtostart_django_gantt.png)
+
+
+## Шаг 4. Сохранение изменений {#step-4-saving-changes}
+
+Чтобы сохранять изменения, нужно добавить методы для обработки запросов `POST`, `PUT` и `DELETE`. Откройте файл *gantt/views.py* и добавьте в него следующий код:
+
+
+~~~js title="gantt/views.py"
+from django.shortcuts import render
+from .models import Task
+from .models import Link
+from gantt.serializers import TaskSerializer
+from gantt.serializers import LinkSerializer
+
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from django.http import JsonResponse
+
+
+def index(request):
+    return render(request, 'gantt/index.html')
+
+@api_view(['GET'])
+def data_list(request, offset):
+    if request.method == 'GET':
+        tasks = Task.objects.all()
+        links = Link.objects.all()
+        taskData = TaskSerializer(tasks, many="True)"
+        linkData = LinkSerializer(links, many="True)"
+        return Response({
+            "tasks": taskData.data,
+            "links": linkData.data
+        })
+
+
+@api_view(['POST'])
+def task_add(request):
+    if request.method == 'POST':
+        serializer = TaskSerializer(data="request.data)"
+        print(serializer)
+
+        if serializer.is_valid():
+            task = serializer.save()
+            return JsonResponse({'action':'inserted', 'tid': task.id})
+        return JsonResponse({'action':'error'})
+    
+@api_view(['PUT', 'DELETE'])
+def task_update(request, pk):
+    try:
+        task = Task.objects.get(pk="pk)"
+    except Task.DoesNotExist:
+        return JsonResponse({'action':'error2'})
+
+    if request.method == 'PUT':
+        serializer = TaskSerializer(task, data="request.data)"
+        print(serializer)
+        if serializer.is_valid():
+            serializer.save()
+            return JsonResponse({'action':'updated'})
+        return JsonResponse({'action':'error'})
+
+    if request.method == 'DELETE':
+        task.delete()
+        return JsonResponse({'action':'deleted'})
+
+
+@api_view(['POST'])
+def link_add(request):
+    if request.method == 'POST':
+        serializer = LinkSerializer(data="request.data)"
+        print(serializer)
+
+        if serializer.is_valid():
+            link = serializer.save()
+            return JsonResponse({'action':'inserted', 'tid': link.id})
+        return JsonResponse({'action':'error'})
+    
+@api_view(['PUT', 'DELETE'])
+def link_update(request, pk):
+    try:
+        link = Link.objects.get(pk="pk)"
+    except Link.DoesNotExist:
+        return JsonResponse({'action':'error'})
+
+    if request.method == 'PUT':
+        serializer = LinkSerializer(link, data="request.data)"
+        if serializer.is_valid():
+            serializer.save()
+            return JsonResponse({'action':'updated'})
+        return JsonResponse({'action':'error'})
+
+    if request.method == 'DELETE':
+        link.delete()
+        return JsonResponse({'action':'deleted'})
+~~~
+
+Теперь перейдите в файл *gantt/urls.py*. Здесь нужно добавить `routes` для запросов следующим образом:
+
+
+~~~js title="gantt/urls.py"
 from django.urls import include, re_path
 from . import views
 from rest_framework.urlpatterns import format_suffix_patterns
@@ -368,6 +501,7 @@ urlpatterns = format_suffix_patterns(urlpatterns)
 
 Чтобы отправлять изменения на сервер, используйте Data Processor. Добавьте следующий код в файл *gantt/templates/gantt/index.html*:
 
+
 ~~~js title="gantt/templates/gantt/index.html"
     var dp = new gantt.dataProcessor("/data/");
     dp.init(gantt);
@@ -378,13 +512,15 @@ urlpatterns = format_suffix_patterns(urlpatterns)
 
 ![saving_changes](/img/howtostart_django_gantt_savechanges.png)
 
+
 ## Сохранение порядка задач {#storingtheorderoftasks}
 
 DHTMLX Gantt — это клиентская библиотека. Она не хранит порядок задач. При загрузке задач их порядок зависит от их положения в JSON-данных. Итак, один из способов сохранить порядок задач — сортировать задачи на сервере перед загрузкой данных в Gantt. [Подробнее](guides/server-side.md#storingtheorderoftasks).
 
-Но есть и другой способ сделать это. Когда задачи загружаются, их вертикальное положение зависит от двух параметров: их родительской задачи и их положения в ветке (под родительской задачей). Вы можете получить ID родительской задачи из параметра **parent**. Позиция в ветке отражается во временном параметре **$local_index**. Этот параметр не управляет позицией ветки, поэтому изменение его не повлияет на положение. Но вы можете использовать его, чтобы получить позицию внутри ветки и сохранить ее в другом свойстве. После загрузки задач вы можете сортировать задачи по значению этого свойства.
+Но есть и другой способ сделать это. Когда задачи загружаются, их вертикальное положение зависит от двух параметров: их родительской задачи и их положения в ветке (под родительской задачей). Вы можете получить ID родительской задачи из параметра **parent**. Позиция в ветке отражается во временном параметре **$local_index**. Этот параметр не управляет положением в ветке, поэтому его изменение ни на что не повлияет. Но вы можете использовать его, чтобы получить позицию внутри ветки и сохранить ее в другом свойстве. После загрузки задач вы можете сортировать задачи по значению этого свойства.
 
 Сначала откройте файл *gantt/models.py* и добавьте к модели Task свойство **sort_order**:
+
 
 ~~~js title="gantt/models.py"
 class Task(models.Model):
@@ -399,6 +535,7 @@ class Task(models.Model):
 ~~~
 
 Затем нужно добавить это свойство в файл *gantt/serializers.py*:
+
 
 ~~~js title="gantt/serializers.py"
 class TaskSerializer(serializers.ModelSerializer):
@@ -435,7 +572,7 @@ gantt.attachEvent("onBeforeTaskAdd", function (id, task) {
 });
 ~~~
 
-Чтобы включить вертикальный порядок, добавьте следующий код перед методом `gantt.init`:
+Чтобы включить изменение порядка задач по вертикали, добавьте следующий код перед методом `gantt.init`:
 
 ~~~
 gantt.config.order_branch = "marker";
@@ -453,6 +590,7 @@ gantt.attachEvent("onLoadEnd", function () {
 ~~~
 
 В итоге код должен выглядеть так:
+
 
 ~~~js title="gantt/templates/gantt/index.html"
 gantt.config.date_format = "%Y-%m-%d %H:%i";
@@ -490,20 +628,21 @@ dp.init(gantt);
 dp.setTransactionMode("REST");
 ~~~
 
-Теперь, если вы запустите сервер и выполните вертикальное изменение порядка задач, изменения будут сохранены:
+Теперь, если вы запустите сервер и измените порядок задач по вертикали, изменения будут сохранены:
 
 ![sort_order](/img/howtostart_django_sortorder.png)
 
-## Безопасность приложения
+## Безопасность приложения {#application-security}
 
-Gantt не предоставляет каких-либо средств защиты приложения от различных угроз, таких как SQL-инъекции или XSS и CSRF-атаки. Важно, чтобы ответственность за безопасность приложения лежала на разработчиках, реализующих backend. Подробнее [в соответствующей статье](guides/app-security.md).
+Gantt не предоставляет каких-либо средств защиты приложения от различных угроз, таких как SQL-инъекции или XSS и CSRF-атаки. Важно, чтобы ответственность за безопасность приложения лежала на разработчиках, реализующих бэкенд. Подробнее [в соответствующей статье](guides/app-security.md).
 
-## Устранение неполадок
 
-Если вы выполнили все вышеописанные шаги по интеграции Gantt с Django, но Gantt не рендерит задачи и связи на странице, посмотрите статью [Устранение неполадок интеграции Backend](guides/troubleshooting.md). В ней описаны способы идентифицировать источники проблем.
+## Устранение неполадок {#trouble-shooting}
 
-## Что дальше
+Если вы выполнили все вышеописанные шаги по интеграции Gantt с Django, но Gantt не рендерит задачи и связи на странице, посмотрите статью [Устранение неполадок интеграции с бэкендом](guides/troubleshooting.md). В ней описаны способы идентифицировать источники проблем.
+
+## Что дальше {#whats-next}
 
 Теперь у вас полноценно функционирующий Gantt. Полный код можно просмотреть на [GitHub](https://github.com/DHTMLX/gantt-howto-django), клонировать или скачать его и использовать в ваших проектах.
 
-Вы также можете посмотреть [решения по множеству функций Gantt](guides.md) или материалы по [интеграции Gantt с другими бэкенд-фреймворками](integrations/howtostart-guides.md).
+Вы также можете посмотреть [руководства по множеству функций Gantt](guides.md) или учебники по [интеграции Gantt с другими бэкенд-фреймворками](integrations/howtostart-guides.md).

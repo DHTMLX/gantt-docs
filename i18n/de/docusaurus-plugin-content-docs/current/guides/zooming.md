@@ -1,11 +1,11 @@
---- 
-title: "Zoomen"
-sidebar_label: "Zoomen"
+---
+title: "Zoom"
+sidebar_label: "Zoom"
 ---
 
-# Zoomen
+# Zoom
 
-dhtmlxGantt bietet ein integriertes Modul zur bequemen Steuerung des Zooms des Zeitrasters. Falls Sie das Standardverhalten des Zoomings anpassen möchten, steht eine [flexible API](guides/zoom.md) zur Verfügung, mit der Sie die Einstellungen des Zeitrasters dynamisch ändern können.
+dhtmlxGantt bietet ein integriertes Modul zur bequemen Steuerung des Zooms der Zeitskala. Falls Sie das Standardverhalten des Zooms anpassen möchten, steht eine [flexible API](guides/zoom.md) zur Verfügung, mit der Sie die Einstellungen der Zeitskala dynamisch ändern können.
 
 ## Integriertes Zoom-Modul {#built-in-zooming-module}
 
@@ -81,7 +81,7 @@ gantt.ext.zoom.init(zoomConfig);
 ~~~
 
 :::note
-Detailed information about the zooming module and its API is given in the article [Zoom Extension](guides/zoom.md).
+Ausführliche Informationen zum Zoom-Modul und seiner API finden Sie im Artikel [Zoom-Erweiterung](guides/zoom.md).
 :::
 
 **Related sample**: [Zoom per Mausrad](https://docs.dhtmlx.com/gantt/samples/03_scales/14_scale_zoom_by_wheelmouse.html)
@@ -98,14 +98,33 @@ gantt.ext.zoom.setLevel("week");
 
 Geben Sie das `levels`-Array an, wenn Sie benutzerdefinierte Skalen oder Bezeichnungen benötigen.
 
-## Zoom to fit
+### Ändern der Zoom-Stufen zur Laufzeit {#changing-the-zoom-levels-at-runtime}
+
+Um den Satz der Stufen nach der Initialisierung zu ersetzen, rufen Sie `gantt.ext.zoom.init()` erneut mit der neuen Konfiguration auf. Die Erweiterung wendet die neuen Stufen an und aktiviert die durch `activeLevelIndex` definierte Stufe (standardmäßig die erste). Übergeben Sie daher `activeLevelIndex` oder rufen Sie anschließend [`setLevel()`](guides/zoom.md#methods) auf, wenn eine bestimmte Stufe aktiv bleiben soll:
+
+~~~js
+const currentLevel = gantt.ext.zoom.getLevels()[gantt.ext.zoom.getCurrentLevel()].name;
+
+gantt.ext.zoom.init({ levels: newLevels });
+
+// keep the previously active level when the new set still contains it
+if (newLevels.some(level => level.name === currentLevel)) {
+    gantt.ext.zoom.setLevel(currentLevel);
+}
+~~~
+
+:::tip
+Die React-, Vue- und Angular-Wrapper wenden die Stufen für Sie erneut an, wenn sie sich ändern – siehe [useZoom](integrations/react/hooks.md#usezoom) (das zusätzlich die aktive Stufe beibehält) und die Eigenschaft `zoom` der Prop `config`.
+:::
+
+## Zoom zum Einpassen {#zoom-to-fit}
 
 Die Zoom-Erweiterung kann automatisch die detaillierteste Zoom-Stufe auswählen, bei der alle Aufgaben in die Timeline-Breite passen, ohne horizontal zu scrollen. Rufen Sie [`gantt.ext.zoom.zoomToFit()`](guides/zoom.md#methods) auf und, wenn Sie wieder zur vorherigen Skala zurückkehren möchten, [`gantt.ext.zoom.resetZoom()`](guides/zoom.md#methods):
 
 ~~~js
 gantt.ext.zoom.init();
 
-// alle geladenen Aufgaben in den sichtbaren Timeline-Bereich anpassen
+// alle geladenen Aufgaben in den sichtbaren Timeline-Bereich einpassen
 gantt.ext.zoom.zoomToFit();
 
 // die Skala wiederherstellen, die vor dem ersten zoomToFit() aktiv war
@@ -114,41 +133,41 @@ gantt.ext.zoom.resetZoom();
 
 `zoomToFit()` gibt `true` zurück, wenn eine passende Stufe angewendet wurde, andernfalls `false` (z. B. bei einem leeren Diagramm).
 
-Standardmäßig passt `zoomToFit()` alle geladenen Aufgaben. Sie können festlegen, was angepasst wird, und sogar die Auswahllogik über die `fit`-Einstellung von `init()` oder über die Optionen, die an `zoomToFit()` übergeben werden, neu definieren:
+Standardmäßig berücksichtigt `zoomToFit()` beim Einpassen **alle geladenen Aufgaben**. Sie können festlegen, was eingepasst wird, und sogar die Auswahllogik über die `fit`-Einstellung von `init()` oder über die Optionen, die an `zoomToFit()` übergeben werden, neu definieren:
 
 ~~~js
 gantt.ext.zoom.init({
     levels: [ /* interaktive Zoom-Stufen */ ],
     fit: {
-        scope: "all", // "all" (Standard) passt jede geladene Aufgabe, "visible" - nur erweiterte Zeilen
+        scope: "all", // "all" (Standard) passt alle geladenen Aufgaben ein, "visible" - nur erweiterte Zeilen
         levels: [ /* optional, ein Satz von Skalen, die nur zum Anpassen verwendet werden */ ],
         handler: (context) => {
             // context: { range, viewportWidth, levels, padding, defaultLevel }
-            return context.defaultLevel; // gebe einen Namen/Index einer Stufe zurück oder false, um abzubrechen
+            return context.defaultLevel; // gib einen Namen/Index einer Stufe zurück oder false, um abzubrechen
         }
     }
 });
 
 // Pro-Aufruf-Optionen überschreiben die Defaults von init()
-gantt.ext.zoom.zoomToFit({ scope: "visible" });               // passt nur die erweiterten Zeilen
-gantt.ext.zoom.zoomToFit({ taskId: 5 });                      // passt eine Aufgabe und ihren Teilbaum an
-gantt.ext.zoom.zoomToFit({ range: { start_date, end_date } });// passt einen expliziten Datumsbereich an
+gantt.ext.zoom.zoomToFit({ scope: "visible" });               // nur die erweiterten Zeilen einpassen
+gantt.ext.zoom.zoomToFit({ taskId: 5 });                      // passt eine Aufgabe und ihren Teilbaum ein
+gantt.ext.zoom.zoomToFit({ range: { start_date, end_date } });// passt einen expliziten Datumsbereich ein
 ~~~
 
-Die vollständige Liste der Optionen finden Sie im Artikel [Zoom Extension](guides/zoom.md#zoom-to-fit).
+Die vollständige Liste der Optionen finden Sie im Artikel [Zoom-Erweiterung](guides/zoom.md#zoom-to-fit).
 
-**Related sample**: [Zoom zum Anpassen](https://docs.dhtmlx.com/gantt/samples/03_scales/13_zoom_to_fit.html)
+**Related sample**: [Zoom zum Einpassen](https://docs.dhtmlx.com/gantt/samples/03_scales/13_zoom_to_fit.html)
 
-## Benutzerdefinierte Zoom-Einstellungen
+## Benutzerdefinierte Zoom-Einstellungen {#custom-zooming-settings}
 
 Falls Sie das Zoom-Modul nicht verwenden möchten und die Skalen-Einstellungen manuell steuern möchten, können Sie dies über entsprechende Konfigurationsoptionen tun.
 
-Tatsächlich bedeutet die Implementierung einer Zoom-Funktion das Definieren mehrerer Presets der Zeitachsen-Konfiguration (Zoom-Stufen) und dem Benutzer die Möglichkeit zu geben, zwischen ihnen zu wechseln.
+Tatsächlich bedeutet die Implementierung einer Zoom-Funktion, mehrere Presets der Zeitskala-Konfiguration (Zoom-Stufen) zu definieren und dem Benutzer die Möglichkeit zu geben, zwischen ihnen zu wechseln.
 
-Sie benötigen die folgenden Einstellungen, um die Zeitachse zu konfigurieren:
+Sie benötigen die folgenden Einstellungen, um die Zeitskala zu konfigurieren:
 
-- [`gantt.config.scales`](api/config/scales.md) - ermöglicht das Festlegen beliebig vieler Zeitachsenzeilen
-- [`gantt.config.min_column_width`](api/config/min_column_width.md), [`gantt.config.scale_height`](api/config/scale_height.md) - die Breite einer Zeitachsen-Spalte und die Gesamthöhe der Zeitachse
+- [`gantt.config.scales`](api/config/scales.md) - ermöglicht das Festlegen beliebig vieler Zeilen der Zeitskala
+- [`gantt.config.min_column_width`](api/config/min_column_width.md), [`gantt.config.scale_height`](api/config/scale_height.md) - die Breite einer Spalte der Zeitskala und die Gesamthöhe der Zeitskala
 
 Lassen Sie uns die folgenden Presets betrachten:
 
@@ -194,7 +213,7 @@ const setScaleConfig = (level) => {
 };
 ~~~
 
-Die beschriebene Funktion kann das gantt-Objekt mit einer der vier vordefinierten Konfigurationen konfigurieren, von der Zeitachse "day" bis "year". Gantt erfordert eine vollständige Neuzeichnung, um die Änderung der Konfiguration anzuzeigen:
+Die beschriebene Funktion kann das gantt-Objekt mit einer der vier vordefinierten Konfigurationen konfigurieren, von der Zeitskala "day" bis "year". Gantt erfordert eine vollständige Neuzeichnung, um die Änderung der Konfiguration anzuzeigen:
 
 ~~~js
 setScaleConfig("year");
@@ -204,10 +223,10 @@ gantt.init("gantt_here");
 Dann können Sie eine Benutzeroberfläche implementieren, damit der Benutzer die Zoom-Stufe wechseln kann:
 
 ~~~html
-<label><input type="radio" name="scale" value="day" checked/>Tag-Skala</label>
-<label><input type="radio" name="scale" value="week"/>Wochen-Skala</label>
-<label><input type="radio" name="scale" value="month"/>Monats-Skala</label>
-<label><input type="radio" name="scale" value="year"/>Jahres-Skala</label>
+<label><input type="radio" name="scale" value="day" checked/>Day scale</label>
+<label><input type="radio" name="scale" value="week"/>Week scale</label>
+<label><input type="radio" name="scale" value="month"/>Month scale</label>
+<label><input type="radio" name="scale" value="year"/>Year scale</label>
 ~~~
 
 ~~~js

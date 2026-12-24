@@ -1,7 +1,7 @@
 ---
-title: "Экспорт и импорт из MS Project" 
-sidebar_label: "MS Project" 
---- 
+title: "Экспорт и импорт из MS Project"
+sidebar_label: "MS Project"
+---
 
 # Экспорт и импорт из MS Project
 
@@ -11,7 +11,7 @@ sidebar_label: "MS Project"
 Онлайн-сервис экспорта бесплатный. Условия лицензии см. в разделе [Лицензия и водяной знак](guides/export-common.md#license-and-watermark).
 :::
 
-Существуют несколько сервисов экспорта. Их можно устанавливать на ваш компьютер и экспортировать диаграмму Gantt в MS Project локально.
+Существует несколько сервисов экспорта. Их можно устанавливать на ваш компьютер и экспортировать диаграмму Gantt в MS Project локально.
 Обратите внимание, что сервисы экспорта не включены в пакет Gantt, 
 прочитайте [соответствующую статью](https://dhtmlx.com/docs/products/dhtmlxGantt/export.shtml), чтобы узнать условия использования каждого из них.
 
@@ -19,7 +19,7 @@ sidebar_label: "MS Project"
 Если вам нужен готовый инструмент, попробуйте GanttPRO - [программное обеспечение для управления проектами с диаграммой Ганта](https://ganttpro.com/), которое использует наш компонент Gantt.
 :::
 
-## Ограничения онлайн-сервиса экспорта
+## Ограничения онлайн-сервиса экспорта {#online-export-service-restrictions}
 
 Импорт и экспорт MS Project не учитывают [паузы задач](guides/resource-leveling.md).
 
@@ -27,7 +27,7 @@ sidebar_label: "MS Project"
 У онлайн-сервиса экспорта есть ограничения по времени и размеру запроса. См. [Ограничения онлайн-сервиса экспорта](guides/export-common.md#service-limits).
 :::
 
-## Использование экспортных модулей
+## Использование экспортных модулей {#using-export-modules}
 
 Чтобы экспортировать большие диаграммы, экспортировать без ограничений онлайн-сервиса экспорта или хранить данные в своей сети, установите [модуль экспорта](guides/export-modules.md) на собственный сервер. Подробнее об использовании [модуля экспорта для MS Project и Primavera P6](guides/msp-export-module.md).
 
@@ -37,7 +37,7 @@ sidebar_label: "MS Project"
 
 Чтобы экспортировать данные из диаграммы Gantt в MS Project, выполните следующее:
 
-- Чтобы использовать функциональность экспорта/импорта, включите плагин <b>export_api</b> через метод [plugins](api/method/plugins.md):
+- Чтобы использовать функциональность экспорта/импорта, включите плагин `export_api` через метод [`plugins()`](api/method/plugins.md):
 
 ~~~js
 gantt.plugins({
@@ -48,7 +48,7 @@ gantt.plugins({
 Он позволяет использовать либо онлайн-сервис экспорта, либо локальный модуль экспорта.
 
 :::note
-Если вы используете версию Gantt старше 8.0, вам нужно включить на странице `https://export.dhtmlx.com/gantt/api.js`, чтобы включить функциональность экспорта, например:
+Если вы используете версию Gantt старше 8.0, вам нужно подключить на странице `https://export.dhtmlx.com/gantt/api.js`, чтобы включить функциональность экспорта, например:
 
 ~~~html
 <script src="codebase/dhtmlxgantt.js"></script>
@@ -56,7 +56,7 @@ gantt.plugins({
 ~~~
 :::
 
-- Вызовите метод [exportToMSProject](api/method/exporttomsproject.md) для экспорта данных из диаграммы Gantt в MS Project.
+- Вызовите метод [`exportToMSProject()`](api/method/exporttomsproject.md) для экспорта данных из диаграммы Gantt.
 
 ~~~js
 gantt.exportToMSProject();
@@ -70,9 +70,9 @@ gantt.exportToMSProject();
 
 ### Настройки экспорта {#export-settings}
 
-Метод **exportToMSProject()** принимает в качестве параметра объект с набором свойств (все свойства являются необязательными):
+Метод `exportToMSProject()` принимает в качестве параметра объект с набором свойств. Все свойства являются необязательными:
 
-- **name** - (string) имя полученного файла ('gantt.xml' по умолчанию).
+- `name` - (string) имя полученного файла (`gantt.xml` по умолчанию).
 
 ~~~js
 gantt.exportToMSProject({
@@ -80,7 +80,7 @@ gantt.exportToMSProject({
 });
 ~~~
 
-- **auto_scheduling** - (boolean) задаёт режим планирования задач в экспортируемом проекте. **true** пометит задачи как автоматизированно запланированные, **false** пометит задачи как вручную запланированные (по умолчанию).
+- `auto_scheduling` - (boolean) задаёт режим планирования задач в экспортируемом проекте. `true` пометит задачи как автоматически запланированные, `false` пометит задачи как запланированные вручную (по умолчанию).
 
 ~~~js
 gantt.exportToMSProject({
@@ -88,7 +88,7 @@ gantt.exportToMSProject({
 });
 ~~~
 
-- **skip_circular_links** - (boolean) указывает, будут ли удалены циклические связи (true — удалятся (режим по умолчанию), false — не удаляются).
+- `skip_circular_links` - (boolean) указывает, будут ли удалены циклические связи (`true` — удалятся, это режим по умолчанию; `false` — не удаляются).
 
 ~~~js
 gantt.exportToMSProject({
@@ -96,7 +96,7 @@ gantt.exportToMSProject({
 });
 ~~~
 
-- **project** - (object) позволяет задать пользовательские свойства экспортируемого проекта
+- `project` - (object) позволяет задать пользовательские свойства экспортируемого проекта
 
 ~~~js
 gantt.exportToMSProject({
@@ -107,10 +107,10 @@ gantt.exportToMSProject({
 });
 ~~~
 
-Свойства этого объекта соответствуют соответствующим свойствам [Project entity](https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/bb968652(v=office.12)).
+Свойства этого объекта соответствуют аналогичным свойствам [сущности Project](https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/bb968652(v=office.12)).
 Список поддерживаемых свойств можно найти [здесь](guides/msp-import-properties.md#project-properties). Свойства могут содержать фиксированные значения или функции, которые будут выполнены при вызове экспорта.
 
-- **tasks** - (object) позволяет задать пользовательские свойства экспортируемых элементов задач
+- `tasks` - (object) позволяет задать пользовательские свойства экспортируемых элементов задач
 
 ~~~js
 gantt.exportToMSProject({
@@ -129,14 +129,14 @@ gantt.exportToMSProject({
 });
 ~~~
 
-Свойства этого объекта соответствуют соответствующим свойствам [Task entity](https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/bb968652(v=office.12)), 
-здесь приведён список поддерживаемых [properties](guides/msp-import-properties.md#task-properties).
+Свойства этого объекта соответствуют аналогичным свойствам [сущности Task](https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/bb968652(v=office.12)),
+здесь приведён список поддерживаемых [свойств](guides/msp-import-properties.md#task-properties).
 Свойства могут содержать либо фиксированные значения, либо функции, которые будут вызываться для каждой задачи в наборе данных при вызове экспорта.
 
-- **data** - (object) позволяет задать пользовательский источник данных, который будет представлен в выходной диаграмме Gantt
+- `data` - (object) позволяет задать пользовательский источник данных, который будет представлен в выходной диаграмме Gantt
 
 :::note
-Ожидается, что свойства **start_date** и **end_date** будут указаны в формате, включающем дату и время.
+Ожидается, что свойства `start_date` и `end_date` будут указаны в формате, включающем дату и время.
 :::
 
 ~~~js
@@ -158,7 +158,7 @@ gantt.exportToMSProject({
 
 **Связанный пример**: [Gantt. Export custom data](https://snippet.dhtmlx.com/10ytgdxs)
 
-- **callback** - (function) Если вы хотите получить URL для загрузки сгенерированного XML, свойство *callback* можно использовать. Оно получает JSON-объект с свойством *url*:
+- `callback` - (function) Если вы хотите получить URL для загрузки сгенерированного XML-файла, можно использовать свойство `callback`. Оно получает JSON-объект со свойством `url`:
 
 ~~~js
 gantt.exportToMSProject({
@@ -167,8 +167,8 @@ gantt.exportToMSProject({
     }
 });
 ~~~
-
-- **resources** - (array) позволяет экспортировать список ресурсов в файл MS Project
+ 
+- `resources` - (array) позволяет экспортировать список ресурсов в файл MS Project
 
 ~~~js
 gantt.exportToMSProject({
@@ -180,7 +180,7 @@ gantt.exportToMSProject({
 });
 ~~~
 
-Возможные типы ресурсов — "work", "cost", "material". Назначения ресурсов задаются с использованием свойства **ResourceAssignments** конфигурации задач:
+Возможные типы ресурсов — `work`, `cost`, `material`. Назначения ресурсов задаются с использованием свойства `ResourceAssignments` конфигурации задач:
 
 ~~~js {13}
 const users = [// resources
@@ -200,7 +200,7 @@ gantt.exportToMSProject({
 });
 ~~~
 
-Свойство **ResourceAssignments** задаётся как функция, которая принимает объект задачи в качестве параметра и возвращает либо строковое/числовое значение, либо массив значений строк/чисел:
+Свойство `ResourceAssignments` задаётся как функция, которая принимает объект задачи в качестве параметра и возвращает либо строковое или числовое значение, либо массив строковых или числовых значений:
 
 ~~~js
 tasks: {
@@ -208,7 +208,7 @@ tasks: {
 }
 ~~~
 
-Возможна настройка параметра *units* для назначений ресурсов путём возврата следующего объекта в свойстве **ResourceAssignments**:
+Можно задать параметр `units` для назначений ресурсов, вернув следующий объект в свойстве `ResourceAssignments`:
 
 ~~~js
 {
@@ -217,12 +217,12 @@ tasks: {
 }
 ~~~
 
-- **resource calendars**
+- **календари ресурсов**
 
-По умолчанию каждой задаче сопутствует некоторый календарь. Если используются календари ресурсов, необходимо указать -1 для задачи в свойстве
-*CalendarUID* во время экспорта (в объекте [tasks](#export-settings)). Тогда задача будет использовать календарь ресурса.
+По умолчанию каждой задаче назначен определённый календарь. Если используются календари ресурсов, необходимо указать -1 для задачи в свойстве
+`CalendarUID` во время экспорта в объекте [`tasks`](#export-settings). Тогда задача будет использовать календарь ресурса.
 
-Во время экспорта [resource calendars](api/config/resource_calendars.md) можно указать календарь ресурса внутри объекта массива [resources](#export-settings):
+Во время экспорта [календарей ресурсов](api/config/resource_calendars.md) можно указать календарь ресурса внутри объекта массива [`resources`](#export-settings):
 
 ~~~js
 gantt.exportToMSProject({
@@ -237,7 +237,7 @@ gantt.exportToMSProject({
 });
 ~~~
 
-- **server** - (string) конечная точка API для запроса. Может использоваться с локальной установкой сервиса экспорта. Значение по умолчанию: `https://export.dhtmlx.com/gantt`.
+- `server` - (string) конечная точка API для запроса. Может использоваться с локальной установкой сервиса экспорта. Значение по умолчанию: `https://export.dhtmlx.com/gantt`.
 
 ~~~js
 gantt.exportToMSProject({
@@ -250,14 +250,14 @@ gantt.exportToMSProject({
 Чтобы конвертировать XML или MPP файл MS Project, нужно отправить следующий запрос к сервису экспорта:
 
  - URL запроса - `https://export.dhtmlx.com/gantt`
- - Метод запроса - **POST**
- - Content-Type - **multipart/form-data**
+ - Метод запроса - `POST`
+ - Content-Type - `multipart/form-data`
 
 Параметры запроса:
 
- - **file** - файл MS Project в формате MPP или XML
- - **type** - "msproject-parse"
- - **data** - (*необязательно*) строка JSON с настройками
+ - `file` - файл MS Project в формате MPP или XML
+ - `type` - `msproject-parse`
+ - `data` - (*необязательно*) строка JSON с настройками
 
 Например:
 
@@ -289,16 +289,17 @@ gantt.importFromMSProject({
 ~~~
 
 
-**Связанный пример**: [Import MSP файла](https://docs.dhtmlx.com/gantt/samples/08_api/18_load_from_mpp.html)
+**Связанный пример**: [Импорт файла MS Project](https://docs.dhtmlx.com/gantt/samples/08_api/18_load_from_mpp.html)
 
 
-Где *file* — это экземпляр [File](https://developer.mozilla.org/en-US/docs/Web/API/File), который должен содержать либо XML, либо файл проекта MPP.
+Где *file* — это экземпляр [File](https://developer.mozilla.org/en-US/docs/Web/API/File), который должен содержать файл проекта в формате XML или MPP.
 
 :::note
-**gantt.importFromMSProject** требует поддержки HTML5 File API.
+`gantt.importFromMSProject()` требует поддержки HTML5 File API.
 :::
 
-### Ответ
+
+### Ответ {#response}
 
 Ответ будет содержать JSON следующей структуры:
 
@@ -313,29 +314,30 @@ gantt.importFromMSProject({
 ~~~
 
 
-- **data** - (*object*) gantt [data object](guides/supported-data-formats.md). У каждой задачи есть следующие свойства: *id*, *open*, *parent*, *progress*, *start_date*, *text*, *resource*. Даты приведены в строковом формате "%Y-%m-%d %H:%i". 
-- **config** - (*object*) объект конфигурации [Gantt](api/overview/properties-overview.md) с настройками, полученными из файла проекта.
-- **resources** - (*array*) массив объектов (каждый имеет свойства: (*id: string, name: string, type: string, calendar: string*) ), которые представляют список ресурсов из файла проекта.
-- **worktime** - (*object*) объект, содержащий настройки рабочего времени из календаря проекта. Может содержать следующие атрибуты:
-    - **id** - (*string | number*) необязательно, идентификатор календаря
-    - **hours** - (*array*) массив глобальных рабочих часов, устанавливает начало и конец рабочего времени задачи
-    - **dates** - (*array*) массив дат, который может содержать:
-        - 7 дней недели (от 0 — воскресенье до 6 — суббота), где 1/true обозначает рабочий день, 0/false — нерабочий день
+- `data` - (*object*) [объект данных](guides/supported-data-formats.md) gantt. У каждой задачи есть следующие свойства: `id`, `open`, `parent`, `progress`, `start_date`, `text`, `resource`.
+Даты приведены в строковом формате `%Y-%m-%d %H:%i`. 
+- `config` - (*object*) объект [конфигурации](api/overview/properties-overview.md) gantt с настройками, полученными из файла проекта.
+- `resources` - (*array*) массив объектов (каждый имеет свойства: (*id: string, name: string, type: string, calendar: string*) ), которые представляют список ресурсов из файла проекта.
+- `worktime` - (*object*) объект, содержащий настройки рабочего времени из календаря проекта. Может содержать следующие атрибуты:
+    - `id` - (*string | number*) необязательно, идентификатор календаря
+    - `hours` - (*array*) массив глобальных рабочих часов, устанавливает начало и конец рабочего времени задачи
+    - `dates` - (*array*) массив дат, который может содержать:
+        - 7 дней недели (от `0` — воскресенье до `6` — суббота), где `1`/`true` обозначает рабочий день, а `0`/`false` — нерабочий день
         - другие записи — даты 
-- **calendars** - (*array*) массив конфигурационных объектов календарей для создания нового календаря. 
-    - **calendarConfig** - (*object*) конфигурационный объект календаря, который может содержать следующие атрибуты:
-        - **id** - (*string | number*) необязательно, идентификатор календаря
-        - **name** - (*string*) имя календаря
-        - **hours** - (*array*) массив глобальных рабочих часов, устанавливает начало и конец рабочего времени задач
-        - **dates** - (*array*) массив дат, который может содержать:
-            - 7 дней недели (от 0 — воскресенье до 6 — суббота), где 1/true обозначает рабочий день и 0/false — нерабочий день
+- `calendars` - (*array*) массив конфигурационных объектов календарей для создания нового календаря.
+    - `calendarConfig` - (*object*) конфигурационный объект календаря, который может содержать следующие атрибуты:
+        - `id` - (*string | number*) необязательно, идентификатор календаря
+        - `name` - (*string*) имя календаря
+        - `hours` - (*array*) массив глобальных рабочих часов, устанавливает начало и конец рабочего времени задач
+        - `dates` - (*array*) массив дат, который может содержать:
+            - 7 дней недели (от `0` — воскресенье до `6` — суббота), где `1`/`true` обозначает рабочий день, а `0`/`false` — нерабочий день
             - другие записи — даты
   
 ### Настройки импорта {#import-settings}
 
-#### Установка единицы продолжительности
+#### Установка единицы продолжительности {#setting-the-duration-unit}
 
-Чтобы задать ожидаемую единицу продолжительности, строка **durationUnit** ("minute", "hour", "day", "week", "month", "year") также может быть отправлена на сервер.
+Чтобы задать ожидаемую единицу продолжительности, на сервер также можно отправить строку `durationUnit` (`minute`, `hour`, `day`, `week`, `month`, `year`).
 
 ~~~html
 <form action="https://export.dhtmlx.com/gantt" method="POST" 
@@ -358,13 +360,13 @@ gantt.importFromMSProject({
 });
 ~~~
 
-#### Получение свойств проекта
+#### Получение свойств проекта {#getting-properties-of-the-project}
 
-Чтобы получить поля проекта, можно отправить на сервер входной параметр **projectProperties** с массивом необходимых полей.
-Он извлекает произвольные свойства [Project entity](https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/bb968652(v=office.12))
-во входящую в выходной объект конфигурации (**config**). Ниже приведён список поддерживаемых [properties](guides/msp-import-properties.md#project-properties).
+Чтобы получить поля проекта, можно отправить на сервер входной параметр `projectProperties` с массивом необходимых полей.
+Он извлекает произвольные свойства [сущности Project](https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/bb968652(v=office.12))
+в свойство `config` выходного объекта. Ниже приведён список поддерживаемых [свойств](guides/msp-import-properties.md#project-properties).
 
- - **projectProperties** - задаёт массив свойств проекта, которые должны попасть в ответ.
+ - `projectProperties` - задаёт массив свойств проекта, которые должны попасть в ответ.
 
 ~~~html
 <form action="https://export.dhtmlx.com/gantt" method="POST" 
@@ -393,10 +395,10 @@ gantt.importFromMSProject({
 
 #### Получение свойств задач {#getting-tasks-properties}
 
-Чтобы получить поля задач, можно отправить на сервер входной параметр **taskProperties** с массивом нужных полей.
-Он извлекает произвольные свойства [Task entities](https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/bb968652(v=office.12)). Ниже приводён список поддерживаемых [properties](guides/msp-import-properties.md#task-properties):
+Чтобы получить поля задач, можно отправить на сервер входной параметр `taskProperties` с массивом нужных полей.
+Он извлекает произвольные свойства [сущностей Task](https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/bb968652(v=office.12)). Ниже приведён список поддерживаемых [свойств](guides/msp-import-properties.md#task-properties):
 
- - **taskProperties** - указывает массив дополнительных свойств задач, которые нужно импортировать.
+ - `taskProperties` - указывает массив дополнительных свойств задач, которые нужно импортировать.
 
 
 ~~~html
@@ -431,11 +433,11 @@ gantt.attachEvent("onTaskLoading", (task) => {
 
 **Связанный пример**: [Gantt. Import and export MSP files with additional and extended task and resource properties](https://snippet.dhtmlx.com/rveo6ukz)
 
-#### Получение типов задач
+#### Получение типов задач {#getting-task-types}
 
-Следующая логика позволяет определить тип задачи: задачи типа Project имеют свойство Summary: "1", а задачи типа Milestone — Milestone: "1". Нужно импортировать данные с этими свойствами, а затем установить тип задачи в зависимости от этих свойств.
+Следующая логика позволяет определить тип задачи: задачи типа `Project` имеют свойство `Summary: "1"`, а задачи типа `Milestone` — свойство `Milestone: "1"`. Нужно импортировать данные с этими свойствами, а затем установить тип задачи в зависимости от этих свойств.
 
-Вызов импортируемой функции будет выглядеть так:
+Вызов функции импорта будет выглядеть так:
 
 ~~~js
 gantt.importFromMSProject({
@@ -475,10 +477,10 @@ gantt.attachEvent("onTaskLoading", (task) => {
 
 **Связанный пример**: [Gantt. Import MSP files. Get task type from properties](https://snippet.dhtmlx.com/sjka4br8)
 
-#### Добавление и настройка календарей
+#### Добавление и настройка календарей {#adding-and-adjusting-calendars}
 
-Обратите внимание, что календари не добавляются автоматически во время импорта. Их нужно добавлять с помощью метода [addCalendar()](api/method/addcalendar.md). 
-После этого следует задать настройки календаря через метод [setWorkTime()](api/method/setworktime.md). Например:
+Обратите внимание, что календари не добавляются автоматически во время импорта. Их нужно добавлять с помощью метода [`addCalendar()`](api/method/addcalendar.md).
+После этого следует задать настройки календаря через метод [`setWorkTime()`](api/method/setworktime.md). Например:
 
 ~~~js
 gantt.importFromMSProject({
@@ -530,9 +532,9 @@ gantt.importFromMSProject({
 
 **Связанный пример**: [Gantt. Calendars settings for export/import in MSProject and Primavera6](https://snippet.dhtmlx.com/668xqts7)
 
-#### Календари ресурсов
+#### Календари ресурсов {#resource-calendars}
 
-Если есть календари ресурсов, укажите их через свойство [gantt.config.resource_calendars](api/config/resource_calendars.md):
+Если есть календари ресурсов, укажите их через свойство [`resource_calendars`](api/config/resource_calendars.md):
 
 ~~~js
 gantt.importFromMSProject({
@@ -562,8 +564,8 @@ gantt.importFromMSProject({
 
 #### Ресурсы и назначения ресурсов {#resources-and-resource-assignments}
 
-Если в файле есть ресурсы, они попадают в массив **resources** во время импорта. Параметр календаря у свойства 
-**resources** задаёт календарь ресурса:
+Если в файле есть ресурсы, они попадают в массив `resources` во время импорта. Параметр `calendar` у свойства
+`resources` задаёт календарь ресурса:
 
 ~~~js
 {
@@ -574,8 +576,8 @@ gantt.importFromMSProject({
 }
 ~~~
 
-Если есть назначения ресурсов, они будут импортированы во время массива **assignments**, где объект назначения содержит параметры
-*resource_id: string* и *value: number*. Например:
+Если есть назначения ресурсов, они будут импортированы в массиве `assignments`, где объект назначения содержит параметры
+`resource_id: string` и `value: number`. Например:
 
 ~~~js
 {
@@ -635,15 +637,15 @@ gantt.importFromMSProject({
 
 Чтобы импортировать большие файлы с помощью собственного модуля экспорта, см. [Импорт больших файлов](guides/msp-export-module.md#import-of-large-files).
 
-## dhtmlxGantt против расчета времени в MS Project
+## Расчет времени в dhtmlxGantt и MS Project {#dhtmlxgantt-vs-ms-project-time-calculation}
 
 Существует принципиальная разница в том, как работают вычисления дат в dhtmlxGantt и MS Project, и в некоторых случаях это приводит к разным результатам.
 
-Различия также зависят от сочетания настроек, применяемых в gantt. Но вы можете изменить настройки gantt, что может повлиять на результаты расчетов:
+Различия также зависят от сочетания настроек, применяемых в gantt. Но вы можете изменить настройки gantt, влияющие на результаты расчетов:
 
-1. В первую очередь, различаются конверсии продолжительности между dhtmlxGantt и [MS Project](https://blog.epmainc.com/start-and-end-date-do-not-align-task-duration/).
+1. В первую очередь, различается преобразование продолжительности в dhtmlxGantt и [MS Project](https://blog.epmainc.com/start-and-end-date-do-not-align-task-duration/).
 
-Это можно обойти, указав *HoursPerDay* и *MinutesPerDay* при экспорте gantt в MS Project:
+Это можно обойти, указав `HoursPerDay` и `MinutesPerDay` при экспорте gantt в MS Project:
 
 ~~~js
 gantt.exportToMSProject({
@@ -654,7 +656,7 @@ gantt.exportToMSProject({
 });
 ~~~
 
-**Связанный пример**: [Export to MSProject без настроек "work_time"](https://snippet.dhtmlx.com/92fje5jq)
+**Связанный пример**: [Экспорт в MSProject без настроек "work_time"](https://snippet.dhtmlx.com/92fje5jq)
 
 2. Во-вторых, ваш проект может иметь отключённую настройку [work_time](guides/working-time.md):
 
@@ -677,18 +679,18 @@ gantt.setWorkTime({ day: 5, hours: [0, 24] });
 gantt.setWorkTime({ day: 6, hours: [0, 24] });
 ~~~
 
-3. Кроме того, вы можете заметить расхождение между датами элементов резюме, если вы указали [gantt.config.duration_unit](api/config/duration_unit.md) как "day":
+3. Кроме того, вы можете заметить расхождение между датами суммарных задач, если вы указали для [`gantt.config.duration_unit`](api/config/duration_unit.md) значение `day`:
 
 ~~~js
 gantt.config.duration_unit = "day";
 ~~~
 
-В этом случае gantt будет округлять продолжительности до общего количества дней. Но MS Project не будет этого делать и покажет дробные продолжительности. Например, верхний проект в gantt может иметь длительность 439, а в MS Project — 438.58.
+В этом случае gantt будет округлять продолжительности до общего количества дней. Но MS Project не будет этого делать и покажет дробные продолжительности. Например, у проекта верхнего уровня продолжительность составит 439 в gantt, но 438.58 в MS Project.
 
-Единственным обходным вариантом будет переключение [duration_unit](api/config/duration_unit.md) на часы:
+Единственным обходным вариантом будет переключение [`duration_unit`](api/config/duration_unit.md) на часы:
 
 ~~~js
 gantt.config.duration_unit = "hour";
 ~~~
 
-**Связанный пример**: [Export to MSProject без настроек "work_time"](https://snippet.dhtmlx.com/92fje5jq)
+**Связанный пример**: [Экспорт в MSProject без настроек "work_time"](https://snippet.dhtmlx.com/92fje5jq)

@@ -1,10 +1,12 @@
---- 
+---
 title: "React Gantt Hooks"
 sidebar_label: "Hooks"
 description: "Integrierte React-Hooks für DHTMLX Gantt – Ereignis-Abonnements, Ressourcenzuweisungen, Undo/Redo, Zoom, Auswahl, Datenspeicher und Berechnungen der Arbeitszeit."
 ---
 
 # React Gantt Hooks
+
+**Nur PRO** — `useResourceAssignments`, `useEffortDriven`, `useWBS` und `useTaskForm` sowie `useUndoRedo` und der Helfer `getDefaultTaskFormSections`. Verwenden Sie in Community `useGanttDatastore` nur für Aufgaben und Links. `useWorkTime` behandelt die gesamte Zeit als Arbeitszeit. Siehe die [Tabelle zur Wrapper-Verfügbarkeit](guides/editions-comparison.md#wrappers).
 
 Der Wrapper `@dhx/react-gantt` bietet eine Reihe von React-Hooks, die Ihre Komponenten mit den internen APIs von Gantt verbinden, ohne direkten Zugriff auf die Gantt-Instanz zu benötigen. Diese Hooks verwalten das Lebenszyklus-Management automatisch – Abonnements werden beim Mount erstellt und beim Unmount wieder entfernt.
 
@@ -22,7 +24,7 @@ function MyGanttApp() {
 }
 ~~~
 
-## useGanttEvent
+## useGanttEvent {#useganttevent}
 
 Abonniert ein Gantt-Ereignis mit automatisierter Lebenszyklus-Verwaltung. Der Handler wird beim Mount angehängt und beim Unmount wieder abgehängt.
 
@@ -35,13 +37,13 @@ import { useGanttEvent } from '@dhx/react-gantt';
 useGanttEvent(ganttRef, eventName, handler, options?)
 ~~~
 
-**Parameters:**
+**Parameter:**
 
 - `ganttRef` – Verweis auf die ReactGantt-Komponente
 - `eventName` – Der Gantt-Ereignisname (z. B. `'onAfterTaskUpdate'`, `'onStoreUpdated'`)
 - `handler` – Callback-Funktion
 - `options.target` – *(optional)* Zugriffsfunktion, die die Ereignisquelle aus der Gantt-Instanz ermittelt. Wird sie weggelassen, hängen die Ereignisse an der Gantt-Instanz selbst.
-  
+
 Funktioniert mit jedem Objekt, das `attachEvent`/`detachEvent` implementiert – die Gantt-Instanz, Erweiterungen, Datenspeicher und UI-Module:
 
 ~~~tsx
@@ -53,7 +55,7 @@ function MyComponent({ ganttRef }) {
     console.log('Task updated:', id);
   });
 
-  // Erweiterungs-Ereignisse – ein Ziel-Zugriff verwenden
+  // Erweiterungs-Ereignisse – einen Ziel-Accessor übergeben
   useGanttEvent(ganttRef, 'onAfterZoom', (level) => {
     console.log('Zoomed to level:', level);
   }, { target: (gantt) => gantt.ext.zoom });
@@ -67,9 +69,11 @@ function MyComponent({ ganttRef }) {
 }
 ~~~
 
-Wenn das Ereignis oder das Ziel nicht verfügbar ist (z. B. ein Plugin ist nicht aktiviert), tut der Hook nichts.
+Wenn das Ereignis oder das Ziel nicht verfügbar ist (z. B. ein Plugin ist nicht aktiviert), tut der Hook stillschweigend nichts.
 
-## useResourceAssignments
+## useResourceAssignments {#useresourceassignments}
+
+**Nur PRO.**
 
 Zugriff auf Gantts Ressourcen-Zuweisungs- und Ressourcenverwaltungs-Methoden.
 
@@ -77,9 +81,9 @@ Zugriff auf Gantts Ressourcen-Zuweisungs- und Ressourcenverwaltungs-Methoden.
 import { useResourceAssignments } from '@dhx/react-gantt';
 ~~~
 
-**Returns:** 
+**Rückgabewert:**
 
-- `getResourceAssignments(resourceId, taskId?)` – Brücke zu [](api/method/getresourceassignments.md). Gibt Zuweisungen für eine Ressource zurück, optional nach Task gefiltert.
+- `getResourceAssignments(resourceId, taskId?)` – Brücke zu [](api/method/getresourceassignments.md). Gibt Zuweisungen für eine Ressource zurück, optional nach Aufgabe gefiltert.
 - `getTaskResources(taskId)` – Brücke zu [](api/method/gettaskresources.md). Gibt eindeutige Ressourcen zurück, die einer Aufgabe zugewiesen sind.
 - `getTaskAssignments(taskId)` – Brücke zu [](api/method/gettaskassignments.md). Gibt alle Zuweisungen für eine Aufgabe zurück.
 - `getAllResources()` – Gibt alle Elemente aus dem Ressourcenspeicher zurück.
@@ -110,9 +114,9 @@ function ResourcePanel({ ganttRef, taskId }) {
     </div>
   );
 }
-~~~  
+~~~
 
-## useGanttDatastore
+## useGanttDatastore {#useganttdatastore}
 
 Nur-Lesezugriff auf jeden Gantt-Datenspeicher – Aufgaben, Verknüpfungen, Ressourcen, Zuweisungen, Baselines oder benutzerdefinierte Stores.
 
@@ -125,16 +129,16 @@ import { useGanttDatastore } from '@dhx/react-gantt';
 const store = useGanttDatastore<T>(ganttRef, storeName)
 ~~~
 
-**Returns:** 
+**Rückgabewert:**
 
-- `getItem(id)` – gibt ein einzelnes Item anhand der ID zurück
-- `getItems()` – gibt alle Items zurück
-- `hasChild(id)` – prüft, ob ein Item Kinder hat (Tree-Datenspeicher)
+- `getItem(id)` – gibt ein einzelnes Element anhand der ID zurück
+- `getItems()` – gibt alle Elemente zurück
+- `hasChild(id)` – prüft, ob ein Element Kinder hat (Tree-Datenspeicher)
 - `getChildren(id)` – gibt Kind-IDs zurück (Tree-Datenspeicher)
-- `eachItem(callback)` – iteriert durch alle Items im Datenspeicher
-- `find(filter)` – gibt Items zurück, die einer Prädikatsfunktion entsprechen
-- `count()` – gibt die Gesamtanzahl der Items zurück
-- `exists(id)` – prüft, ob ein Item existiert
+- `eachItem(callback)` – iteriert durch alle Elemente im Datenspeicher
+- `find(filter)` – gibt Elemente zurück, die einer Prädikatsfunktion entsprechen
+- `count()` – gibt die Gesamtanzahl der Elemente zurück
+- `exists(id)` – prüft, ob ein Element existiert
 
 ~~~tsx
 import { useGanttDatastore, ResourceItem } from '@dhx/react-gantt';
@@ -142,7 +146,7 @@ import { useGanttDatastore, ResourceItem } from '@dhx/react-gantt';
 function ResourceList({ ganttRef }) {
   const store = useGanttDatastore<ResourceItem>(ganttRef, 'resource');
 
-  // Finde alle Blatt-Ressourcen (kein Gruppe)
+  // Finde alle Blatt-Ressourcen (keine Gruppen)
   const individuals = store.find(r => !store.hasChild(r.id));
 
   // Durchlaufe alle Ressourcen
@@ -156,17 +160,19 @@ function ResourceList({ ganttRef }) {
     </ul>
   );
 }
-~~~  
+~~~
 
-## useUndoRedo
+## useUndoRedo {#useundoredo}
 
-Verfolgt den Zustand des Undo/Redo-Stapels und stellt Aktionen bereit. Abonniert automatisch Task- und Link-Änderungsereignisse, um den Zustand aktuell zu halten.
+**Nur PRO.**
+
+Verfolgt den Zustand des Undo/Redo-Stapels und stellt Aktionen bereit. Abonniert automatisch Änderungsereignisse von Aufgaben und Links, um den Zustand aktuell zu halten.
 
 ~~~ts
 import { useUndoRedo } from '@dhx/react-gantt';
 ~~~
 
-**Returns:** 
+**Rückgabewert:**
 
 - `canUndo` – `boolean`, wahr, wenn der Undo-Stack nicht leer ist
 - `canRedo` – `boolean`, wahr, wenn der Redo-Stack nicht leer ist
@@ -197,9 +203,9 @@ Das Undo-Plugin muss im `plugins`-Prop aktiviert sein, damit dieser Hook funktio
 ~~~
 :::
 
-## useZoom
+## useZoom {#usezoom}
 
-Verwaltet Timeline-Zoomstufen und verfolgt den aktuellen Zoom-Status. Der Zoom-Extension wird automatisch initialisiert.
+Verwaltet Timeline-Zoomstufen und verfolgt den aktuellen Zoom-Status. Die Zoom-Erweiterung wird automatisch initialisiert.
 
 ~~~ts
 import { useZoom } from '@dhx/react-gantt';
@@ -210,12 +216,12 @@ import { useZoom } from '@dhx/react-gantt';
 const zoom = useZoom(ganttRef, levels?)
 ~~~
 
-**Parameters:**
+**Parameter:**
 
 - `ganttRef` – Verweis auf die ReactGantt-Komponente
-- `levels` – *(optional)* Array von Zoom-Stufen-Konfigurationen. Standardmäßig 5 integrierte Stufen: Tag, Woche, Monat, Quartal, Jahr.
+- `levels` - *(optional)* Array von `ZoomLevel`-Konfigurationen. Standardmäßig 5 integrierte Stufen: Tag, Woche, Monat, Quartal, Jahr.
 
-**Returns:** 
+**Rückgabewert:**
 
 - `currentLevel` – Name der aktiven Zoom-Stufe
 - `levels` – die Zoom-Stufen-Konfigurationen
@@ -249,7 +255,7 @@ Sie können benutzerdefinierte Zoom-Stufen bereitstellen:
 const customLevels = [
   {
     name: 'sprint',
-    label: 'Sprint (2 Wochen)',
+    label: 'Sprint (2 weeks)',
     scale_height: 60,
     min_column_width: 70,
     scales: [
@@ -263,17 +269,40 @@ const customLevels = [
 const zoom = useZoom(ganttRef, customLevels);
 ~~~
 
-## useSelection
+Das Argument `levels` ist reaktiv: Wenn Sie einen anderen Satz von Stufen übergeben, wendet der Hook ihn erneut auf das Diagramm an. Die aktuell aktive Stufe wird beibehalten, wenn der neue Satz eine Stufe mit demselben `name` enthält, andernfalls wird die nächstliegende Zoom-Tiefe verwendet:
 
-Verfolgt, welcher Task im Gantt-Diagramm aktuell ausgewählt ist.
+~~~tsx
+const [zoomLevels, setZoomLevels] = useState(quarterlyLevels);
+
+const { currentLevel, levels, setLevel } = useZoom(ganttRef, zoomLevels);
+
+// the chart switches to the new scales, "month" stays active if both sets define it
+<button onClick={() => setZoomLevels(monthlyLevels)}>Monthly scales</button>
+~~~
+
+:::tip
+Das Array bei jedem Rendern inline neu aufzubauen ist unbedenklich - der Hook vergleicht die Stufendefinitionen nach ihrem Wert, sodass die Erweiterung nur zurückgesetzt wird, wenn sie sich tatsächlich ändern.
+:::
+
+:::info
+`ZoomLevel` ist derselbe Typ, den die [`zoom`-Konfiguration](guides/zoom.md#zoom-levels) verwendet, sodass ein Stufen-Array von `useZoom` und `config.zoom` gemeinsam genutzt werden kann:
+
+~~~tsx
+import type { ZoomLevel } from '@dhx/react-gantt';
+~~~
+:::
+
+## useSelection {#useselection}
+
+Verfolgt, welche Aufgabe im Gantt-Diagramm aktuell ausgewählt ist.
 
 ~~~ts
 import { useSelection } from '@dhx/react-gantt';
 ~~~
 
-**Returns:** 
+**Rückgabewert:**
 
-- `selectedId` – Die ID des aktuell ausgewählten Tasks, oder `null`, wenn nichts ausgewählt ist
+- `selectedId` – die ID der aktuell ausgewählten Aufgabe, oder `null`, wenn nichts ausgewählt ist
 
 ~~~tsx
 import { useSelection } from '@dhx/react-gantt';
@@ -281,13 +310,15 @@ import { useSelection } from '@dhx/react-gantt';
 function TaskDetails({ ganttRef }) {
   const { selectedId } = useSelection(ganttRef);
 
-  if (!selectedId) return <p>Wählen Sie einen Task, um Details zu sehen.</p>;
+  if (!selectedId) return <p>Select a task to see details.</p>;
 
-  return <p>Ausgewählter Task: {selectedId}</p>;
+  return <p>Selected task: {selectedId}</p>;
 }
 ~~~
 
-## useWBS
+## useWBS {#usewbs}
+
+**Nur PRO.**
 
 Verwenden Sie `useWBS(ganttRef)`, um [gespeicherte WBS-Codes](guides/wbs-and-task-numbering.md) im React-Wrapper zu lesen und zu bearbeiten. Aktivieren Sie die Erweiterung mit `plugins={{ wbs: true }}`.
 
@@ -312,15 +343,15 @@ export function ProjectGantt() {
 
 Der Hook stellt die Operationen für gespeicherte Codes, Nachschlagefunktionen für Gliederungsnummern und `lastOperation` bereit, das aktualisiert wird, wenn eine angewendete WBS-Operation Codes ändert. Verwenden Sie die Gantt-Instanz, um Zeilennummern zu lesen.
 
-## useWorkTime
+## useWorkTime {#useworktime}
 
-Brücke zu den integrierten Arbeitszeitberechnungsfunktionen von Gantt. Verwenden Sie dies, um Nicht-Arbeitszeiten hervorzuheben und Datumsberechnungen zu tätigen, die Arbeitskalender berücksichtigen.
+Brücke zu den integrierten Arbeitszeitberechnungsfunktionen von Gantt. Verwenden Sie dies, um Nicht-Arbeitszeiten hervorzuheben und Datumsberechnungen durchzuführen, die Arbeitskalender berücksichtigen.
 
 ~~~ts
 import { useWorkTime } from '@dhx/react-gantt';
 ~~~
 
-**Returns:**
+**Rückgabewert:**
 
 - `isWorkTime({ date, unit?, task? })` – Brücke zu [](api/method/isworktime.md)
 - `calculateEndDate({ start, duration, unit?, task? })` – Brücke zu [](api/method/calculateenddate.md)
@@ -346,9 +377,11 @@ function GanttWithWeekends() {
 
 ## useEffortDriven {#useeffortdriven}
 
+**Nur PRO.**
+
 Verwenden Sie `useEffortDriven(ganttRef)` mit einem Diagramm, das für [aufwandsgesteuerte Aufgaben](guides/effort-driven-tasks.md) konfiguriert ist. Rufen Sie die zurückgegebenen Helfer aus Callbacks auf, nachdem das Diagramm gemountet wurde.
 
-| Helper | Wirkung |
+| Helfer | Wirkung |
 | --- | --- |
 | `isEnabled()` | Gibt zurück, ob Aufwandsberechnungen aktiviert sind. |
 | `getTaskWork(id)`, `setWork(id, work)` | Liest oder setzt den Aufwand einer Aufgabe in der konfigurierten Arbeitseinheit. |
@@ -380,9 +413,9 @@ function EffortChart({ config, tasks, resources }: Pick<ReactGanttProps, "config
 
 Dieses Beispiel geht davon aus, dass Aufgabe `1` existiert und `config.effort` Aufwandsberechnungen in Stunden aktiviert.
 
-## Composing hooks
+## Kombinieren von Hooks {#composing-hooks}
 
-Erstellen Sie domänenspezifische Hooks, indem Sie die integrierten Hooks kombinieren. Zum Beispiel ein Hook für Ressourcendiagramme:
+Erstellen Sie domänenspezifische Hooks, indem Sie die integrierten Hooks kombinieren. Zum Beispiel ein Hook für ein Ressourcenhistogramm:
 
 ~~~ts
 import { useMemo, useCallback } from 'react';
@@ -413,9 +446,9 @@ export function useResourceHistogram(ganttRef) {
 }
 ~~~
 
-## Direkter Zugriff auf die Gantt-Instanz
+## Direkter Zugriff auf die Gantt-Instanz {#direct-access-to-gantt-instance}
 
-Während Hooks die meisten fortgeschrittenen Anforderungen abdecken, können Sie die gesamte Gantt-Instanz weiterhin direkt über eine Referenz zugreifen:
+Obwohl Hooks die meisten fortgeschrittenen Anforderungen abdecken, können Sie weiterhin direkt über eine Referenz auf die gesamte Gantt-Instanz zugreifen:
 
 ~~~tsx
 import { useRef, useEffect } from 'react';

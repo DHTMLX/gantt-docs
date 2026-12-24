@@ -14,17 +14,17 @@ sidebar_label: "Excel"
 Существует несколько сервисов экспорта. Их можно установить на вашем компьютере и локально экспортировать диаграмму Gantt в Excel. Обратите внимание, что сервисы экспорта не входят в пакет Gantt; 
 прочитайте [соответствующую статью](https://dhtmlx.com/docs/products/dhtmlxGantt/export.shtml), чтобы узнать условия использования каждого из них.
 
-## Ограничения онлайн-сервиса экспорта
+## Ограничения онлайн-сервиса экспорта {#online-export-service-restrictions}
 
 :::note
 У онлайн-сервиса экспорта есть ограничения по времени и размеру запроса. См. [Ограничения онлайн-сервиса экспорта](guides/export-common.md#service-limits).
 :::
 
-## Использование модулей экспорта
+## Использование модулей экспорта {#using-export-modules}
 
 Чтобы экспортировать большие диаграммы, экспортировать без ограничений онлайн-сервиса экспорта или хранить данные в своей сети, установите [модуль экспорта](guides/export-modules.md) на собственный сервер. Подробнее об использовании [модуля экспорта для PDF, PNG, Excel и iCal](guides/pdf-export-module.md).
 
-## Экспорт в Excel
+## Экспорт в Excel {#export-to-excel}
 
 Чтобы экспортировать данные из диаграммы Gantt в документ Excel, выполните следующее:
 
@@ -65,7 +65,7 @@ gantt.plugins({
   
   
 
-#### Параметры метода экспорта
+#### Параметры метода экспорта {#parameters-of-the-export-method}
 
 Метод **exportToExcel()** принимает в качестве параметра объект с несколькими свойствами (все свойства являются необязательными):
 
@@ -78,12 +78,12 @@ gantt.plugins({
 - **server** - (*string*) задаёт конечную точку API для запроса. Может использоваться с локальной установкой сервиса экспорта. Значение по умолчанию: `https://export.dhtmlx.com/gantt`
 - **raw** - (*boolean*) определяет способ экспорта данных Gantt. По умолчанию *false*. Подробнее см. в разделе [Экспорт отфильтрованных задач и скрытых столбцов](#exporting-filtered-tasks-and-hidden-columns)
 - **callback** - (*function*) если вы хотите получить URL для загрузки сгенерированного файла XLSX, можно использовать свойство callback. Оно получает JSON-объект с полем url
-- **visual** - (*boolean*) добавляет на экспортируемый документ Excel шкалу времени. По умолчанию false
+- **visual** - (*boolean*) добавляет в экспортируемый документ Excel диаграмму временной шкалы. По умолчанию *false*
 - **cellColors** - (*boolean*) если установить в *true*, ячейки экспортируемого документа будут иметь цвета, определённые шаблоном [timeline_cell_class](api/template/timeline_cell_class.md), экспортируются свойства *color* и *background-color*
-- **data** - (*object*) задаёт произвольный источник данных, который будет представлен в экспортируемой диаграмме Gantt
+- **data** - (*object*) задаёт произвольный источник данных, который будет представлен в экспортируемой диаграмме Ганта
 - **date_format** - (*string*) задаёт формат отображения даты в экспортируемом документе Excel. Полный список доступных кодов формата можно посмотреть [здесь](api/method/exporttoexcel.md).        
 
-~~~jsx title="Вызов метода экспорта с необязательными свойствами"
+~~~jsx title="Calling the export method with optional properties" 
 gantt.exportToExcel({
     name: "document.xlsx", 
     columns:[
@@ -101,7 +101,7 @@ gantt.exportToExcel({
 });
 ~~~
 
-#### Значения даты по умолчанию
+#### Значения даты по умолчанию {#default-date-parameters}
 
 Модуль экспорта ожидает, что столбцы **start_date** и **end_date** будут иметь тип *Date*, а столбец **duration** — тип *number*. 
 
@@ -127,7 +127,7 @@ gantt.config.columns = [
 
 Иначе данные Gantt не будут экспортированы. [Посмотрите соответствующий пример](https://snippet.dhtmlx.com/q1lhyvt3).
 
-### Установка пользовательского источника данных для экспорта
+### Установка пользовательского источника данных для экспорта {#setting-a-custom-data-source-to-export}
 
 Чтобы экспортировать диаграмму Gantt с набором пользовательских данных (то есть не теми данными, что отображаются в исходной диаграмме Gantt), используйте свойство **data** в параметре метода [exportToExcel](api/method/exporttoexcel.md):
 
@@ -203,8 +203,8 @@ gantt.exportToExcel({
 
 Чтобы преобразовать Excel-файл, необходимо отправить следующий запрос в сервис экспорта:
 
-- Request URL - `https://export.dhtmlx.com/gantt`
-- Request Method - **POST**
+- URL запроса - `https://export.dhtmlx.com/gantt`
+- Метод запроса - **POST**
 - Content-Type - **multipart/form-data**
 
 Параметры запроса:
@@ -237,19 +237,19 @@ gantt.importFromExcel({
 ~~~
 
 
-**Связанный пример**: [Импорт Excel файла](https://docs.dhtmlx.com/gantt/samples/08_api/21_load_from_excel.html)
+**Связанный пример**: [Импорт Excel-файла](https://docs.dhtmlx.com/gantt/samples/08_api/21_load_from_excel.html)
 
 
-Где *file* — экземпляр [File](https://developer.mozilla.org/en-US/docs/Web/API/File), который должен содержать Excel (xlsx) файл.
+Где *file* — экземпляр [File](https://developer.mozilla.org/en-US/docs/Web/API/File), который должен содержать файл Excel (xlsx).
 
 :::note
 **gantt.importFromExcel** требует поддержки HTML5 File API.
 :::
 
 
-### Ответ
+### Ответ {#response}
 
-Ответ будет содержать JSON-массива объектов:
+Ответ будет содержать JSON с массивом объектов:
 
 ~~~js
 [
@@ -265,7 +265,7 @@ gantt.importFromExcel({
 - Даты сериализуются в формате "%Y-%m-%d %H:%i". 
 
 
-### Настройки импорта
+### Настройки импорта {#import-settings}
 
 - Сервис импорта ожидает, что первая строка импортируемого листа будет заголовочной строкой, содержащей имена столбцов.
 - По умолчанию сервис возвращает первый лист документа. Чтобы вернуть другой лист, используйте параметр **sheet** (нумерация с нуля)
@@ -274,7 +274,7 @@ gantt.importFromExcel({
 gantt.importFromExcel({
     server: "https://export.dhtmlx.com/gantt",
     data: file,
-    sheet: 2, // выводя третий лист
+    sheet: 2, // вывод третьего листа
     callback: (rows) => {}
 });
 ~~~

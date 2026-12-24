@@ -1,21 +1,21 @@
 ---
 title: Использование Vue Gantt с Pinia
 sidebar_label: Pinia
-description: "Пошаговая интеграция Pinia для Vue Gantt: структура хранилища, связывание обратных вызовов и необязательный откат/повтор на уровне хранилища."
+description: "Пошаговая интеграция Pinia для Vue Gantt: структура хранилища, связывание колбэков и необязательный откат/повтор на уровне хранилища."
 ---
 
 # Руководство по Vue Gantt + Pinia
 
-Это руководство демонстрирует интеграцию Vue Gantt на основе хранилища с использованием Pinia. Архитектура остается такой же, как и в открытых примерах Vue: хранилище владеет `tasks` и `links`, обёрточные колбэки отправляют редактирования диаграммы обратно в хранилище.
+Это руководство демонстрирует интеграцию Vue Gantt на основе хранилища с использованием Pinia. Архитектура остается такой же, как и в открытых примерах Vue: хранилище владеет `tasks` и `links`, а колбэки обёртки передают изменения, внесённые в диаграмме, обратно в хранилище.
 
-## Требования
+## Требования {#prerequisites}
 
 - Проект на Vue 3
 - Установлен Pinia (или есть разрешение добавить его)
 - Установлен пакет Vue Gantt
-- Базовое чтение статьи [Основы привязки данных и управления состоянием](integrations/vue/state/state-management-basics.md)
+- Базовое знакомство со статьёй [Основы привязки данных и управления состоянием](integrations/vue/state/state-management-basics.md)
 
-## 1. Установка и регистрация Pinia
+## 1. Установка и регистрация Pinia {#1-install-and-register-pinia}
 
 Если Pinia ещё не установлен:
 
@@ -33,9 +33,9 @@ import App from "./App.vue";
 createApp(App).use(createPinia()).mount("#app");
 ~~~
 
-## 2. Установка Vue Gantt
+## 2. Установка Vue Gantt {#2-install-vue-gantt}
 
-Установите Vue Gantt согласно руководству по установке [Vue Gantt installation guide](integrations/vue/installation.md).
+Установите Vue Gantt согласно [руководству по установке Vue Gantt](integrations/vue/installation.md).
 
 В этом руководстве мы используем пробный пакет:
 
@@ -49,9 +49,9 @@ npm install @dhtmlx/trial-vue-gantt
 yarn add @dhtmlx/trial-vue-gantt
 ~~~
 
-Если вы уже используете Professional пакет, замените `@dhtmlx/trial-vue-gantt` на `@dhx/vue-gantt` в командах и импортах.
+Если вы уже используете пакет Professional, замените `@dhtmlx/trial-vue-gantt` на `@dhx/vue-gantt` в командах и импортах.
 
-## 3. Добавление Demo данных
+## 3. Добавление демонстрационных данных {#3-add-demo-data}
 
 Создайте `src/demoData.ts`:
 
@@ -82,7 +82,7 @@ export const tasks: SerializedTask[] = [
 export const links: SerializedLink[] = [{ id: 1, source: 1, target: 2, type: "0" }];
 ~~~
 
-## 4. Создание базового хранилища Gantt
+## 4. Создание базового хранилища Gantt {#4-create-a-basic-gantt-store}
 
 Создайте `src/stores/ganttStore.ts`:
 
@@ -171,13 +171,13 @@ export const useGanttStore = defineStore("gantt", {
 });
 ~~~
 
-Этот стор держит единственный источник истины:
+Это хранилище поддерживает единый источник истины:
 
 - `tasks` и `links` — канонические данные
 - `config` — производное состояние
 - `applyBatch` — точка входа для обёрточного колбэка
 
-## 5. Связывание состояния хранилища с `VueGantt`
+## 5. Связывание состояния хранилища с `VueGantt` {#5-bind-store-state-to-vuegantt}
 
 Создайте `src/components/GanttChart.vue`:
 
@@ -216,13 +216,13 @@ const setZoom = (level: "day" | "month" | "year") => {
 </template>
 ~~~
 
-Это ядро соединения:
+Это основная связка с обёрткой:
 
-- значения хранилища → свойства обёртки
+- значения хранилища → пропсы обёртки
 - `batchSave` → действие хранилища
-- действие хранилища → новое состояние → свойства обёртки снова
+- действие хранилища → новое состояние → снова пропсы обёртки
 
-## 6. Рендер Gantt в оболочке приложения
+## 6. Рендер Gantt в оболочке приложения {#6-render-gantt-in-the-app-shell}
 
 Замените `src/App.vue`:
 
@@ -238,27 +238,27 @@ import GanttChart from "./components/GanttChart.vue";
 </template>
 ~~~
 
-## 7. Проверка потока данных
+## 7. Проверка потока данных {#7-verify-the-data-flow}
 
 Используйте этот порядок для предсказуемого обновления:
 
-1. Хранилище экспонирует `tasks`, `links` и производное `config`.
+1. Хранилище предоставляет `tasks`, `links` и производное `config`.
 2. `VueGantt` отрисовывается по пропсам.
-3. Редактирования пользователя на диаграмме инициируют `data.batchSave`.
-4. Действие хранилища (`applyBatch`) сливает изменения.
+3. Изменения, вносимые пользователем в диаграмме, вызывают `data.batchSave`.
+4. Действие хранилища (`applyBatch`) объединяет изменения.
 5. Обновлённое состояние снова попадает в `VueGantt`.
 
 Не смешивайте это с прямыми мутациями экземпляра, если вы не обновляете также хранилище.
 
-## 8. (Необязательно) Добавление Undo/Redo на уровне хранилища
+## 8. (Необязательно) Добавление Undo/Redo на уровне хранилища {#8-optional-add-store-level-undoredo}
 
-Используйте это, если нужен откат/повтор, сохраняя Pinia как источник истины.
+Используйте этот вариант, если вам нужен откат/повтор, а источником истины должно оставаться хранилище Pinia.
 
 В этом режиме не включайте `gantt.plugins({ undo: true })`.
 
-### 8.1 Заменить хранилище версией с историей
+### 8.1 Замена хранилища версией с историей {#81-replace-the-store-with-a-history-version}
 
-Замените хранилище на шаге 2 на эту версию.
+Замените хранилище из шага 2 этой версией.
 Она хранит состояние с типами `SerializedTask[]` / `SerializedLink[]` и избегает приведения `as any` при клонировании дат.
 
 ~~~ts title="src/stores/ganttStore.ts"
@@ -427,7 +427,7 @@ export const useGanttStore = defineStore("gantt", {
 });
 ~~~
 
-### 8.2 Добавление кнопок Undo/Redo в компонент
+### 8.2 Добавление кнопок Undo/Redo в компонент {#82-add-undoredo-buttons-to-the-component}
 
 Обновите `src/components/GanttChart.vue`:
 
@@ -454,11 +454,11 @@ const setZoom = (level: "day" | "month" | "year") => {
 <template>
   <section>
     <div style="display:flex; gap:8px; margin-bottom:10px;">
-      <button type="button" :disabled="!canUndo" @click="store.undo()">Отменить</button>
-      <button type="button" :disabled="!canRedo" @click="store.redo()">Повторить</button>
-      <button type="button" :class="{ active: zoomLevel === 'day' }" @click="setZoom('day')">День</button>
-      <button type="button" :class="{ active: zoomLevel === 'month' }" @click="setZoom('month')">Месяц</button>
-      <button type="button" :class="{ active: zoomLevel === 'year' }" @click="setZoom('year')">Год</button>
+      <button type="button" :disabled="!canUndo" @click="store.undo()">Undo</button>
+      <button type="button" :disabled="!canRedo" @click="store.redo()">Redo</button>
+      <button type="button" :class="{ active: zoomLevel === 'day' }" @click="setZoom('day')">Day</button>
+      <button type="button" :class="{ active: zoomLevel === 'month' }" @click="setZoom('month')">Month</button>
+      <button type="button" :class="{ active: zoomLevel === 'year' }" @click="setZoom('year')">Year</button>
     </div>
 
     <div style="height: 80vh;">
@@ -468,7 +468,7 @@ const setZoom = (level: "day" | "month" | "year") => {
 </template>
 ~~~
 
-### 8.3 Почему здесь используется история на уровне хранилища
+### 8.3 Почему здесь используется история на уровне хранилища {#83-why-this-uses-store-level-history}
 
 Используйте историю на уровне хранилища, потому что хранилище является источником истины:
 
@@ -477,27 +477,27 @@ const setZoom = (level: "day" | "month" | "year") => {
 - любое новое изменение автоматически очищает историю повторов
 - вы избегаете двух независимых систем истории
 
-## Результат
+## Результат {#result}
 
 Теперь у вас интеграция на базе Pinia, где:
 
 - Pinia владеет `tasks` и `links`
 - `data.batchSave` применяет изменения диаграммы к хранилищу
 - `VueGantt` повторно рендерится на основе состояния хранилища
-- отмена/повтор можно добавить без смены владения на экземпляр Gantt
+- отмену/повтор можно добавить, не передавая владение данными экземпляру Gantt
 
-## Распространенные ошибки
+## Распространенные ошибки {#common-pitfalls}
 
 - Замена состояния хранилища на устаревшие снимки API после редактирования диаграммы
-- Использование `data.save` для операций с высоким объемом данных, когда `batchSave` лучше подходит
+- Использование `data.save` для операций с большим объемом данных, когда лучше подходит `batchSave`
 - Смешение владения хранилищем с прямыми мутациями экземпляра и отсутствие согласования состояния
 - Включение встроенного плагина Undo для Gantt вместе с историей на уровне хранилища
 
-## Репозиторий Demo на GitHub
+## Демонстрационный репозиторий на GitHub {#github-demo-repository}
 
 Полноценный рабочий проект, следующий этому руководству, доступен [на GitHub](https://github.com/DHTMLX/vue-gantt-pinia-starter).
 
-## Что читать дальше
+## Что читать дальше {#what-to-read-next}
 
 - [Основы привязки данных и управления состоянием](integrations/vue/state/state-management-basics.md)
 - [Справочник по конфигурации](integrations/vue/configuration-props.md)

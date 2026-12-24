@@ -6,20 +6,20 @@ description: "gibt die ID der vorherigen Aufgabe auf derselben Ebene zurück"
 
 # getPrevSibling
 
-### Description
+### Description {#description}
 
 @short: Gibt die ID der vorherigen Aufgabe auf derselben Ebene zurück
 
 @signature: getPrevSibling: (id: string | number) =\> string | number
 
-### Parameters
+### Parameters {#parameters}
 
 - `id` - (erforderlich) *string | number* -   die Aufgaben-ID
 
-### Returns
+### Returns {#returns}
 - ` prevSibling` - (string, number) - die ID des vorherigen Geschwisterelements
 
-### Example
+### Example {#example}
 
 ~~~jsx
 const tasks = {
@@ -39,12 +39,13 @@ gantt.getPrevSibling("t_2"); ->  "t_1" /*!*/
 gantt.getPrevSibling("t_1"); ->  null (falls kein vorheriges Geschwisterelement) /*!*/
 ~~~
 
-### Related API
+### Related API {#related-api}
 - [getNextSibling](api/method/getnextsibling.md)
 - [getSiblings](api/method/getsiblings.md)
 - [getParent](api/method/getparent.md)
 - [hasChild](api/method/haschild.md)
 - [getChildren](api/method/getchildren.md)
 
-### Related Guides
+### Related Guides {#related-guides}
 - [Task Parent/Child](guides/task-tree-operations.md)
+

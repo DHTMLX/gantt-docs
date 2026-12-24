@@ -1,21 +1,21 @@
 ---
 title: Verwendung von React Gantt mit TanStack Query
 sidebar_label: TanStack Query
-description: 'Erfahren Sie, wie Sie den Gantt-Serverzustand mit TanStack Query verwalten, Mutationen an den `data.save`-Callback anbinden und ihn mit einem leichten Zustandsspeicher (Zustand) für Undo/Redo-History und UI-Konfiguration kombinieren.'
+description: 'Erfahren Sie, wie Sie den Gantt-Serverzustand mit TanStack Query verwalten, Mutationen an den data.save-Callback anbinden und ihn mit einem leichtgewichtigen Zustand-Store für Undo/Redo-History und UI-Konfiguration kombinieren.'
 ---
 
 # React Gantt - Tutorial zu TanStack Query
 
-Dieses Tutorial führt Sie durch die Erstellung einer React-TypeScript-Anwendung mit Vite, der Integration der DHTMLX React Gantt-Komponente und der Verwaltung des Serverzustands mit TanStack Query. Ein kleines Zustand-Speicher-Setup (Zustand) kümmert sich um den lokalen UI-Zustand – Undo/Redo-Historie und Zoom-Konfiguration.
+Dieses Tutorial führt Sie durch die Erstellung einer React-TypeScript-Anwendung mit Vite, die Integration der DHTMLX React Gantt-Komponente und die Verwaltung des Serverzustands mit TanStack Query. Ein kleiner Zustand-Store kümmert sich um den lokalen UI-Zustand – Undo/Redo-Historie und Zoom-Konfiguration.
 
-Der Fokus dieses Tutorials liegt auf der **Client-seitigen Integration**: wie TanStack Query Daten abruft, wie Mutationen an den Gantt-`data.save`-Callback gebunden werden und wie der Abfrage-Cache als einzige Quelle der Wahrheit für die Gantt-Daten genutzt wird. Das im Demo enthaltene Backend ist absichtlich minimal – es verwendet eine lokale JSON-Datei als Speicherung statt einer echten Datenbank. Das genügt, um eine lauffähige REST-API zu demonstrieren, ohne eine irrelevante Infrastruktur hinzuzufügen. In einer Produktionsanwendung würden Sie sie durch jede von Ihnen bevorzugte persistente Speichermlösung ersetzen.
+Der Fokus dieses Tutorials liegt auf der **clientseitigen Integration**: wie TanStack Query Daten abruft, wie Mutationen an den Gantt-`data.save`-Callback gebunden werden und wie der Abfrage-Cache als einzige Quelle der Wahrheit für die Gantt-Daten genutzt wird. Das in der Demo enthaltene Backend ist absichtlich minimal – es verwendet eine lokale JSON-Datei als Speicher statt einer echten Datenbank. Das genügt, um eine lauffähige REST-API zu demonstrieren, ohne zusätzliche, nicht zum Thema gehörende Infrastruktur hinzuzufügen. In einer Produktionsanwendung würden Sie sie durch eine beliebige persistente Speicherlösung Ihrer Wahl ersetzen.
 
-## Voraussetzungen
+## Voraussetzungen {#prerequisites}
 
 - Grundkenntnisse in React, TypeScript, Vite und TanStack Query
-- Empfohlen: lesen Sie [](integrations/react/state/state-management-basics.md), um den Bindungsmodus der Datenbindung und den `data.save`-Callback kennenzulernen, auf dem dieses Tutorial aufbaut.
+- Empfohlen: Lesen Sie [](integrations/react/state/state-management-basics.md), um den Datenbindungsmodus und den `data.save`-Callback kennenzulernen, auf dem dieses Tutorial aufbaut.
 
-## Schnelleinrichtung – Projekt erstellen
+## Schnelleinrichtung – Projekt erstellen {#quick-setup---create-the-project}
 
 Bevor Sie beginnen, installieren Sie [Node.js](https://nodejs.org/en/).
 
@@ -56,7 +56,7 @@ yarn add -D tsx nodemon @types/express @types/node
 
 Dann müssen wir das React Gantt-Paket installieren.
 
-### React Gantt installieren
+### React Gantt installieren {#installing-react-gantt}
 
 Installieren Sie React Gantt wie im [React Gantt-Installationsleitfaden](integrations/react/installation.md) beschrieben.
 
@@ -103,7 +103,7 @@ Damit Gantt den gesamten Platz des Bodys einnimmt, müssen Sie die Standardstile
 
 :::
 
-## Bereitstellung von Beispiel-Daten und Konfiguration
+## Bereitstellung von Beispiel-Daten und Konfiguration {#setting-up-sample-data-and-configuration}
 
 Erstellen Sie `src/seed/Seed.ts` mit der Gantt-Zoom-Konfiguration:
 
@@ -130,7 +130,7 @@ export const defaultZoomLevels: NonNullable<GanttConfig['zoom']> = {
 };
 ```
 
-Erstellen Sie außerdem `src/seed/data.json` mit den anfänglichen Aufgaben und Verbindungen, die der Backend-Server bereitstellt:
+Erstellen Sie außerdem `src/seed/data.json` mit den anfänglichen Aufgaben und Links, die das Backend bereitstellt:
 
 ```json
 {
@@ -238,13 +238,13 @@ Erstellen Sie außerdem `src/seed/data.json` mit den anfänglichen Aufgaben und 
 }
 ```
 
-## Aufbau des Backend-Servers
+## Aufbau des Backend-Servers {#building-the-backend-server}
 
 :::note
-Der unten gezeigte Server ist eine Demo-Erleichterung, kein Produktions-Empfehlung. Er speichert alle Daten in einer einzigen JSON-Datei, damit Sie das gesamte Tutorial ohne das Einrichten einer Datenbank ausführen können. Ersetzen Sie ihn durch eine echte Persistenzschicht – PostgreSQL, MongoDB, eine Cloud-API usw. – wenn Sie eine Produktionsanwendung bauen. Die client-seitige TanStack Query-Integration bleibt unabhängig davon gleich, welches Backend verwendet wird.
+Der unten gezeigte Server ist eine Vereinfachung für die Demo, keine Empfehlung für den Produktiveinsatz. Er speichert alle Daten in einer einzigen JSON-Datei, damit Sie das gesamte Tutorial ohne das Einrichten einer Datenbank ausführen können. Ersetzen Sie ihn durch eine echte Persistenzschicht – PostgreSQL, MongoDB, eine Cloud-API usw. – wenn Sie eine Produktionsanwendung bauen. Die clientseitige TanStack Query-Integration bleibt unabhängig davon gleich, welches Backend verwendet wird.
 :::
 
-Erstellen Sie `src/server.ts`. Dies ist ein leichter Express-Server, der eine JSON-Datei liest und schreibt, um eine echte REST-API zu simulieren:
+Erstellen Sie `src/server.ts`. Dies ist ein leichtgewichtiger Express-Server, der eine JSON-Datei liest und schreibt, um eine echte REST-API zu simulieren:
 
 ```ts
 import express from 'express';
@@ -342,19 +342,19 @@ Die Server-Endpunkte sehen so aus:
 
 | Methode | Pfad         | Aktion                                 |
 | ------ | ------------ | -------------------------------------- |
-| GET    | `/data`      | Gibt alle Tasks und Links zurück          |
+| GET    | `/data`      | Gibt alle Aufgaben und Links zurück            |
 | POST   | `/tasks`     | Erzeugt eine Aufgabe, weist eine stabile DB-ID zu |
-| PUT    | `/tasks/:id` | Aktualisiert eine Aufgabe                |
-| DELETE | `/tasks/:id` | Löscht eine Aufgabe                    |
+| PUT    | `/tasks/:id` | Aktualisiert eine Aufgabe                         |
+| DELETE | `/tasks/:id` | Löscht eine Aufgabe                         |
 | POST   | `/links`     | Erzeugt einen Link, weist eine stabile DB-ID zu |
-| PUT    | `/links/:id` | Aktualisiert einen Link                |
-| DELETE | `/links/:id` | Löscht einen Link                       |
+| PUT    | `/links/:id` | Aktualisiert einen Link                         |
+| DELETE | `/links/:id` | Löscht einen Link                         |
 
-Wenn eine Aufgabe oder ein Link erstellt wird, fügt der Server dem client-seitig generierten Id den Präfix `DB_ID:` hinzu und gibt den neuen Datensatz zurück. Die Gantt-Komponente verwendet diese Rückgabe-ID, um ihre interne Referenz zu aktualisieren.
+Wenn eine Aufgabe oder ein Link erstellt wird, stellt der Server der clientseitig generierten ID das Präfix `DB_ID:` voran und gibt den neuen Datensatz zurück. Die Gantt-Komponente verwendet die zurückgegebene ID, um ihre interne Referenz zu aktualisieren.
 
-## Die API-Ebene erstellen
+## Die API-Ebene erstellen {#creating-the-api-layer}
 
-Erstellen Sie `src/api.ts` mit einfachen `fetch`-basierte Funktionen, die TanStack Query aufruft:
+Erstellen Sie `src/api.ts` mit einfachen `fetch`-basierten Funktionen, die TanStack Query aufruft:
 
 ```ts
 import { type Link, type SerializedTask } from '@dhtmlx/trial-react-gantt';
@@ -417,9 +417,9 @@ export const deleteLink = async (id: string | number) => {
 };
 ```
 
-Jede Funktion wirft bei einer Nicht-2xx-Antwort, damit TanStack Query den Fehler abfangen und dessen `onError`-Handler auslösen kann.
+Jede Funktion wirft bei einer Nicht-2xx-Antwort einen Fehler, damit TanStack Query ihn abfangen und seinen `onError`-Handler auslösen kann.
 
-## Aufbau der Control Toolbar-Komponente
+## Aufbau der Steuerungs-Toolbar-Komponente {#building-the-control-toolbar-component}
 
 Fügen Sie eine **Toolbar**-Komponente in `src/components/Toolbar.tsx` hinzu:
 
@@ -461,13 +461,13 @@ export default function Toolbar({
       <Divider orientation="vertical"></Divider>
       <ButtonGroup>
         <Button onClick={() => onZoom?.('day')} variant={currentZoom === 'day' ? 'contained' : 'outlined'}>
-          Tag
+          Day
         </Button>
         <Button onClick={() => onZoom?.('month')} variant={currentZoom === 'month' ? 'contained' : 'outlined'}>
-          Monat
+          Month
         </Button>
         <Button onClick={() => onZoom?.('year')} variant={currentZoom === 'year' ? 'contained' : 'outlined'}>
-          Jahr
+          Year
         </Button>
       </ButtonGroup>
     </div>
@@ -475,16 +475,16 @@ export default function Toolbar({
 }
 ```
 
-Der Toolbar akzeptiert diese Props:
+Die Toolbar akzeptiert diese Props:
 
-- `canUndo` / `canRedo` – boolsche Flags, die die Undo-/Redo-Schaltflächen basierend auf der Länge des Verlaufsstapels aktivieren bzw. deaktivieren.
+- `canUndo` / `canRedo` – boolesche Flags, die die Undo-/Redo-Schaltflächen basierend auf der Länge des Verlaufsstapels aktivieren bzw. deaktivieren.
 - `onUndo` / `onRedo` – Callback-Funktionen, die die Undo/Redo-Logik in der Elternkomponente auslösen.
-- `onZoom` – ein Callback, das den Zoom-Level aktualisiert, wenn Benutzer einen Zoom-Button klicken.
+- `onZoom` – ein Callback, der den Zoom-Level aktualisiert, wenn Benutzer einen Zoom-Button klicken.
 - `currentZoom` – gibt den aktiven Zoom-Level an, damit der entsprechende Button als `contained` erscheint.
 
-## TanStack Query in main.tsx einbinden
+## TanStack Query in main.tsx einbinden {#setting-up-tanstack-query-in-maintsx}
 
-Um die Anwendung mit dem `QueryClientProvider` zu umschließen, sodass jede Komponente Zugriff auf den TanStack Query-Client hat:
+Umschließen Sie die Anwendung mit `QueryClientProvider`, damit jede Komponente auf den TanStack Query-Client zugreifen kann:
 
 ```tsx
 import { StrictMode } from 'react';
@@ -506,11 +506,11 @@ createRoot(document.getElementById('root')!).render(
 
 `QueryClient` wird einmal außerhalb des Renderbaums erstellt, um zu verhindern, dass er bei jedem Rendern neu erzeugt wird.
 
-## Die Haupt-Gantt-Komponente erstellen
+## Die Haupt-Gantt-Komponente erstellen {#creating-the-main-gantt-component}
 
-Erstellen Sie `src/components/GanttComponent.tsx`. Hier treiben TanStack Query alle Datenoperationen.
+Erstellen Sie `src/components/GanttComponent.tsx`. Hier steuert TanStack Query alle Datenoperationen.
 
-### Importe und erste Einrichtung
+### Importe und erste Einrichtung {#imports-and-initial-setup}
 
 ```tsx
 import { useMemo, useRef, useCallback } from 'react';
@@ -529,7 +529,7 @@ import { type Snapshot, useGanttStore } from '../store';
 import { type ZoomLevel } from '../seed/Seed';
 ```
 
-### Daten mit useQuery abrufen
+### Daten mit useQuery abrufen {#fetching-data-with-usequery}
 
 ```tsx
 export default function DemoTanstackQuery() {
@@ -546,21 +546,21 @@ export default function DemoTanstackQuery() {
   const { tasks, links } = fetchedData || { tasks: [], links: [] };
 ```
 
-`useQuery` ruft alle Tasks und Links vom Server ab, wenn die Komponente gemountet wird. Das Ergebnis wird im TanStack Query-Cache unter dem Schlüssel `['data']` gespeichert.
+`useQuery` ruft alle Aufgaben und Links vom Server ab, wenn die Komponente gemountet wird. Das Ergebnis wird im TanStack Query-Cache unter dem Schlüssel `['data']` gespeichert.
 
-- `isLoading` – Wahr, während der initiale Fetch läuft.
+- `isLoading` – ist true, während der initiale Fetch läuft.
 - `isError` / `error` – Wird befüllt, wenn der Fetch fehlschlägt.
-- Fallback-Option zu leeren Arrays (`fetchedData || { tasks: [], links: [] }`) sorgt dafür, dass Gantt gültige Props erhält, selbst bevor die erste Antwort eintrifft.
+- Der Fallback auf leere Arrays (`fetchedData || { tasks: [], links: [] }`) sorgt dafür, dass Gantt gültige Props erhält, noch bevor die erste Antwort eintrifft.
 
-### Zustandzustand lesen
+### State aus Zustand lesen {#reading-zustand-state}
 
 ```tsx
 const { undo, redo, setZoom, config, recordHistory, past, future } = useGanttStore();
 ```
 
-Nur UI-bezogene Zustandsinformationen kommen von Zustand – Zoom-Konfiguration und Undo/Redo-Historienstapel. Tasks und Links liegen im TanStack Query-Cache, nicht in Zustand.
+Nur UI-bezogene Zustandsinformationen kommen von Zustand – Zoom-Konfiguration und Undo/Redo-Historienstapel. Aufgaben und Links liegen im TanStack Query-Cache, nicht in Zustand.
 
-### Einen Snapshot-Helfer erstellen
+### Einen Snapshot-Helfer erstellen {#creating-a-snapshot-helper}
 
 ```tsx
 const makeSnapshot = useCallback(
@@ -575,9 +575,9 @@ const makeSnapshot = useCallback(
 
 `makeSnapshot` erfasst eine tiefe Kopie der aktuellen Aufgaben, Links und der Konfiguration als einzelnes `Snapshot`-Objekt. Es wird vor jeder Mutation aufgerufen, damit der vorherige Zustand durch Undo wiederhergestellt werden kann.
 
-### Mutationen definieren
+### Mutationen definieren {#defining-mutations}
 
-Jede CRUD-Operation ist in einem `useMutation`-Hook eingeschlossen. Alle sechs Mutationen teilen sich dieselben drei Lifecycle-Hooks:
+Jede CRUD-Operation ist in einem `useMutation`-Hook gekapselt. Alle sechs Mutationen teilen sich dieselben drei Lifecycle-Hooks:
 
 ```tsx
 const onError = useCallback((err: Error) => {
@@ -639,11 +639,11 @@ const deleteLinkMutation = useMutation({
 });
 ```
 
-- **`onMutate`** – Wird synchron, bevor der API-Aufruf erfolgt. Wir speichern hier einen Snapshot, damit der Undo-Stack den Zustand direkt vor der Änderung erfasst.
+- **`onMutate`** – Wird synchron ausgelöst, bevor der API-Aufruf erfolgt. Wir speichern hier einen Snapshot, damit der Undo-Stack den Zustand direkt vor der Änderung erfasst.
 - **`onSuccess`** – Ruft `queryClient.invalidateQueries` auf, wodurch der `['data']`-Cache als veraltet markiert wird und eine Hintergrund-Neuladung ausgelöst wird. Die Gantt-Komponente rendert nach Abschluss des Neuladens erneut mit der frischen Server-Antwort.
-- **`onError`** – protokolliert das Scheitern. Sie können dies erweitern, um eine Benachrichtigung anzuzeigen oder optimistic updates zurückzunehmen.
+- **`onError`** – Protokolliert den Fehler. Sie können dies erweitern, um eine Benachrichtigung anzuzeigen oder optimistische Updates zurückzunehmen.
 
-### Mutationen über `data.save` mit dem Gantt verbinden
+### Mutationen über data.save mit dem Gantt verbinden {#connecting-mutations-to-the-gantt-via-datasave}
 
 ```tsx
 const templates: ReactGanttProps['templates'] = useMemo(
@@ -687,13 +687,13 @@ Seit v9.1.3 erkennt Gantt automatisch ISO-Datumstrings und die `templates`-Über
 
 Der `data.save`-Callback ist die Brücke zwischen dem Gantt-Diagramm und TanStack Query. Wenn der Benutzer eine Aufgabe zieht, Text bearbeitet, einen Link erstellt oder eine andere Änderung vornimmt:
 
-1. Ruft Gantt `data.save` mit dem Entity-Typ (`task` oder `link`), der Aktion (`create`, `update` oder `delete`), dem vollständigen Payload des Elements und seiner ID auf.
-2. Leiten wir das an die entsprechende Mutation weiter.
+1. Gantt ruft `data.save` mit dem Entity-Typ (`task` oder `link`), der Aktion (`create`, `update` oder `delete`), dem vollständigen Payload des Elements und seiner ID auf.
+2. Wir leiten das an die entsprechende Mutation weiter.
 3. Die Mutation ruft die API-Funktion auf und invalidiert bei Erfolg den Cache.
 
-Wenn Sie eine ausführlichere Erklärung dieses Callbacks benötigen, lesen Sie [Handling changes with data.save](integrations/react/state/state-management-basics.md#handlingchangeswithdatasave) im Basics-Guide.
+Wenn Sie eine ausführlichere Erklärung dieses Callbacks benötigen, lesen Sie [Änderungen mit data.save behandeln](integrations/react/state/state-management-basics.md#handlingchangeswithdatasave) im Grundlagen-Guide.
 
-### Undo-,Redo- und Zoom-Handler
+### Undo-, Redo- und Zoom-Handler {#undo-redo-and-zoom-handlers}
 
 ```tsx
 const handleUndo = () => {
@@ -716,21 +716,21 @@ const handleZoom = (level: ZoomLevel) => {
 };
 ```
 
-- `handleUndo` gibt den aktuellen Snapshot an die Zustand-`undo`-Aktion weiter (damit er auf den `future`-Stack geschoben werden kann) und erhält den vorherigen Snapshot zurück. Anschließend wird dieser Snapshot direkt in den TanStack Query-Cache mit `setQueryData` geschrieben. React rendert die Gantt-Komponente mit den wiederhergestellten Daten sofort neu – ohne Server-Rundreise.
-- `handleRedo` funktioniert in umgekehrter Richtung.
-- `handleZoom` nimmt zuerst einen Verlauf-Snapshot auf, anschliessend wird die Zustand-`setZoom`-Aktion aufgerufen, um `config.zoom` zu aktualisieren.
+- `handleUndo` gibt den aktuellen Snapshot an die Zustand-`undo`-Aktion weiter (damit er auf den `future`-Stack geschoben werden kann) und erhält den vorherigen Snapshot zurück. Anschließend wird dieser Snapshot mit `setQueryData` direkt in den TanStack Query-Cache geschrieben. React rendert die Gantt-Komponente mit den wiederhergestellten Daten sofort neu – ohne Roundtrip zum Server.
+- `handleRedo` funktioniert genauso, nur in umgekehrter Richtung.
+- `handleZoom` zeichnet zuerst einen Verlaufs-Snapshot auf und ruft dann die Zustand-`setZoom`-Aktion auf, um `config.zoom` zu aktualisieren.
 
 Dieses Muster hält Undo/Redo schnell und offline, da es vollständig im Client-Cache operiert.
 
-### Rendering
+### Rendering {#rendering}
 
 ```tsx
   if (isLoading) {
-    return <div style={{ padding: '20px' }}>Lade Projektdaten...</div>;
+    return <div style={{ padding: '20px' }}>Loading project data...</div>;
   }
 
   if (isError) {
-    return <div style={{ padding: '20px', color: 'red' }}>Fehler beim Laden der Daten: {error?.message}</div>;
+    return <div style={{ padding: '20px', color: 'red' }}>Failed to load data: {error?.message}</div>;
   }
 
   return (
@@ -750,10 +750,10 @@ Dieses Muster hält Undo/Redo schnell und offline, da es vollständig im Client-
 ```
 
 - Lade- und Fehlerzustände werden vor dem Rendern des Diagramms behandelt.
-- `canUndo` und `canRedo` werden aus den Zustand-Historienstapeln abgeleitet, sodass die Schaltflächen in der Symbolleiste deaktiviert sind, wenn nichts undo- oder redo-bereit ist.
+- `canUndo` und `canRedo` werden aus den Zustand-Historienstapeln abgeleitet, sodass die Schaltflächen in der Toolbar deaktiviert sind, wenn es nichts rückgängig zu machen oder wiederherzustellen gibt.
 - `tasks` und `links` stammen immer aus dem TanStack Query-Cache; `config` stammt immer aus Zustand.
 
-### App.tsx aktualisieren
+### App.tsx aktualisieren {#update-apptsx}
 
 Aktualisieren Sie `src/App.tsx`, um die Gantt-Komponente zu verwenden:
 
@@ -772,9 +772,9 @@ function App() {
 export default App;
 ```
 
-## Zustand Store einrichten
+## Den Zustand-Store einrichten {#setting-up-the-zustand-store}
 
-Zustand verwaltet ausschließlich lokalen UI-Zustand: Zoom-Konfiguration und Undo/Redo-Historienstapel. Tasks und Links gehören TanStack Query.
+Zustand verwaltet ausschließlich lokalen UI-Zustand: Zoom-Konfiguration und Undo/Redo-Historienstapel. Aufgaben und Links gehören TanStack Query.
 
 Erstellen Sie `src/store.ts`:
 
@@ -857,22 +857,22 @@ export const useGanttStore = create<State>((set, get) => ({
 }));
 ```
 
-### Wofür der Store zuständig ist
+### Wofür der Store zuständig ist {#what-the-store-manages}
 
 - **`config`** – Gantt-Zoom-Konfiguration, wird direkt an das `<ReactGantt>`-`config`-Prop weitergereicht.
 - **`past` / `future`** – Snapshot-Stapel für Undo und Redo. Jeder Snapshot enthält `tasks`, `links` und `config`, sodass eine vollständige Rücksetzung alles auf einmal wiederherstellt.
 - **`maxHistory`** – Beschränkt die Historie auf die letzten 50 Snapshots.
 
-### Warum Undo/Redo einen Snapshot-Parameter akzeptieren
+### Warum Undo/Redo einen Snapshot-Parameter akzeptieren {#why-undo-and-redo-accept-a-snapshot-parameter}
 
-Im reinen Zustandstutorial besitzt der Store Tasks und Links, sodass `undo()` einfach den vorherigen Snapshot austauschen kann. Hier liegen Tasks und Links im TanStack Query-Cache. Um den Store von TanStack Query zu entkoppeln, erhält jeder Undo-/Redo-Aufruf:
+Im Tutorial, das ausschließlich Zustand verwendet, besitzt der Store Aufgaben und Links, sodass `undo()` einfach den vorherigen Snapshot einsetzen kann. Hier liegen Aufgaben und Links im TanStack Query-Cache. Um den Store von TanStack Query zu entkoppeln, gilt für jeden Undo-/Redo-Aufruf:
 
-1. den aktuellen Snapshot als Argument (damit der Store ihn auf den gegenüberliegenden Stapel schieben kann, ohne von TanStack Query zu wissen),
-2. den Ziel-Snapshot zurück, sodass die Komponente ihn mit `queryClient.setQueryData` in den Cache schreiben kann.
+1. Er erhält den **aktuellen** Snapshot von der Komponente als Argument (damit der Store ihn auf den gegenüberliegenden Stapel schieben kann, ohne von TanStack Query zu wissen).
+2. Er gibt den **Ziel**-Snapshot zurück, sodass die Komponente ihn mit `queryClient.setQueryData` in den Cache schreiben kann.
 
 Diese klare Trennung bedeutet, dass Zustand nur das History-Tracking verwaltet, während TanStack Query nach wie vor die einzige Quelle der Wahrheit für Serverdaten bleibt.
 
-## Anwendung ausführen
+## Anwendung ausführen {#run-the-application}
 
 Starten Sie den Express-Backend-Server in einem Terminal:
 
@@ -898,41 +898,41 @@ oder:
 yarn dev
 ```
 
-Öffnen Sie http://localhost:3000. Die Gantt-Diagramm lädt Daten aus dem Backend, und jede Änderung wird automatisch auf dem Server persistiert.
+Öffnen Sie `http://localhost:3000`. Das Gantt-Diagramm lädt Daten aus dem Backend, und jede Änderung wird automatisch auf dem Server persistiert.
 
-## Zusammenfassung
+## Zusammenfassung {#summary}
 
 In diesem Tutorial haben Sie:
 
 - ein Vite + React + TypeScript-Projekt mit TanStack Query und Zustand eingerichtet
-- ein Express REST-Backend erstellt, das Tasks und Links als JSON bereitstellt und persistiert
+- ein Express REST-Backend erstellt, das Aufgaben und Links als JSON bereitstellt und persistiert
 - `useQuery` verwendet, um alle Gantt-Daten beim Laden vom Server abzurufen
 - sechs `useMutation`-Hooks definiert – je einer pro CRUD-Operation – und sie an den `data.save`-Callback gebunden
-- ein snapshot-basiertes Undo/Redo implementiert, indem die Historie in Zustand gespeichert und Snapshots in den TanStack Query-Cache über `queryClient.setQueryData` wiederhergestellt wird
+- ein snapshot-basiertes Undo/Redo implementiert, indem die Historie in Zustand gespeichert wird und Snapshots über `queryClient.setQueryData` in den TanStack Query-Cache zurückgeschrieben werden
 
 Dies hält die Gantt-Komponente vollständig deklarativ: Der Serverzustand gehört TanStack Query, der UI-Zustand gehört Zustand, und der `data.save`-Callback verbindet Benutzerinteraktionen mit Mutationen, ohne dass die Komponente etwas über Persistenz-Logik wissen muss.
 
-## GitHub-Demo-Repository
+## GitHub-Demo-Repository {#github-demo-repository}
 
-Ein vollständiges funktionsfähiges Projekt, das dieses Tutorial verfolgt, finden Sie auf GitHub: [GitHub-Demo-Repository](https://github.com/dhtmlx/react-gantt-tanstack-query-starter).
+Ein vollständiges, funktionsfähiges Projekt, das diesem Tutorial folgt, wird [auf GitHub bereitgestellt](https://github.com/dhtmlx/react-gantt-tanstack-query-starter).
 
-## Was kommt als Nächstes
+## Was kommt als Nächstes {#whats-next}
 
 Dies ist das zweite Tutorial in der React Gantt-State-Management-Sequenz:
 
 1. [Zustand](integrations/react/state/zustand.md) – lokaler In-Memory-Zustand
-2. **TanStack Query** – servergestützter Zustand mit einem JSON-Datei-Backend (du bist hier)
-3. [TanStack Query + Supabase](integrations/react/state/tanstack-supabase.md) – echte Echtzeit-Synchronisierung mehrerer Benutzer über PostgreSQL
+2. **TanStack Query** – servergestützter Zustand mit einem JSON-Datei-Backend (Sie befinden sich hier)
+3. [TanStack Query + Supabase](integrations/react/state/tanstack-supabase.md) – Echtzeit-Synchronisierung mehrerer Benutzer über PostgreSQL
 
-Bereit, das JSON-Backend durch eine echte Datenbank mit Live-Multi-User-Sync zu ersetzen? Dann weiter mit [Using React Gantt with TanStack Query and Supabase](integrations/react/state/tanstack-supabase.md).
+Bereit, das JSON-Backend durch eine echte Datenbank mit Live-Multi-User-Sync zu ersetzen? Dann weiter mit [React Gantt mit TanStack Query und Supabase verwenden](integrations/react/state/tanstack-supabase.md).
 
 Sie können auch:
 
-- Die Konzepte hinter diesem Beispiel erneut aufrufen in [](integrations/react/state/state-management-basics.md)
+- Die Konzepte hinter diesem Beispiel erneut betrachten in [](integrations/react/state/state-management-basics.md)
 - Store-gesteuerten Zustand mit fortgeschrittener Konfiguration und Template-Funktionen im [React Gantt-Überblick](integrations/react/overview.md) kombinieren
-- Dasselbe Muster mit anderen Zustands-Providern erkunden:
-  - [Using React Gantt with Redux Toolkit](integrations/react/state/redux-toolkit.md)
-  - [Using React Gantt with MobX](integrations/react/state/mobx.md)
-  - [Using React Gantt with XState](integrations/react/state/xstate.md)
-  - [Using React Gantt with Jotai](integrations/react/state/jotai.md)
-  - [Using React Gantt with Valtio](integrations/react/state/valtio.md)
+- Dasselbe Muster mit anderen State-Managern erkunden:
+  - [React Gantt mit Redux Toolkit verwenden](integrations/react/state/redux-toolkit.md)
+  - [React Gantt mit MobX verwenden](integrations/react/state/mobx.md)
+  - [React Gantt mit XState verwenden](integrations/react/state/xstate.md)
+  - [React Gantt mit Jotai verwenden](integrations/react/state/jotai.md)
+  - [React Gantt mit Valtio verwenden](integrations/react/state/valtio.md)

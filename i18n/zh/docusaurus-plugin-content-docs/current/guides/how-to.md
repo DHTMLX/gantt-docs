@@ -339,7 +339,7 @@ gantt.config.columns = [
 
 **相关示例**  [Gantt. Custom columns with templates for add (+) buttons](https://snippet.dhtmlx.com/o36jnko3)
 
-## 如何添加自定义刻度
+## 如何添加自定义刻度 {#how-to-add-a-custom-scale}
 
 您需要创建一个 [自定义刻度单位](guides/configuring-time-scale.md#customtimeunits) 并添加计算日期的逻辑。
 

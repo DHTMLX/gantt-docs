@@ -9,7 +9,7 @@ sidebar_label: "이벤트 처리"
 
 사용자가 간트 차트에서 어떤 동작을 수행하면 dhtmlxGantt가 이벤트를 발생시킵니다. 이 이벤트를 사용하여 해당 동작을 감지하고 원하는 코드를 실행할 수 있습니다.
 
-## 이벤트 연결
+## 이벤트 연결 {#attaching-events}
 
 이벤트를 연결하려면 [`attachEvent()`](api/method/attachevent.md) 메서드를 사용하세요.
 
@@ -31,12 +31,12 @@ gantt.attachEvent("onTaskClick", (id, e) => {
 
 이벤트 핸들러를 해제하려면 [`detachEvent()`](api/method/detachevent.md) 메서드를 사용하세요:
 
-~~~jsx {6} title="일반적인 이벤트 핸들러 연결/해제 방법"
- // 이벤트를 연결하려면
+~~~jsx {6} title="A general way to attach/detach the event handler"
+// 이벤트를 연결하려면
 const eventId = gantt.attachEvent("onTaskClick", (id, e) => {
     alert(`You've just clicked an item with id=${id}`);
 });
- // 이벤트를 해제하려면
+// 이벤트를 해제하려면
 gantt.detachEvent(eventId);
 ~~~
 
@@ -46,7 +46,6 @@ gantt.detachEvent(eventId);
 // 이벤트를 연결할 때 핸들러 ID를 저장합니다
 const eventIds = [];
 
-// 예시로 여러 이벤트를 연결
 eventIds.push(gantt.attachEvent("onTaskClick", (id, e) => {
     alert(`You've just clicked an item with id=${id}`);
 }));
@@ -60,7 +59,7 @@ while (eventIds.length) {
 }
 ~~~
 
-## 핸들러 존재 여부 확인
+## 핸들러 존재 여부 확인 {#checking-the-existence-of-a-handler}
 
 특정 이벤트에 핸들러가 연결되어 있는지 확인하려면 [`checkEvent()`](api/method/checkevent.md) 메서드를 사용하세요:
 
@@ -72,13 +71,13 @@ gantt.attachEvent("onTaskClick", (id, e) => {
 gantt.checkEvent("onTaskClick"); // true를 반환
 ~~~
 
-## 취소 가능한 이벤트
+## 취소 가능한 이벤트 {#cancelable-events}
 
-앞에 오는 접두사 'onbefore'가 붙은 모든 이벤트는 취소할 수 있습니다.
+접두사 'onbefore'가 붙은 모든 이벤트는 취소할 수 있습니다.
 
-일부 이벤트를 취소하려면 해당 이벤트 핸들러에서 **false**를 반환하세요.
+이벤트를 취소하려면 해당 이벤트 핸들러에서 **false**를 반환하세요.
 
-~~~jsx {6} title="이벤트 핸들러 취소"
+~~~jsx {6} title="Cancelling the event handler"
 gantt.attachEvent("onBeforeTaskChanged", (id, mode, oldTask) => {
     const task = gantt.getTask(id);
     if (mode === gantt.config.drag_mode.progress) {
@@ -93,11 +92,11 @@ gantt.attachEvent("onBeforeTaskChanged", (id, mode, oldTask) => {
 
 **관련 샘플**: [D'n'D Events](https://docs.dhtmlx.com/gantt/samples/08_api/01_dnd_events.html)
 
-## 핸들러 내부에서의 gantt 객체 접근
+## 핸들러 내부에서의 gantt 객체 접근 {#accessing-the-gantt-object-inside-the-handler}
 
 이벤트 핸들러 내부에서는 키워드 `this`를 통해 gantt 객체에 접근할 수 있습니다.
 
-~~~jsx title="이벤트 핸들러 내부에서의 참조"
+~~~jsx title="Referring within the event handler"
 gantt.attachEvent("onTaskClick", function(id, e) {
     const parentId = this.getTask(id).parent;
 });

@@ -1,89 +1,90 @@
---- 
-title: "dhtmlxGantt с Svelte" 
-sidebar_label: "Svelte" 
+---
+title: "dhtmlxGantt с Svelte"
+sidebar_label: "Svelte"
 ---
 
 # dhtmlxGantt с Svelte
 
-Вы должны быть знакомы с базовыми концепциями и паттернами Svelte, чтобы использовать эту документацию. Если нет, обратитесь к [документации Svelte](https://svelte.dev/) для пошагового руководства.
+Вы должны быть знакомы с базовыми концепциями и паттернами Svelte, чтобы использовать эту документацию. Если нет, обратитесь к [документации Svelte](https://svelte.dev/), где есть вводное руководство.
 
 DHTMLX Gantt совместим с Svelte. Вы можете проверить соответствующий пример на GitHub: [DHTMLX Gantt with Svelte Demo](https://github.com/DHTMLX/svelte-gantt-demo).
 
-## Создание проекта
+## Создание проекта {#creating-a-project}
 
 Прежде чем начать создание нового проекта, установите [Vite](https://vite.dev/) (опционально) и [Node.js](https://nodejs.org/en/).
 
 Чтобы создать проект на Svelte, мы будем использовать Svelte с Vite и выполним следующую команду:
 
-~~~ 
+~~~
 npm create vite@latest
-~~~ 
+~~~
 
 Подробнее см. в [соответствующей статье](https://svelte.dev/docs/svelte/overview).
 
-### Установка зависимостей
+### Установка зависимостей {#installation-of-dependencies}
 
 Далее нужно перейти в директорию приложения. Назовем наш проект **gantt-svelte** и выберем опцию **svelte**, затем запустим:
 
-~~~ 
+~~~
 cd gantt-svelte
-~~~ 
+~~~
 
 После этого следует установить зависимости и запустить приложение. Для этого нужно воспользоваться менеджером пакетов:
 
 - если вы используете **yarn**, выполните следующие команды:
 
-~~~ 
+~~~
 yarn install
 yarn dev
-~~~ 
+~~~
 
 - если вы используете **npm**, выполните следующие команды:
 
-~~~ 
+~~~
 npm install
 npm run dev
-~~~ 
+~~~
 
-Теперь ваше Svelte-проект должен запуститься по адресу **http://localhost:5173**.
+Теперь ваш Svelte-проект должен запуститься по адресу **http://localhost:5173**.
 
-![Gantt Svelte app running](/img/gantt_svelte_app_run.png)
+![Запущенное приложение Gantt на Svelte](/img/gantt_svelte_app_run.png)
 
-## Создание Gantt
+## Создание Gantt {#creating-gantt}
 
 Теперь нам нужно получить код DHTMLX Gantt. Сначала нужно остановить приложение, нажав **Ctrl+C** в командной строке. Затем можно приступить к установке пакета Gantt.
 
-## Шаг 1. Установка пакета
+## Шаг 1. Установка пакета {#step-1-package-installation}
 
-ПРО версии библиотеки доступны для установки через **npm/yarn** из нашего частного репозитория, пожалуйста, следуйте 
+PRO-версии библиотеки доступны для установки через **npm/yarn** из нашего частного репозитория, пожалуйста, следуйте
 [этой инструкции](guides/installation.md#npmevaluationandproversions), чтобы получить доступ к нему.
 
 После того как вы получите Evaluation-версию Gantt, вы можете установить её следующими командами:
 
 - для npm:
 
-~~~ 
+~~~
 npm install @dhx/trial-gantt
-~~~ 
+~~~
 
 - для yarn:
 
-~~~ 
+~~~
 yarn add @dhx/trial-gantt
-~~~ 
+~~~
 
 Кроме того, поскольку zip-пакет библиотеки структурирован как модуль **npm**, вы можете 
 [установить его из локальной папки](guides/installation.md#installfromlocalfolder).
 
-## Шаг 2. Создание компонента
+## Шаг 2. Создание компонента {#step-2-component-creation}
 
 Теперь следует создать компонент Svelte, чтобы добавить Gantt в приложение. Давайте создадим новый файл в директории ***src/*** и назовем его ***Gantt.svelte***.
 
-### Импорт исходных файлов
+### Импорт исходных файлов {#importing-source-files}
 
 Откройте только что созданный ***Gantt.svelte*** и импортируйте исходники Gantt. Обратите внимание:
 
 - если вы установили пакет Gantt из локальной папки, ваши пути импорта будут выглядеть так:
+
 
 ~~~js title="Gantt.svelte"
 import { Gantt} from "dhtmlx-gantt";
@@ -99,7 +100,7 @@ import "@dhx/trial-gantt/codebase/dhtmlxgantt.css";
 
 В этом руководстве мы будем использовать **trial**-версию Gantt.
 
-### Установка контейнера и добавление Gantt
+### Установка контейнера и добавление Gantt {#setting-the-container-and-adding-gantt}
 
 Чтобы отобразить Gantt на странице, нужно задать контейнер для рендеринга компонента внутри. Ниже приведён код:
 
@@ -123,7 +124,8 @@ import "@dhx/trial-gantt/codebase/dhtmlxgantt.css";
 <div bind:this="{container}" style="width: 100%; height: 100%;"></div>
 ~~~
 
-Чтобы контейнер Gantt занимал всё пространство body, необходимо удалить стандартные стили из файла ***app.css***, расположенного в папке ***src/***, и добавить следующие:
+Чтобы контейнер Gantt занимал всё пространство body, необходимо удалить стандартные стили из файла ***app.css***, расположенного в папке ***src/***, и добавить следующий стиль:
+
 
 ~~~css title="src/app.css"
 body, #app {
@@ -134,9 +136,10 @@ body, #app {
 }
 ~~~
 
-## Шаг 3. Добавление Gantt в приложение
+## Шаг 3. Добавление Gantt в приложение {#step-3-adding-gantt-into-the-app}
 
 Теперь пришло время добавить компонент в наше приложение. Откройте ***src/App.svelte*** и используйте компонент Gantt вместо контента по умолчанию, вставив следующий код:
+
 
 ~~~js title="src/App.svelte"
 <script>
@@ -148,11 +151,12 @@ body, #app {
 
 После этого при запуске приложения вы увидите пустой Gantt на странице:
 
-![Gantt Svelte init](/img/gantt_init.png)
+![Инициализация Gantt в Svelte](/img/gantt_init.png)
 
-## Шаг 4. Предоставление данных
+## Шаг 4. Предоставление данных {#step-4-providing-data}
 
 Чтобы добавить данные в Gantt, нужно предоставить набор данных. Давайте создадим файл ***data.js*** в директории ***src/*** и добавим в него данные:
+
 
 ~~~js title="src/data.js"
 export function getData() {
@@ -188,11 +192,12 @@ export function getData() {
     ],
     links: [{ id: 1, source: 1, target: 2, type: "0" }],
   };
-  return Tasks;
+  return tasks;
 }
-~~~ 
+~~~
 
-We should [pass props (our data)](https://svelte.dev/tutorial/svelte/declaring-props) to the Gantt component in the **App.svelte** file:
+Нам нужно [передать пропсы (наши данные)](https://svelte.dev/tutorial/svelte/declaring-props) в компонент Gantt в файле **App.svelte**:
+
 
 ~~~html title="App.svelte"
 <script>
@@ -203,7 +208,7 @@ We should [pass props (our data)](https://svelte.dev/tutorial/svelte/declaring-p
 <Gantt tasks="{getData()}" />
 ~~~
 
-And use the props in the **gantt.parse()** method in the Gantt component:
+И использовать пропсы в методе **gantt.parse()** внутри компонента Gantt:
 
 ~~~html title="Gantt.svelte"
 <script>
@@ -230,26 +235,26 @@ And use the props in the **gantt.parse()** method in the Gantt component:
 
 Теперь, если вы заново откроете страницу приложения, вы должны увидеть Gantt с задачами:
 
-![Gantt tasks](/img/gantt_tasks.png)
+![Задачи Gantt](/img/gantt_tasks.png)
 
-## Шаг 5. Сохранение данных
+## Шаг 5. Сохранение данных {#step-5-saving-data}
 
-Чтобы зафиксировать изменения, внесённые в Gantt, можно использовать обработчик [dataProcessor], который позволяет «сообщать» серверной части бэкенда. Обработчик может быть объявлен либо как функция, либо как объект-роутер. dhtmlxGantt принимает ответ Promise от обработчика, поэтому ваш Gantt будет корректно обрабатывать завершение действия.
+Чтобы зафиксировать изменения, внесённые в Gantt, вы можете использовать обработчик [dataProcessor](api/method/dataprocessor.md), который позволяет "общаться" с серверной частью бэкенда. Обработчик может быть объявлен как в виде функции, так и в виде объекта-роутера. dhtmlxGantt принимает ответ Promise от обработчика, поэтому ваш Gantt корректно обработает завершение действия. 
 
 Вы можете создать DataProcessor через API-метод **createDataProcessor()** и фиксировать изменения вот так:
 
-~~~ 
+~~~
 gantt.createDataProcessor(function(entity, action, data, id) {​
-    gantt.message(`${​​entity} ${​​action}`);
+    gantt.message(`${​entity} ${​action}`);
 });
 ~~~
 
-Если ваш сервис после создания новой записи изменяет id задачи (что обычно и происходит), убедитесь, что ваш Promise возвращает объект с **(id: databaseId)** или **(tid: databaseId)** в качестве результата, чтобы Gantt мог применить новый идентификатор базы данных к записи. Получите [больше информации о серверной стороне](guides/server-side.md).
+Если ваш сервис после создания новой записи изменяет id задачи (что обычно и происходит), убедитесь, что ваш Promise возвращает объект с **(id: databaseId)** или **(tid: databaseId)** в качестве результата, чтобы Gantt мог применить новый идентификатор базы данных к записи. Узнайте [больше о серверной стороне](guides/server-side.md).
 
-Так что Svelte Gantt готов, добро пожаловать к [полному демо на GitHub](https://github.com/DHTMLX/svelte-gantt-demo).
+Итак, Svelte Gantt готов, и вы можете [посмотреть полное демо на GitHub](https://github.com/DHTMLX/svelte-gantt-demo).
 
-## XSS, CSRF и SQL-инъекции
+## XSS, CSRF и SQL-инъекции {#xss-csrf-and-sql-injection-attacks}
 
-Обратите внимание, что Gantt не предоставляет средства для предотвращения разных угроз приложения, таких как SQL-инъекции или XSS и CSRF-атаки. Важно, чтобы ответственность за безопасность приложения лежала на разработчиках, реализующих бекенд.
+Обратите внимание, что Gantt не предоставляет никаких средств для защиты приложения от различных угроз, таких как SQL-инъекции или XSS- и CSRF-атаки. Важно понимать, что ответственность за безопасность приложения лежит на разработчиках, реализующих бэкенд.
 
-Ознакомьтесь со статьей [Application Security](guides/app-security.md), чтобы узнать самые уязвимые точки компонента и меры, которые можно принять для повышения безопасности вашего приложения.
+Ознакомьтесь со статьей [Безопасность приложения](guides/app-security.md), чтобы узнать самые уязвимые точки компонента и меры, которые можно принять для повышения безопасности вашего приложения.

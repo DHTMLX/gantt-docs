@@ -6,39 +6,39 @@ description: "将处理程序附加到 dhtmlxGantt 的内部事件"
 
 # attachEvent
 
-### Description
+### Description {#description}
 
 @short: 将处理程序附加到 dhtmlxGantt 的内部事件
 
 @signature: attachEvent: \<T extends keyof GanttEventCallback\>(event: T, handler: GanttEventCallback[T], settings?: HandlerSettings) =\> string
 
-### Parameters
+### Parameters {#parameters}
 
 - `name` - (required) *string* - 事件的名称，大小写不敏感
 - `handler` - (required) *function* - 处理程序函数
 - `settings` - (optional) *HandlerSettings* - 可选，是一个包含事件处理程序设置的对象
 
-### Returns
+### Returns {#returns}
 - `event_id` - (string) - 已附加的事件处理程序的 ID
 
-### Example
+### Example {#example}
 
 ~~~jsx
-gantt.attachEvent("onTaskClick", function(id, e) {
-    alert("你刚刚点击了id为="+id+"的项");
+gantt.attachEvent("onTaskClick", (id, e) => {
+    alert(`You've just clicked an item with id=${id}`);
 });
 ~~~
 
-### Related samples
+### Related samples {#related-samples}
 - [D'n'D Events](https://docs.dhtmlx.com/gantt/samples/08_api/01_dnd_events.html)
 
-### Details
+### Details {#details}
 
 您可以将多个处理程序附加到同一个事件，所有处理程序将按顺序执行。
 如果某些处理程序返回 *false*，相关操作将被阻止。
 事件处理程序将按照它们被附加的顺序进行处理。
 
-## Settings 对象的属性
+## Settings 对象的属性 {#properties-of-settings-object}
 
 Settings 对象可以包含以下属性：
 
@@ -73,8 +73,8 @@ gantt.attachEvent("onTaskClick", function() {
 }, { thisObject: this });
 ~~~
 
-### Related API
+### Related API {#related-api}
 - [detachEvent](api/method/detachevent.md)
 
-### Related Guides
+### Related Guides {#related-guides}
 - [Event Handling](guides/handling-events.md)

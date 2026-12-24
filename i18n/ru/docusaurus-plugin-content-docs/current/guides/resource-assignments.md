@@ -1,19 +1,19 @@
 ---
-title: "Resource Assignments Control"
+title: "Контрол назначения ресурсов"
 sidebar_label: "Контрол назначения ресурсов"
 ---
 
-# Контроль назначений ресурсов
+# Контрол назначения ресурсов
 
 :::info
 Эта функциональность доступна только в версии Gantt PRO.
 :::
 
-Расширенный элемент управления, предназначенный для назначения нескольким ресурсам и их количества к задаче (ссылка: [guides/resource-management.md#assigningresources]).
+Расширенный элемент управления, предназначенный для [назначения задаче нескольких ресурсов и их количества](guides/resource-management.md#assigningresources).
 
-Ниже приведён пример Контрола назначений ресурсов с конфигурацией по умолчанию: 
+Ниже приведён пример контрола назначения ресурсов с конфигурацией по умолчанию: 
 
-![Контроль назначений ресурсов](/img/resource_assignments_control.png)
+![Контрол назначения ресурсов](/img/resource_assignments_control.png)
 
 ~~~js
 gantt.config.lightbox.sections = [
@@ -23,13 +23,13 @@ gantt.config.lightbox.sections = [
 ];
 ~~~
 
-[Контроль назначений ресурсов](https://docs.dhtmlx.com/gantt/samples/11_resources/07_assign_multiple_resources.html)
+**Связанный пример**: [Контрол назначения ресурсов](https://docs.dhtmlx.com/gantt/samples/11_resources/07_assign_multiple_resources.html)
 
 Вы можете [настроить столбцы грида ресурсов контрола](#configuring-resource-grid-columns-in-the-lightbox) и задать необходимые опции ресурсов:
 
-![Опции контроля назначений ресурсов](/img/resource_assignments_control_options.png)
+![Опции контрола назначения ресурсов](/img/resource_assignments_control_options.png)
 
-~~~js
+~~~js {38,39}
 // resource options
 const usageMap = [
     { key: 1, label: "wood", text: "wood", unit: "box" },
@@ -67,19 +67,20 @@ const resourceLightboxConfig = {
 gantt.config.lightbox.sections = [
     { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
     { name: "time", type: "duration", map_to: "auto" },
-    { name: "resource_selector", type: "resource_selector", map_to: "auto", /*!*/
-        config: resourceLightboxConfig } /*!*/
+    { name: "resource_selector", type: "resource_selector", map_to: "auto",
+        config: resourceLightboxConfig }
 ];
 
 gantt.locale.labels.section_resource_selector = "Resources";
 ~~~
-[Контроль назначений ресурсов](https://snippet.dhtmlx.com/id54i1b3)
+
+**Связанный пример**: [Контрол назначения ресурсов](https://snippet.dhtmlx.com/id54i1b3)
 
 :::note
- Вы также можете создать [пользовательский контрол для назначения нескольким ресурсам к задаче](guides/custom-editor.md#customthirdpartyeditor).
+ Вы также можете создать [пользовательский контрол для назначения задаче нескольких ресурсов](guides/custom-editor.md#customthirdpartyeditor).
 :::
 
-## Инициализация
+## Инициализация {#initialization}
 
 Чтобы добавить контрол **resource_selector** в lightbox, выполните нижеуказанные шаги:
 
@@ -94,7 +95,7 @@ gantt.config.lightbox.sections = [
 ~~~
 
 :::note
-По умолчанию управление ресурсами сопоставлено со свойством, указанным в конфигурации [](api/config/resource_property.md), поэтому опцию **map_to** можно опустить.
+По умолчанию контрол ресурсов сопоставлен со свойством, указанным в конфигурации [](api/config/resource_property.md), поэтому опцию **map_to** можно опустить.
 :::
 
 2\. Задайте подпись для секции:
@@ -103,11 +104,11 @@ gantt.config.lightbox.sections = [
 gantt.locale.labels.section_resource_selector = "Resources";
 ~~~
 
-## Свойства
+## Свойства {#properties}
 
-Следующие свойства наиболее важны и обычно задаются для контролa **resource_selector**:
+Следующие свойства наиболее важны и обычно задаются для контрола **resource_selector**:
 
-- **name** - (*string*) имя секции
+- **name** - (*string*) имя секции 
 - **map_to** - (*string*) имя свойства данных, которое будет сопоставлено секции
 - **type** - (*string*) тип [контрола секции](guides/default-edit-form.md#lightboxcontrols)
 - **label** - (*string*) подпись секции
@@ -115,16 +116,16 @@ gantt.locale.labels.section_resource_selector = "Resources";
 - **templates** - (*object*) шаблоны для грида ресурсов в lightbox
     
 :::note
-Начальные свойства *start_date*, *end_date* и *duration* могут иметь значение `null`. В таком случае они будут инициализированы значениями, соответствующими объекту задачи.
+Изначально свойства *start_date*, *end_date* и *duration* могут иметь значение `null`. В таком случае они будут инициализированы соответствующими значениями из объекта задачи.
 :::
 
-## Конфигурация столбцов грида ресурсов во lightbox {#configuring-resource-grid-columns-in-the-lightbox}
+## Конфигурация столбцов грида ресурсов в lightbox {#configuring-resource-grid-columns-in-the-lightbox}
 
-Столбец Hours/Day по умолчанию имеет ширину 90 px, а столбец Delete 60 px. Редактор Hours/Day сохраняет числовое поле ввода и убирает кнопки увеличения и уменьшения, если ширина степпера меньше 90 px.
+Столбец Hours/Day по умолчанию имеет ширину 90 px, а столбец Delete — 60 px. Редактор Hours/Day сохраняет числовое поле ввода и убирает кнопки увеличения и уменьшения, если ширина степпера меньше 90 px.
 
 При включённом [планировании на основе трудозатрат](guides/effort-driven-tasks.md) значение `value` назначения выражает единицы работы на полный рабочий день (по умолчанию часы в день). О влиянии задержки и пауз на рабочее время назначения читайте в разделе [Назначения и загрузка ресурсов](guides/resource-leveling.md#assignments-and-resource-load).
 
-По умолчанию конфигурация столбцов таблицы ресурсов во lightbox приведена ниже:
+По умолчанию конфигурация столбцов таблицы ресурсов в lightbox приведена ниже:
 
 ~~~js
 // helper editors
@@ -178,7 +179,7 @@ const defaultResourceLightboxConfig = {
             }
         },
         {
-            name: "delete", label: "Delete", align: "center", width: 60, 
+            name: "delete", label: "Delete", align: "center", width: 60,
             template: function (assignment) {
                 return `<div
                     data-assignment-id='${assignment.id}'
@@ -200,12 +201,12 @@ const defaultResourceLightboxConfig = {
 };
 ~~~
 
-### Подробности
+### Подробности {#details}
 
 Каждый объект в массиве **columns** задаёт один столбец. Объект может принимать следующие атрибуты:
 
 - **name?** - (*string | number*) - определяет идентификатор столбца;
-- **align?** - (*string*) - устанавливает горизонтальное выравнивание заголовка. Возможные значения: *'left'*, *'center'*, или *'right'*;
+- **align?** - (*string*) - устанавливает горизонтальное выравнивание заголовка. Возможные значения: *'left'*, *'center'* или *'right'*;
 - **hide?** - (*boolean*) - скрывает/показывает столбец (PRO);
 - **label?** - (*string | number | any*) - задаёт заголовок столбца;
 - **max_width?** - (*number*) - устанавливает максимальную ширину столбца;
@@ -213,24 +214,24 @@ const defaultResourceLightboxConfig = {
 - **width?** - (*number | string*) - определяет ширину столбца;
 - **template? (assignment): any** - устанавливает шаблон данных.
     - **assignment** - (*Assignment*) - объект Assignment;
-- **onrender? (assignment, node): any** - необязательно, колбек для рендеринга ячейки в DOM. 
-Функция принимает объект assignment и HTML-элемент ячейки грида в качестве параметров и может вернуть компонент фреймворка. Подробности [здесь](guides/specifying-columns.md#modifyingcellsafterrendering);
+- **onrender? (assignment, node): any** - необязательно, колбэк для рендеринга ячейки в DOM.
+Функция принимает объект assignment и DOM-элемент ячейки грида в качестве параметров и может вернуть компонент фреймворка. Подробности [здесь](guides/specifying-columns.md#modifyingcellsafterrendering);
     - **assignment** - (*Assignment*) - объект Assignment;
     - **_node_** - (*HTMLElement*) - HTML-элемент ячейки грида;
-- **editor?** - (*object*) - подключённый [inline editor](guides/inline-editing.md);
-    - **_type_** - (*string*) тип встроенного редактора;
-    - **_map_to_** - (*string*) указывает, какое свойство назначения обновлять встроенным редактором;
-    - **_min?_** - (*Date | number*) минимальное значение для типов даты и продолжительности;
-    - **_max?_** - (*Date | number*) максимальное значение для типов даты и продолжительности;
-    - **_options?_** - (*Array &lt;any&gt;*) массив опций для типов select;
-    - **_formatter?_** - (*DurationFormatter | LinkFormatter*) форматтер для типов даты и предшественников.
+- **editor?** - (*object*) - подключённый [встроенный редактор](guides/inline-editing.md);
+    - **_type_** - (*string*) - тип встроенного редактора;
+    - **_map_to_** - (*string*) - указывает, какое свойство назначения должен обновлять встроенный редактор;
+    - **_min?_** - (*Date | number*) - минимальное значение для типов даты и продолжительности;
+    - **_max?_** - (*Date | number*) - максимальное значение для типов даты и продолжительности;
+    - **_options?_** - (*Array &lt;any&gt;*) - массив опций для типов select;
+    - **_formatter?_** - (*DurationFormatter | LinkFormatter*) - форматтер для типов даты и предшественников.
 
-Вы можете изменить значение по умолчанию добавляемого назначения, указав следующее свойство в конфигурации lightbox для ресурса:
+Вы можете изменить назначение, добавляемое по умолчанию, указав следующее свойство в конфигурации lightbox для ресурса:
 
 - **resource_default_assignment** - (*object*) конфигурационный объект для назначения по умолчанию (которое будет добавлено кнопкой "Add Assignment")
     - **start_date** - (*Date | string | null*) дата начала назначения
     - **end_date** - (*Date | string | null*) дата завершения назначения
-    - **value** - (*number | string*) количество ресурсов, назначаемых на задачу
+    - **value** - (*number | string*) количество ресурса, назначенного на задачу
     - **duration** - (*number | null*) продолжительность назначения
     - **mode** - (*string*) режим расчёта времени назначения ресурса: "default" | "fixedDates" | "fixedDuration"
 <br>
@@ -240,9 +241,9 @@ const defaultResourceLightboxConfig = {
 :::
 
 
-## Заполнение управления данными
+## Заполнение контрола данными {#populating-control-with-data}
 
-Если вы используете стандартное ресурcное Datastore, созданное Gantt, контроль **resource_selector** будет подключён к коллекции **gantt.serverList("resourceOptions")**. Эта коллекция будет заполнена ресурсами из хранилища ресурсов. Вы можете получить доступ к опциям с помощью следующей строки кода:
+Если вы используете стандартное хранилище данных ресурсов, созданное Gantt, контрол **resource_selector** будет подключён к коллекции **gantt.serverList("resourceOptions")**. Эта коллекция будет заполнена ресурсами из хранилища ресурсов. Вы можете получить доступ к опциям с помощью следующей строки кода:
 
 ~~~js
 const options = gantt.serverList("resourceOptions");
@@ -258,9 +259,9 @@ gantt.updateCollection("resourceOptions", [...]);
 
 Учитывайте, что если вы загрузите ресурсы в Gantt после этого, Gantt обновит эту коллекцию и перезапишет ваши изменения.
 
-## Заполнение управления данными с сервера
+## Заполнение контрола данными с сервера {#populating-control-with-data-from-the-server}
 
-Чтобы заполнить управление данными с сервера, используйте метод [serverList()](api/method/serverlist.md) в опциях редактора ресурса:
+Чтобы заполнить контрол данными с сервера, используйте метод [serverList()](api/method/serverlist.md) в опциях редактора ресурса:
 
 ~~~js
 const resourceEditor = { 
@@ -283,7 +284,7 @@ const defaultResourceLightboxConfig = {
 }
 ~~~
 
-Содержимое `gantt.serverList("resourceOptions")` может быть определено, когда опции становятся доступными, с использованием метода [updateCollection()](api/method/updatecollection.md):
+Содержимое `gantt.serverList("resourceOptions")` можно задать с помощью метода [updateCollection()](api/method/updatecollection.md), когда опции станут доступны:
 
 ~~~js
 gantt.updateCollection("resourceOptions", [
@@ -300,3 +301,6 @@ gantt.updateCollection("resourceOptions", [
     { id: 10, text: "Floe", parent: 3 }
 ]);
 ~~~
+
+
+

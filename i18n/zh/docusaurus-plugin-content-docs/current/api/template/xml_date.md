@@ -5,19 +5,21 @@ description: "此模板用于将 XML 文件中的字符串根据指定格式转�
 ---
 
 # xml_date
-
-### Description
+:::warning
+此模板已废弃。
+:::
+### Description {#description}
 
 @short: 此模板用于将 XML 文件中的字符串根据指定格式转换为日期对象。
 
-### Parameters
+### Parameters {#parameters}
 
 - `date` - (required) *Date* - 需要格式化的日期。
 
-### Returns
+### Returns {#returns}
 - ` text` - (string) - 将在甘特图中显示的 HTML 文本。
 
-### Example
+### Example {#example}
 
 ~~~jsx
 gantt.templates.xml_date = function(date){
@@ -25,10 +27,10 @@ gantt.templates.xml_date = function(date){
 };
 ~~~
 
-### Details
+### Details {#details}
 
 :::note
- 此模板已废弃。请改用 [parse_date](api/template/parse_date.md): 
+此模板已废弃。请改用 [parse_date](api/template/parse_date.md): 
 :::
 
 ~~~js
@@ -36,16 +38,18 @@ const cfg = gantt.config;
 const strToDate = gantt.date.str_to_date(cfg.date_format, cfg.server_utc);
  
 gantt.templates.parse_date = function(date){
-    return strToDate(date);
+    return strToDate (date);
 };
 ~~~
+
 
 此模板是从 [xml_date](api/config/xml_date.md) 配置自动生成的，可以在 [Gantt 初始化](api/method/init.md) 后进行自定义。
 
 如果服务器日期格式不被 [Gantt 日期助手](api/other/date.md) 支持，您可以创建自定义模板函数。
 
-例如，当使用 UNIX 时间作为 **start_date** 时:
+例如，当使用 UNIX 时间作为 **start_date** 时： 
 
+代码片段 /data：
 ~~~js
 {
     "data":[
@@ -82,14 +86,14 @@ gantt.init("gantt_here");
 gantt.load("/data");
 ~~~
 
-### Related API
+### Related API {#related-api}
 - [xml_date](api/config/xml_date.md)
 - [xml_format](api/template/xml_format.md)
 - [date](api/other/date.md)
 
-### Related Guides
+### Related Guides {#related-guides}
 - [日期转换模板](guides/conversion-templates.md)
 
-### Change log
+### Change log {#change-log}
 - 自 v6.2 起废弃，v7.0 中移除
 

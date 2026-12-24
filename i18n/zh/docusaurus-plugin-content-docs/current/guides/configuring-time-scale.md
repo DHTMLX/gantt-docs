@@ -23,24 +23,28 @@ gantt.config.scales = [
 ];
 ~~~
 
+
 可以配置时间刻度（X 轴）的以下方面：
 
-1. [Unit](#timeunits)
-2. [Range](#range)
-3. [Step](#timestep)
-4. [Height](#height)
-5. [Format](#dateformat)
-6. [Style](#styling)
+1. [单位](#timeunits)
+2. [范围](#range)
+3. [步长](#timestep)
+4. [高度](#height)
+5. [格式](#dateformat)
+6. [样式](#styling)
 
-你也可以添加一个 [custom scale](#customtimeunits)。
 
-## Time units {#timeunits}
+你也可以添加一个 [自定义刻度](#customtimeunits)。
+
+
+## 时间单位 {#timeunits}
 
 ![month_day_scale_units](/img/month_day_scale_units.png)
 
-要设置刻度的单位，请在相应的刻度对象中使用 **unit** 属性：
+要设置刻度的单位，请在相应的刻度对象中使用 **unit** 属性： 
 
-可选值为： "minute"、"hour"、默认值为 "day"、"week"、"quarter"、"month"、"year"。
+可选值为："minute"、"hour"、"day"（默认）、"week"、"quarter"、"month"、"year"。
+
 
 ~~~js
 gantt.config.scales = [
@@ -51,15 +55,17 @@ gantt.config.scales = [
 gantt.init("gantt_here");
 ~~~
 
+
 [月份视图](https://docs.dhtmlx.com/gantt/samples/03_scales/02_month_days.html)
 
-## Range {#range}
+
+## 范围 {#range}
 
 ![day_scale_unit](/img/day_scale_unit.png)
 
-### 默认范围设置
+### 默认范围设置 {#default-range-settings}
 
-如果你未显式指定日期范围，Gantt 将使用已加载任务的日期，并在刻度中在第一个任务之前和最后一个任务之后添加偏移。偏移量由时间刻度的设置决定。
+如果你未显式指定日期范围，Gantt 将使用已加载任务的日期，并在刻度中第一个任务之前和最后一个任务之后添加偏移。偏移量由时间刻度的设置决定。
 根据 [scale_offset_minimal](api/config/scale_offset_minimal.md) 的值，它将是通过 [scales](api/config/scales.md) 选项中的 **unit** 属性定义的时间单位，或者按时间刻度单位中最小的单位来确定。
 
 你可以通过 [getState](api/method/getstate.md) 方法以编程方式获取显示的日期范围。
@@ -75,6 +81,7 @@ console.log(state.max_date);
 ~~~
 时间刻度的范围在 [gantt 渲染](api/method/render.md) 时重新计算。若用户将任务移动到显示时间范围之外，任务行将显示，但条形元素在完全重绘完成前不会可见。
 
+
 若要自动调整刻度，请使用 [fit_tasks](api/config/fit_tasks.md) 配置。
 
 ~~~js
@@ -82,7 +89,9 @@ gantt.config.fit_tasks = true;
 gantt.init("gantt_here");
 ~~~
 
+
 [自动调整刻度](https://docs.dhtmlx.com/gantt/samples/03_scales/08_scale_autoconfig.html)
+
 
 ### 显式设置日期范围 {#explicit_date_range}
 
@@ -101,16 +110,20 @@ gantt.init("gantt_here");
 gantt.init("gantt_here", new Date(2025, 02, 31), new Date(2025, 03, 09));
 ~~~
 
+
 [显示的日期范围定义](https://docs.dhtmlx.com/gantt/samples/01_initialization/08_explicit_time_range.html)
+
 
 不在指定区间的任务将不会在甘特图中显示，除非它们被 [标记为未计划](guides/unscheduled-tasks.md)。
 
-[显示未安排任务](https://docs.dhtmlx.com/gantt/samples/01_initialization/19_tasks_without_dates.html)
+
+[显示未计划任务](https://docs.dhtmlx.com/gantt/samples/01_initialization/19_tasks_without_dates.html)
+
 
 #### 注意 {#note}
 
-如果同时指定了 **start_date** 和 **end_date**，并且你创建了一个在该范围之外的任务，该任务将从图表中消失。
-在图表中显示该任务，请在图表中使用 [show_tasks_outside_timescale](api/config/show_tasks_outside_timescale.md) 配置。
+如果同时指定了 **start_date** 和 **end_date** 选项，并且你创建了一个在该范围之外的任务，该任务将从图表中消失。
+[要在图表中显示该任务](guides/configuring-time-scale.md#tasksoutsidetimescale)，请使用 [show_tasks_outside_timescale](api/config/show_tasks_outside_timescale.md) 配置。
 
 ~~~js
 gantt.config.start_date = new Date(2025, 02, 31);
@@ -173,7 +186,7 @@ gantt.attachEvent("onLightboxSave", (id, task, is_new) => {
 
 - 你可以通过 **start_date / end_date** 配置来控制时间范围，但要动态地将它们调整为显示已加载的任务。
 
-你可以通过 [recalculating the scale range](api/method/getsubtaskdates.md) 的方式，在每次重新绘制 gantt 时更新 **start_date / end_date**：
+你可以通过 [重新计算刻度范围](api/method/getsubtaskdates.md)的方式，在每次重新绘制 gantt 时更新 **start_date / end_date** 配置：
 
 ~~~js
 gantt.attachEvent("onBeforeGanttRender", () => {
@@ -194,14 +207,14 @@ gantt.attachEvent("onBeforeGanttRender", () => {
 gantt.init("gantt_here");
 ~~~
 
-- 要在每次任务不再现有刻度区间内时“强制”重新渲染刻度，请将 [fit_tasks](api/config/fit_tasks.md) 属性设置为 *true*：
+- 要在每次任务不在现有刻度区间内时“强制”重新渲染刻度，请将 [fit_tasks](api/config/fit_tasks.md) 属性设置为 *true*：
 
 ~~~js
 gantt.config.fit_tasks = true; 
 gantt.init("gantt_here");
 ~~~
 
-如果同时指定了 **start_date** 和 **end_date** 选项，则需要使用上述任一选项，以便让 [fit_tasks] 属性正确工作。
+如果同时指定了 **start_date** 和 **end_date** 选项，则需要[使用上述任一选项](#note)，以便让 **fit_tasks** 属性正确工作。
 
 - 也可以在拖动任务时自动更改刻度，只需在 [onTaskDrag](api/event/ontaskdrag.md) 事件的处理程序中实现所需逻辑：
 
@@ -235,11 +248,11 @@ gantt.attachEvent("onTaskDrag", (id, mode, task, original) => {
 });
 ~~~
 
-**相关示例** [Re-rendering Scale during Task Dragging]
+**相关示例** [拖动任务时重新渲染刻度](https://snippet.dhtmlx.com/o2bgk6uf)
 
 ### 显示在显式日期范围之外的任务 {#tasksoutsidetimescale}
 
-可以在甘特图中显示不符合 [显式日期范围](guides/configuring-time-scale.md#explicit_date_range) 的任务。
+可以在甘特图中显示不符合 [指定日期范围](guides/configuring-time-scale.md#explicit_date_range)的任务。
 
 ![tasks_outside_timescale](/img/tasks_outside_timescale.png) 
 
@@ -260,11 +273,12 @@ gantt.config.show_tasks_outside_timescale = true;
 gantt.init("gantt_here", new Date(2025, 1, 1), new Date(2025, 1, 7));
 ~~~
 
-[Tasks outside timescale](https://docs.dhtmlx.com/gantt/samples/01_initialization/20_tasks_outside_timescale.html)
+[时间刻度之外的任务](https://docs.dhtmlx.com/gantt/samples/01_initialization/20_tasks_outside_timescale.html)
 
-因此，在时间线区域将显示 id 为 "1" 和 "2" 的任务为空行，同时在网格中显示它们的名称与开始日期。
 
-## Time step {#timestep}
+因此，页面上 id 为 "1" 和 "2" 的任务在时间线区域将显示为空行，同时在网格中显示其指定的名称与开始日期。 
+
+## 时间步长 {#timestep}
 
 ![scale_step](/img/scale_step.png)
 
@@ -287,9 +301,10 @@ gantt.config.scales = [
 gantt.init("gantt_here");
 ~~~
 
-[Quarter 刻度的步进配置](https://docs.dhtmlx.com/gantt/samples/03_scales/03_full_year.html)
+[Quarter 刻度的步长配置](https://docs.dhtmlx.com/gantt/samples/03_scales/03_full_year.html)
 
-## Height
+
+## 高度 {#height}
 
 ![scale_height](/img/scale_height.png)
 
@@ -297,20 +312,25 @@ gantt.init("gantt_here");
 
 ~~~js
 gantt.config.scale_height = 54; /*!*/
+
 gantt.init("gantt_here");
 ~~~
 
+
 [Day hours](https://docs.dhtmlx.com/gantt/samples/03_scales/04_days.html)
+
 
 如果你有多个刻度，它们将平均分摊指定的高度。例如，如果 **scale_height** 为 60 像素且你有 3 个刻度，则每个刻度的高度将为 60 / 3 = 20 像素。
 
-## Date format {#dateformat}
+
+## 日期格式 {#dateformat}
 
 :::note
-请参阅 [Date Format Specification] 文章，了解可用的格式字符
+请参阅[日期格式规范](guides/date-format.md)文章，了解可用的格式字符
 :::
 
-要设置刻度的日期格式，请在相应刻度对象中使用 **format** 属性。日期格式可以设置为字符串：
+
+要设置刻度的日期格式，请在相应刻度对象中使用 **format** 属性。日期格式可以设置为字符串： 
 
 ~~~js
 gantt.config.scales = [
@@ -322,7 +342,9 @@ gantt.config.scales = [
 gantt.init("gantt_here");
 ~~~
 
+
 [Multiple scales](https://docs.dhtmlx.com/gantt/samples/03_scales/01_multiple_scales.html)
+
 
 ![multiple_scales](/img/multiple_scales.png)
 
@@ -336,11 +358,14 @@ gantt.config.scales = [
 ];
 ~~~
 
+
 [Custom scales](https://docs.dhtmlx.com/gantt/samples/03_scales/06_custom_scales.html)
+
 
 ![scale_template](/img/scale_template.png)
 
-## Styling {#styling}
+
+## 样式 {#styling}
 
 ![css_styling](/img/css_styling.png)
 
@@ -397,27 +422,28 @@ gantt.config.work_time = true;
 gantt.templates.scale_cell_class = date => gantt.isWorkTime(date) ? "" : "week_end";
 ~~~
 
-更多关于在时间轴区域应用自定义样式，请参阅 [Highlighting Time Slots] 文章。
+更多关于在时间线区域应用自定义样式的内容，请参阅[高亮时间段](guides/highlighting-time-slots.md)文章。
 
-## Custom time units {#customtimeunits}
+
+## 自定义时间单位 {#customtimeunits}
 
 dhtmlxGantt 允许你定义自定义时间单位，并在刻度配置中为标签设定模板。
 
-要定义自定义单位，需要在 [Date 对象](api/other/date.md) 中定义 2 个函数：
+要定义自定义单位，需要在 [Date 对象](api/other/date.md) 中定义 2 个函数： 
 
 ~~~js
 Date gantt.date.<unit>_start(Date date);
 Date gantt.date.add_<unit>(Date date, Integer increment);
 ~~~
 
-- 第一个函数应返回给定日期的起始时间单位（例如对 14 Feb 返回 1st Feb 的 month_start）。
-- 第二个函数按给定的持续单位数增加日期（例如“日期减去 2 天”）
+- 第一个函数应返回任意给定日期所在时间单位的起点（例如 month_start：14 Feb -> 1st Feb）。
+- 第二个函数按给定的持续时间单位数增加日期（例如“日期减去 2 天”） 
 
 :::note
 通常，增量值为正，因为刻度单元格是从左向右创建的。但首个单元格的创建是从右向左实现的，因此 Gantt 使用增量的负值。
 :::
 
-### 示例 1
+### 示例 1 {#example-1}
 
 让我们创建一个 "fiscal_year" 单位，假设一个财年在 1 月 31 日结束。以下方式可以定义新单位：
 
@@ -458,9 +484,9 @@ gantt.config.scales = [
 ];
 ~~~
 
-### 示例 2
+### 示例 2 {#example-2}
 
-你可以将每个 "day" 单元格分成三个 "hour" 单元，并标注 00、08、16。逻辑如下所示：
+你可以将每个 "day" 单元格分成三个 "hour" 单元格，并标注 00、08、16。逻辑如下所示：
 
 ~~~js
 gantt.date.hour_custom_start = date => date;
@@ -484,7 +510,7 @@ gantt.config.scales = [
 gantt.config.date_grid = "%Y-%m-%d %H:%i";
 ~~~
 
-[自定义小时刻度](https://snippet.dhtmlx.com/zp13jovi)
+**相关示例** [刻度上的自定义小时](https://snippet.dhtmlx.com/zp13jovi)
 
 ![custom_scale](/img/custom_scale.png)
 
@@ -497,19 +523,20 @@ if (nextDate.getHours() % 8 != 0) {
 } 
 ~~~
 
-- Gantt 计算 8:00 与 7:00 之间的时间间隔：
+- Gantt 计算 8:00 与 7:00 之间的时间间隔： 
 
 *diff = 08:00 - 07:00 = 1 小时*
 
-- 然后，Gantt 计算时间间隔与增量的乘积：
+- 然后，Gantt 计算时间间隔与增量的乘积： 
 
- *diff * inc = 1 小时 * (-1) = -1 小时*
+ *diff * inc = 1 小时 * (-1) = -1 小时* 
 
  作为参数 inc 的值，Gantt 使用时间步长的负值（*-1*）。
 
-- 最后，Gantt 将得到的数值加到最早任务的时间上：
+- 最后，Gantt 将得到的数值加到最早任务的时间上： 
 
  *07:00 + (- 1 小时) = 06:00*
+
 
 第一个单元格的值为 **06**。
 
@@ -521,17 +548,17 @@ if (nextDate.getHours() % 8 != 0) {
 
 - *06:00 + 2 小时 = 08:00*
 
-第二个单元格的值为 **08**
+ 第二个单元格的值为 **08**
 
 此时可见 8 是 8 的倍数，因此下一个单元格的值将计算为 *08:00 + 8 小时 = 16:00*，依此类推。
 
 :::note
-此逻辑之所以成立，是因为我们没有显式指定 [date range](#explicit_date_range)。
+此逻辑之所以成立，是因为我们没有[显式指定日期范围](#explicit_date_range)。
 :::
 
-欲获得更多示例，请查阅 How to add a custom scale 文章。
+欲获得更多示例，请查阅[如何添加自定义刻度](guides/how-to.md#how-to-add-a-custom-scale)文章。
 
-## Custom time spans
+## 自定义时间跨度 {#custom-time-spans}
 
 在这一部分你将看到如何自定义并配置时间刻度，使其显示或隐藏非工作时间段。此外，你还会看到在跳过非工作时间模式（skip_off_time）开启的情况下，如何从刻度起始处隐藏非工作时间单元格的示例。
 
@@ -575,7 +602,112 @@ gantt.date.add_day_custom = (date, inc) => { /*!*/
 gantt.config.scales = [
 	{ unit: "day_custom", step: 1, date: "%d %H:00" },
 ];
- 
+~~~
+
+**相关示例** [自定义时间跨度](https://snippet.dhtmlx.com/qs411w7z)
+
+假设最早的任务在 2025 年 4 月 1 日 08:00 开始，我们来看看 Gantt 如何根据 [gantt.config.skip_off_time](api/config/skip_off_time.md) 的值在该任务之前添加偏移。
+
+我们从在时间刻度上隐藏非工作时间的配置开始：
+
+~~~js
+gantt.config.skip_off_time = true;
+~~~
+
+在这种情况下，为了创建第一个 "hour" 单元格，Gantt 将递减最早任务的小时数，直到时间到达前一天的工作时间。 
+
+- 首先，Gantt 从 2025 年 4 月 1 日 08:00 减去 9 小时（语句 2）： 
+
+
+*08:00 - 9 小时 = 23:00*
+
+
+- 由于 23:00 是不满足任何条件的非工作时间，Gantt 将再次递减时间，减去 8 小时：
+
+
+*23:00 - 8 小时 = 15:00*
+- 所得时间 - 2025 年 3 月 31 日 15:00 - 被视为工作时间。 
+
+因此，**31 15:00** 就是第一个单元格上显示的值。
+
+![with_skip_off_time](/img/with_skip_off_time.png)
+
+为了理解 Gantt 如何计算所有其他单元格，让我们禁用 **gantt.config.skip_off_time**：
+
+~~~js
+gantt.config.skip_off_time = false;
+~~~
+
+如上所述，时间刻度的第一个单元格的值为 **31 15:00**。
+但现在最早任务之前的空单元格数量会增加，因为非工作时间的单元格也会显示在刻度上。
+
+计算这些单元格的值时，应用以下逻辑：
+
+- 2025 年 3 月 31 日 15:00 是不满足任何指定条件的工作时间。因此，为了计算第二个单元格的值，Gantt 将递增时间，加上 8 小时：
+
+
+*15:00 + 8 小时 = 23:00* 
+- 2025 年 3 月 31 日 23:00 是同样不满足任何条件的非工作时间。因此，第三个单元格的值将以相同方式计算：
+
+
+*23:00 + 8 小时 = 7:00*
+- 2025 年 4 月 1 日 7:00 是早于 8:00 的非工作时间（语句 3）。下一个单元格的值将按如下方式计算：
+
+
+    - *diff = 08:00 - 07:00 = 1 小时*
+    - *diff * inc = 1 小时 * 1 = 1 小时*
+    - *07:00 + 1 小时 = **08:00***
+
+
+2025 年 4 月 1 日 08:00 就是我们最早任务的日期。
+
+![without_skip_off_time](/img/without_skip_off_time.png)
+
+:::note
+所有其他单元格以类似方式创建。
+:::
+
+
+如你所见，如果禁用 **skip_off_time** 属性，Gantt 可能会在日期最早的任务之前添加多个空单元格。如果你希望无论该属性是否启用，Gantt 都只创建一个单元格，可以应用以下逻辑：
+
+~~~js
+gantt.date.add_day_custom = (date, inc) => {
+	// When the work_time is enabled and the tasks are loaded, 
+	// calculate the date for the first cell.
+	// Go from right to left starting from the minimal date, 
+	// get the closest date within the working hours 
+	// and subtract 1 hour from this date 
+	if (inc < 0 && gantt.getTaskByTime().length) {
+		return gantt.calculateEndDate({ 
+			start_date: date, duration: -1, unit: gantt.config._duration_unit 
+		});
+	}
+
+	// the beginning of the working hours (workday);
+	// calculate when the workday ends
+	if (date.getHours() === 8) {
+		return gantt.calculateEndDate(date, 8);
+	}
+
+	// the end of the working hours (workday);
+	// calculate when the next working day begins
+	if (date.getHours() === 17) {
+		return gantt.date.add(date, 15 * inc, "hour");
+	}
+
+	// if tasks are loaded, calculate the working dates for the second cell of scale
+	// if tasks are absent, calculate the dates for all scale cells
+	date = gantt.date.add(date, 1 * inc, "day");
+	gantt.date.day_start(date);
+	date = gantt.getClosestWorkTime({ date, dir: "future" });
+
+	return date;
+};
+
+gantt.config.scales = [
+	{ unit: "day_custom", step: 1, date: "%d %H:%i" },
+];
+
 gantt.config.work_time = true;
 gantt.config.skip_off_time = false; /*!*/
 ~~~
@@ -586,19 +718,19 @@ gantt.config.skip_off_time = false; /*!*/
 
 ![custom_first_scale_cell](/img/custom_first_scale_cell.png)
 
-而当它们显示时的样子（禁用 `gantt.config.skip_off_time`）则为：
+而显示非工作时间时（禁用 **gantt.config.skip_off_time**），刻度则如下所示：
 
 ![first_scale_cell_without_skip_off_time](/img/disable_skip_off_time.png)
 
-## 无限滚动 {#wuxiangundong}
+## 无限滚动 {#infinite-scroll}
 
-你可以在相关 [how-to 有关无限滚动的文章](guides/how-to.md#how-to-have-an-infinite-scroll-in-the-timeline) 中找到实现时间轴无限滚动的详细示例。
+你可以在[相关](guides/how-to.md#how-to-have-an-infinite-scroll-in-the-timeline)文章中找到在时间线中实现无限滚动的详细示例。
 
-## 粘性标签 {#nianxingbiaoqian}
+## 粘性标签 {#sticky-labels}
 
-自 v9.0 起，时间刻度标签默认是粘性的。这意味着当单元格宽度远大于标签宽度时，标签在滚动时间轴时将保持可见，直至滚动出视口才会消失。这提升了在放大或缩小时刻度标签的可见性。
+自 v9.0 起，时间刻度标签默认是粘性的。这意味着当单元格宽度远大于标签宽度时，标签在滚动时间线时将保持可见，直至滚动出视口才会消失。这提升了刻度标签的可见性，尤其是在放大或缩小时。
 
-若想回到旧行为，即标签在单元格内居中且滚动时不始终可见，可以将刻度对象的 `sticky` 属性设为 `false`：
+若想回到旧行为，即标签在单元格内居中且滚动时不保持可见，可以将刻度对象的 `sticky` 属性设为 `false` 来禁用粘性标签：
 
 ~~~js
 gantt.config.scales = [
@@ -610,7 +742,7 @@ gantt.config.scales = [
 gantt.init("gantt_here");
 ~~~
 
-你也可以为某个特定刻度强制开启粘性标签，即使标签宽度小于单元格宽度：
+你也可以通过设置 `sticky: true`，为某个特定刻度强制开启粘性标签，而不受单元格宽度影响。这将确保标签始终是粘性的，即使标签宽度小于单元格宽度：
 
 ~~~js
 gantt.config.scales = [
@@ -622,9 +754,14 @@ gantt.config.scales = [
 gantt.init("gantt_here");
 ~~~
 
+:::note
+粘性标签要求启用 [smart_scales](api/config/smart_scales.md) 配置（默认已启用）。
+
+:::
+
 ## 固定列宽 {#fixed-column-width}
 
-默认情况下，时间线列具有自适应宽度。它们要么扩展以填满容器的宽度，要么收缩到在出现水平滚动条前的最小列宽 [min_column_width](api/config/min_column_width.md) 。
+默认情况下，时间线列具有自适应宽度。它们要么扩展以填满容器的宽度，要么收缩到 [min_column_width](api/config/min_column_width.md) 指定的值，直到出现水平滚动条。
 
 你可以通过在刻度对象中设置 `column_width` 属性，将底部刻度的宽度锁定为固定值：
 
@@ -642,8 +779,8 @@ gantt.init("gantt_here");
 
 设置后，底部刻度中的每个单元格（上例中的 "day"）将恰好为 60 像素宽，无论渲染了多少列：
 
-- 如果列数太少，容器右边将留空未用。
-- 如果列数过多，将出现水平滚动条。
+- 如果列数太少，不足以填满容器，容器右边的剩余空间将留空。 
+- 如果列数太多，将出现水平滚动条。
 
 :::note
 请注意，`column_width` 仅应用于 `gantt.config.scales` 中底部的刻度项；在更高层级设置将不起作用。
@@ -651,12 +788,12 @@ gantt.init("gantt_here");
 
 另请注意，在设置了 `column_width` 时，底部刻度不会应用 `gantt.config.min_column_width`。
 
-## Day/Week 刻度的工作时间感知任务条的渲染 {#workhourawaretaskbarsrenderingindayweekscales}
+## 在 Day/Week 刻度中按工作时间渲染任务条 {#workhourawaretaskbarsrenderingindayweekscales}
 
-你可以按照刻度单元格边缘的“工作时间”来定位和调整任务条的大小，而不是简单使用原始的 00:00-24:00 区间，使用所谓的 *scale projection*。
-这样一个跨越整整一个工作日（如 09:00-17:00）的任务就会占满整天的单元格，提升密集时间线的可读性。
+你可以按照刻度单元格边缘的**工作时间**来定位和调整任务条的大小，而不是使用原始的 `00:00-24:00` 区间，即使用所谓的 *scale projection*。
+这样一个跨越整整一个工作日（如 `09:00-17:00`）的任务就会占满整天的单元格，提升密集时间线的可读性。
 
-![Scale projection](/img/scale_projection.png)
+![刻度投影](/img/scale_projection.png)
 
 要设置投影模式，请在底部刻度对象中使用 `projection` 属性：
 
@@ -668,12 +805,13 @@ gantt.config.scales = [
 		const endDate = gantt.date.add(date, 7 - date.getDay(), "day");
 		return dateToStr(date) + " - " + dateToStr(endDate);
 	}},
-    // 将投影模式应用到 Day 刻度
+    // 将投影模式应用到 Day 刻度 
 	{unit: "day", step: 1, format: "%d", projection: {source: "fixedHours"}} /*!*/
 ];
 ~~~
 
 [相关示例](https://docs.dhtmlx.com/gantt/samples/03_scales/15_scale_projection_modes.html)
+
 
 共有三种投影模式可用：
 
@@ -683,7 +821,7 @@ gantt.config.scales = [
 
 - **固定小时模式（fixed hours mode）**
 
-在此模式下，所有任务在时间刻度上都应用固定的工作时间。默认情况下，小时从全局工作日历中取得。
+在此模式下，所有任务在时间刻度上都应用固定的工作时间。默认情况下，工作时间取自全局工作日历。
 
 ~~~js
 gantt.config.scales = [
@@ -711,8 +849,9 @@ gantt.config.scales = [
 
 - **任务日历模式（task calendar mode）**
 
-该模式假设使用任务日历来计算每个单元格的工作时间。
+该模式以使用任务日历来计算每个单元格的工作时间为前提。
 如果某个单元格没有工作时间，刻度将回退到该单元格的绝对定位。
+
 
 ~~~js
 gantt.config.scales = [
@@ -725,8 +864,8 @@ gantt.config.scales = [
 ];
 ~~~
 
-### 细节
+### 细节 {#details}
 
-请注意，投影模式主要为 Day 与 Week 刻度设计。其他单位将忽略投影，使用绝对定位。
+请注意，投影模式是为 Day 与 Week 刻度设计的。其他单位将忽略投影，使用绝对定位。
 
 拖放操作遵循投影，但在应用了自动排程（autoscheduling）时，任务的排程逻辑仍然取决于诸如 [correct_work_time](api/config/correct_work_time.md) 以及应用于任务的工作日历等设置。

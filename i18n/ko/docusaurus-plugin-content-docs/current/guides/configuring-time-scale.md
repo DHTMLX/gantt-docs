@@ -7,7 +7,7 @@ sidebar_label: "스케일 설정"
 
 ![간트 차트 날짜](/img/gantt_dates.png)
 
-스케일의 구성은 [scales](api/config/scales.md) 속성을 통해 지정됩니다. 배열의 **scales** 구성에 스케일 객체를 설정하여 원하는 만큼의 스케일을 정의할 수 있습니다:
+스케일의 구성은 [scales](api/config/scales.md) 속성을 통해 지정됩니다. **scales** 구성 배열에 스케일 객체를 설정하여 원하는 만큼의 스케일을 정의할 수 있습니다:
 
 ~~~js
 // 단일 일(day) 스케일
@@ -56,17 +56,17 @@ gantt.init("gantt_here");
 ~~~
 
 
-[Month view](https://docs.dhtmlx.com/gantt/samples/03_scales/02_month_days.html)
+[월 보기](https://docs.dhtmlx.com/gantt/samples/03_scales/02_month_days.html)
 
 
 ## 범위 {#range}
 
 ![day_scale_unit](/img/day_scale_unit.png)
 
-### 기본 범위 설정
+### 기본 범위 설정 {#default-range-settings}
 
 날짜 범위를 명시적으로 지정하지 않으면, Gantt는 로드된 작업의 날짜를 사용하고 스케일에서 첫 작업 이전과 마지막 작업 이후에 오프셋을 추가합니다. 이 오프셋은 시간 축의 설정에 의해 정의됩니다.
-[scale_offset_minimal](api/config/scale_offset_minimal.md) 값에 따라, [scales](api/config/scales.md) 옵션의 **unit** 속성으로 정의된 시간 단위이거나 가장 작은 시간 축 단위를 기준으로 결정됩니다.
+[scale_offset_minimal](api/config/scale_offset_minimal.md) 값에 따라, 오프셋은 [scales](api/config/scales.md) 옵션의 **unit** 속성으로 정의된 시간 단위가 되거나 가장 작은 시간 축 단위가 됩니다.
 
 표시되는 날짜 범위는 [getState](api/method/getstate.md) 메서드를 사용해 프로그래밍 방식으로 얻을 수 있습니다.
 
@@ -79,7 +79,7 @@ console.log(state.min_date);
 console.log(state.max_date);
 // -> Tue Jan 01 2026 00:00:00
 ~~~
-스케일 범위는 [gantt rendering](api/method/render.md) 시 재계산됩니다. 사용자가 표시된 시간 범위를 벗어나 작업을 이동하면 작업 행은 표시되지만 바(bar) 요소는 전체 재페인트가 완료될 때까지 보이지 않습니다.
+스케일 범위는 [간트 렌더링](api/method/render.md) 시 재계산됩니다. 사용자가 표시된 시간 범위를 벗어나 작업을 이동하면 작업 행은 표시되지만 바(bar) 요소는 전체 다시 그리기가 완료될 때까지 보이지 않습니다.
 
 
 스케일을 자동으로 조정하려면 [fit_tasks](api/config/fit_tasks.md) 구성을 사용하세요.
@@ -114,7 +114,7 @@ gantt.init("gantt_here", new Date(2025, 02, 31), new Date(2025, 03, 09));
 [표시된 날짜 범위 정의](https://docs.dhtmlx.com/gantt/samples/01_initialization/08_explicit_time_range.html)
 
 
-지정된 간격에 맞지 않는 작업은 [unscheduled]로 표시되거나 표시되지 않고 간트 차트에 표시되지 않습니다.
+지정된 기간에 맞지 않는 작업은 [미계획 작업으로 표시](guides/unscheduled-tasks.md)되지 않는 한 간트 차트에 표시되지 않습니다.
 
 
 [미계획 작업 표시](https://docs.dhtmlx.com/gantt/samples/01_initialization/19_tasks_without_dates.html)
@@ -122,8 +122,8 @@ gantt.init("gantt_here", new Date(2025, 02, 31), new Date(2025, 03, 09));
 
 #### 참고 {#note}
 
-둘 다 **start_date** 및 **end_date** 옵션이 지정되고 범위 밖에 있는 작업을 생성하면 차트에서 해당 작업이 사라집니다.
-차트에 작업을 표시하려면 [tasks outside timescale] 가이드의 예시를 참고하거나 [show_tasks_outside_timescale](api/config/show_tasks_outside_timescale.md) 구성을 사용하십시오.
+**start_date** 및 **end_date** 옵션이 모두 지정되어 있고 범위 밖에 있는 작업을 생성하면 차트에서 해당 작업이 사라집니다.
+차트에 [작업을 표시하려면](guides/configuring-time-scale.md#tasksoutsidetimescale) [show_tasks_outside_timescale](api/config/show_tasks_outside_timescale.md) 구성을 사용하십시오.
 
 ~~~js
 gantt.config.start_date = new Date(2025, 02, 31);
@@ -133,16 +133,16 @@ gantt.config.show_tasks_outside_timescale = true;
 gantt.init("gantt_here");
 ~~~
 
-범위를 강제로 확장하려면 위의 구성을 사용하지 않는 경우에도 다음과 같은 로직으로 확장할 수 있습니다:
+이 구성을 사용하지 않는 경우에는 다음과 같이 범위를 확장할 수 있습니다:
 
 ~~~js
 gantt.attachEvent("onLightboxSave", (id, task, is_new) => {
 	const { start_date: taskStart, end_date: taskEnd } = task;
 	const { start_date: scaleStart, end_date: scaleEnd } = gantt.config;
 
-	// 현재 Timescale 범위를 벗어난 작업인 경우
+	// 현재 시간 스케일 범위를 벗어난 작업인 경우
 	if (scaleStart > taskEnd || scaleEnd < taskStart) {
-		// Timescale 범위를 업데이트
+		// 시간 스케일 범위를 업데이트
 		gantt.config.end_date = new Date(
 			Math.max(taskEnd.valueOf(), scaleEnd.valueOf())
 		);
@@ -184,9 +184,9 @@ gantt.attachEvent("onLightboxSave", (id, task, is_new) => {
 
 실시간으로 표시 범위를 변경하는 방법은 여러 가지가 있습니다:
 
-- 로드된 작업을 표시되도록 동적으로 조정하면서 **start_date / end_date** 구성을 사용해 시간 범위를 제어할 수 있습니다.
+- **start_date / end_date** 구성을 사용해 시간 범위를 제어하되, 로드된 작업이 표시되도록 이 구성을 동적으로 조정할 수 있습니다.
 
-이를 [스케일 범위를 재계산](api/method/getsubtaskdates.md)하여 gantt가 다시 도려질 때마다 **start_date / end_date** 구성을 업데이트하는 방식으로도 할 수 있습니다:
+gantt가 다시 그려질 때마다 **start_date / end_date** 구성을 업데이트하여 [스케일 범위를 재계산](api/method/getsubtaskdates.md)하면 됩니다:
 
 ~~~js
 gantt.attachEvent("onBeforeGanttRender", () => {
@@ -207,16 +207,16 @@ gantt.attachEvent("onBeforeGanttRender", () => {
 gantt.init("gantt_here");
 ~~~
 
-- 로케일에서 스케일 간격에 맞지 않는 작업이 있을 때마다 스케일 재렌더링을 강제하려면 [fit_tasks](api/config/fit_tasks.md) 속성을 *true*로 설정하십시오:
+- 작업이 기존 스케일 구간에 맞지 않을 때마다 스케일을 '강제로' 다시 렌더링하려면 [fit_tasks](api/config/fit_tasks.md) 속성을 *true*로 설정하십시오:
 
 ~~~js
 gantt.config.fit_tasks = true; 
 gantt.init("gantt_here");
 ~~~
 
-두 옵션 중 하나를 사용해도 될 때, start_date 와 end_date 옵션이 모두 지정된 경우에는 위의 note에서 설명한 방법 중 하나를 사용해야만 fit_tasks가 올바르게 작동합니다.
+**start_date**와 **end_date** 옵션이 모두 지정된 경우에는 **fit_tasks** 속성이 올바르게 작동하도록 [위에서 설명한 방법 중 하나를 사용](#note)해야 합니다.
 
-- 또한 작업을 드래그하는 동안 스케일을 자동으로 변경하도록 하려면 [onTaskDrag](api/event/ontaskdrag.md) 이벤트 핸들러 안에 필요한 로직을 넣을 수 있습니다:
+- 또한 [onTaskDrag](api/event/ontaskdrag.md) 이벤트 핸들러 안에 필요한 로직을 지정하여 작업을 드래그하는 동안 스케일을 자동으로 변경할 수도 있습니다:
 
 ~~~js
 gantt.attachEvent("onTaskDrag", (id, mode, task, original) => {
@@ -250,10 +250,9 @@ gantt.attachEvent("onTaskDrag", (id, mode, task, original) => {
 
 **관련 샘플** [Re-rendering Scale during Task Dragging](https://snippet.dhtmlx.com/o2bgk6uf)
 
-
 ### 명시적 날짜 범위를 벗어난 작업 표시 {#tasksoutsidetimescale}
 
-지정된 날짜 범위에 맞지 않는 작업을 간트 차트에 표시하는 것이 가능합니다.
+[지정된 날짜 범위](guides/configuring-time-scale.md#explicit_date_range)에 맞지 않는 작업을 간트 차트에 표시하는 것이 가능합니다.
 
 ![tasks_outside_timescale](/img/tasks_outside_timescale.png) 
 
@@ -274,11 +273,10 @@ gantt.config.show_tasks_outside_timescale = true;
 gantt.init("gantt_here", new Date(2025, 1, 1), new Date(2025, 1, 7));
 ~~~
 
-[Tasks outside timescale](https://docs.dhtmlx.com/gantt/samples/01_initialization/20_tasks_outside_timescale.html)
+[타임스케일 밖의 작업](https://docs.dhtmlx.com/gantt/samples/01_initialization/20_tasks_outside_timescale.html)
 
 
-그 결과 ID가 "1" 및 "2"인 작업은 타임라인 영역의 빈 행으로 페이지에 표시되며 격자에는 지정된 이름과 시작 날짜가 표시됩니다.
-
+그 결과 ID가 "1" 및 "2"인 작업은 타임라인 영역의 빈 행으로 페이지에 표시되며 그리드에는 지정된 이름과 시작 날짜가 표시됩니다. 
 
 ## 시간 간격 {#timestep}
 
@@ -302,7 +300,6 @@ gantt.config.scales = [
 
 gantt.init("gantt_here");
 ~~~
-
 
 [Quarter 스케일의 스텝 구성](https://docs.dhtmlx.com/gantt/samples/03_scales/03_full_year.html)
 
@@ -329,7 +326,7 @@ gantt.init("gantt_here");
 ## 날짜 형식 {#dateformat}
 
 :::note
-사용 가능한 형식 문자에 대해 알아보려면 [Date Format Specification](guides/date-format.md) 문서를 참조하세요.
+사용 가능한 형식 문자에 대해 알아보려면 [날짜 형식 명세](guides/date-format.md) 문서를 참조하세요.
 :::
 
 
@@ -396,7 +393,7 @@ gantt.config.scales = [
 
 **관련 샘플** [Styling of cells of the time scale](https://snippet.dhtmlx.com/tadcjjk4)
 
-스케일 구성을 위한 설정에서 **css** 속성이 지정되지 않은 경우, [scale_cell_class](api/template/scale_cell_class.md) 템플릿을 정의하여 **scales** 구성 배열의 첫 번째 시간 축에 CSS 클래스를 적용할 수 있습니다.
+스케일 구성에 **css** 속성이 지정되지 않은 경우, [scale_cell_class](api/template/scale_cell_class.md) 템플릿을 정의하여 **scales** 구성 배열의 첫 번째 시간 축에 CSS 클래스를 적용할 수 있습니다.
 
 ~~~js
 gantt.config.scales = [
@@ -418,37 +415,37 @@ gantt.config.inherit_scale_class = true; /*!*/
 
 **관련 샘플** [Styling of all scales](https://snippet.dhtmlx.com/v6p55wdz)
 
-또한 [work time calculations](guides/working-time.md)을 사용할 때 하드코딩된 값 대신 [isWorkTime](api/method/isworktime.md)를 사용할 수 있습니다:
+참고로 [작업 시간 계산](guides/working-time.md)을 사용할 때는 하드코딩된 값 대신 [isWorkTime](api/method/isworktime.md)을 사용할 수 있습니다:
 
 ~~~js
 gantt.config.work_time = true;
 gantt.templates.scale_cell_class = date => gantt.isWorkTime(date) ? "" : "week_end";
 ~~~
 
-타임라인 영역에 맞춤 스타일을 적용하는 방법에 대한 자세한 내용은 [Highlighting Time Slots](guides/highlighting-time-slots.md) 문서를 참고하십시오.
+타임라인 영역에 맞춤 스타일을 적용하는 방법에 대한 자세한 내용은 [시간 슬롯 하이라이트](guides/highlighting-time-slots.md) 문서를 참고하십시오.
 
 
 ## 맞춤 시간 단위 {#customtimeunits}
 
 dhtmlxGantt는 사용자 정의 시간 단위를 정의하고 스케일 구성에서 레이블 템플릿을 설정할 수 있게 해줍니다.
 
-사용자 정의 단위를 정의하려면 Date 객체에 2개의 함수를 정의해야 합니다: 
+사용자 정의 단위를 정의하려면 [Date 객체](api/other/date.md)에 2개의 함수를 정의해야 합니다: 
 
 ~~~js
 Date gantt.date.<unit>_start(Date date);
 Date gantt.date.add_<unit>(Date date, Integer increment);
 ~~~
 
-- 첫 번째 함수는 주어진 날짜의 시작 시간을 반환해야 합니다(예: 14일 2월의 month_start는 1일 2월이 됨).
+- 첫 번째 함수는 주어진 날짜가 속한 시간 단위의 시작 날짜를 반환해야 합니다(예: 2월 14일의 month_start -> 2월 1일).
 - 두 번째 함수는 주어진 기간 단위의 숫자만큼 날짜를 증가시킵니다(예: '날짜에서 2일 빼기') 
 
 :::note
-일반적으로 증가분은 양수 값이지만 스케일의 셀은 왼쪽에서 오른쪽으로 생성되기 때문에 첫 셀의 생성은 오른쪽에서 왼쪽으로 구현되며, 따라서 증가분의 음수 값을 사용합니다.
+일반적으로 스케일의 셀은 왼쪽에서 오른쪽으로 생성되므로 증가분은 양수 값을 가집니다. 하지만 첫 번째 셀의 생성은 오른쪽에서 왼쪽으로 구현되므로, Gantt는 증가분의 음수 값을 사용합니다.
 :::
 
-### 예제 1
+### 예제 1 {#example-1}
 
-"연 fiscal_year" 단위를 만들고 연도가 1월 31일에 종료된다고 가정해 봅시다. 이 새 단위는 아래와 같이 정의할 수 있습니다:
+"fiscal_year" 단위를 만들고 회계 연도가 1월 31일에 종료된다고 가정해 봅시다. 이 새 단위는 아래와 같이 정의할 수 있습니다:
 
 ~~~js
 const firstMonth = 1;
@@ -487,7 +484,7 @@ gantt.config.scales = [
 ];
 ~~~
 
-### 예제 2
+### 예제 2 {#example-2}
 
 각 "일" 셀을 3개의 "시간" 셀로 나누고 00, 08, 16 라벨을 붙일 수 있습니다. 로직은 다음과 같습니다:
 
@@ -526,15 +523,15 @@ if (nextDate.getHours() % 8 != 0) {
 } 
 ~~~
 
-- Gantt는 8:00과 7:00 사이의 시간 간격을 계산합니다:
+- Gantt는 8:00과 7:00 사이의 시간 간격을 계산합니다: 
 
-*diff = 08:00 - 07:00 = 1시간*
+*diff = 08:00 - 07:00 = 1 hour*
 
-- 그 다음, 간격과 증가분의 곱을 구합니다: 
+- 그런 다음 Gantt는 시간 간격과 증가분의 곱을 구합니다: 
 
  *diff * inc = 1 hour * (-1) = -1 hour* 
 
- 증가분의 음수 값은 스케일의 셀을 왼쪽에서 오른쪽으로 생성하기 때문입니다.
+ Gantt는 *inc* 매개변수의 값으로 시간 간격(step)의 음수 값(*-1*)을 사용합니다.
 
 - 마지막으로, 가장 이른 작업의 시간에 얻은 값을 더합니다: 
 
@@ -551,18 +548,21 @@ if (nextDate.getHours() % 8 != 0) {
 
 - *06:00 + 2 hours = 08:00*
 
- 두 번째 셀의 값은 **08** 이고, 이제 8은 8의 배수이므로 다음 셀의 값은 *08:00 + 8 hours = 16:00* 이고, 이후 셀들에 대해서도 같은 방식으로 반복됩니다.
+ 두 번째 셀의 값은 **08**입니다
+
+이 시점에서 8은 8의 배수임을 알 수 있으므로 다음 셀의 값은 *08:00 + 8 hours = 16:00*으로 계산되며, 나머지 셀도 같은 방식으로 계산됩니다.
 
 :::note
 이 로직은 [명시적으로 날짜 범위를 지정하지](#explicit_date_range) 않기 때문에 작동합니다.
 :::
 
-자세한 샘플은 [How to add a custom scale](guides/how-to.md#how-to-add-a-custom-scale) 문서를 확인하세요.
+더 많은 샘플은 [커스텀 눈금 추가 방법](guides/how-to.md#how-to-add-a-custom-scale) 문서를 확인하세요.
 
+## 맞춤 시간 구간 {#custom-time-spans}
 
-## 맞춤 시간 구간
+이 부분에서는 시간 축이 비근무 시간 구간을 표시하거나 숨기도록 맞춤 설정하고 구성하는 방법의 예시를 확인할 수 있습니다. 또한 **skip_off_time** 모드가 활성화된 경우에도 스케일 시작 부분의 비근무 시간 셀을 숨기는 방법의 예시도 확인할 수 있습니다.
 
-다음은 시간 축을 커스터마이즈하고 구성하는 예제로, 비작동 시간 구간을 표시하거나 비작동 시간이 시작 부분에서 스케일 셀로 숨겨지는 방법을 보여줍니다. 아래 예는 근무 시간이 08:00-12:00, 13:00-17:00인 경우의 일반적인 맞춤 스케일 예시를 제공합니다.
+아래는 근무 시간이 08:00-12:00, 13:00-17:00인 가장 일반적인 경우를 위한 맞춤 스케일 예시입니다.
 
 ~~~js
 gantt.plugins({
@@ -606,7 +606,7 @@ gantt.config.scales = [
 
 **관련 샘플** [Custom time spans](https://snippet.dhtmlx.com/qs411w7z)
 
-생략: 가장 이른 작업이 2025년 4월 1일 08:00에 시작한다고 가정하고, [gantt.config.skip_off_time](api/config/skip_off_time.md)의 값에 따라 이 작업 이전에 오프셋이 어떻게 더해지는지 살펴봅니다.
+가장 이른 작업이 2025년 4월 1일 08:00에 시작한다고 가정하고, [gantt.config.skip_off_time](api/config/skip_off_time.md)의 값에 따라 이 작업 이전에 오프셋이 어떻게 더해지는지 살펴봅니다.
 
 처음에는 시간 축에서 비근무 시간을 숨기는 구성으로 시작합니다:
 
@@ -614,9 +614,9 @@ gantt.config.scales = [
 gantt.config.skip_off_time = true;
 ~~~
 
-이 경우 첫 번째 "시간" 셀을 만들기 위해 Gantt는 가장 이른 작업의 시간을 이전 날짜의 근무 시간으로 맞추기 위해 08:00에 대해 시각을 감소시킵니다. 
+이 경우 첫 번째 "시간" 셀을 만들기 위해 Gantt는 시각이 이전 날짜의 근무 시간에 도달할 때까지 가장 이른 작업의 시간을 감소시킵니다. 
 
-- 처음에 2025년 4월 1일 08:00에서 9시간을 빼서:
+- 먼저 Gantt는 2025년 4월 1일 08:00에서 9시간을 뺍니다(Statement 2): 
 
 
 *08:00 - 9 hours = 23:00*
@@ -626,11 +626,13 @@ gantt.config.skip_off_time = true;
 
 
 *23:00 - 8 hours = 15:00*
-- 그 결과의 시간인 2025년 3월 31일 15:00은 근무 시간으로 간주됩니다. 따라서 첫 번째 셀의 값은 **31 15:00**이 됩니다.
+- 그 결과로 얻은 시간인 2025년 3월 31일 15:00은 근무 시간으로 간주됩니다. 
+
+따라서 **31 15:00**이 첫 번째 셀에 표시되는 값입니다.
 
 ![with_skip_off_time](/img/with_skip_off_time.png)
 
-다음 셀의 값을 계산하는 방법은 아래와 같이 이해합니다. 이제 [gantt.config.skip_off_time]을 비활성화해 보겠습니다:
+Gantt가 나머지 모든 셀을 계산하는 방식을 이해하기 위해 **gantt.config.skip_off_time**을 비활성화해 보겠습니다:
 
 ~~~js
 gantt.config.skip_off_time = false;
@@ -642,22 +644,21 @@ gantt.config.skip_off_time = false;
 
 - 2025년 3월 31일 15:00은 근무 시간으로 간주되며 어떠한 조건에도 해당하지 않는 경우입니다. 따라서 두 번째 셀의 값을 계산하기 위해 8시간을 더합니다:
 
-~~~
-15:00 + 8 hours = 23:00
-~~~
-- 2025년 3월 31일 23:00은 비근무 시간이므로 역시 조건에 부합하지 않습니다. 따라서 세 번째 셀의 값도 같은 방식으로 계산됩니다:
 
-~~~
-23:00 + 8 hours = 7:00
-~~~
+*15:00 + 8 hours = 23:00* 
+- 2025년 3월 31일 23:00은 비근무 시간이며 역시 어떤 조건에도 부합하지 않습니다. 따라서 세 번째 셀의 값도 같은 방식으로 계산됩니다:
+
+
+*23:00 + 8 hours = 7:00*
 - 2025년 4월 1일 7:00은 비근무 시간으로 8:00 미만이므로(Statement 3) 다음 셀의 값은 아래와 같이 계산합니다:
+
 
     - *diff = 08:00 - 07:00 = 1 hour*
     - *diff * inc = 1 hour * 1 = 1 hour*
     - *07:00 + 1 hour = 08:00*
 
 
-따라서 04월 01일 08:00 은 가장 이른 작업의 시작 시점이 됩니다.
+2025년 4월 1일 08:00은 가장 이른 작업의 날짜입니다.
 
 ![without_skip_off_time](/img/without_skip_off_time.png)
 
@@ -672,9 +673,9 @@ gantt.config.skip_off_time = false;
 gantt.date.add_day_custom = (date, inc) => {
 	// 작업 시간이 활성화되고 작업이 로드된 경우, 
 	// 첫 번째 셀의 날짜를 계산합니다.
-	// 최소 날짜에서 오른쪽에서 왼쪽으로 이동하고
-	// 근무 시간 내에서 가장 가까운 날짜를 찾고
-	// 이 날짜에서 1시간을 뺍니다
+	// 최소 날짜에서 오른쪽에서 왼쪽으로 이동하고 
+	// 근무 시간 내에서 가장 가까운 날짜를 찾고 
+	// 이 날짜에서 1시간을 뺍니다 
 	if (inc < 0 && gantt.getTaskByTime().length) {
 		return gantt.calculateEndDate({ 
 			start_date: date, duration: -1, unit: gantt.config._duration_unit 
@@ -716,19 +717,19 @@ gantt.config.skip_off_time = false; /*!*/
 
 ![custom_first_scale_cell](/img/custom_first_scale_cell.png)
 
-그리고 비워진 시간이 보이도록 하는 경우의 모습은 다음과 같습니다(**gantt.config.skip_off_time** 이 비활성화된 경우):
+그리고 비근무 시간이 표시될 때의 모습은 다음과 같습니다(**gantt.config.skip_off_time**이 비활성화된 경우):
 
 ![first_scale_cell_without_skip_off_time](/img/disable_skip_off_time.png)
 
-
 ## 무한 스크롤 {#infinite-scroll}
 
-타임라인에서 무한 스크롤을 구현하는 방법에 대한 자세한 예제는 관련 문서의 기사에서 확인할 수 있습니다. [How-to 문서의 관련 섹션](guides/how-to.md#how-to-have-an-infinite-scroll-in-the-timeline)을 참고하십시오.
+타임라인에서 무한 스크롤을 구현하는 방법에 대한 자세한 예제는 [관련](guides/how-to.md#how-to-have-an-infinite-scroll-in-the-timeline) 문서에서 확인할 수 있습니다.
 
+## 스티키 라벨 {#sticky-labels}
 
-## 고정된 라벨 {#sticky-labels}
+버전 9.0부터 시간 축 라벨은 기본적으로 스티키로 표시됩니다. 즉, 셀의 너비가 라벨의 너비보다 훨씬 큰 경우, 타임라인을 스크롤해도 라벨이 계속 보이며 자연스럽게 스크롤되어 사라질 때까지 뷰포트에 붙어 있습니다. 이는 특히 확대 또는 축소했을 때 스케일 라벨의 가시성을 높여줍니다.
 
-버전 9.0부터 시간 축 라벨은 기본적으로 스티키로 표시됩니다. 이는 셀의 너비가 라벨의 너비보다 훨씬 클 때도 스크롤 시 라벨이 보이고 뷰포트에 따라 고정되어 남아 가시성을 높여줍니다. 라벨이 셀 안에서 가운데 정렬되도록 하고 스크롤 중에도 보이지 않길 원하면, 스케일 객체의 `sticky` 속성을 `false`로 설정해 이전 동작으로 되돌릴 수 있습니다:
+라벨이 셀 안에서 가운데 정렬되고 스크롤하는 동안 계속 표시되지 않던 이전 동작으로 되돌리려면, 스케일 객체의 `sticky` 속성을 `false`로 설정하여 스티키 라벨을 비활성화하면 됩니다:
 
 ~~~js
 gantt.config.scales = [
@@ -740,7 +741,7 @@ gantt.config.scales = [
 gantt.init("gantt_here");
 ~~~
 
-특정 스케일에 대해 셀 너비와 상관없이 항상 스티키 라벨을 적용하려면 `sticky: true`를 설정할 수 있습니다. 이렇게 하면 라벨 너비가 셀 너비보다 작아도 항상 스티키 상태를 유지합니다:
+또한 `sticky: true`를 설정하여 셀 너비와 상관없이 특정 스케일에 스티키 라벨을 강제로 적용할 수도 있습니다. 이렇게 하면 라벨 너비가 셀 너비보다 작아도 항상 스티키 상태를 유지합니다:
 
 ~~~js
 gantt.config.scales = [
@@ -752,8 +753,12 @@ gantt.config.scales = [
 gantt.init("gantt_here");
 ~~~
 
+:::note
+스티키 라벨을 사용하려면 [smart_scales](api/config/smart_scales.md) 구성이 활성화되어 있어야 합니다(기본값).
 
-## 고정 열 너비
+:::
+
+## 고정 열 너비 {#fixed-column-width}
 
 기본적으로 타임라인 열의 너비는 유연하게 조정됩니다. 컨테이너의 너비를 채우도록 확장되거나, 수평 스크롤이 나타날 때까지 [min_column_width](api/config/min_column_width.md) 값으로 줄어듭니다.
 
@@ -769,11 +774,11 @@ gantt.config.scales = [
 gantt.init("gantt_here");
 ~~~
 
-[Time Scale의 고정 열 너비 샘플](https://snippet.dhtmlx.com/gpq46mvq)
+[시간 축의 고정 열 너비](https://snippet.dhtmlx.com/gpq46mvq)
 
-이 설정이 지정되면 아래 예의 마지막 스케일(위 예의 "day")의 각 셀은 정확히 *60px* 너비가 됩니다. 렌더링되는 열의 수에 관계없이:
+이 설정을 지정하면 하단 스케일(위 예의 "day")의 각 셀은 렌더링되는 열의 수와 관계없이 정확히 *60px* 너비가 됩니다:
 
-- 컨테이너를 채우기에 열이 충분하지 않으면 남는 공간은 오른쪽에 비어 있게 남습니다.
+- 컨테이너를 채우기에 열이 충분하지 않으면 남는 공간은 오른쪽에 비어 있게 남습니다. 
 - 열이 너무 많으면 수평 스크롤바가 나타납니다.
 
 :::note
@@ -784,11 +789,12 @@ gantt.init("gantt_here");
 
 ## Day/Week 스케일에서 근무 시간 인식 작업 막대 렌더링 {#workhourawaretaskbarsrenderingindayweekscales}
 
-스케일 셀의 가장자리에 위치시키고 크기를 조정하여 근무 시간에 맞춘 작업 막대의 위치와 크기를 설정하려면 스케일 투사(scale projection) 기능을 사용하십시오. 이렇게 하면 전체 근무일을 채우는 작업(예: 09:00-17:00)이 해당 하루 셀 전체를 채워 가독성을 높여줍니다.
+*스케일 투사(scale projection)*를 사용하면 원시 `00:00-24:00` 구간 대신 스케일 셀 가장자리의 **작업 시간**에 따라 작업 막대의 위치와 크기를 설정할 수 있습니다.
+이렇게 하면 전체 근무일을 채우는 작업(예: `09:00-17:00`)이 해당 하루 셀 전체를 채워 조밀한 타임라인의 가독성을 높여줍니다.
 
-![Scale projection](/img/scale_projection.png)
+![스케일 투사](/img/scale_projection.png)
 
-투사 모드를 설정하려면 아래 맨 아래에 위치한 스케일 객체의 `projection` 속성을 사용합니다:
+투사 모드를 설정하려면 맨 아래에 위치한 스케일 객체의 `projection` 속성을 사용합니다:
 
 ~~~js
 gantt.config.scales = [
@@ -798,7 +804,7 @@ gantt.config.scales = [
 		const endDate = gantt.date.add(date, 7 - date.getDay(), "day");
 		return dateToStr(date) + " - " + dateToStr(endDate);
 	}},
-    // Day 스케일에 투사 모드를 적용
+    // Day 스케일에 투사 모드를 적용 
 	{unit: "day", step: 1, format: "%d", projection: {source: "fixedHours"}} /*!*/
 ];
 ~~~
@@ -814,7 +820,7 @@ gantt.config.scales = [
 
 - **고정 시간 모드(fixed hours mode)**
 
-이 모드에서는 스케일의 모든 작업에 대해 고정 근무 시간이 적용됩니다. 기본적으로 시간은 전역 근무 일정에서 가져옵니다.
+이 모드에서는 스케일의 모든 작업에 대해 고정 근무 시간이 적용됩니다. 기본적으로 시간은 전역 작업 캘린더에서 가져옵니다.
 
 ~~~js
 gantt.config.scales = [
@@ -844,6 +850,7 @@ gantt.config.scales = [
 
 이 모드는 각 셀의 근무 시간을 계산하기 위해 작업 캘린더를 사용한다고 가정합니다. 셀에 근무 시간이 없으면 해당 셀은 절대 위치로 배치됩니다.
 
+
 ~~~js
 gantt.config.scales = [
 	{
@@ -855,8 +862,8 @@ gantt.config.scales = [
 ];
 ~~~
 
-### 세부 정보
+### 세부 정보 {#details}
 
-투사 모드는 Day 및 Week 스케일에 대해 설계되었음을 주의하십시오. 다른 단위는 투사를 무시하고 절대 위치를 사용합니다.
+투사 모드는 Day 및 Week 스케일에 대해 설계되었음에 유의하십시오. 다른 단위는 투사를 무시하고 절대 위치를 사용합니다.
 
 드래그 앤 드롭은 투사를 따르지만 자동 스케줄링이 적용되면 작업의 스케줄링 로직은 [correct_work_time](api/config/correct_work_time.md) 및 작업에 적용된 작업 시간 캘린더 등의 설정에 여전히 의존합니다.

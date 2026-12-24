@@ -1,16 +1,43 @@
---- 
+---
 title: "任务属性"
 sidebar_label: "任务属性"
 ---
 
-# 任务属性
+# 任务属性 
 
-在本页你将找到任务对象可能包含的全部属性的完整列表。
+在本页你将找到任务对象可能包含的属性的完整列表。
 
-链接对象的完整属性列表请参阅 [Link Properties](guides/link-properties.md) 文章。
+本文介绍数据加载后 Gantt 内部使用的客户端运行时任务对象。关于在 [gantt.parse()](api/method/parse.md)、[gantt.load()](api/method/load.md) 和后端数据交换中使用的序列化 JSON 结构，请参阅 [数据模型](guides/data-model.md)。
+
+链接对象的完整属性列表请参阅 [链接属性](guides/link-properties.md) 文章。
+
+## 运行时结构一览 {#runtime-shape-at-a-glance}
+
+~~~ts
+// Exported from @dhx/gantt as "Task"
+interface Task {
+    id: string | number;
+    start_date?: Date;
+    end_date?: Date;
+    duration?: number;
+    text?: any;
+    parent?: string | number;
+    type?: string;
+    progress?: number;
+    open?: boolean;
+    baselines?: Baseline[];
+    resource?: string[];
+    readonly?: boolean;
+    editable?: boolean;
+    // ... plus computed $-prefixed fields (see Dynamic properties below)
+    [customProperty: string]: any;
+}
+~~~
+
+Gantt 内部的运行时任务对象使用 `Date` 作为日期字段。它们还包含在客户端创建的动态 `$...` 属性，本文后面会列出这些属性。关于序列化（JSON 兼容）结构，请参阅 [数据模型 - SerializedTask](guides/data-model.md#serializedtask)。
 
 
-## 必需属性
+## 必需属性 {#required-properties}
 
 这些属性在客户端总是会被定义。Gantt 期望在数据加载时在任务对象中指定这些属性，但如果未指定，Gantt 将自动添加它们。
 如果在已加载的任务中移除了其中一个属性，Gantt 将开始抛出错误。
@@ -23,7 +50,7 @@ sidebar_label: "任务属性"
   <tr>
   <td><b class="subproperty">id</b></td>
   <td><i>string | number</i></td>
-  <td>任务的唯一标识符；若未设置则自动生成</td>
+  <td>任务的 ID；若未设置则自动生成</td>
   </tr>
   <tr>
   <td><b class="subproperty">start_date</b></td>
@@ -44,7 +71,7 @@ sidebar_label: "任务属性"
 </table>
 
 
-## 可选属性
+## 可选属性 {#optional-properties}
 
 这些属性可能定义也可能不定义。如果定义了这些属性，Gantt 的默认逻辑和模板将使用它们。
 
@@ -106,42 +133,42 @@ sidebar_label: "任务属性"
   <tr>
   <td><b class="subproperty">color</b></td>
   <td><i>string</i></td>
-  <td>设置任务在时间线区域中的颜色（即为任务的 <b>gantt_task_line</b> 元素设置背景颜色）</td>
+  <td>设置任务在时间线区域中的颜色（即为任务的 <b>gantt_task_line</b> 元素设置 <b>background-color</b>）</td>
   </tr>
   <tr>
   <td><b class="subproperty">constraint_date</b></td>
   <td><i>Date</i></td>
-  <td>任务约束日期。当启用带时间约束的自动排程时，该属性会添加到任务对象中。若启用 <i>auto_scheduling_compatibility</i>，则此属性不被使用。</td>
+  <td>任务约束日期。当[启用带时间约束的自动排程](api/config/auto_scheduling.md)时，该属性会添加到任务对象中。若启用 [auto_scheduling_compatibility](api/config/auto_scheduling_compatibility.md)，则此属性不被使用。</td>
   </tr>
   <tr>
   <td><b class="subproperty">constraint_type</b></td>
   <td><i>string</i></td>
-  <td>[任务约束类型（"asap", "alap", "snet", "snlt", "fnet", "fnlt", "mso", "mfo"）](guides/auto-scheduling.md#timeconstraintsfortasks)。在启用带时间约束的自动排程时会将其添加到任务对象。若启用 <i>auto_scheduling_compatibility</i>，则此属性不被使用。</td>
+  <td>[任务约束类型（"asap", "alap", "snet", "snlt", "fnet", "fnlt", "mso", "mfo"）](guides/auto-scheduling.md#timeconstraintsfortasks)。在启用带时间约束的自动排程时会将其添加到任务对象。若启用 [auto_scheduling_compatibility](api/config/auto_scheduling_compatibility.md)，则此属性不被使用。</td>
   </tr>
   <tr>
   <td><b class="subproperty">deadline</b></td>
   <td><i>Date</i></td>
-  <td>为任务指定截止日期。在设置此属性时，时间线中会显示一个可视化指示器。</td>
+  <td>为任务指定截止日期。在设置此属性时，时间线中会显示一个[可视化指示器](guides/inbuilt-baselines.md#deadlines-and-constraints)。</td>
   </tr>
   <tr>
   <td><b class="subproperty">editable</b></td>
   <td><i>boolean</i></td>
-  <td>定义在只读甘特图中任务是否可以 [editable](guides/readonly-mode.md#readonlymodefortheentiregantt)。属性名称取决于 [editable_property](api/config/editable_property.md) 选项的值</td>
+  <td>定义在只读甘特图中任务是否可以 [编辑](guides/readonly-mode.md#readonlymodefortheentiregantt)。属性名称取决于 [editable_property](api/config/editable_property.md) 选项的值</td>
   </tr>
   <tr>
   <td><b class="subproperty">group_id</b></td>
   <td><i>string | number</i></td>
-  <td>分组的组标识符。当用于分组任务的属性（在 groupBy() 的 [relation_property](guides/grouping.md#groupingtasks) 中）被指定为对象时，任务将按某个标准分组并附加该值。</td>
+  <td>分组的 ID。如果用于分组任务的属性（groupBy() 方法中的 [relation_property](guides/grouping.md#groupingtasks)）被指定为对象，该值会添加到按某个标准分组的任务中。</td>
   </tr>
   <tr>
   <td><b class="subproperty">hide_bar</b></td>
   <td><i>boolean</i></td>
-  <td>定义任务（type:"task"）或里程碑（type:"milestone"）是否应在时间线区域隐藏</td>
+  <td>定义任务（type:"task"）或里程碑（type:"milestone"）[是否应在时间线区域隐藏](guides/milestones.md#hiding-tasks-and-milestones)</td>
   </tr>
   <tr>
   <td><b class="subproperty">key</b></td>
   <td><i>string | number</i></td>
-  <td>分组的键。当用于分组任务的属性（在 groupBy() 方法中的 [relation_property]）被指定为数组时，将该键添加到按某标准分组的任务中。也会添加到带有分组名称的任务上（例如，当你按优先级分组任务时，对应“High”、“Normal”、“Low”这类任务将带有该键）。[查看示例](https://docs.dhtmlx.com/gantt/samples/02_extensions/28_tasks_grouping_save_tree_structure.html)。</td>
+  <td>分组的键。当用于分组任务的属性（在 groupBy() 方法中的 [relation_property](guides/grouping.md#groupingtasks)）被指定为数组时，将该键添加到按某标准分组的任务中。也会添加到带有分组名称的任务上（例如，当你按优先级分组任务时，添加到 "High"、"Normal"、"Low" 这类任务上。[查看示例](https://docs.dhtmlx.com/gantt/samples/02_extensions/28_tasks_grouping_save_tree_structure.html)）。</td>
   </tr>
   <tr>
   <td><b class="subproperty">label</b></td>
@@ -156,7 +183,7 @@ sidebar_label: "任务属性"
   <tr>
   <td><b class="subproperty">parent</b></td>
   <td><i>number | string</i></td>
-  <td>父任务的 ID。如果指定的父不存在，则该任务不会在 Gantt 中渲染。根任务的 ID 由 root_id 配置指定。</td>
+  <td>父任务的 ID。如果指定的父任务不存在，则该任务不会在 Gantt 中渲染。根任务的 ID 由 [root_id](api/config/root_id.md) 配置指定。</td>
   </tr>
   <tr>
   <td><b class="subproperty">progress</b></td>
@@ -166,27 +193,27 @@ sidebar_label: "任务属性"
   <tr>
   <td><b class="subproperty">progressColor</b></td>
   <td><i>string</i></td>
-  <td>时间线区域中任务进度的颜色（即为任务进度的 <b>gantt_task_progress</b> 元素设置背景颜色）</td>
+  <td>时间线区域中任务进度的颜色（即为任务进度的 <b>gantt_task_progress</b> 元素设置 <b>background-color</b>）</td>
   </tr>
   <tr>
   <td><b class="subproperty">readonly</b></td>
   <td><i>boolean</i></td>
-  <td>定义在只读模式下任务是否必须处于 [readonly](guides/readonly-mode.md#readonlymodeforspecifictaskslinks)。属性名称取决于 [readonly_property](api/config/readonly_property.md) 选项的值</td>
+  <td>定义任务是否必须为 [只读](guides/readonly-mode.md#readonlymodeforspecifictaskslinks)。属性名称取决于 [readonly_property](api/config/readonly_property.md) 选项的值</td>
   </tr>
   <tr>
   <td><b class="subproperty">render</b></td>
   <td><i>string</i></td>
-  <td>定义子任务的显示方式。取值：<i>"split" | ""</i>。若设置为 ["split"]，子任务将显示在一行中。此外，如果启用 [open_split_tasks](api/config/open_split_tasks.md) 属性，只有当任务处于折叠状态时，子任务才会在一行中呈现。</td>
+  <td>定义子任务的显示方式。取值：<i>"split" | ""</i>。若设置为 ["split"](guides/split-tasks.md)，子任务将显示在一行中。此外，如果启用 [open_split_tasks](api/config/open_split_tasks.md) 属性，只有当任务处于折叠状态时，子任务才会在一行中呈现。</td>
   </tr>
   <tr>
   <td><b class="subproperty">resource</b></td>
   <td><i>Array &lt;string&gt;</i></td>
-  <td>分配给任务的资源 ID 的数组。导入 MS Project/Primavera 数据时会将其添加到任务对象中</td>
+  <td>分配给任务的资源的数组。导入 MS Project/Primavera 数据时会将其添加到任务对象中</td>
   </tr>
   <tr>
   <td><b class="subproperty">rollup</b></td>
   <td><i>boolean</i></td>
-  <td>定义任务（type:"task"）或里程碑（type:"milestone"）是否应出现在父级项目中</td>
+  <td>定义任务（type:"task"）或里程碑（type:"milestone"）[是否应出现在父级项目中](guides/milestones.md#rolluptasksandmilestones)。</td>
   </tr>
   <tr>
   <td><b class="subproperty">row_height</b></td>
@@ -196,7 +223,7 @@ sidebar_label: "任务属性"
   <tr>
   <td><b class="subproperty">target</b></td>
   <td><i>string</i></td>
-  <td>目标任务的 ID。该属性显示与 <b>$drop_target</b> 属性相同的值。仅在启用 Data Processor、任务更新后并将数据发送到服务器时才将该属性添加到任务对象中。</td>
+  <td>目标任务的 ID。该属性显示与 <b>$drop_target</b> 属性相同的值。仅当启用了 Data Processor 时，该属性才会在任务更新且数据发送到服务器之后添加到任务对象中。</td>
   </tr>
   <tr>
   <td><b class="subproperty">text</b></td>
@@ -206,25 +233,25 @@ sidebar_label: "任务属性"
   <tr>
   <td><b class="subproperty">textColor</b></td>
   <td><i>string</i></td>
-  <td>时间线区域中任务文本的颜色（即为任务的 <b>gantt_task_line</b> 元素设置文本颜色）</td>
+  <td>时间线区域中任务文本的颜色（即为任务的 <b>gantt_task_line</b> 元素设置 <b>color</b>）</td>
   </tr>
   <tr>
   <td><b class="subproperty">type</b></td>
   <td><i>string</i></td>
-  <td>任务类型。可用值存储在 types 对象中：<ul> <li>["task"](guides/task-types.md#regular-tasks) - 常规任务（<i>默认值</i>）。</li> <li>["project"](guides/task-types.md#project-tasks) - 当其最早子任务开始时开始、当其最近的子任务结束时结束的任务。对于此类任务，<b>start_date</b>、<b>end_date</b>、<b>duration</b> 属性将被忽略。</li> <li>["milestone"](guides/task-types.md#milestones) - 用于标记项目重要日期的零持续时间任务。<i>对于此类任务，<b>duration</b>、<b>progress</b>、<b>end_date</b> 属性将被忽略。</i></li> </ul></td>
+  <td>任务类型。可用值存储在 [types](api/config/types.md) 对象中：<ul> <li>["task"](guides/task-types.md#regular-tasks) - 常规任务（<i>默认值</i>）。</li> <li>["project"](guides/task-types.md#project-tasks) - 当其最早子任务开始时开始、当其最晚的子任务结束时结束的任务。<i>对于此类任务，<b>start_date</b>、<b>end_date</b>、<b>duration</b> 属性将被忽略。</i> </li> <li>["milestone"](guides/task-types.md#milestones) - 用于标记项目重要日期的零持续时间任务。<i>对于此类任务，<b>duration</b>、<b>progress</b>、<b>end_date</b> 属性将被忽略。</i></li> </ul></td>
   </tr>
   <tr>
   <td><b class="subproperty">unscheduled</b></td>
   <td><i>boolean</i></td>
-  <td>定义任务是否必须为 [unscheduled](guides/unscheduled-tasks.md)。默认情况下，未排程的任务不会在时间线区域显示，网格中将显示空值而非开始和结束日期。</td>
+  <td>定义任务是否必须为 [未排程](guides/unscheduled-tasks.md)。默认情况下，未排程的任务不会在时间线区域显示，网格中将显示空值而非开始和结束日期。</td>
   </tr>
   </tbody>
 </table>
 
 
-## 动态属性
+## 动态属性 {#dynamic-properties}
 
-动态属性在客户端创建，表示任务或链接的当前状态。若在 JSON/XML 中定义，它们不应保存到数据库，Gantt 将忽略这些属性。
+动态属性在客户端创建，表示任务或链接的当前状态。它们不应保存到数据库；如果在你的 JSON/XML 中指定了这些属性，Gantt 将忽略它们。
 
 
 <table>
@@ -240,12 +267,12 @@ sidebar_label: "任务属性"
   <tr>
   <td><b class="subproperty">$auto_end_date</b></td>
   <td><i>Date</i></td>
-  <td>来自子任务的项目任务的自动计算结束日期。当 <i>"auto_scheduling"</i> 被禁用时，新增并更新。</td>
+  <td>根据子任务计算出的项目任务结束日期。当 "auto_scheduling" 被禁用时，新增并更新。</td>
   </tr>
   <tr>
   <td><b class="subproperty">$auto_start_date</b></td>
   <td><i>Date</i></td>
-  <td>来自子任务的项目任务的自动计算开始日期。当 <i>"auto_scheduling"</i> 被禁用时，新增并更新。</td>
+  <td>根据子任务计算出的项目任务开始日期。当 "auto_scheduling" 被禁用时，新增并更新。</td>
   </tr>
   <tr>
   <td><b class="subproperty">$calculate_duration</b></td>
@@ -295,7 +322,7 @@ sidebar_label: "任务属性"
   <tr>
   <td><b class="subproperty">$local_index</b></td>
   <td><i>number</i></td>
-  <td>分支中的任务的垂直位置（在父级之下）。它不绑定到任务本身，且在分支内向上/向下展开时不会像全局那样改变。若任务的父级被折叠，该属性不会显示任务的实际位置。</td>
+  <td>分支中的任务的垂直位置（在父级之下）。它不绑定到任务本身；无论是分支内部还是全局范围内，当下方或上方的任务展开或折叠时，它都不会改变。若任务的父级被折叠，该属性不会显示任务的实际位置。</td>
   </tr>
   <tr>
   <td><b class="subproperty">$new</b></td>
@@ -310,7 +337,7 @@ sidebar_label: "任务属性"
   <tr>
   <td><b class="subproperty">$no_start</b></td>
   <td><i>boolean</i></td>
-  <td><b>必需</b>，一个系统属性，添加到任务对象。当无法计算 <b>start_date</b>（加载了 <b>end_date</b> 但没有 <b>duration</b> 或 <b>start_date</b> 时）时，其值为 <i>True</i>。<b>start_date</b> 属性将取决于子任务（如有）或第一个任务的开始日期。<b>end_date</b> 属性将固定且只有当子任务/第一任务的开始日期大于任务的结束日期时才会改变。对这类任务，自动排程将不起作用。如果启用 <b>$no_end</b> 属性，该任务将完全依赖于其子任务的日期或第一个任务的日期。</td>
+  <td><b>必需</b>，一个系统属性，添加到任务对象。当无法计算 <b>start_date</b> 属性（加载了 <b>end_date</b> 属性但没有 <b>duration</b> 或 <b>start_date</b> 时），其值为 <i>True</i>。<b>start_date</b> 属性将取决于子任务（如有）的 <b>start_date</b> 或第一个任务的开始日期。<b>end_date</b> 属性将固定，且只有当子任务/第一个任务的开始日期大于任务的结束日期时才会改变。对这类任务，自动排程将不起作用。如果启用 <b>$no_end</b> 属性，该任务将完全依赖于其子任务的日期或第一个任务的日期。</td>
   </tr>
   <tr>
   <td><b class="subproperty">$open</b></td>
@@ -320,12 +347,12 @@ sidebar_label: "任务属性"
   <tr>
   <td><b class="subproperty">$raw</b></td>
   <td><i>object</i></td>
-  <td>一个包含从 [MS Project](guides/export-msproject.md) / [Primavera](guides/export-primavera.md) 导出到导出模块（导出服务器）时的原始任务属性名称的对象。该属性在文件转换为 JSON 格式但在转换为 Gantt 期望的名称和格式之前出现在 <b>$raw</b> 对象中。</td>
+  <td>一个包含从 [MS Project](guides/export-msproject.md) / [Primavera](guides/export-primavera.md) 导入到导出模块（导出服务器）的任务属性原始名称的对象。该属性在文件转换为 JSON 格式但在转换为 Gantt 期望的名称和格式之前出现在 <b>$raw</b> 对象中。</td>
   </tr>
   <tr>
   <td><b class="subproperty">$rendered_at</b></td>
   <td><i>string | number</i></td>
-  <td>在页面上渲染的 rollup 项 / split 任务所处行的 ID。只有在任务正在页面上渲染时，该对象中才会出现此临时属性。</td>
+  <td>渲染 [rollup 项](guides/milestones.md#rolluptasksandmilestones) / [split](guides/split-tasks.md) 任务所处行的 ID。只有在任务正在页面上渲染时，rollup/split 任务的对象中才会出现此临时属性。</td>
   </tr>
   <tr>
   <td><b class="subproperty">$rendered_parent</b></td>
@@ -345,22 +372,22 @@ sidebar_label: "任务属性"
   <tr>
   <td><b class="subproperty">$rollup</b></td>
   <td><i>Array &lt;string | number&gt;</i></td>
-  <td>在当前任务上出现的任务和里程碑的 ID 数组</td>
+  <td>一个数组，包含[在当前任务上出现](guides/milestones.md#rolluptasksandmilestones)的任务和里程碑的 ID</td>
   </tr>
   <tr>
   <td><b class="subproperty">$source</b></td>
   <td><i>Array &lt;string | number&gt;</i></td>
-  <td><b>必需</b>，一个包含来自任务的所有链接的 ID 的数组（参见 guides/link-object-operations.md#getting-the-links-related-to-a-certain-task）。</td>
+  <td><b>必需</b>，一个包含[从任务发出的所有链接的 ID](guides/link-object-operations.md#getting-the-links-related-to-a-certain-task) 的数组</td>
   </tr>
   <tr>
   <td><b class="subproperty">$split_subtask</b></td>
   <td><i>boolean</i></td>
-  <td>若任务是拆分任务的子任务，将出现（与其他子任务排在同一行）</td>
+  <td>如果任务是拆分任务的子任务（即与其他子任务排在同一行），则会出现该属性</td>
   </tr>
   <tr>
   <td><b class="subproperty">$target</b></td>
   <td><i>Array &lt;string | number&gt;</i></td>
-  <td><b>必需</b>，一个包含进入任务的链接的目标 ID 的数组（参见 guides/link-object-operations.md#getting-the-links-related-to-a-certain-task）。</td>
+  <td><b>必需</b>，一个包含[进入任务的链接的 ID](guides/link-object-operations.md#getting-the-links-related-to-a-certain-task) 的数组</td>
   </tr>
   <tr>
   <td><b class="subproperty">$transparent</b></td>
@@ -380,15 +407,19 @@ sidebar_label: "任务属性"
   </tbody>
 </table>
 
-## 示例 {#dynamic-properties}
+## 示例 {#example}
 
 ~~~js
-const data = {
+gantt.parse({
   tasks: [
-    { id: 1, text: "Project #1", start_date: "01-04-2025", duration: 18 },
-    { id: 2, text: "Task #1", start_date: "02-04-2025", duration: 8, parent: 1 },
-    { id: 3, text: "Task #2", start_date: "11-04-2025", duration: 8, parent: 1 }
+    { id: 1, text: "Project #1", start_date: "2026-04-01", duration: 18 }
   ],
   links: []
-};
+});
+
+const task = gantt.getTask(1);
+
+console.log(task.start_date instanceof Date); // true
+console.log(task.text); // "Project #1"
 ~~~
+

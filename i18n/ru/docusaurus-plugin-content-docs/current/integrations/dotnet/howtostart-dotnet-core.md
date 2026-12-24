@@ -21,37 +21,37 @@ sidebar_label: "ASP.NET Core"
 Для организации взаимодействия с базой данных используется [Entity Framework Core](https://learn.microsoft.com/en-us/ef/core/). Приложение создаётся с помощью Visual Studio 2022.
 
 :::note
-Полный исходный код доступен на GitHub: [GitHub](https://github.com/DHTMLX/gantt-howto-dotnet-core).
+Полный исходный код [доступен на GitHub](https://github.com/DHTMLX/gantt-howto-dotnet-core).
 :::
 
-## Шаг 1. Создание проекта
+## Шаг 1. Создание проекта {#step-1-creating-a-project}
 
 Запустите Visual Studio 2022 и создайте новый проект. Выберите: *Create a new project*.
 
-![dhtmlxGantt с ASP.NET Core создание проекта](/img/howtostart_dotnetcore_newapp.png)
+![dhtmlxGantt с ASP.NET Core: создание проекта](/img/howtostart_dotnetcore_newapp.png)
 
 Далее выберите "ASP.NET Core Web App" и назовите проект *DHX.Gantt*.
 
-![dhtmlxGantt с ASP.NET Core создание проекта](/img/howtostart_dotnetcore_newproject.png)
+![dhtmlxGantt с ASP.NET Core: создание проекта](/img/howtostart_dotnetcore_newproject.png)
 
 
-![dhtmlxGantt с ASP.NET Core настройка проекта](/img/howtostart_dotnetcore_configureproject.png)
+![dhtmlxGantt с ASP.NET Core: настройка проекта](/img/howtostart_dotnetcore_configureproject.png)
 
-![dhtmlxGantt с ASP.NET Core настройка проекта](/img/howtostart_dotnetcore_addinfo.png)
+![dhtmlxGantt с ASP.NET Core: настройка проекта](/img/howtostart_dotnetcore_addinfo.png)
 
-Так как вы создали проект, можно переходить к добавлению разметки и скриптов для Gantt.
+Таким образом, вы создали проект и можете переходить к добавлению разметки и скриптов для Gantt.
 
-## Шаг 2. Добавление разметки Gantt и JS
+## Шаг 2. Добавление разметки Gantt и JS {#step-2-adding-gantt-markup-and-js}
 
 Перейдите в **wwwroot** и создайте файл **index.html**.
 
-![dhtmlxGantt с ASP.NET Core 2 создание проекта](/img/create_project_step3.png)
+![dhtmlxGantt с ASP.NET Core 2: создание проекта](/img/create_project_step3.png)
 
-![dhtmlxGantt с ASP.NET Core 2 создание проекта](/img/create_project_step4.png)
+![dhtmlxGantt с ASP.NET Core 2: создание проекта](/img/create_project_step4.png)
 
-В newly созданном файле сделайте простую страницу для диаграммы Gantt.
+В только что созданном файле сделайте простую страницу для диаграммы Ганта.
 
-Обратите внимание, что файлы Gantt добавляются с помощью [CDN](guides/installation.md#cdn) в этом демо. Если у вас есть Professional-версия компонента, 
+Обратите внимание, что файлы Gantt в этом демо подключаются из [CDN](guides/installation.md#cdn). Если у вас есть Professional-версия компонента,
 вам нужно [добавить файлы Gantt в ваш проект вручную](guides/installation.md#adding-pro-edition-into-project). 
 
 
@@ -87,10 +87,10 @@ sidebar_label: "ASP.NET Core"
 </html>
 ~~~
 
-Когда страница загружена, помимо (инициализации диаграммы) [data loading](guides/loading.md) сразу вызывается и 
-[`dataProcessor`](guides/server-side.md#technique) настраивается, поэтому все изменения диаграммы Gantt, сделанные пользователем, будут сохранены на бекенд. Бэкенд ещё не реализован, поэтому позже будет иметь смысл.
+Когда страница загружена, помимо [инициализации диаграммы Ганта](guides/initializing-gantt-chart.md) сразу вызывается [загрузка данных](guides/loading.md) и
+настраивается [`dataProcessor`](guides/server-side.md#technique), поэтому все изменения диаграммы Ганта, сделанные пользователем, будут сохраняться на бэкенде. Бэкенд ещё не реализован, поэтому смысл этого станет понятнее позже.
 
-Далее перейдите к **Program.cs** и скажите приложению использовать страницу **index.html**. Чтобы сделать это, необходимо настроить приложение на выдачу статических файлов из папки `wwwroot`. 
+Далее перейдите к **Program.cs** и укажите приложению, что нужно использовать страницу **index.html**. Чтобы сделать это, необходимо настроить приложение на выдачу статических файлов из папки `wwwroot`.
 Для этого нужно добавить метод `app.UseDefaultFiles()`.
 Подробнее можно узнать [здесь](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/static-files?view=aspnetcore-9.0).
 
@@ -136,7 +136,7 @@ app.Run();
 - default.htm
 
 Таким образом, можно выбрать любой из них, однако в этом руководстве используется "index.html".
-`UseDefaultFiles()` — это всего лишь переписчик URL, который фактически файл не обслуживает. Для этой цели нужно также добавить файл `UseStaticFiles()`.
+`UseDefaultFiles()` — это всего лишь средство перезаписи URL, которое фактически не обслуживает файл. Для этой цели нужно также добавить файл `UseStaticFiles()`.
 Чтобы Gantt занимал всё пространство тела документа, добавьте следующие стили в файл `site.css`, который находится в папке `wwwroot/css`:
 
 ~~~css title="DHX.Gantt/wwwroot/css/site.css"
@@ -160,31 +160,31 @@ body {
 
 После выполнения этого на странице при запуске приложения должен появиться пустой Gantt. Обратите внимание, что надпись "Invalid data" в правом верхнем углу появляется, потому что вызывается `gantt.load()`, так как пока нет подходящего бекенда для подачи данных. Когда будет реализован контроллер, Gantt сможет отображать задачи и связи.
 
-![dhtmlxGantt с ASP.NET Core 2 добавление Gantt](/img/adding_gantt_dotnet_core.png)
+![dhtmlxGantt с ASP.NET Core 2: добавление Gantt](/img/adding_gantt_dotnet_core.png)
 
 
-Теперь базовая часть сделана и пора реализовать backend. Начнем с реализации моделей и далее перейдём к WebAPI контроллеру.
+Теперь базовая часть сделана и пора реализовать бэкенд. Начнём с реализации классов моделей и затем перейдём к контроллеру WebAPI.
 
-### Создание моделей и базы данных
+## Шаг 3. Создание моделей и базы данных {#step-3-creating-models-and-database}
 
-Начнем с моделей данных. Модель данных для Gantt включает [ссылки и задачи](guides/loading.md#databasestructure). 
-dhtmlxGantt использует нестандартные имена свойств моделей с точки зрения мира .NET. 
+Начнем с моделей данных. Модель данных для Gantt включает [связи и задачи](guides/loading.md#databasestructure). 
+dhtmlxGantt использует [нестандартные имена свойств моделей](guides/supported-data-formats.md#json) с точки зрения мира .NET. 
 Иногда клиентская модель также содержит свойства для клиента или логики бэкенда, но эти свойства не должны сохраняться в базе данных.
 
-Для этого будет использоваться шаблон Data Transfer Object (DTO). Определятся два типа моделей:
+Для этого будет использоваться шаблон [Data Transfer Object (DTO)](https://learn.microsoft.com/en-us/aspnet/web-api/overview/data/using-web-api-with-entity-framework/part-5). Будут определены два типа моделей:
 
 - доменные модели, которые будут использоваться с EF Core и внутри приложения
-- DTO-модели, которые будут использоваться для взаимодействия с Web API.
+- DTO-классы, которые будут использоваться для взаимодействия с Web API.
 
-Затем следует реализовать отображение между двумя моделями.
+Затем следует реализовать сопоставление между двумя моделями.
 
-### Модели
+### Модели {#models}
 
 Создайте новую папку под названием **Models** в папке проекта. Здесь будут реализованы классы моделей и контекст EF.
 
-#### Модель Task
+#### Модель Task {#task-model}
 
-Сначала создайте класс для задач. Создайте файл в папке Models и назовите его **Task.cs**. Это можно сделать через контекстное меню папки Models и выбрать *Add->Class*.
+Сначала создайте класс для задач. Создайте файл в папке Models и назовите его **Task.cs**. Это можно сделать, вызвав контекстное меню папки Models и выбрав *Add->Class*.
 
 Вот как должна выглядеть модель:
 
@@ -207,7 +207,7 @@ namespace DHX.Gantt.Models
 
 Вы можете посмотреть [список всех свойств объекта Task](guides/loading.md#task_properties).
 
-#### Модель Link
+#### Модель Link {#link-model}
 
 Добавьте ещё один файл и создайте класс для Links:
 
@@ -227,22 +227,21 @@ namespace DHX.Gantt.Models
 
 Модели готовы, и можно начинать настраивать подключение к базе данных.
 
-### Настройка подключения к базе данных
+### Настройка подключения к базе данных {#configuring-database-connection}
 
-Чтобы настроить подключение к базе данных, выполните ниже указанные шаги:
+Чтобы настроить подключение к базе данных, выполните указанные ниже шаги:
 
-#### Установка Entity Framework Core 
+#### Установка Entity Framework Core {#install-entity-framework-core} 
 
-Entity Framework Core будет использоваться для управления коммуникацией приложения с базой данных. Давайте установим фреймворк: 
+[Entity Framework Core](https://learn.microsoft.com/en-us/ef/core/) будет использоваться для управления взаимодействием приложения с базой данных. Давайте установим фреймворк: 
 
 - найдите зависимости DHTMLX.Gantt в дереве проекта
 - вызовите контекстное меню и выберите *Manage NuGet packages* 
-- откройте вкладку *Browse* и установите **Microsoft.EntityFrameworkCore.SqlServer**, **Microsoft.EntityFrameworkCore**, и **Microsoft.EntityFrameworkCore.Design**
+- откройте вкладку *Browse* и установите **Microsoft.EntityFrameworkCore.SqlServer**, **Microsoft.EntityFrameworkCore** и **Microsoft.EntityFrameworkCore.Design**
 
-![dhtmlxGantt с ASP.NET Core EF core установка](/img/howtostart_dotnetcore_entityvianuget.png)
+![dhtmlxGantt с ASP.NET Core: установка EF Core](/img/howtostart_dotnetcore_entityvianuget.png)
 
 Или используйте командную строку пакетного менеджера:
-
 
 ~~~
 PM> Install-Package Microsoft.EntityFrameworkCore.SqlServer
@@ -252,9 +251,9 @@ PM> Install-Package Microsoft.EntityFrameworkCore.Design
 
 Entity Framework Core будет использоваться для управления взаимодействием приложения с базой данных.
 
-#### Создать Entity Context
+#### Создание Entity Context {#create-entity-context}
 
-Далее нужно определить контекст сессии с базой данных и включить загрузку и сохранение данных. Для этого создайте Context:
+Далее нужно определить сессию работы с базой данных и включить загрузку и сохранение данных. Для этого создайте Context:
 
 - добавьте файл **GanttContext.cs** в папку *Models* 
 - определите класс **GanttContext** в созданном файле
@@ -278,7 +277,7 @@ namespace DHX.Gantt.Models
 }
 ~~~
 
-#### Добавление первых записей в базу данных
+#### Добавление первых записей в базу данных {#add-first-records-to-database}
 
 Теперь можно добавить записи в базу данных. Давайте создадим инициализатор базы данных, который заполнит её задачами. 
 В папке **Models** объявите класс и назовите его **GanttSeeder**. Класс будет иметь метод **Seed()**, который добавит задачи и связи в базу данных.
@@ -353,7 +352,7 @@ namespace DHX.Gantt.Models
 }
 ~~~
 
-#### Регистрация базы данных
+#### Регистрация базы данных {#register-database}
 
 Теперь нужно зарегистрировать базу данных в **Program.cs**. Но сперва понадобится строка подключения. Она будет храниться [в JSON-файле в настройках приложения](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-9.0).
 Создайте файл **appsettings.json** (или откройте его, если он уже есть) и добавьте строку подключения к базе данных:
@@ -368,8 +367,8 @@ namespace DHX.Gantt.Models
 }
 ~~~
 
-Контекст базы данных будет зарегистрирован через 
-[dependency injection](https://learn.microsoft.com/en-us/aspnet/core/data/ef-rp/intro?view=aspnetcore-9.0&viewFallbackFrom=aspnetcore-2.1&tabs=visual-studio)." 
+Контекст базы данных будет зарегистрирован через
+[внедрение зависимостей](https://learn.microsoft.com/en-us/aspnet/core/data/ef-rp/intro?view=aspnetcore-9.0&viewFallbackFrom=aspnetcore-2.1&tabs=visual-studio)." 
 
 Добавьте следующие пространства имён в **Program.cs**:
 
@@ -379,7 +378,7 @@ using Microsoft.EntityFrameworkCore;
 using DHX.Gantt.Models;
 ~~~
 
-Декларация будет выглядеть так:
+Объявление будет выглядеть так:
 
 ~~~js title="Program.cs"
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
@@ -485,9 +484,9 @@ app.InitializeDatabase();
 
 Как уже упоминалось выше, миграции в этом руководстве не используются. Вместо этого применяются простые *EnsureCreated* и *seed*.
 
-Сейчас часть завершена, вернёмся к Gantt.
+Текущая часть завершена, вернёмся к Gantt.
 
-### Определение DTO и отображение
+### Определение DTO и сопоставления моделей {#define-dtos-and-mapping}
 
 Настало время определить DTO-классы, которые будут использоваться для Web API. Начнём с DTO-класса для Task. В папке **Models** создайте файл и определите класс **WebApiTask.cs**:
 
@@ -542,7 +541,7 @@ namespace DHX.Gantt.Models
 }
 ~~~
 
-И это DTO-класс для Link, определённый в файле **WebApiLink.cs** в папке Models:
+А это DTO-класс для Link, определённый в файле **WebApiLink.cs** в папке Models:
 
 
 ~~~js title="Models/WebApiLink.cs"
@@ -582,30 +581,30 @@ namespace DHX.Gantt.Models
 
 Когда вы завершите этот шаг, структура папок будет выглядеть следующим образом:
 
-![Gantt ASP.NET Core 2 All models](/img/howtostart_dotnetcore_structure.png)
+![Gantt ASP.NET Core 2: все модели](/img/howtostart_dotnetcore_structure.png)
 
 Теперь можно запустить приложение, чтобы проверить, что всё на месте. Если ошибок времени выполнения не видно, значит всё в порядке.
 
-## Шаг 4. Реализация Web API
+## Шаг 4. Реализация Web API {#step-4-implementing-web-api}
 
 Теперь настало время реализации самого REST API.
 
-### Добавление контроллеров
+### Добавление контроллеров {#adding-controllers}
 
 Создайте папку **Controllers** и три пустых API-контроллера: один для Tasks, другой для Links и ещё один для всего набора данных:
 
-![Gantt ASP.NET Core 2 adding controllers](/img/howtostart_dotnetcore_addcontrollers.png)
+![Gantt ASP.NET Core 2: добавление контроллеров](/img/howtostart_dotnetcore_addcontrollers.png)
 
 
-#### Контроллер Task
+#### Контроллер Task {#task-controller}
 
 Создадим контроллер для Tasks. Он будет определять базовые CRUD-операции для задач Gantt.
 
 Как это работает:
 
 - в GET-запросах задачи загружаются из базы данных и возвращаются как DTO объектов задач;
-- в PUT/POST запросах задачи приходят от клиента как WebApiTask-классы. Они представлены в этом формате в dhtmlxGantt. 
-Поэтому их следует преобразовать к формату нашей модели данных для EntityFramework (класс Task). Затем можно сохранить изменения в DatabaseContext.
+- в PUT/POST-запросах задачи приходят от клиента как WebAPITask-классы. Они представлены в этом формате в dhtmlxGantt.
+Поэтому их следует преобразовать в формат нашей модели данных для EntityFramework (класс Task). Затем можно сохранить изменения в DatabaseContext.
 
 
 ~~~js title="Controllers/TaskController.cs"
@@ -709,7 +708,7 @@ namespace DHX.Gantt.Controllers
 }
 ~~~
 
-#### Контроллер Link
+#### Контроллер Link {#link-controller}
 
 Далее создайте контроллер для Links:
 
@@ -805,9 +804,9 @@ namespace DHX.Gantt.Controllers
 }
 ~~~
 
-#### Контроллер Data
+#### Контроллер Data {#data-controller}
 
-Наконец, нужно создать контроллер для действия данных:
+Наконец, нужно создать контроллер для действия data:
 
 ~~~js title="Controllers/DataController.cs"
 using Microsoft.AspNetCore.Mvc;
@@ -850,22 +849,23 @@ namespace DHX.Gantt.Controllers
 
 Всё готово. Можно запустить приложение и увидеть полностью функциональный Gantt.
 
-![Gantt ASP.NET Core Gantt is ready](/img/ready_gantt_dotnet_core.png)
+![Gantt ASP.NET Core: Gantt готов](/img/ready_gantt_dotnet_core.png)
 
 
-[Полный исходный код cũng можно просмотреть на GitHub](https://github.com/DHTMLX/gantt-howto-dotnet-core/).
+[Полный исходный код также можно посмотреть на GitHub](https://github.com/DHTMLX/gantt-howto-dotnet-core/).
 
-## Обработка ошибок
+## Обработка ошибок {#error-handling}
 
-Чтобы обрабатывать ошибки, нужно объявить специальный класс middleware, который будет перехватывать исключения во время выполнения и записывать ответы. Затем его добавят в конвейер обработки запросов приложения. Выполните следующие шаги:
+Чтобы обрабатывать ошибки, нужно объявить специальный [класс middleware](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/startup?view=aspnetcore-9.0)", 
+который будет перехватывать исключения во время выполнения и записывать ответы. Затем его добавят в конвейер обработки запросов приложения. Выполните следующие шаги:
 
-1) Создайте middleware-класс на основе шаблона в папке проекта. 
+1. Создайте middleware-класс на основе шаблона в папке проекта.
+ 
+![Gantt ASP.NET Core: класс middleware](/img/dotnet_core_middleware.png)
 
-![Gantt ASP.NET Core middleware class](/img/dotnet_core_middleware.png)
+2. Установите JSON-фреймворк для ASP.NET Core. Это можно сделать через диспетчер пакетов NuGet:
 
-2) Установите JSON-фреймворк для ASP.NET Core. Это можно сделать через диспетчер пакетами NuGet:
-
-![Gantt ASP.NET Core Install NewtonSoft Json](/img/install_newtonsoft.png)
+![Gantt ASP.NET Core: установка NewtonSoft Json](/img/install_newtonsoft.png)
 
 Или воспользуйтесь командной строкой пакетного менеджера:
 
@@ -873,7 +873,7 @@ namespace DHX.Gantt.Controllers
 PM> Install-Package NewtonSoft.JSON
 ~~~
 
-3) Найдите метод **invoke** и обратите внимание на вызов `_next`. Некоторые обработчики могут выбросить исключение, поэтому давайте перехватим его. Оборачиваем вызов `_next` в блок `try-catch` и выполняем наш обработчик при возникновении ошибки. 
+3. Найдите метод **invoke** и обратите внимание на вызов `_next`. Некоторые обработчики могут выбрасывать исключения, поэтому давайте перехватим их. Оберните вызов `_next` в блок `try-catch` и запустите наш обработчик, если будет перехвачена ошибка. 
 
 ~~~js title="GanttErrorMiddleware.cs"
 public async Task Invoke(HttpContext httpContext)
@@ -897,13 +897,13 @@ private static Task HandleExceptionAsync(HttpContext context, Exception exceptio
 }
 ~~~
 
-4) Добавьте следующие пространства имён в **GanttErrorMiddleware.cs**:
+4. Добавьте следующие пространства имён в **GanttErrorMiddleware.cs**:
 
 ~~~js
 using Newtonsoft.Json;
 ~~~
 
-5) middleware готов. Теперь перейдите к **Program.cs** и подключите middleware. Добавьте следующее пространство имён:
+5. Middleware готов. Теперь перейдите к **Program.cs** и подключите middleware. Добавьте следующие пространства имён:
 
 ~~~js title="Program.cs"
 using DHX.Gantt;
@@ -917,12 +917,12 @@ app.UseGanttErrorMiddleware();
 
 ## Хранение порядка задач {#storingtheorderoftasks}
 
-Пользователи могут перетаскивать задачи вправо/влево на клиенте. Если вы используете эту возможность, следует сохранять порядок задач в базе данных. 
+Пользователи могут менять порядок задач перетаскиванием в диаграмме Ганта на клиенте. Если вы используете эту возможность, следует сохранять порядок задач в базе данных.
 См. подробнее в [этом разделе](guides/server-side.md#storingtheorderoftasks).
 
 Далее — как включить сохранение порядка задач для Gantt.
 
-### Перестановка на клиентской стороне
+### Перестановка на клиентской стороне {#reordering-on-the-client-side}
 
 Сначала включите изменение порядка задач на клиентской стороне. Добавьте эти строки в **index.html**:
 
@@ -936,9 +936,9 @@ gantt.config.date_format = "%Y-%m-%d %H:%i";
 gantt.init("gantt_here");
 ~~~
 
-### Добавление порядка задач в модель
+### Добавление порядка задач в модель {#adding-tasks-order-to-the-model}
 
-Далее вы должны изменить бэкэнд так, чтобы он отражал текущий порядок задач. Добавьте ещё один метод в модель **Task**:
+Далее вы должны изменить бэкенд так, чтобы он отражал текущий порядок задач. Добавьте ещё один метод в модель **Task**:
 
 ~~~js title="Models/Task.cs"
 namespace DHX.Gantt.Models
@@ -957,7 +957,7 @@ namespace DHX.Gantt.Models
 }
 ~~~
 
-### Обновление контроллеров
+### Обновление контроллеров {#updating-controllers}
 
 Также потребуется обновить контроллеры.
  
@@ -1005,9 +1005,11 @@ public async Task<IActionResult> Post(WebApiTask apiTask)
 }
 ~~~
 
-3. Значение **sortOrder** должно обновляться, когда порядок задач на клиенте меняется. Когда пользователь переставляет задачи, Gantt вызывает PUT-действие и передаёт информацию об позициях новой задачи в свойстве
-`target` запроса, вместе с остальными свойствами задачи. Добавьте свойство `target` в класс **WebApiTask.cs**:
-
+3. Значение **sortOrder** должно обновляться, когда порядок задач на клиенте меняется. Когда пользователь переставляет задачи, Gantt вызывает PUT-действие и передаёт информацию о позиции новой задачи в свойстве
+['target'](guides/server-side.md#storingtheorderoftasks) запроса, вместе с остальными свойствами задачи.
+ 
+Добавьте `target` в класс **WebApiTask.cs**:
+ 
 ~~~js title="Models/WebApiTask.cs"
 public class WebApiTask
 {
@@ -1027,7 +1029,7 @@ public class WebApiTask
 }
 ~~~
  
-И теперь реализуем перестановку в нашем PUT- (EditTask) действии. Измените действие Put в TaskController:
+И теперь реализуем перестановку в нашем действии PUT (EditTask). Измените действие Put контроллера Task:
  
 ~~~js title="Controllers/TaskController.cs"
 // PUT api/task/5
@@ -1074,7 +1076,7 @@ private async Task<IActionResult> UpdateOrdersAsync(Models.Task updatedTask, str
 
     var targetId = orderTarget;
 
-    // соседняя задача передаётся либо как '{id}', либо как 'next:{id}' в зависимости
+    // ID соседней задачи передаётся либо как '{id}', либо как 'next:{id}' в зависимости 
     // от того, следующая это или предыдущая соседняя
     if (targetId.StartsWith("next:"))
     {
@@ -1115,11 +1117,12 @@ private async Task<IActionResult> UpdateOrdersAsync(Models.Task updatedTask, str
 }
 ~~~
 
-## Безопасность приложения
+## Безопасность приложения {#application-security}
 
-Gantt не предоставляет механизма защиты от разных угроз, таких как SQL-инъекции, XSS и CSRF-атаки. Ответственность за безопасность приложения лежит на разработчиках, которые реализуют бекенд. Подробности в соответствующей статье guid es/app-security.md.
+Gantt не предоставляет механизма защиты от разных угроз, таких как SQL-инъекции, XSS и CSRF-атаки. Ответственность за безопасность приложения лежит на разработчиках, 
+которые реализуют бекенд. Подробности в [соответствующей статье](guides/app-security.md).
 
-### Защита от XSS
+### Защита от XSS {#xss-protection}
 
 Простое решение — кодировать текстовые свойства ваших элементов данных перед отправкой на клиентскую сторону.
 
@@ -1143,14 +1146,15 @@ public static explicit operator WebApiTask(Task task)
 }
 ~~~
 
-Другой подход — использовать специализированную библиотеку, например [HtmlAgilityPack](https://www.nuget.org/packages/HtmlAgilityPack/) и полностью удалять любой HTML из задачи при сохранении/загрузке данных.
+Другой подход — использовать специализированную библиотеку, например [HtmlAgilityPack](https://www.nuget.org/packages/HtmlAgilityPack/), и полностью удалять любой HTML из задачи при сохранении/загрузке данных.
 
-## Устранение неполадок
+## Устранение неполадок {#trouble-shooting}
 
-Если вы выполнили все вышеописанные шаги по интеграции Gantt с ASP.NET Core, но Gantt не рендерит задачи и связи на странице, посмотрите статью [Troubleshooting Backend Integration Issues](guides/troubleshooting.md). Она описывает способы выявления корней проблем.
+Если вы выполнили все вышеописанные шаги по интеграции Gantt с ASP.NET Core, но Gantt не рендерит задачи и связи на странице, посмотрите статью [Troubleshooting Backend Integration Issues](guides/troubleshooting.md). Она описывает способы выявления причин проблем.
 
-## Что дальше
+
+## Что дальше {#whats-next}
 
 Теперь у вас полнофункциональный Gantt. Полный код можно посмотреть на [GitHub](https://github.com/DHTMLX/gantt-howto-dotnet-core), клонировать или загрузить и использовать в ваших проектах.
 
-Также можно ознакомиться с [guides на множество функций Gantt](guides.md) или руководствами по [интеграции Gantt с другими бекенд-фреймворками](integrations/howtostart-guides.md).
+Также можно ознакомиться с [руководствами по многочисленным функциям Gantt](guides.md) или руководствами по [интеграции Gantt с другими бекенд-фреймворками](integrations/howtostart-guides.md).

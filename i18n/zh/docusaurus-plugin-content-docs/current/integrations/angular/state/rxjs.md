@@ -1,7 +1,7 @@
 ---
 title: 使用 Angular Gantt 与 RxJS
 sidebar_label: RxJS
-description: "将 Angular Gantt 与基于 BehaviorSubject 的 RxJS 状态服务结合的分步指南，使用 BehaviorSubject 和 data.batchSave。"
+description: "将 Angular Gantt 与使用 BehaviorSubject 和 data.batchSave 的 RxJS 状态服务集成的分步指南。"
 ---
 
 # Angular Gantt + RxJS 教程
@@ -15,15 +15,15 @@ description: "将 Angular Gantt 与基于 BehaviorSubject 的 RxJS 状态服务�
 - Gantt 的编辑通过 `data.batchSave` 流入存储，
 - 撤销/重做和缩放变更在同一个服务中基于状态快照进行处理。
 
-一个完整的、遵循本教程的工作项目托管在 GitHub 上：[angular-gantt-rxjs-starter](https://github.com/DHTMLX/angular-gantt-rxjs-starter)。
+一个遵循本教程的完整可运行项目托管在 GitHub 上：[angular-gantt-rxjs-starter](https://github.com/DHTMLX/angular-gantt-rxjs-starter)。
 
-## 先决条件
+## 先决条件 {#prerequisites}
 
 - 已安装 Angular Gantt 的 Angular 应用（参见 [安装](integrations/angular/installation.md)）
-- 能工作渲染的 wrapper（参见 [快速开始](integrations/angular/quick-start.md)）
+- 包装器能够正常渲染（参见 [快速开始](integrations/angular/quick-start.md)）
 - 基本的 Angular DI 和 RxJS 知识
 
-## 项目结构
+## 项目结构 {#project-layout}
 
 我们将 Gantt 功能拆分为三个文件夹，以确保每个部分只有一个职责：
 
@@ -41,11 +41,11 @@ src/app/
     gantt-state.service.ts       RxJS 状态、批量流程、缩放、历史
 ```
 
-`GanttStateService` 由 `GanttShellComponent` 提供（不是在根节点提供），因此每个渲染的 shell 都会获得独立的任务、链接与撤销/重做历史。
+`GanttStateService` 由 `GanttShellComponent` 提供（不是在根节点提供），因此每个渲染的外壳都会获得独立的任务、链接与撤销/重做历史。
 
-## 1. 定义类型与种子数据
+## 1. 定义类型与种子数据 {#1-define-types-and-seed-data}
 
-### 共享类型：`src/app/gantt/gantt.types.ts`
+### 共享类型：`src/app/gantt/gantt.types.ts` {#shared-types-srcappganttgantttypests}
 
 ```ts
 import type { GanttConfigOptions, ZoomLevel } from '@dhtmlx/trial-angular-gantt';
@@ -63,7 +63,7 @@ export interface GanttConfig {
 
 `ZoomLevelName` 是一个窄字符串联合类型，用于工具栏和存储之间的交换。`GanttConfig` 将缩放状态与特性所需的其他 Gantt 选项一并维护。
 
-### 状态模型：`src/app/state/gantt-state.models.ts`
+### 状态模型：`src/app/state/gantt-state.models.ts` {#state-models-srcappstategantt-statemodelsts}
 
 ```ts
 import type { SerializedLink, SerializedTask } from '@dhtmlx/trial-angular-gantt';
@@ -87,7 +87,7 @@ export interface GanttState {
 
 快照包含 `config`（其中携带当前的缩放级别），因此撤销会连同数据一起还原缩放。
 
-### 种子数据：`src/app/data/gantt-seed.data.ts`
+### 种子数据：`src/app/data/gantt-seed.data.ts` {#seed-data-srcappdatagantt-seeddatats}
 
 ```ts
 import type { SerializedLink, SerializedTask, ZoomLevel } from '@dhtmlx/trial-angular-gantt';
@@ -141,11 +141,11 @@ export const defaultGanttConfig: GanttConfig = {
 };
 ```
 
-请在整个文档中使用字符串 id 和 ISO 日期字符串。包装器两者都接受，但混用会让差异和快照更难推理。
+请始终使用字符串 id 和 ISO 日期字符串。包装器两者都接受，但混用会让差异和快照更难理解和分析。
 
-## 2. 定义批量应用辅助函数
+## 2. 定义批量应用辅助函数 {#2-define-the-batch-apply-helper}
 
-### `src/app/state/apply-batch-changes.ts`
+`src/app/state/apply-batch-changes.ts` 是一个纯函数，用于将一组 `DataCallbackChange` 记录应用到实体数组。它通过泛型由任务和链接共用，因此存储会以不同的类型调用它两次。
 
 ```ts
 import type { DataCallbackChange, TaskId } from '@dhtmlx/trial-angular-gantt';
@@ -210,12 +210,12 @@ export function applyEntityChanges<T extends EntityWithId>(
 这是分组 Gantt 变更的 reducer 风格核心。该函数：
 
 - 返回一个新数组（从不修改原始输入）。
-- 用 `String()` 将 id 强制为字符串，因为包装器使用 `string | number`，两者形式都应匹配。
+- 用 `String()` 将 id 强制转换为字符串，因为包装器使用 `string | number`，两种形式都应能匹配。
 - 跳过不受支持的操作和非对象载荷，而不是抛出异常——Gantt 回调在包装器的渲染周期中执行，因此格式错误的变更不应导致页面崩溃。
 
-## 3. 构建 GanttStateService
+## 3. 构建 GanttStateService {#3-build-the-ganttstateservice}
 
-### `src/app/state/gantt-state.service.ts`
+`src/app/state/gantt-state.service.ts` 拥有状态，为组件派生可观察流，并应用批量更改。
 
 ```ts
 import { Injectable } from '@angular/core';
@@ -365,17 +365,17 @@ export class GanttStateService {
 
 - 该服务暴露**多个窄流**（`tasks$`、`links$`、`wrapperConfig$`、`zoomLevel$`、`canUndo$`、`canRedo$`），而不是单一的打包视图模型。组件按需选择流，框架仅重新绑定实际改变的 `<dhx-gantt>` 输入。
 - `wrapperConfig$` 将演示中的类型化 `GanttConfig` 投影到包装器预期的 `Partial<GanttConfigOptions>` 形状——存储的领域模型与包装器的输入形状本就并非同一类型。
-- 只有对原始类型的流（`zoomLevel$`、`canUndo$`、`canRedo$`）应用 `distinctUntilChanged`。对于 `tasks$` / `links$` / `config$`，运算符不会起作用——每次提交都会产生新的数组或对象，因此默认的引用相等性测试不会检测到重复值。
-- `commit()` 总是把快照推入 `past`，并清空 `future`，因此任何状态改变的操作都是可撤销的。`setZoom` 通过 `commit` 实现同样的逻辑。
-- 快照对任务和链接进行浅克隆（`{ ...task }`），对配置进行 `structuredClone` —— 这样可以在后续编辑不影响撤销/重做的前提下保持它们彼此独立，而不必对每次提交执行深克隆的成本。
+- `distinctUntilChanged` 仅应用于原始类型的流（`zoomLevel$`、`canUndo$`、`canRedo$`）。对于 `tasks$` / `links$` / `config$`，该运算符不会起任何作用——每次提交都会产生新的数组或对象，因此默认的引用相等性测试永远不会检测到重复值。
+- `commit()` 总是把快照推入 `past`，并清空 `future`，因此任何改变状态的操作都可以撤销。出于同样的原因，`setZoom` 也经由 `commit` 执行。
+- 快照对任务和链接进行浅克隆（`{ ...task }`），对配置进行 `structuredClone`——这足以让撤销/重做不受后续编辑的影响，而无需在每次提交时承担深克隆的开销。
 
 :::note
-自从 v9.1.3 版本，包装器能够自动检测 ISO 日期字符串，因此本演示跳过存储上对 `format_date`/`parse_date` 的覆盖。外壳组件仍将它们作为 `templates` 安装（参见步骤 5），以防图表接收混合了 Date 实例和字符串的情况——`parse_date` 模板对两者均进行规范化。有关包装器的完整日期处理，请参阅 [ISO 日期格式下的日期加载](guides/loading.md#loading-dates-in-iso-format) 以了解包装器的完整日期处理故事。
+自 v9.1.3 版本起，包装器能够自动检测 ISO 日期字符串，因此本演示跳过存储上对 `format_date`/`parse_date` 的覆盖。外壳组件仍将它们作为 `templates` 安装（参见步骤 5），以防图表接收混合了 `Date` 实例和字符串的情况——`parse_date` 模板对两者均进行规范化。有关包装器的完整日期处理方式，请参阅 [ISO 日期格式下的日期加载](guides/loading.md#loading-dates-in-iso-format)。
 :::
 
-## 4. 构建工具栏组件
+## 4. 构建工具栏组件 {#4-build-the-toolbar-component}
 
-`src/app/gantt/gantt-toolbar.component.ts` 是一个仅展示的组件：用于接收当前状态的输入、用于用户意图的输出。它不需要了解存储。
+`src/app/gantt/gantt-toolbar.component.ts` 是一个仅展示的组件：用于接收当前状态的输入、用于用户意图的输出。它对存储一无所知。
 
 ```ts
 import { Component, EventEmitter, Input, Output } from '@angular/core';
@@ -410,11 +410,11 @@ export class GanttToolbarComponent {
 }
 ```
 
-保持工具栏的简单职责意味着外壳可以在不修改工具栏的情况下改变状态的来源（不同的 store、不同的输入名称）。
+让工具栏保持为“哑”组件，意味着外壳可以在不修改工具栏的情况下改变状态的来源（不同的存储、不同的输入名称）。
 
-## 5. 通过 `combineLatest` 组合 Shell
+## 5. 通过 `combineLatest` 组合外壳 {#5-compose-the-shell-with-combinelatest}
 
-`src/app/gantt/gantt-shell.component.ts` 提供了存储、从存储的窄流中构建单一视图模型，并暴露 wrapper 需要的模板/数据配置。
+`src/app/gantt/gantt-shell.component.ts` 提供存储、从存储的窄流中构建单一视图模型，并暴露包装器需要的 templates/dataConfig。
 
 ```ts
 import { AsyncPipe } from '@angular/common';
@@ -510,13 +510,13 @@ export class GanttShellComponent {
 
 值得强调的几个细节：
 
-- `providers: [GanttStateService]` 放在 shell 上，而非根节点——每个 shell 实例都拥有自己的存储。并排放置在同一页面上的两个 Gantt 不会共享撤销历史。
+- `providers: [GanttStateService]` 放在外壳上，而非根节点——每个外壳实例都拥有自己的存储。并排放置在同一页面上的两个 Gantt 不会共享撤销历史。
 - `combineLatest` 会等待所有参与的流都至少发出一次值。这在这里是合理的，因为 `BehaviorSubject` 和派生的 `distinctUntilChanged` 流都具有初始值。
-- `templates` 与 `dataConfig` 直接放在组件上，而非服务上。服务保持对包装器的日期格式化方式和回调来源的不可知——只有 shell 知道包装器的 API 面。
+- `templates` 与 `dataConfig` 直接放在组件上，而非服务上。服务无需了解包装器如何格式化日期，也无需了解其回调来自何处——只有外壳组件知道包装器的 API 接口。
 
-## 6. 将其接入应用
+## 6. 将其接入应用 {#6-wire-it-into-the-app}
 
-`src/app/app.ts` 将 shell 挂载为根视图（或作为路由目标）：
+`src/app/app.ts` 将外壳挂载为根视图（或作为路由目标）：
 
 ```ts
 import { Component } from '@angular/core';
@@ -531,29 +531,29 @@ import { GanttShellComponent } from './gantt/gantt-shell.component';
 export class AppComponent {}
 ```
 
-## 7. 数据流与原理
+## 7. 数据流与原理 {#7-data-flow-and-rationale}
 
 对于一个典型的编辑（例如拖拽任务）：
 
-1. 用户在图表中编辑任务。  
-2. Gantt 发出多组底层变更。  
-3. 包装器将它们分批处理并调用 `data.batchSave(changes)`。  
-4. 外壳将调用转发给 `GanttStateService.applyBatch(changes)`。  
-5. 服务对任务和链接执行 `applyEntityChanges`，随后执行 `commit({ tasks, links })`。  
-6. `commit` 将一个 `HistorySnapshot` 推入 `past`，清空 `future`，并输出新的状态。  
-7. `tasks$`、`links$`、`wrapperConfig$` 以及 `canUndo$` / `canRedo$` 标志都通过 `combineLatest` 推出新值，视图模型重新构建，Angular 重新绑定已改变的 `<dhx-gantt>` 输入。  
+1. 用户在图表中编辑任务。
+2. Gantt 发出多个底层变更。
+3. 包装器将它们分批处理并调用 `data.batchSave(changes)`。
+4. 外壳将调用转发给 `GanttStateService.applyBatch(changes)`。
+5. 服务对任务和链接执行 `applyEntityChanges`，随后执行 `commit({ tasks, links })`。
+6. `commit` 将一个 `HistorySnapshot` 推入 `past`，清空 `future`，并输出新的状态。
+7. `tasks$`、`links$`、`wrapperConfig$` 以及 `canUndo$` / `canRedo$` 标志都通过 `combineLatest` 推出新值，视图模型重新构建，Angular 重新绑定已改变的 `<dhx-gantt>` 输入。
 
-这使 Angular 状态成为真理之源，同时仍然高效处理大规模的图表操作——Gantt 的 `batchSave` 将一个用户手势折叠成一次存储更新。
+这使 Angular 状态始终作为事实来源，同时仍然高效处理大规模的图表操作——Gantt 的 `batchSave` 将一个用户手势折叠成一次存储更新。
 
-## 8. 常见陷阱
+## 8. 常见陷阱 {#8-common-pitfalls}
 
-- **使用 `data.save` 而非 `batchSave` 来处理高度自动排程的页面。** 一次拖动若开启自动排程，可能产生数十个底层变更；`data.save` 会为每个变更提交快照，导致历史膨胀并触发多次重新渲染。`batchSave` 将一个手势折叠为一次提交。
+- **在大量依赖自动排程的页面上使用 `data.save` 而非 `batchSave`。** 开启自动排程时，一次拖动可能产生数十个底层变更；`data.save` 会为每个变更提交快照，导致历史膨胀并触发多次重新渲染。`batchSave` 将一个手势折叠为一次提交。
 - **直接在组件中变更 `vm.tasks` 或 `vm.links`。** 视图模型的数组与存储中的引用相同。就地修改会破坏当前状态和任何共享这些引用的快照。
-- **在实现撤销/重做时未克隆快照数组就复用。** `snapshotState` 对任务和链接进行浅克隆以确保后续提交不会回溯性地修改历史。跳过此步骤在第二次撤销时看起来可能没问题，但会出错。  
+- **在实现撤销/重做时未克隆快照数组就复用。** `snapshotState` 用展开语法对每个任务和链接进行克隆，以确保后续提交不会回溯性地修改历史。即使跳过此步骤，在第二次撤销之前看起来也一切正常。
 - **将命令式的 `gantt.instance` 变动与基于存储的输入混合使用。** 如果直接操作底层 Gantt 实例来添加任务，存储不会看到它——`tasks$` 的下一次发射会覆盖你的命令式变动。
 
-## 9. 继续阅读
+## 9. 继续阅读 {#9-continue-with}
 
 - [数据绑定与状态管理基础](integrations/angular/state/state-management-basics.md)
-- [配置引用](integrations/angular/configuration-props.md)
+- [配置参考](integrations/angular/configuration-props.md)
 - [Angular Gantt 概览](integrations/angular/overview.md)

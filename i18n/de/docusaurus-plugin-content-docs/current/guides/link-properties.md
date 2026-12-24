@@ -3,14 +3,34 @@ title: "Link-Eigenschaften"
 sidebar_label: "Link-Eigenschaften"
 ---
 
-# Link-Eigenschaften
+# Link-Eigenschaften 
 
 Auf dieser Seite finden Sie die vollständige Liste der Eigenschaften, die das Link-Objekt enthalten kann.
 
-Die vollständige Liste der Eigenschaften des Task-Objekts finden Sie im Artikel [Aufgaben-Eigenschaften](guides/task-properties.md).
+Dieser Artikel beschreibt das clientseitige Laufzeit-Link-Objekt, das innerhalb von Gantt verwendet wird, nachdem die Daten geladen wurden. Die serialisierte JSON-Struktur, die in [gantt.parse()](api/method/parse.md), [gantt.load()](api/method/load.md) und beim Datenaustausch mit dem Backend verwendet wird, ist unter [Datenmodell](guides/data-model.md) beschrieben.
+
+Die vollständige Liste der Eigenschaften des Aufgabenobjekts finden Sie im Artikel [Aufgaben-Eigenschaften](guides/task-properties.md).
+
+## Laufzeitstruktur auf einen Blick {#runtime-shape-at-a-glance}
+
+~~~ts
+// Exported from @dhx/gantt as "Link"
+interface Link {
+    id: string | number;
+    source: string | number;
+    target: string | number;
+    type: string;
+    lag?: number;
+    readonly?: boolean;
+    editable?: boolean;
+    [customProperty: string]: any;
+}
+~~~
+
+Laufzeit-Link-Objekte haben dieselbe Struktur wie serialisierte Links – es handelt sich um clientseitige Objekte, die von Methoden wie `gantt.getLink()` zurückgegeben werden. Die serialisierte Struktur finden Sie unter [Datenmodell - SerializedLink](guides/data-model.md#serializedlink).
 
 
-## Erforderliche Eigenschaften
+## Erforderliche Eigenschaften {#required-properties}
 
 <table>
   <tbody>
@@ -25,12 +45,12 @@ Die vollständige Liste der Eigenschaften des Task-Objekts finden Sie im Artikel
   <tr>
   <td><b class="subproperty">source</b></td>
   <td><i>string | number</i></td>
-  <td>die ID einer Aufgabe, von der die Abhängigkeit beginnt</td>
+  <td>die ID einer Aufgabe, bei der die Abhängigkeit beginnt</td>
   </tr>
   <tr>
   <td><b class="subproperty">target</b></td>
   <td><i>string | number</i></td>
-  <td>die ID einer Aufgabe, zu der die Abhängigkeit endet.</td>
+  <td>die ID einer Aufgabe, bei der die Abhängigkeit endet.</td>
   </tr>
   <tr>
   <td><b class="subproperty">type</b></td>
@@ -48,7 +68,7 @@ gantt.config.links.start_to_start = "start2start";
 
 Hinweis: Diese Werte beeinflussen nur die Art und Weise, wie der Abhängigkeitstyp gespeichert wird, nicht das Verhalten der Visualisierung. 
 
-## Optionale Eigenschaften
+## Optionale Eigenschaften {#optional-properties}
 
 <table>
   <tbody>
@@ -68,7 +88,7 @@ Hinweis: Diese Werte beeinflussen nur die Art und Weise, wie der Abhängigkeitst
   <tr>
   <td><b class="subproperty">readonly</b></td>
   <td><i>boolean</i></td>
-  <td>kann den Link als [readonly](guides/readonly-mode.md)</td>
+  <td>kann den Link als [readonly](guides/readonly-mode.md) kennzeichnen</td>
   </tr>
   <tr>
   <td><b class="subproperty">editable</b></td>
@@ -78,18 +98,22 @@ Hinweis: Diese Werte beeinflussen nur die Art und Weise, wie der Abhängigkeitst
   </tbody>
 </table>
 
-## Beispiel
+## Beispiel {#example}
 
 ~~~js
-var data = {
+gantt.parse({
     tasks: [
-        {id:1, text:"Project #1", start_date:"01-04-2020", duration:18},
-         {id:2, text:"Task #1", start_date:"02-04-2020", duration:8, parent:1},
-         {id:3, text:"Task #2", start_date:"11-04-2020", duration:8, parent:1}
+        { id: 1, text: "Project #1", start_date: "2026-04-01", duration: 18 },
+        { id: 2, text: "Task #1", start_date: "2026-04-02", duration: 8, parent: 1 }
     ],
-    links:[
-        {id:1, source:1, target:2, type:"1"},
-        {id:2, source:2, target:3, type:"0"}
+    links: [
+        { id: 1, source: 1, target: 2, type: "0" }
     ]
-};
+});
+
+const link = gantt.getLink(1);
+
+console.log(link.type); // "0"
+console.log(link.source); // 1
 ~~~
+

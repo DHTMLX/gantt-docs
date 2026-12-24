@@ -29,21 +29,22 @@ gantt.plugins({
 ~~~
 
 
-**Related sample**: [Export data: MS Project, PrimaveraP6, Excel & iCal](https://docs.dhtmlx.com/gantt/samples/08_api/08_export_other.html)
+**Zugehöriges Beispiel**: [Datenexport: MS Project, PrimaveraP6, Excel & iCal](https://docs.dhtmlx.com/gantt/samples/08_api/08_export_other.html)
 
 
-**Related sample**: [Export data: store online](https://docs.dhtmlx.com/gantt/samples/08_api/09_export_store.html)
+**Zugehöriges Beispiel**: [Datenexport: Online speichern](https://docs.dhtmlx.com/gantt/samples/08_api/09_export_store.html)
 
 
-## Parameter der Export-Methode
+## Parameter der Export-Methode {#parameters-of-the-export-method}
 
 Die [exportToICal()](api/method/exporttoical.md) Methode nimmt als Parameter ein Objekt mit den folgenden Eigenschaften (optional):
 
 - **server** - (*string*) setzt den API-Endpunkt für die Anfrage. Kann mit der lokalen Installation des Exportdienstes verwendet werden. Der Standardwert ist `https://export.dhtmlx.com/gantt`;
 - **name** - (*string*) ermöglicht die Angabe eines benutzerdefinierten Namens und einer Erweiterung für die Datei, aber die Datei wird weiterhin im iCal-Format exportiert.
   
-~~~jsx title="Aufruf der Export-Methode mit optionalen Eigenschaften"
+~~~jsx title="Calling the export method with optional properties"
 gantt.exportToICal({
     server:"https://myapp.com/myexport/gantt"
 });
 ~~~
+

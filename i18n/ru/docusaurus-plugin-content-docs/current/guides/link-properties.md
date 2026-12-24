@@ -3,13 +3,34 @@ title: "Свойства связей"
 sidebar_label: "Свойства связей"
 ---
 
-# Свойства связи
+# Свойства связей 
 
 На этой странице представлен полный список свойств, которые может содержать объект связи.
 
+В этой статье описывается клиентский объект связи времени выполнения, используемый внутри Gantt после загрузки данных. Сериализованную JSON-форму, используемую в [gantt.parse()](api/method/parse.md), [gantt.load()](api/method/load.md) и при обмене данными с бэкендом, см. в разделе [Модель данных](guides/data-model.md).
+
 Полный список свойств объекта задачи приведён в статье [Свойства задачи](guides/task-properties.md).
 
-## Обязательные свойства
+## Краткий обзор структуры времени выполнения {#runtime-shape-at-a-glance}
+
+~~~ts
+// Exported from @dhx/gantt as "Link"
+interface Link {
+    id: string | number;
+    source: string | number;
+    target: string | number;
+    type: string;
+    lag?: number;
+    readonly?: boolean;
+    editable?: boolean;
+    [customProperty: string]: any;
+}
+~~~
+
+Объекты связей времени выполнения имеют ту же структуру, что и сериализованные связи, — это клиентские объекты, возвращаемые методами вроде `gantt.getLink()`. Сериализованную форму см. в разделе [Модель данных — SerializedLink](guides/data-model.md#serializedlink).
+
+
+## Обязательные свойства {#required-properties}
 
 <table>
   <tbody>
@@ -24,12 +45,12 @@ sidebar_label: "Свойства связей"
   <tr>
   <td><b class="subproperty">source</b></td>
   <td><i>string | number</i></td>
-  <td>идентификатор задачи, с которого начинается зависимость</td>
+  <td>идентификатор задачи, с которой начинается зависимость</td>
   </tr>
   <tr>
   <td><b class="subproperty">target</b></td>
   <td><i>string | number</i></td>
-  <td>идентификатор задачи, к которой будет завершаться зависимость</td>
+  <td>идентификатор задачи, на которой заканчивается зависимость.</td>
   </tr>
   <tr>
   <td><b class="subproperty">type</b></td>
@@ -45,9 +66,9 @@ sidebar_label: "Свойства связей"
 gantt.config.links.start_to_start = "start2start";
 ~~~
 
-Обратите внимание, эти значения влияют только на способ хранения типа зависимости, а не на поведение визуализации. 
+Обратите внимание: эти значения влияют только на способ хранения типа зависимости, а не на поведение визуализации. 
 
-## Необязательные свойства
+## Необязательные свойства {#optional-properties}
 
 <table>
   <tbody>
@@ -77,18 +98,22 @@ gantt.config.links.start_to_start = "start2start";
   </tbody>
 </table>
 
-## Пример
+## Пример {#example}
 
 ~~~js
-var data = {
+gantt.parse({
     tasks: [
-        {id:1, text:"Project #1", start_date:"01-04-2020", duration:18},
-         {id:2, text:"Task #1", start_date:"02-04-2020", duration:8, parent:1},
-         {id:3, text:"Task #2", start_date:"11-04-2020", duration:8, parent:1}
+        { id: 1, text: "Project #1", start_date: "2026-04-01", duration: 18 },
+        { id: 2, text: "Task #1", start_date: "2026-04-02", duration: 8, parent: 1 }
     ],
-    links:[
-        {id:1, source:1, target:2, type:"1"},
-        {id:2, source:2, target:3, type:"0"}
+    links: [
+        { id: 1, source: 1, target: 2, type: "0" }
     ]
-};
+});
+
+const link = gantt.getLink(1);
+
+console.log(link.type); // "0"
+console.log(link.source); // 1
 ~~~
+

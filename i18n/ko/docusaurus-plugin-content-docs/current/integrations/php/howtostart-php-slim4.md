@@ -21,17 +21,17 @@ sidebar_label: "PHP: Slim"
 - [dhtmlxGantt와 Salesforce LWC](integrations/salesforce/howtostart-salesforce.md)
 - [dhtmlxGantt와 Ruby on Rails](integrations/other/howtostart-ruby.md)
 
-다음에서는 Slim 4 프레임워크를 라우팅에 사용하고 데이터 저장소로 MySQL을 사용할 예정입니다. CRUD 로직은 PDO에 의존하며, 다른 프레임워크에서도 사용할 수 있을 만큼 일반적으로 작성되어 있습니다.
+다음에서는 [Slim 4](https://www.slimframework.com/) 프레임워크를 라우팅에 사용하고 데이터 저장소로 MySQL을 사용할 예정입니다. CRUD 로직은 PDO에 의존하며, 다른 프레임워크에서도 사용할 수 있을 만큼 일반적으로 작성되어 있습니다.
 
 :::note
-전체 소스 코드는 [GitHub에서 확인 가능](https://github.com/DHTMLX/gantt-howto-php).
+전체 소스 코드는 [GitHub에서 확인할 수 있습니다](https://github.com/DHTMLX/gantt-howto-php).
 :::
 
-## 1단계. 프로젝트 초기화
+## 1단계. 프로젝트 초기화 {#step-1-initializing-a-project}
 
-### 프로젝트 생성
+### 프로젝트 생성 {#creating-a-project}
 
-Slim 4 프레임워크에 대해 [스켈레톤 애플리케이션](https://github.com/slimphp/Slim-Skeleton)을 사용할 예정입니다.
+Slim 4 프레임워크용 [스켈레톤 애플리케이션](https://github.com/slimphp/Slim-Skeleton)을 사용할 예정입니다.
 
 먼저, 프로젝트를 가져오고 설치합니다. Composer를 사용하면 쉽게 할 수 있습니다:
 
@@ -54,14 +54,15 @@ php -S 0.0.0.0:8080 -t public public/index.php
 
 그 후 브라우저에서 [http://127.0.0.1:8080](http://127.0.0.1:8080)을 열면 기본 Slim 페이지가 표시됩니다.
 
-## 2단계. 페이지에 Gantt 추가
+## 2단계. 페이지에 Gantt 추가 {#step-2-adding-gantt-to-the-page}
 
 다음 단계는 우리 Gantt 차트를 포함하는 페이지를 만드는 것입니다. 아래에 설명된 두 가지 간단한 하위 단계가 포함되어 있습니다.
 
-### 뷰 생성하기
+### 뷰 생성하기 {#creating-a-view}
 `app` 폴더의 **app/templates** 안에 *basic.html* 파일을 만듭니다. 이 파일에 Gantt 차트를 배치하고 데이터 로딩을 구현하기 위한 전제 조건을 설정합니다.
 
 전체 코드는 아래와 같습니다:
+
 
 ~~~html title="app/templates/basic.html"
 <!DOCTYPE html>
@@ -90,11 +91,12 @@ php -S 0.0.0.0:8080 -t public public/index.php
 </html>
 ~~~
 
-이 코드는 페이지에 빈 Gantt 차트를 추가합니다. 사용자는 작업과 연결을 생성하고 수정할 수 있지만 페이지를 새로 고침하면 변경 내용은 저장되지 않습니다.
+이 코드는 페이지에 빈 Gantt 차트를 추가합니다. 사용자는 작업과 링크를 생성하고 수정할 수 있지만 페이지를 새로 고침하면 변경 내용은 저장되지 않습니다.
 
-### 라우트 설정
+### 라우트 설정 {#setting-up-routes}
 
 새로운 페이지를 추가한 뒤에는 브라우저에서 접근 가능하도록 만들어야 합니다. **app/routes.php**에 라우트를 추가합니다:
+
 
 ~~~php title="app/routes.php"
 $app->get('/', function (Request $request, Response $response) {
@@ -114,11 +116,11 @@ php -S 0.0.0.0:8080 -t public public/index.php
 
 ![gantt_slim_in](/img/gantt_slim_in.png)
 
-## 3단계. 데이터베이스 구성
+## 3단계. 데이터베이스 구성 {#step-3-configuring-a-database}
 
 이제 빈 Gantt 차트가 준비되었습니다. 데이터베이스를 만들고 이를 우리 애플리케이션에 연결할 차례입니다.
 
-### 데이터베이스 생성
+### 데이터베이스 생성 {#creating-database}
 
 선호하는 mysql 클라이언트(예: phpMyAdmin)나 콘솔을 사용하여 데이터베이스를 생성할 수 있습니다. 아래는 두 개의 테이블을 가진 간단한 데이터베이스를 만드는 SQL 예시입니다.
 
@@ -144,7 +146,8 @@ CREATE TABLE `gantt_tasks` (
 );
 ~~~
 
-데이터베이스가 준비되면 테스트 데이터를 `gantt_tasks` 테이블에 채워넣을 수 있습니다. 아래 SQL 샘플을 사용할 수 있습니다:
+데이터베이스가 준비되면 이제 테스트 데이터로 *gantt_tasks* 테이블을 채워 넣을 수 있습니다.
+다음 SQL 샘플을 사용할 수 있습니다:
 
 ~~~js
 INSERT INTO `gantt_tasks` VALUES ('1', 'Project #1', '2020-03-31 00:00:00', 
@@ -166,11 +169,12 @@ INSERT INTO `gantt_tasks` VALUES ('8', 'Task #2.2', '2020-04-05 00:00:00',
 ~~~
 자세한 예제는 [여기](guides/loading.md#databasestructure)를 참조하십시오.
 
-이제 프로젝트를 준비했다면 데이터를 로드하는 단계로 넘어갑니다.
+이것으로 프로젝트 준비를 마쳤습니다. 이제 데이터 로드를 진행할 수 있습니다.
 
-## 4단계. 데이터 로드
+## 4단계. 데이터 로드 {#step-4-loading-data}
 
 이제 데이터베이스에서 데이터를 로드하는 것을 구현할 차례입니다. 클라이언트 측에서는 [gantt.load](api/method/load.md) 메서드를 사용하여 데이터를 요청합니다.
+
 
 ~~~js title="app/templates/basic.html"
 gantt.config.date_format = "%Y-%m-%d %H:%i:%s";/*!*/
@@ -179,11 +183,12 @@ gantt.init("gantt_here");
 gantt.load("/data");/*!*/
 ~~~
 
-이 명령은 지정된 URL로 AJAX 요청을 전송합니다. 응답은 [JSON 형식](guides/supported-data-formats.md)의 Gantt 데이터여야 합니다.
+이 명령은 지정된 URL로 AJAX 요청을 전송합니다. 응답은 [JSON 형식](guides/supported-data-formats.md)의 Gantt 데이터여야 합니다. 
 
 또한, [date_format](api/config/date_format.md) 값을 지정했다는 점에 주의하십시오. 이는 데이터 소스가 사용할 날짜 형식을 Gantt에 알려 주어 클라이언트 측에서 파싱할 수 있도록 하는 방법입니다.
 
 따라서 백엔드에 이러한 요청에 대한 필요한 핸들러를 추가해야 합니다. *app/routes.php* 파일을 열고 다음과 같은 새로운 [라우트](https://www.slimframework.com/docs/v4/objects/routing.html)를 추가합니다:
+
 
 ~~~js title="app/routes.php"
 $app->get('/data',  'getGanttData');
@@ -192,6 +197,7 @@ $app->get('/data',  'getGanttData');
 그다음 *getGanttData* 로직을 구현해야 합니다. index.php를 오염시키지 않기 위해 Gantt 관련 모든 내용은 별도의 파일에 선언합니다.
 
 새 파일 *app/gantt.php*를 만들어 필요한 코드를 추가합니다:
+
 
 ~~~js title="app/gantt.php"
 <?php
@@ -234,6 +240,7 @@ function getGanttData($request, $response, $args) {
 
 그리고 *app/routes.php*에 *app/gantt.php*를 포함시킵니다:
 
+
 ~~~js title="app/routes.php"
 <?php
 declare(strict_types="1);"
@@ -267,19 +274,19 @@ return function (App $app) {
 위 코드를 자세히 보면 다음과 같습니다:
 
 - *app/routes.php*에서 데이터 액션에 대한 [라우트](https://www.slimframework.com/docs/v4/objects/routing.html)를 정의했습니다.
-- 해당 라우트의 핸들러에서 데이터베이스의 모든 작업과 연결을 읽어 클라이언트에 [JSON](guides/supported-data-formats.md) 형태로 보냅니다.
+- 해당 라우트의 핸들러에서 데이터베이스의 모든 작업과 링크를 읽어 클라이언트에 [JSON](guides/supported-data-formats.md) 형태로 보냅니다.
 - 각 작업 객체에 *open* 속성을 추가했습니다. 이는 기본적으로 트리 구조가 열려 있도록 지정합니다.
 
 따라서 Gantt에 데이터를 로드하는 기능을 구현했습니다.
-이제 [http://127.0.0.1:8080/](http://127.0.0.1:8080/) 에 접속하면 이전 단계에서 추가한 테스트 데이터로 Gantt가 채워진 것을 볼 수 있습니다.
+이제 [http://127.0.0.1:8080/ ](http://127.0.0.1:8080/)에 접속하면 이전 단계에서 추가한 테스트 데이터로 Gantt가 채워진 것을 볼 수 있습니다.
 
 ![slim_load](/img/slim_load.png)
 
-## 5단계. 변경 사항 저장
+## 5단계. 변경 사항 저장 {#step-5-saving-changes}
 
 다음 단계는 클라이언트 측에서 서버로 변경 사항을 저장하는 것을 구현하는 것입니다. 이 작업은 보통 Gantt에 내장된 [dataProcessor](guides/server-side.md#technique) 라이브러리를 사용해 수행합니다.
+*basic.html*을 열고 다음 코드 줄을 추가합니다:
 
-*basic.html*을 열고 다음 코드를 추가합니다:
 
 ~~~js title="app/templates/basic.html"
 gantt.config.date_format = "%Y-%m-%d %H:%i:%s";
@@ -292,9 +299,10 @@ dp.init(gantt);/*!*/
 dp.setTransactionMode("REST");/*!*/
 ~~~
 
-DataProcessor는 클라이언트에서 차트에 데이터를 추가하거나 수정, 삭제하는 각 액션에 대해 서버로 AJAX 요청을 보냅니다. 데이터 프로세서는 REST 모드로 작동하므로 서로 다른 HTTP 메서드를 사용하여 다양한 액션을 처리합니다. 전체 라우트 목록은 [여기](guides/server-side.md#requestresponsedetails)에서 확인할 수 있습니다.
+DataProcessor는 클라이언트에서 차트에 데이터를 추가하거나 수정, 삭제하는 각 액션에 대해 서버로 AJAX 요청을 보냅니다. dataProcessor는 REST 모드로 작동하므로 서로 다른 HTTP 메서드를 사용하여 다양한 액션을 처리합니다. 전체 라우트 목록은 [여기](guides/server-side.md#requestresponsedetails)에서 확인할 수 있습니다.
 
 이제 이러한 라우트를 애플리케이션에 추가하고 필요한 로직을 구현해야 합니다. 먼저 *app/routes.php*로 이동합니다:
+
 
 ~~~js title="app/routes.php"
 <?php
@@ -330,7 +338,8 @@ return function (App $app) {
 };
 ~~~
 
-다음으로, 위에서 연결한 메서드들을 구현합니다:
+라우트를 추가했으니 이제 라우트에 연결한 메서드들을 구현합니다:
+
 
 ~~~js title="app/gantt.php"
 function getConnection()
@@ -421,7 +430,8 @@ function updateTask($request, $response, $args) {
  
   if (isset($body["target"]) && $body["target"])
   updateOrder($sid, $body["target"], $db);
- 
+
+
  
   $result = [
     "action"=>"updated"
@@ -507,11 +517,11 @@ function deleteLink($request, $response, $args) {
 }
 ~~~
 
-보시다시피 비교적 많은 코드가 있지만, 각 메서드는 단순합니다: 작업과 연결을 생성/업데이트/삭제합니다. 삽입 액션은 클라이언트에 새 항목의 데이터베이스 아이디를 반환해야 합니다.
+보시다시피 비교적 많은 코드가 있지만, 각 메서드는 단순합니다: 작업과 링크를 생성/업데이트/삭제합니다. 삽입 액션은 클라이언트에 새 항목의 데이터베이스 아이디를 반환해야 합니다.
 
-참고로 여기서는 데이터베이스 관계를 다루지 않는다는 점에 주의하십시오. 예를 들어 작업이 삭제될 때 중첩된 작업이나 관련된 연결을 함께 삭제하지 않습니다. 이는 기본적으로 클라이언트 측에서 처리됩니다. Gantt는 삭제될 각 자식 작업 및 연결에 대해 별도의 요청을 보냅니다.
+참고로 여기서는 데이터베이스 관계를 다루지 않는다는 점에 주의하십시오. 즉, 작업이 삭제될 때 중첩된 작업이나 관련된 링크를 함께 삭제하지 않습니다. 이는 기본적으로 클라이언트 측에서 처리됩니다. Gantt는 삭제될 각 자식 작업 및 링크에 대해 별도의 요청을 보냅니다.
 
-백엔드에서 이 작업을 처리하려면 [cascade_delete](api/config/cascade_delete.md) 설정을 켜고 전환해야 합니다.
+백엔드에서 이 작업을 처리하려면 [cascade_delete](api/config/cascade_delete.md) 설정을 켜야 합니다.
 
 이제 모든 것이 준비되었습니다. 애플리케이션을 실행해 보십시오. [http://127.0.0.1:8080](http://127.0.0.1:8080/)을 열어 우리가 방금 만든 멋진 Gantt 차트를 확인해 보세요.
 
@@ -523,9 +533,10 @@ function deleteLink($request, $response, $args) {
 
 이제 이 기능을 우리 애플리케이션에 추가해 보겠습니다.
 
-### 클라이언트에서 작업 재정렬 활성화
+### 클라이언트에서 작업 재정렬 활성화 {#enable-tasks-reordering-on-the-client}
 
 먼저 사용자가 UI에서 작업 순서를 변경할 수 있도록 해야 합니다. *basic.html* 파일을 열고 Gantt 구성 값을 업데이트합니다:
+
 
 ~~~js title="app/templates/basic.html"
 gantt.config.order_branch = true;/*!*/
@@ -556,7 +567,8 @@ ALTER TABLE `gantt_tasks` ADD COLUMN `sortorder` int(11) NOT NULL;
 
 그 후 *app/gantt.php*의 CRUD를 업데이트해야 합니다.
 
-1. GET /data는 `sortorder` 열로 정렬된 작업을 반환해야 합니다: 
+1 . <b>GET /data</b>는 `sortorder` 열로 정렬된 작업을 반환해야 합니다: 
+  
 
 ~~~js title="app/gantt.php"
 function getGanttData($request, $response, $args) {
@@ -581,7 +593,8 @@ function getGanttData($request, $response, $args) {
 };
 ~~~
 
-2. 새로 추가된 작업은 초기 값 `sortorder`를 받아야 합니다:
+2 . 새로 추가된 작업은 초기 값 `sortorder`를 받아야 합니다: 
+
 
 ~~~js title="app/gantt.php"
 function addTask($request, $response, $args) {
@@ -595,7 +608,7 @@ function addTask($request, $response, $args) {
   if(!$maxOrder)
     $maxOrder = 0;
   
-  $task[\":sortorder\"] = $maxOrder + 1;
+  $task[":sortorder"] = $maxOrder + 1;
  
   $query = "INSERT INTO gantt_tasks(text, start_date, duration, progress, parent, sortorder) ".
     "VALUES (:text, :start_date, :duration, :progress, :parent, :sortorder)";
@@ -612,7 +625,8 @@ function addTask($request, $response, $args) {
 }
 ~~~
 
-3. 사용자가 작업의 순서를 재정렬하면 작업 순서가 업데이트되어야 합니다:
+3 . 마지막으로, 사용자가 작업을 재정렬할 때 작업 순서는 [업데이트](guides/server-side.md#storingtheorderoftasks)되어야 합니다:
+
 
 ~~~js title="app/gantt.php"
 // 작업 업데이트
@@ -682,22 +696,24 @@ function updateOrder($taskId, $target, $db){
 }
 ~~~
 
-준비된 데모는 GitHub의 [데모](https://github.com/DHTMLX/gantt-howto-php)에서 확인하실 수 있습니다.
+GitHub에서 [준비된 데모](https://github.com/DHTMLX/gantt-howto-php)를 확인하실 수 있습니다.
 
-## dhtmlxConnector 사용하기
+## dhtmlxConnector 사용하기 {#using-dhtmlxconnector}
 
-대안으로, PHP 백엔드는 [dhtmlxConnector 라이브러리](https://docs.dhtmlx.com/connector__php__index.html)를 사용해 구현할 수도 있습니다. 자세한 내용은 [여기](integrations/php/howtostart-connector.md)를 참조하세요.
+대안으로, PHP 백엔드는 [dhtmlxConnector 라이브러리](https://docs.dhtmlx.com/connector__php__index.html)를 사용해 구현할 수도 있습니다. 자세한 내용은 [여기](integrations/php/howtostart-connector.md)를 참조하세요. 
 
-## 애플리케이션 보안
 
-Gantt는 SQL 인젝션이나 XSS, CSRF 공격 등과 같은 다양한 위협으로부터 애플리케이션을 보호하는 수단을 제공하지 않습니다. 안전 책임은 백엔드를 구현하는 개발자에게 있으며, 관련 내용은 해당 기사에서 확인하시기 바랍니다. [관련 글](guides/app-security.md)을 읽어보세요.
+## 애플리케이션 보안 {#application-security}
 
-## 문제 해결
+Gantt는 SQL 인젝션이나 XSS, CSRF 공격 등과 같은 다양한 위협으로부터 애플리케이션을 보호하는 수단을 제공하지 않습니다. 애플리케이션을 안전하게 유지할 책임은 백엔드를 구현하는 개발자에게 있습니다. 자세한 내용은 [해당 문서](guides/app-security.md)를 읽어보세요.
 
-위의 PHP와의 Gantt 통합 단계를 완료했지만 페이지에서 Gantt가 작업과 연결을 렌더링하지 않는 경우, [Backend Integration Issues 트러블슈팅](guides/troubleshooting.md) 기사를 확인해 보세요. 문제의 원인을 식별하는 방법이 설명되어 있습니다.
+## 문제 해결 {#trouble-shooting}
 
-## 다음 단계
+위의 PHP와의 Gantt 통합 단계를 완료했지만 페이지에서 Gantt가 작업과 링크를 렌더링하지 않는 경우, [백엔드 통합 이슈 해결](guides/troubleshooting.md) 문서를 확인해 보세요. 문제의 원인을 식별하는 방법이 설명되어 있습니다.
+
+## 다음 단계 {#whats-next}
 
 이제 완전히 작동하는 Gantt가 준비되었습니다. 전체 코드는 [GitHub](https://github.com/DHTMLX/gantt-howto-php)에서 확인하거나 클론하거나 다운로드하여 프로젝트에 사용할 수 있습니다.
 
 또한 [간트의 다양한 기능에 대한 가이드](guides.md)나 [다른 백엔드 프레임워크와의 통합에 대한 튜토리얼](integrations/howtostart-guides.md)을 확인해 보세요.
+
