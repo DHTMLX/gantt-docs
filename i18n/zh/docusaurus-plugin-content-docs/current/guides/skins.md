@@ -99,8 +99,8 @@ gantt.skin = "material";
 从 v6.3 开始，Material 皮肤中已移除了 `Roboto` 字体的导入。如有需要，可以按如下方式手动添加 `Roboto` 字体：
 
 ~~~js
-<link rel="stylesheet" href="'https://fonts.googleapis.com/css?'+
-    +'family="Open+Sans|Roboto:regular,medium,thin,bold"'">
+<link rel="stylesheet" 
+    href="https://fonts.googleapis.com/css?family=Open+Sans|Roboto:regular,medium,thin,bold">
 ~~~
 
 

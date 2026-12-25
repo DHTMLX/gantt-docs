@@ -359,14 +359,13 @@ Erstellen Sie die **appsettings.json** (oder öffnen Sie sie, falls sie bereits 
 ~~~js title="appsettings.json"
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server="(localdb)mssqllocaldb;"
-        Database=GanttDatabase;Trusted_Connection=True;"
+    "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=GanttDatabase;Trusted_Connection=True;"
   }
 }
 ~~~
 
 Der Datenbankkontext wird über 
-[Dependency Injection](https://learn.microsoft.com/en-us/aspnet/core/data/ef-rp/intro?view=aspnetcore-9.0&viewFallbackFrom=aspnetcore-2.1&tabs=visual-studio) registriert." 
+[Dependency Injection](https://learn.microsoft.com/en-us/aspnet/core/data/ef-rp/intro?view=aspnetcore-9.0&viewFallbackFrom=aspnetcore-2.1&tabs=visual-studio) registriert. 
 
 Fügen Sie folgende Namespaces zu **Program.cs** hinzu:
 

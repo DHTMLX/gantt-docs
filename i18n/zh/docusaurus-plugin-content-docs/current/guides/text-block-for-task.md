@@ -15,7 +15,7 @@ sidebar_label: "显示任务的内容"
 要更改任务条的默认格式，你可以使用 [task_text](api/template/task_text.md) 模板：
 
 ~~~js
-gantt.templates.task_text="function(start,end,task){"
+gantt.templates.task_text=function(start, end, task){
     return "<b>Text:</b> "+task.text+",<b> Holders:</b> "+task.users;
 };
 ~~~

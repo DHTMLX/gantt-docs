@@ -33,7 +33,7 @@ gantt.init("gantt_here");
 Расширение Quick Info предоставляет набор API, который позволяет управлять настройками Quick Info, контролировать его поведение или изменять внешний вид всплывающего окна. 
 
 
-Вы можете использовать либо [API объекта gantt.ext.quickInfo](guides/quick-info.md #quickinfoobject), либо публичный API dhtmlxGantt, перечисленный ниже:
+Вы можете использовать либо [API объекта gantt.ext.quickInfo](guides/quick-info.md#quickinfoobject), либо публичный API dhtmlxGantt, перечисленный ниже:
 
 **Методы**
 
@@ -168,9 +168,7 @@ gantt.attachEvent("onLinkClick", function(id,e){
             title: `${linkDescr} link`,
             date: ""
         },
-        content: `Source: ${sourceTask.text}
-
-
+        content: `Source: ${sourceTask.text}<br>
                     Target: ${targetTask.text}`,
         buttons: []
     });
@@ -233,11 +231,11 @@ gantt.ext.quickInfo.setContent({
 Объект [$click](api/other/click.md) позволяет добавлять пользовательское поведение для кнопок, размещённых во всплывающей форме редактирования:
 
 ~~~js
-gantt.config.quickinfo_buttons="[""icon_delete","icon_edit","advanced_details_button"];
+gantt.config.quickinfo_buttons=["icon_delete","icon_edit","advanced_details_button"];
 gantt.locale.labels["advanced_details_button"] = "Advanced Info";
 gantt.init("gantt_here");
  
-gantt.$click.buttons.advanced_details_button="function(id){"
+gantt.$click.buttons.advanced_details_button=function(id){
     gantt.message("These are advanced details");
     return false; //blocks the default behavior
 };

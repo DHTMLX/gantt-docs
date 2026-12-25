@@ -362,8 +362,7 @@ namespace DHX.Gantt.Models
 ~~~js title="appsettings.json"
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server="(localdb)mssqllocaldb;"
-        Database=GanttDatabase;Trusted_Connection=True;"
+    "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=GanttDatabase;Trusted_Connection=True;"
   }
 }
 ~~~

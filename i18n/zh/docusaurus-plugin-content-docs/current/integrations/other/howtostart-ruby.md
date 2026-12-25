@@ -75,14 +75,14 @@ rails server
 <html>
 <head>
   <title>dhtmlxGantt</title>
-  (= stylesheet_link_tag 'application', media:'all','data-turbolinks-track' => true )
-  (= javascript_include_tag 'application', 'data-turbolinks-track' => true )  
-  (= yield(:head) ) /*!*/
-  (= csrf_meta_tags )
+  <%= stylesheet_link_tag 'application', media:'all','data-turbolinks-track' => true %>
+  <%= javascript_include_tag 'application', 'data-turbolinks-track' => true %>  
+  <%= yield(:head) %> /*!*/
+  <%= csrf_meta_tags %>
 </head>
 <body>
 
-    (= yield )
+    <%= yield %>
 
 </body>
 </html>
@@ -91,10 +91,10 @@ rails server
 之后，转到 *gantt/index* 视图并在其中添加一个甘特图：
 
 ~~~js title="app/views/gantt/index.html.erb"
-( content_for :head do )
-    (= stylesheet_link_tag 'https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.css' )
-    (= javascript_include_tag 'https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.js' )
-( end )
+<% content_for :head do %>
+    <%= stylesheet_link_tag 'https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.css' %>
+    <%= javascript_include_tag 'https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.js' %>
+<% end %>
 
 <div id="gantt_here" style='width:100%; height:800px;'></div>
 
@@ -134,20 +134,20 @@ development:
 要为 tasks 创建模型，我们需要运行一个包含任务属性的命令：
 
 ~~~js
-rails generate model Task 
-    text:string 
-    start_date:datetime 
-    duration:integer 
-    parent:integer 
+rails generate model Task \
+    text:string \
+    start_date:datetime \
+    duration:integer \
+    parent:integer \
     progress:decimal
 ~~~
 
 用于创建 links 模型的命令类似但更简短：
 
 ~~~js
-rails generate model Link 
-    source:integer 
-    target:integer 
+rails generate model Link \
+    source:integer \
+    target:integer \
     link_type:string:limit1
 ~~~
 
@@ -432,12 +432,12 @@ gantt.init("gantt_here");
 现在，让我们在后端反映这些变化。我们需要将排序信息添加到我们的模型中，我们将命名为 *sortorder*。更新后的模型声明可能如下：
 
 ~~~js
-rails generate model Task 
-    text:string 
-    start_date:datetime 
-    duration:integer 
-    parent:integer 
-    progress:decimal  
+rails generate model Task \
+    text:string \
+    start_date:datetime \
+    duration:integer \
+    parent:integer \
+    progress:decimal \
     sortorder:integer  /*!*/
 ~~~
 

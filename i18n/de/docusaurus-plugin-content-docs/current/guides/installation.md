@@ -177,8 +177,8 @@ grep -rin evaluation
 **Unter Windows** können Sie die folgenden Befehle in der Befehlszeile verwenden:
 
 ~~~js
-findstr /mis "dhtmlxGantt v" path_to_your_app*
-findstr /mis "evaluation" path_to_your_app*
+findstr /mis "dhtmlxGantt v" path_to_your_app\*
+findstr /mis "evaluation" path_to_your_app\*
 ~~~
 
 Danach können Sie die Pro-Version des Gantt-Diagramms wie oben beschrieben installieren.

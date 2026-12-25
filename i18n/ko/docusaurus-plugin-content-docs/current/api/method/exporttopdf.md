@@ -159,7 +159,7 @@ for (let i = 0; i < total_width; i += width) {
 
 ~~~js
 const widthMM = 297;
-const width = widthMM / (25.4 inch / 96 PDF PPI);
+const width = widthMM / (25.4 /* inch */ / 96 /* PDF PPI */);
 ~~~
 
 **관련 샘플**: [Export to the file of defined format ](https://snippet.dhtmlx.com/qt54zfuw )

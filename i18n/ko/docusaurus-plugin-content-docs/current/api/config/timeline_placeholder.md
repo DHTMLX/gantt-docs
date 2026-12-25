@@ -36,19 +36,19 @@ gantt.init("gantt_here");
 배경 격자에서 열과 셀을 강조하려면 [`timeline_cell_class`](api/template/timeline_cell_class.md) 템플릿을 사용합니다:
 
 ~~~js
-gantt.templates.timeline_cell_class = function (task, date) (
-    if (!gantt.isWorkTime(( date: date, task: task ))) (
+gantt.templates.timeline_cell_class = function (task, date) {
+    if (!gantt.isWorkTime({ date: date, task: task })) {
         return "weekend";
-    )
-);
+    }
+};
 ~~~
 
 배경 행의 경우 템플릿에 임시 작업 객체가 추가됩니다. 이 객체는 id로 식별할 수 있습니다:
 
 ~~~js
-if(task.id === "timeline_placeholder_task")(
+if(task.id === "timeline_placeholder_task"){
     ...
-)
+}
 ~~~
 
 ### Related API

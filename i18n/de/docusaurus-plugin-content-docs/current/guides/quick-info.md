@@ -32,7 +32,7 @@ gantt.init("gantt_here");
 
 Die Quick Info-Erweiterung bietet eine API-Malette, die es Ihnen ermöglicht, die Einstellungen von Quick Info zu manipulieren, ihr Verhalten zu steuern oder das Erscheinungsbild eines Pop-ups zu ändern. 
 
-Sie können entweder [die API des Objekts gantt.ext.quickInfo](guides/quick-info.md #quickinfoobject) verwenden oder die öffentliche API von dhtmlxGantt, die unten aufgeführt ist:
+Sie können entweder [die API des Objekts gantt.ext.quickInfo](guides/quick-info.md#quickinfoobject) verwenden oder die öffentliche API von dhtmlxGantt, die unten aufgeführt ist:
 
 **Methoden**
 
@@ -166,9 +166,7 @@ gantt.attachEvent("onLinkClick", function(id,e){
             title: `${linkDescr} link`,
             date: ""
         },
-        content: `Source: ${sourceTask.text}
-
-
+        content: `Source: ${sourceTask.text}<br>
                     Target: ${targetTask.text}`,
         buttons: []
     });
@@ -231,11 +229,11 @@ Als Ergebnis erscheint auf der Seite folgendes QuickInfo-Popup:
 Das [$click](api/other/click.md) Objekt ermöglicht es Ihnen, benutzerdefiniertes Verhalten für benutzerdefinierte Buttons zu definieren, die im Pop-up-Bearbeitungsformular platziert sind:
 
 ~~~js
-gantt.config.quickinfo_buttons="[""icon_delete","icon_edit","advanced_details_button"];
+gantt.config.quickinfo_buttons=["icon_delete","icon_edit","advanced_details_button"];
 gantt.locale.labels["advanced_details_button"] = "Advanced Info";
 gantt.init("gantt_here");
  
-gantt.$click.buttons.advanced_details_button="function(id){"
+gantt.$click.buttons.advanced_details_button=function(id){
     gantt.message("These are advanced details");
     return false; //blocks the default behavior
 };

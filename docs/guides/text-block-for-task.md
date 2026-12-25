@@ -15,7 +15,7 @@ In most cases, it's some assigned resource - persons, materials etc.
 To change the default format of task bars, you can use the [task_text](api/template/task_text.md) template:
 
 ~~~js
-gantt.templates.task_text="function(start,end,task){"
+gantt.templates.task_text=function(start, end, task){
     return "<b>Text:</b> "+task.text+",<b> Holders:</b> "+task.users;
 };
 ~~~

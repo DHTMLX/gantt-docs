@@ -1430,7 +1430,7 @@ The update brings multiple changes in the API methods. Check the [Migration](mig
 
 ### Fixes
 
-- Fix incorrect initial values of subtasks in the [](api/event/onbeforetaskchanged.md)[]( event handler after [dragging a project with subtasks](api/config/drag_project.md)
+- Fix incorrect initial values of subtasks in the [](api/event/onbeforetaskchanged.md) event handler after [dragging a project with subtasks](api/config/drag_project.md)
 - Fix incorrect work of the [grouping](guides/grouping.md) extension when [auto task types](api/config/auto_types.md) are enabled
 - Fix the script error after returning the *false* value from the [](api/event/ontaskloading.md) event handler
 - Add clearer error messages for the exceptions that can be thrown from [gantt.load](api/method/load.md) and [gantt.parse](api/method/parse.md)

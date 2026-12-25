@@ -91,6 +91,7 @@ Promise.all([
         tasks,
         links 
    });
+});
 ~~~
 
 **4. Wenn Sie mit SQL-Datenbanken arbeiten, vermeiden Sie das Erstellen von SQL-Abfragen durch das Verketten von Zeichenkettenwerten. Verwenden Sie parametrisierte Abfragen, ORM oder Query Builder stattdessen**

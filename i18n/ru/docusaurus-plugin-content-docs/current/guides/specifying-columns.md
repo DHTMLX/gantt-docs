@@ -263,7 +263,7 @@ gantt.parse({
 });
 ~~~
 
-и хотим получить WBS‑код задачи с id="3." Для этого передаём объект задачи в качестве параметра методу [getWBSCode](api/method/getwbscode.md). Он вернёт строку с WBS‑кодом задачи:
+и хотим получить WBS‑код задачи с id="3". Для этого передаём объект задачи в качестве параметра методу [getWBSCode](api/method/getwbscode.md). Он вернёт строку с WBS‑кодом задачи:
 
 ~~~js
 const wbsCode = gantt.getWBSCode(gantt.getTask(3)); // -> returns "1.2"
@@ -301,10 +301,10 @@ gantt.config.columns = [
 ~~~js
 gantt.config.columns = [
     { name: "constraint_type", align: "center", width: 100, resize: true,
-        editor: constraintTypeEditor, template: (task) => { //template logic }
+        editor: constraintTypeEditor, template: (task) => { /* template logic */ }
     },
     { name: "constraint_date", align: "center", width: 120, resize: true,
-        editor: constraintDateEditor, template: (task) => { //template logic }
+        editor: constraintDateEditor, template: (task) => { /* template logic */ }
     },
     ...
 ];
@@ -489,7 +489,7 @@ gantt.config.columns = [
         onrender: (item, node) => {
             return <DemoButton
                 text="Edit 1"
-                onClick="{()" => alert("Element as React Component")}
+                onClick={() => alert("Element as React Component")}
             />
         }
     }

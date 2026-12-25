@@ -121,7 +121,7 @@ import "@dhx/trial-gantt/codebase/dhtmlxgantt.css";
     });
 </script>
 
-<div bind:this="{container}" style="width: 100%; height: 100%;"></div>
+<div bind:this={container} style="width: 100%; height: 100%;"></div>
 ~~~
 
 Чтобы контейнер Gantt занимал всё пространство body, необходимо удалить стандартные стили из файла ***app.css***, расположенного в папке ***src/***, и добавить следующий стиль:
@@ -205,7 +205,7 @@ export function getData() {
   import { getData } from "./data.js";
 </script>
 
-<Gantt tasks="{getData()}" />
+<Gantt tasks={getData()} />
 ~~~
 
 И использовать пропсы в методе **gantt.parse()** внутри компонента Gantt:
@@ -230,7 +230,7 @@ export function getData() {
     });
 </script>
 
-<div bind:this="{container}" style="width: 100%; height: 100%;"></div>
+<div bind:this={container} style="width: 100%; height: 100%;"></div>
 ~~~
 
 Теперь, если вы заново откроете страницу приложения, вы должны увидеть Gantt с задачами:
@@ -244,8 +244,8 @@ export function getData() {
 Вы можете создать DataProcessor через API-метод **createDataProcessor()** и фиксировать изменения вот так:
 
 ~~~
-gantt.createDataProcessor(function(entity, action, data, id) {​
-    gantt.message(`${​entity} ${​action}`);
+gantt.createDataProcessor(function(entity, action, data, id) {
+    gantt.message(`${entity} ${action}`);
 });
 ~~~
 

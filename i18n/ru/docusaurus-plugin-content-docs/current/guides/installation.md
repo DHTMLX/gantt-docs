@@ -177,8 +177,8 @@ grep -rin evaluation
 **Для Windows** вы можете использовать следующие команды в командной строке:
 
 ~~~js
-findstr /mis "dhtmlxGantt v" path_to_your_app*
-findstr /mis "evaluation" path_to_your_app*
+findstr /mis "dhtmlxGantt v" path_to_your_app\*
+findstr /mis "evaluation" path_to_your_app\*
 ~~~
 
 После этого можно установить Pro-версию диаграммы Ганта, как описано выше.

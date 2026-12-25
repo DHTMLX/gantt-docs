@@ -225,7 +225,7 @@ const DemoMobXBasic: React.FC = observer(() => {
   useEffect(() => {  
     document.title = 'DHTMLX React Gantt | MobX';  
   }, []);
-}
+});
 ~~~
 
 We wrap our component with `observer()` from `mobx-react-lite` to automatically track observable state changes. This ensures the component re-renders whenever relevant store properties (tasks, links, config) are modified. 

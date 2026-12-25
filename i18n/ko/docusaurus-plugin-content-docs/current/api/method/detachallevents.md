@@ -39,10 +39,10 @@ gantt.detachAllEvents();
 var events = [];
 events.push(gantt.attachEvent("onTaskClick", function(id, e) {
     alert("You've just clicked an item with id="+id);
-});
+}));
 events.push(gantt.attachEvent("onTaskDblClick", function(id, e) {
     alert("You've just double clicked an item with id="+id);
-});
+}));
 
 // 저장된 모든 이벤트를 해제합니다
 while (events.length)

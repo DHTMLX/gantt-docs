@@ -472,7 +472,7 @@ gantt.config.columns = [
     */
     {
         name: "clone", label: "clone", width: 44, template: function (task) {
-            return "<input type="button" value='V' onclick="clone_task("" + task.id + ")>"
+            return "<input type='button' value='V' onclick='clone_task(\"" + task.id + "\")'>"
         }
     }
 ];
@@ -558,7 +558,7 @@ gantt.config.columns = [
   */
   {
     name: "clone", label: "clone", width: 44, template: function (task) {
-      return "<input type="button" value='V' onclick="clone_task("" + task.id + ")>"
+      return "<input type='button' value='V' onclick='clone_task(\"" + task.id + "\")'>"
     }
   }
 ];

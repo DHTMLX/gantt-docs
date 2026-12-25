@@ -48,7 +48,6 @@ By default, the styles will be applied only to even rows. To style odd rows, you
 ~~~css
 .gantt_row.odd, .gantt_task_row.odd,
 .gantt_row, .gantt_task_row {
-{
     background: white;
 }
 ~~~

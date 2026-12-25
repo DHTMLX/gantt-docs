@@ -14,7 +14,7 @@ sidebar_label: "작업 내용 표시"
 작업 바의 기본 형식을 변경하려면 [task_text](api/template/task_text.md) 템플릿을 사용할 수 있습니다:
 
 ~~~js
-gantt.templates.task_text="function(start,end,task){"
+gantt.templates.task_text=function(start, end, task){
     return "<b>Text:</b> "+task.text+",<b> Holders:</b> "+task.users;
 };
 ~~~

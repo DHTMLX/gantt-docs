@@ -58,25 +58,25 @@ Erstellen Sie ein Salesforce DX-Projekt über die CLI:
 ~~~
 $ cd ~/salesforce
 $ sfdx project generate -n gantt-salesforce-app  
-    target dir = C:UsersUsersalesforce
-        create gantt-salesforce-appconfigproject-scratch-def.json
-        create gantt-salesforce-appREADME.md
-        create gantt-salesforce-appsfdx-project.json
-        create gantt-salesforce-app.huskypre-commit
-        create gantt-salesforce-app.vscodeextensions.json
-        create gantt-salesforce-app.vscodelaunch.json
-        create gantt-salesforce-app.vscodesettings.json
-        create gantt-salesforce-appforce-appmaindefaultlwc.eslintrc.json
-        create gantt-salesforce-appforce-appmaindefaultaura.eslintrc.json
-        create gantt-salesforce-appscriptssoqlaccount.soql
-        create gantt-salesforce-appscriptsapexhello.apex
-        create gantt-salesforce-app.eslintignore
-        create gantt-salesforce-app.forceignore
-        create gantt-salesforce-app.gitignore
-        create gantt-salesforce-app.prettierignore
-        create gantt-salesforce-app.prettierrc
-        create gantt-salesforce-appjest.config.js
-        create gantt-salesforce-apppackage.json
+    target dir = C:\Users\User\salesforce
+        create gantt-salesforce-app\config\project-scratch-def.json
+        create gantt-salesforce-app\README.md
+        create gantt-salesforce-app\sfdx-project.json
+        create gantt-salesforce-app\.husky\pre-commit
+        create gantt-salesforce-app\.vscode\extensions.json
+        create gantt-salesforce-app\.vscode\launch.json
+        create gantt-salesforce-app\.vscode\settings.json
+        create gantt-salesforce-app\force-app\main\default\lwc\.eslintrc.json
+        create gantt-salesforce-app\force-app\main\default\aura\.eslintrc.json
+        create gantt-salesforce-app\scripts\soql\account.soql
+        create gantt-salesforce-app\scripts\apex\hello.apex
+        create gantt-salesforce-app\.eslintignore
+        create gantt-salesforce-app\.forceignore
+        create gantt-salesforce-app\.gitignore
+        create gantt-salesforce-app\.prettierignore
+        create gantt-salesforce-app\.prettierrc
+        create gantt-salesforce-app\jest.config.js
+        create gantt-salesforce-app\package.json
 ~~~
 
 Gehen Sie zum erstellten Projekt:
@@ -265,10 +265,10 @@ Um eine Lightning Web Component zu erstellen, führen Sie den Befehl aus:
 $ sfdx lightning generate component --type lwc -n gantt -d force-app/main/default/lwc
 
 target dir = 
-C:UsersUsersourcesalesforcegantt-salesforce-appforce-appmaindefaultlwc
-   create force-appmaindefaultlwcganttgantt.js
-   create force-appmaindefaultlwcganttgantt.html
-   create force-appmaindefaultlwcganttgantt.js-meta.xml
+C:\Users\User\source\salesforce\gantt-salesforce-app\force-app\main\default\lwc
+   create force-app\main\default\lwc\gantt\gantt.js
+   create force-app\main\default\lwc\gantt\gantt.html
+   create force-app\main\default\lwc\gantt\gantt.js-meta.xml
 ~~~
 
 Ändern Sie die Komponentendefinition in *gantt.js-meta.xml*, um sie im Lightning App Builder freizugeben:
@@ -466,9 +466,9 @@ Der nächste Schritt besteht darin, eine Klasse zu erstellen, die Interaktionen 
 $ sfdx apex generate class -n GanttData -d force-app/main/default/classes
 
 target dir = 
-C:UsersUsersalesforcegantt-salesforce-appforce-appmaindefaultclasses
-   create force-appmaindefaultclassesGanttData.cls
-   create force-appmaindefaultclassesGanttData.cls-meta.xml
+C:\Users\User\salesforce\gantt-salesforce-app\force-app\main\default\classes
+   create force-app\main\default\classes\GanttData.cls
+   create force-app\main\default\classes\GanttData.cls-meta.xml
 ~~~ 
 
 Nachdem sie erstellt wurde, öffnen Sie *GanttData.cls* und fügen Sie den folgenden Code ein:
@@ -478,7 +478,7 @@ Nachdem sie erstellt wurde, öffnen Sie *GanttData.cls* und fügen Sie den folge
 public with sharing class GanttData {
  
     @RemoteAction
-    @AuraEnabled(cacheable="true)"
+    @AuraEnabled(cacheable=true)
     public static Map<String, Object> getTasks() {
        
         // fetching the Records via SOQL

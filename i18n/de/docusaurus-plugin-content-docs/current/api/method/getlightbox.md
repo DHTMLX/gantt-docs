@@ -18,5 +18,5 @@ description: "holt das HTML-Objektelement der Lightbox"
 ### Example
 
 ~~~jsx
-gantt.getLightbox(); //-><div class=​"dhx_cal_light">​...</div>
+gantt.getLightbox(); //-><div class="dhx_cal_light">...</div>
 ~~~

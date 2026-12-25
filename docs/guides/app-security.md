@@ -53,7 +53,7 @@ const DOMPurify = createDOMPurify(window);
 db.query("INSERT INTO gantt_tasks(text, start_date, duration, progress, parent)"
     + " VALUES (?,?,?,?,?)",
     [task.text, task.start_date, task.duration, task.progress, task.parent]
-        .map((input) => DOMPurify.sanitize(input))
+        .map((input) => DOMPurify.sanitize(input)))
 ~~~
 
 **3. Escape HTML entities before rendering data**
@@ -97,6 +97,7 @@ Promise.all([
         tasks,
         links 
    });
+});
 ~~~
 
 **4. If you work with SQL database, avoid creating SQL queries by concatenating string values. Use parametrized queries, ORM or Query Builders instead**

@@ -70,8 +70,8 @@ gantt.exportToPNG({
 | **start** | (*string*) 设置输出甘特图中呈现的数据范围的开始日期。日期格式由 [](api/config/date_format.md) 配置定义 |
 | **end** | (*string*) 设置输出甘特图中呈现的数据范围的结束日期。日期格式由 [](api/config/date_format.md) 配置定义 |
 | **data** | (*object*) 设置将在输出甘特图中呈现的自定义数据源 |
-| **header** | (*string*) 指定将添加到输出 PDF 图像的页眉。注意，此处可以使用任何 HTML |
-| **footer** | (*string*) 指定将添加到输出 PDF 图像的页脚。注意，此处可以使用任何 HTML |
+| **header** | (*string*) 指定将添加到输出 PNG 图像的页眉。注意，此处可以使用任何 HTML |
+| **footer** | (*string*) 指定将添加到输出 PNG 图像的页脚。注意，此处可以使用任何 HTML |
 | **server** | (*string*) 设置请求的 API 端点。可与导出服务的本地安装版本一起使用。默认值为 `https://export.dhtmlx.com/gantt` |
 | **raw** | (*boolean*) 定义是否按原样导出所有甘特图标记（包括所有自定义元素）。默认为 *false*。[参阅详情](guides/export.md#exportingcustommarkupandstyles) |
 | **callback** | (*function*) 如果你希望接收下载生成的 PNG 文件的 URL，可以使用 callback 属性。它接收一个包含 url 属性的 JSON 对象 |

@@ -496,7 +496,7 @@ gantt.config.order_branch_free = true;
 저장 핸들러는 백엔드가 영향받는 행의 `sortorder`를 다시 계산할 수 있도록 이 값을 백엔드로 전달해야 합니다:
 
 ~~~ts
-save: (entity, action, item, id) => {
+save: async (entity, action, item, id) => {
   if (entity === "task" && action === "update") {
     // item.target contains the drop position, e.g. "14" or "next:14"
     await fetch(`/api/task/${id}`, {

@@ -128,7 +128,7 @@ export default function GanttView() { /*!*/
     }; /*!*/
   }, []); /*!*/
 
-  return <div ref="{container}" style="{" {width: "100%", height: "100%"} }></div>; /*!*/
+  return <div ref={container} style={ {width: "100%", height: "100%"} }></div>; /*!*/
 } /*!*/
 ~~~
 
@@ -215,7 +215,7 @@ import Gantt from "./Gantt";
 import { getData } from "./data.js";
 
 function App() {
-  return <Gantt tasks="{getData()}" />;
+  return <Gantt tasks={getData()} />;
 }
 
 export default App;
@@ -242,7 +242,7 @@ export default function GanttView(props) {
     };
   }, []);
 
-  return <div ref="{container}" style="{" {width: "100%", height: "100%"} }></div>;
+  return <div ref={container} style={ {width: "100%", height: "100%"} }></div>;
 }
 ~~~
 
@@ -259,8 +259,8 @@ dhtmlxGantt accepts a Promise response from the handler, so your Gantt will corr
 You can create a **DataProcessor** via the **createDataProcessor()** API method and capture changes like this:
 
 ~~~
-gantt.createDataProcessor(function(entity, action, data, id) {​
-    gantt.message(`${​entity} ${​action}`);
+gantt.createDataProcessor(function(entity, action, data, id) {
+    gantt.message(`${entity} ${action}`);
 });
 ~~~
 

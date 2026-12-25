@@ -67,9 +67,9 @@ gantt.getTaskBarHeight(1); // -> 45
 var tasks = {
       data:[
          { id: 1, text: "Project #2", start_date: "01-04-2018", duration: 18, 
-             progress: 0.4, open: true, bar_height: "full", row:height: 50 }, 
+             progress: 0.4, open: true, bar_height: "full", row_height: 50 }, 
         { id: 2, text: "Task #1", start_date: "02-04-2018", duration: 8, 
-            progress: 0.6, parent: 1, bar_height: 25, row:height: 50 },
+            progress: 0.6, parent: 1, bar_height: 25, row_height: 50 },
        ]
 };
 gantt.init("gantt_here");
@@ -141,7 +141,7 @@ var targetLinks = taskObj.$target;  //-> ["l5","l8"] - 指向链接的id  /*!*/
 要获取最近的即将到来的任务，请使用 [getTaskByTime](api/method/gettaskbytime.md) 方法，如下所示：
 
 ~~~js
-var tasks = gantt.getTaskByTime(new Date(), new Date(9999,1,1);    
+var tasks = gantt.getTaskByTime(new Date(), new Date(9999,1,1));    
 // tasks 包含所有即将到来的任务
 tasks.sort(function(a,b){ return (a.start_date > b.start_date ? 1 : -1); });
 // tasks[0] 是最近的即将到来的任务
@@ -165,7 +165,7 @@ tasks.sort(function(a,b){ return (a.start_date > b.start_date ? 1 : -1); });
 
 ~~~js
 var tasks = gantt.getTaskByTime();   //返回所有任务
-for(var i="0;i" < tasks.length; i++){  //遍历任务以查找所需任务
+for(var i=0;i < tasks.length; i++){  //遍历任务以查找所需任务
     if (tasks[i].text == "Task #3") 
         var taskId = tasks[i].id;
 };
@@ -175,7 +175,7 @@ for(var i="0;i" < tasks.length; i++){  //遍历任务以查找所需任务
 
 ~~~js
 var tasks = gantt.getTaskByTime(new Date(2020,05,01),new Date(2020,05,10)); 
-for(var i="0;i" < tasks.length; i++){  
+for(var i=0;i < tasks.length; i++){  
     if (tasks[i].text == "Task #3") 
         var taskId = tasks[i].id;
 };

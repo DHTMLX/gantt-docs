@@ -33,7 +33,7 @@ gantt.init("gantt_here");
 The Quick Info extension provides a set of API that allows you to manipulate the settings of Quick Info, to control its behavior or modify the appearance of a popup. 
 
 
-You may use either [the API of the gantt.ext.quickInfo object](guides/quick-info.md #quickinfoobject) or public API of dhtmlxGantt that is listed below:
+You may use either [the API of the gantt.ext.quickInfo object](guides/quick-info.md#quickinfoobject) or public API of dhtmlxGantt that is listed below:
 
 **Methods**
 
@@ -168,9 +168,7 @@ gantt.attachEvent("onLinkClick", function(id,e){
             title: `${linkDescr} link`,
             date: ""
         },
-        content: `Source: ${sourceTask.text}
-
-
+        content: `Source: ${sourceTask.text}<br>
                     Target: ${targetTask.text}`,
         buttons: []
     });
@@ -233,11 +231,11 @@ As a result, the following quick info popup will appear on the page:
 The [$click](api/other/click.md) object allows you to add custom behavior for custom buttons placed into the pop-up edit form:
 
 ~~~js
-gantt.config.quickinfo_buttons="[""icon_delete","icon_edit","advanced_details_button"];
+gantt.config.quickinfo_buttons=["icon_delete","icon_edit","advanced_details_button"];
 gantt.locale.labels["advanced_details_button"] = "Advanced Info";
 gantt.init("gantt_here");
  
-gantt.$click.buttons.advanced_details_button="function(id){"
+gantt.$click.buttons.advanced_details_button=function(id){
     gantt.message("These are advanced details");
     return false; //blocks the default behavior
 };

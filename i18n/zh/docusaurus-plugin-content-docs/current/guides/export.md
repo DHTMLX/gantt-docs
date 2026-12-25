@@ -477,7 +477,7 @@ gantt.exportToPDF({
 }
 ~~~
 
-**相关示例**： [将安全和不安全的 HTML 元素导出为 PDF](https://snippet.dhtmlx.com/hj6w4dk3?text="gantt")
+**相关示例**： [将安全和不安全的 HTML 元素导出为 PDF](https://snippet.dhtmlx.com/hj6w4dk3?text=gantt)
 
 如果您有一个导出模块，并且需要导出在线导出服务器不支持的 HTML 元素，您可以提交支持请求，获取关于在模块中进行的修改以移除限制的说明。不过，请注意，这样您的服务器将易受 XSS 攻击。
 

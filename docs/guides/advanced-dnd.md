@@ -139,7 +139,7 @@ gantt.config.autoscroll_speed = 50;
 gantt.init("gantt_here");
 gantt.parse(tasks);
 function onDragEnd(startPoint,endPoint,startDate,endDate,tasksBetweenDates,tasksInRows){
-    var mode = document.querySelector("input[name="selectMode]:checked"").value;
+    var mode = document.querySelector("input[name=selectMode]:checked").value;
         switch(mode) {
             case "1":
                 unselectTasks();
@@ -155,8 +155,8 @@ function onDragEnd(startPoint,endPoint,startDate,endDate,tasksBetweenDates,tasks
             break;
             case "3":
                 unselectTasks();
-                for (var i="0;" i<tasksBetweenDates.length; i++) {
-                    for (var j="0;" j<tasksInRows.length; j++) {
+                for (var i=0; i<tasksBetweenDates.length; i++) {
+                    for (var j=0; j<tasksInRows.length; j++) {
                         if (tasksBetweenDates[i] === tasksInRows[j]) {
                             gantt.selectTask(tasksBetweenDates[i].id);
                         }

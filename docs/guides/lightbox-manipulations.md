@@ -90,11 +90,11 @@ To make a section hidden for specific events, redefine its **set_value** method 
 
 
 ~~~js
-gantt.form_blocks.textarea.set_value="function(node,value,ev){"
-    node.firstChild.value="value||""";
+gantt.form_blocks.textarea.set_value = function(node,value,ev){
+    node.firstChild.value = value || "";
     var style = ev.some_property?"":"none";
-    node.style.display="style;" // editor area
-    node.previousSibling.style.display="style;" //section header
+    node.style.display = style; // editor area
+    node.previousSibling.style.display = style; //section header
     gantt.resizeLightbox(); //correct size of lightbox
 }
 ~~~

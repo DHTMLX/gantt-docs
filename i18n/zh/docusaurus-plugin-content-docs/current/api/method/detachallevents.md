@@ -39,10 +39,10 @@ gantt.detachAllEvents();
 var events = [];
 events.push(gantt.attachEvent("onTaskClick", function(id, e) {
     alert("You've just clicked an item with id="+id);
-});
+}));
 events.push(gantt.attachEvent("onTaskDblClick", function(id, e) {
     alert("You've just double clicked an item with id="+id);
-});
+}));
 
 // 移除所有保存的事件
 while (events.length)

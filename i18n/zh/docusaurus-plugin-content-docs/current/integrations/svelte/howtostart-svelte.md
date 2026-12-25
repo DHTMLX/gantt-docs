@@ -119,7 +119,7 @@ import "@dhx/trial-gantt/codebase/dhtmlxgantt.css";
     });
 </script>
 
-<div bind:this="{container}" style="width: 100%; height: 100%;"></div>
+<div bind:this={container} style="width: 100%; height: 100%;"></div>
 ~~~
 
 要让 Gantt 容器占满 body 的整个空间，您需要移除 ***src/*** 文件夹中的默认样式并添加以下样式：
@@ -199,7 +199,7 @@ export function getData() {
   import { getData } from "./data.js";
 </script>
 
-<Gantt tasks="{getData()}" />
+<Gantt tasks={getData()} />
 ~~~
 
 并在 Gantt 组件中的 **gantt.parse()** 方法中使用这些 props：
@@ -224,7 +224,7 @@ export function getData() {
     });
 </script>
 
-<div bind:this="{container}" style="width: 100%; height: 100%;"></div>
+<div bind:this={container} style="width: 100%; height: 100%;"></div>
 ~~~
 
 现在，如果重新打开应用页面，您应该会看到带有任务的 Gantt：
@@ -238,8 +238,8 @@ export function getData() {
 您可以通过 API 方法 **createDataProcessor()** 创建一个 **DataProcessor** 并这样捕获更改：
 
 ~~~
-gantt.createDataProcessor(function(entity, action, data, id) {​
-    gantt.message(`${​entity} ${​action}`);
+gantt.createDataProcessor(function(entity, action, data, id) {
+    gantt.message(`${entity} ${action}`);
 });
 ~~~
 

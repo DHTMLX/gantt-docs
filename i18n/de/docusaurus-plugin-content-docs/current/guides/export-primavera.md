@@ -76,7 +76,7 @@ gantt.exportToPrimaveraP6({
 });
 ~~~
 
-**Zugehöriges Beispiel**: [Custom properties for WBS tasks (PrimaveraP6's Summary tasks)](https://snippet.dhtmlx.com/r90hjlvo?tag="gantt")
+**Zugehöriges Beispiel**: [Custom properties for WBS tasks (PrimaveraP6's Summary tasks)](https://snippet.dhtmlx.com/r90hjlvo?tag=gantt)
 
 ### Exporteinstellungen {#export-settings}
 
@@ -382,7 +382,7 @@ Um eine erwartete Dauer-Einheit festzulegen, kann der **durationUnit**-String ("
     <input type="file" name="file" />
     <input type="hidden" name="type" value="primaveraP6-parse">
     <input type="hidden" name="data" 
-        value="{ "durationUnit": "hour" }" />
+        value='{ "durationUnit": "hour" }' />
     <button type="submit">Get</button>
 </form>
 ~~~
@@ -410,7 +410,7 @@ Sie extrahiert beliebige Eigenschaften der [Project entity](https://learn.micros
     <input type="file" name="file" />
     <input type="hidden" name="type" value="primaveraP6-parse">
     <input type="hidden" name="data" 
-        value="{ "projectProperties": ["Author", "Title"] }" />
+        value='{ "projectProperties": ["Author", "Title"] }' />
     <button type="submit">Get</button>
 </form>
 ~~~
@@ -442,7 +442,7 @@ Sie extrahiert beliebige Eigenschaften der [Task entities](https://learn.microso
     <input type="file" name="file" />
     <input type="hidden" name="type" value="primaveraP6-parse">
     <input type="hidden" name="data" 
-        value="{ "taskProperties": ["Contact", "Priority"] }" />
+        value='{ "taskProperties": ["Contact", "Priority"] }' />
     <button type="submit">Get</button>
 </form>
 ~~~

@@ -48,7 +48,7 @@ var johnCalendarId = gantt.addCalendar({
     worktime: {
         days: [0, 1, 1, 1, 1, 1, 0]
     }
-}),
+});
 
 // 将日历链接到用户
 gantt.config.resource_calendars = {

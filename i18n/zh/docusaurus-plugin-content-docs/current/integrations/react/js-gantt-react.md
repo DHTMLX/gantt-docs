@@ -122,7 +122,7 @@ export default function GanttView() { /*!*/
     }; /*!*/
   }, []); /*!*/
 
-  return <div ref="{container}" style="{" {width: "100%", height: "100%"} }></div>; /*!*/
+  return <div ref={container} style={ {width: "100%", height: "100%"} }></div>; /*!*/
 } /*!*/
 ~~~
 
@@ -208,7 +208,7 @@ import Gantt from "./Gantt";
 import { getData } from "./data.js";
 
 function App() {
-  return <Gantt tasks="{getData()}" />;
+  return <Gantt tasks={getData()} />;
 }
 
 export default App;
@@ -235,7 +235,7 @@ export default function GanttView(props) {
     };
   }, []);
 
-  return <div ref="{container}" style="{" {width: "100%", height: "100%"} }></div>;
+  return <div ref={container} style={ {width: "100%", height: "100%"} }></div>;
 }
 ~~~
 
@@ -250,8 +250,8 @@ export default function GanttView(props) {
 你可以通过 **createDataProcessor()** API 方法创建一个 **DataProcessor**，并这样捕捉变更：
 
 ~~~
-gantt.createDataProcessor(function(entity, action, data, id) {​
-    gantt.message(`${​entity} ${​action}`);
+gantt.createDataProcessor(function(entity, action, data, id) {
+    gantt.message(`${entity} ${action}`);
 });
 ~~~
 

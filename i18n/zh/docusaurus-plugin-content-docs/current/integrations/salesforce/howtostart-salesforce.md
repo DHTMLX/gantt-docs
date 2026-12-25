@@ -57,25 +57,25 @@ $ mkdir ~/salesforce
 ~~~
 $ cd ~/salesforce
 $ sfdx project generate -n gantt-salesforce-app  
-    target dir = C:UsersUsersalesforce
-        create gantt-salesforce-appconfigproject-scratch-def.json
-        create gantt-salesforce-appREADME.md
-        create gantt-salesforce-appsfdx-project.json
-        create gantt-salesforce-app.huskypre-commit
-        create gantt-salesforce-app.vscodeextensions.json
-        create gantt-salesforce-app.vscodelaunch.json
-        create gantt-salesforce-app.vscodesettings.json
-        create gantt-salesforce-appforce-appmaindefaultlwc.eslintrc.json
-        create gantt-salesforce-appforce-appmaindefaultaura.eslintrc.json
-        create gantt-salesforce-appscriptssoqlaccount.soql
-        create gantt-salesforce-appscriptsapexhello.apex
-        create gantt-salesforce-app.eslintignore
-        create gantt-salesforce-app.forceignore
-        create gantt-salesforce-app.gitignore
-        create gantt-salesforce-app.prettierignore
-        create gantt-salesforce-app.prettierrc
-        create gantt-salesforce-appjest.config.js
-        create gantt-salesforce-apppackage.json
+    target dir = C:\Users\User\salesforce
+        create gantt-salesforce-app\config\project-scratch-def.json
+        create gantt-salesforce-app\README.md
+        create gantt-salesforce-app\sfdx-project.json
+        create gantt-salesforce-app\.husky\pre-commit
+        create gantt-salesforce-app\.vscode\extensions.json
+        create gantt-salesforce-app\.vscode\launch.json
+        create gantt-salesforce-app\.vscode\settings.json
+        create gantt-salesforce-app\force-app\main\default\lwc\.eslintrc.json
+        create gantt-salesforce-app\force-app\main\default\aura\.eslintrc.json
+        create gantt-salesforce-app\scripts\soql\account.soql
+        create gantt-salesforce-app\scripts\apex\hello.apex
+        create gantt-salesforce-app\.eslintignore
+        create gantt-salesforce-app\.forceignore
+        create gantt-salesforce-app\.gitignore
+        create gantt-salesforce-app\.prettierignore
+        create gantt-salesforce-app\.prettierrc
+        create gantt-salesforce-app\jest.config.js
+        create gantt-salesforce-app\package.json
 ~~~
 
 前往创建的项目：
@@ -263,10 +263,10 @@ dhtmlxGantt 的核心实体是 Tasks（任务）和 Links（链接）。一个�
 $ sfdx lightning generate component --type lwc -n gantt -d force-app/main/default/lwc
 
 target dir = 
-C:UsersUsersourcesalesforcegantt-salesforce-appforce-appmaindefaultlwc
-   create force-appmaindefaultlwcganttgantt.js
-   create force-appmaindefaultlwcganttgantt.html
-   create force-appmaindefaultlwcganttgantt.js-meta.xml
+C:\Users\User\source\salesforce\gantt-salesforce-app\force-app\main\default\lwc
+   create force-app\main\default\lwc\gantt\gantt.js
+   create force-app\main\default\lwc\gantt\gantt.html
+   create force-app\main\default\lwc\gantt\gantt.js-meta.xml
 ~~~
 
 在 *gantt.js-meta.xml* 中将组件定义修改为在 Lightning App Builder 中进行暴露：
@@ -464,9 +464,9 @@ export default class GanttView extends LightningElement {
 $ sfdx apex generate class -n GanttData -d force-app/main/default/classes
 
 target dir = 
-C:UsersUsersalesforcegantt-salesforce-appforce-appmaindefaultclasses
-   create force-appmaindefaultclassesGanttData.cls
-   create force-appmaindefaultclassesGanttData.cls-meta.xml
+C:\Users\User\salesforce\gantt-salesforce-app\force-app\main\default\classes
+   create force-app\main\default\classes\GanttData.cls
+   create force-app\main\default\classes\GanttData.cls-meta.xml
 ~~~
 
 创建后，打开 *GanttData.cls* 并将以下代码加入其中：
@@ -476,7 +476,7 @@ C:UsersUsersalesforcegantt-salesforce-appforce-appmaindefaultclasses
 public with sharing class GanttData {
  
     @RemoteAction
-    @AuraEnabled(cacheable="true)"
+    @AuraEnabled(cacheable=true)
     public static Map<String, Object> getTasks() {
        
         // using SOQL 获取记录

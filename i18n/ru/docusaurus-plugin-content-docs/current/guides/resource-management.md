@@ -1022,7 +1022,7 @@ gantt.templates.resource_cell_class = gantt.ext.resources.editableResourceCellCl
 
 В примере ниже приведён шаблон с редактируемыми ячейками. При необходимости его можно доработать:
 
-**Связанный пример**: [Настраиваемый шаблон диаграммы ресурсов](https://snippet.dhtmlx.com/libwuna4?tag="gantt")
+**Связанный пример**: [Настраиваемый шаблон диаграммы ресурсов](https://snippet.dhtmlx.com/libwuna4?tag=gantt)
 
 ## Пользовательское оформление ресурсов {#custom-styling-of-resources}
 

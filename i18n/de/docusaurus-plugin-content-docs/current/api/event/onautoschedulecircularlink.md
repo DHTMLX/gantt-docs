@@ -43,8 +43,13 @@ Jedes Element des Arrays ist eine Gruppe von Aufgaben und Links, die eine Schlei
 ~~~js
 [ 
     { 
-        tasks: ["10", "12"], 
-        links: ["1", "2"]
+        tasks: [/* IDs der Tasks, die an einem Zyklus beteiligt sind */], 
+        links: [/* IDs der Links, die an einem Zyklus beteiligt sind */]
+    },
+    {
+        
+        tasks: [...], 
+        links: [...]
     }
 ]
 ~~~

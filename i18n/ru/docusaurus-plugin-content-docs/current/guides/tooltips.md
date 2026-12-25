@@ -45,9 +45,7 @@ sidebar_label: "Тултипы для элементов Gantt"
 
 ~~~js
 gantt.templates.tooltip_text = (start, end, task) => 
-    `<b>Task:</b> ${task.text}
-
-<b>Duration:</b> ${task.duration}`;
+    `<b>Task:</b> ${task.text}<br/><b>Duration:</b> ${task.duration}`;
 ~~~
 
 

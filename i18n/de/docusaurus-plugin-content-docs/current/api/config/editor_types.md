@@ -15,7 +15,7 @@ description: "ein Objekt, das Definitionen von Inline-Editoren enthält"
 ### Example
 
 ~~~jsx
-gantt.config.editor_types.custom_editor = {// benutzerdefinierte Editor-Logik}
+gantt.config.editor_types.custom_editor = {/* benutzerdefinierte Editor-Logik */}
 ~~~
 
 ### Details

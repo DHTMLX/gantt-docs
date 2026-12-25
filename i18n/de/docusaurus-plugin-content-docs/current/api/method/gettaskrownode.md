@@ -29,7 +29,7 @@ const taskId = gantt.addTask({
     duration:28
 }, "project_2");
 
-gantt.getTaskRowNode(10);//-><div class=​"gantt_row" task_id=​"2">​…​</div>​
+gantt.getTaskRowNode(10);//-><div class="gantt_row" task_id="2">…</div>
 ~~~
 
 ### Details

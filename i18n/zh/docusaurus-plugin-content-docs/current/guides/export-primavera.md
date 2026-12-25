@@ -79,7 +79,7 @@ gantt.exportToPrimaveraP6({
 });
 ~~~
 
-**相关示例**： [Custom properties for WBS tasks (PrimaveraP6's Summary tasks)](https://snippet.dhtmlx.com/r90hjlvo?tag="gantt")
+**相关示例**： [Custom properties for WBS tasks (PrimaveraP6's Summary tasks)](https://snippet.dhtmlx.com/r90hjlvo?tag=gantt)
 
 ### 导出设置 {#export-settings}
 
@@ -384,7 +384,7 @@ gantt.importFromPrimaveraP6({
     <input type="file" name="file" />
     <input type="hidden" name="type" value="primaveraP6-parse">
     <input type="hidden" name="data" 
-        value="{ "durationUnit": "hour" }" />
+        value='{ "durationUnit": "hour" }' />
     <button type="submit">Get</button>
 </form>
 ~~~
@@ -412,7 +412,7 @@ gantt.importFromPrimaveraP6({
     <input type="file" name="file" />
     <input type="hidden" name="type" value="primaveraP6-parse">
     <input type="hidden" name="data" 
-        value="{ "projectProperties": ["Author", "Title"] }" />
+        value='{ "projectProperties": ["Author", "Title"] }' />
     <button type="submit">Get</button>
 </form>
 ~~~
@@ -445,7 +445,7 @@ gantt.importFromPrimaveraP6({
     <input type="file" name="file" />
     <input type="hidden" name="type" value="primaveraP6-parse">
     <input type="hidden" name="data" 
-        value="{ "taskProperties": ["Contact", "Priority"] }" />
+        value='{ "taskProperties": ["Contact", "Priority"] }' />
     <button type="submit">Get</button>
 </form>
 ~~~

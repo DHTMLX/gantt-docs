@@ -29,5 +29,5 @@ gantt.addLink({
     type:1
 });
 
-gantt.getLinkNode(1); //-> <div class=​"gantt_task_link" link_id=​"1">​…​</div>​
+gantt.getLinkNode(1); //-> <div class="gantt_task_link" link_id="1">…</div>
 ~~~

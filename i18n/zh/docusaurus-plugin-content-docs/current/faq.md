@@ -117,7 +117,7 @@ gantt.parse({ tasks: [
         start_date: "01-12-2021",
         end_date: "05-12-2021"
     }
-]}, links:[]);
+], links:[]});
 
 console.log(gantt.getTask(1).end_date);
 // 2021年12月5日 00:00:00

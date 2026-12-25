@@ -43,8 +43,13 @@ gantt.attachEvent("onAutoScheduleCircularLink",function(groups){
 ~~~js
 [ 
     { 
-        tasks: ["10", "12"], 
-        links: ["1", "2"]
+        tasks: [/* 参与循环的任务ID */], 
+        links: [/* 参与循环的链接ID */]
+    },
+    {
+        
+        tasks: [...], 
+        links: [...]
     }
 ]
 ~~~

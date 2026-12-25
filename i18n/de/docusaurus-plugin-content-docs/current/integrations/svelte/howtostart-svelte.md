@@ -118,7 +118,7 @@ Um Gantt auf der Seite anzuzeigen, müssen wir den Container festlegen, in dem d
     });
 </script>
 
-<div bind:this="{container}" style="width: 100%; height: 100%;"></div>
+<div bind:this={container} style="width: 100%; height: 100%;"></div>
 ~~~
 
 Damit der Gantt-Container den gesamten Platz des Bodys einnimmt, entfernen Sie die Standard-Stile aus der ***app.css***-Datei im ***src/***-Verzeichnis und fügen Sie Folgendes hinzu:
@@ -201,7 +201,7 @@ Wir sollten [Props übergeben (unsere Daten)](https://svelte.dev/tutorial/svelte
   import { getData } from "./data.js";
 </script>
 
-<Gantt tasks="{getData()}" />
+<Gantt tasks={getData()} />
 ~~~
 
 
@@ -227,7 +227,7 @@ Und verwenden Sie die Props in der **gantt.parse()**-Methode in der Gantt-Kompon
     });
 </script>
 
-<div bind:this="{container}" style="width: 100%; height: 100%;"></div>
+<div bind:this={container} style="width: 100%; height: 100%;"></div>
 ~~~
 
 Jetzt, wenn Sie die App-Seite erneut öffnen, sollten Sie eine Gantt mit Aufgaben sehen:
@@ -241,8 +241,8 @@ Um Änderungen, die im Gantt vorgenommen werden, zu erfassen, können Sie einen 
 Sie können einen **DataProcessor** über die API-Methode **createDataProcessor()** erstellen und Änderungen wie folgt erfassen:
 
 ~~~ 
-gantt.createDataProcessor(function(entity, action, data, id) {​
-    gantt.message(`${​entity} ${​action}`);
+gantt.createDataProcessor(function(entity, action, data, id) {
+    gantt.message(`${entity} ${action}`);
 });
 ~~~
 

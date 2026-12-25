@@ -18,5 +18,5 @@ description: "获取灯箱的 HTML 对象元素"
 ### Example
 
 ~~~jsx
-gantt.getLightbox(); //-><div class=​"dhx_cal_light">​...</div>
+gantt.getLightbox(); //-><div class="dhx_cal_light">...</div>
 ~~~

@@ -210,20 +210,20 @@ USE_TZ = False
 from django.db import models
 
 class Task(models.Model):
-    id = models.AutoField(primary_key="True," editable="False)"
-    text = models.CharField(blank="True," max_length="100)"
+    id = models.AutoField(primary_key=True, editable=False)
+    text = models.CharField(blank=True, max_length=100)
     start_date = models.DateTimeField()
     end_date = models.DateTimeField()
     duration = models.IntegerField()
     progress = models.FloatField()
-    parent = models.CharField(max_length="100)"
+    parent = models.CharField(max_length=100)
 
 class Link(models.Model):
-    id = models.AutoField(primary_key="True," editable="False)"
-    source = models.CharField(max_length="100)")
-    target = models.CharField(max_length="100)")
-    type = models.CharField(max_length="100)")
-    lag = models.IntegerField(blank="True," default="0)")
+    id = models.AutoField(primary_key=True, editable=False)
+    source = models.CharField(max_length=100)
+    target = models.CharField(max_length=100)
+    type = models.CharField(max_length=100)
+    lag = models.IntegerField(blank=True, default=0)
 ~~~
 
 Теперь нужно настроить базу данных. Чтобы создать миграции, используйте команду:
@@ -273,26 +273,26 @@ t1=Task(id="10",text="Project #1",start_date="2025-04-01 00:00",
     end_date="2025-04-03 00:00",duration=2,progress=0.5,parent="0")
 t1.save()
 t1=Task(id="1", text="Task #1",start_date="2025-04-01 00:00",
-    end_date="2025-04-02 00:00", duration="1," progress="0.45," parent="10")
+    end_date="2025-04-02 00:00", duration=1, progress=0.45, parent="10")
 t1.save()
 t1=Task(id="2", text="Task #2",start_date="2025-04-02 00:00",
-    end_date="2025-04-03 00:00", duration="1," progress="0.15," parent="10")
+    end_date="2025-04-03 00:00", duration=1, progress=0.15, parent="10")
 t1.save()
 t1=Task(id="20", text="Project #2",start_date="2025-04-03 00:00",
-    end_date="2025-04-05 00:00", duration="2," progress="0.35," parent="0")
+    end_date="2025-04-05 00:00", duration=2, progress=0.35, parent="0")
 t1.save()
 t1=Task(id="3", text="Task #3",start_date="2025-04-03 00:00",
-    end_date="2025-04-04 00:00", duration="1," progress="0.85," parent="20")
+    end_date="2025-04-04 00:00", duration=1, progress=0.85, parent="20")
 t1.save()
 t1=Task(id="4", text="Task #4",start_date="2025-04-04 00:00",
-    end_date="2025-04-06 00:00", duration="1," progress="0.65," parent="20")
+    end_date="2025-04-06 00:00", duration=1, progress=0.65, parent="20")
 t1.save()
 
-l1=Link(id="1",source="1",target="2",type="0",lag="0)")
+l1=Link(id="1",source="1",target="2",type="0",lag=0)
 l1.save()
-l1=Link(id="2",source="2",target="3",type="0",lag="0)")
+l1=Link(id="2",source="2",target="3",type="0",lag=0)
 l1.save()
-l1=Link(id="3",source="3",target="4",type="0",lag="0)")
+l1=Link(id="3",source="3",target="4",type="0",lag=0)
 l1.save()
 ~~~
 
@@ -351,8 +351,8 @@ def data_list(request, offset):
     if request.method == 'GET':
         tasks = Task.objects.all()
         links = Link.objects.all()
-        taskData = TaskSerializer(tasks, many="True)")
-        linkData = LinkSerializer(links, many="True)")
+        taskData = TaskSerializer(tasks, many=True)
+        linkData = LinkSerializer(links, many=True)
         return Response({
             "tasks": taskData.data,
             "links": linkData.data
@@ -411,8 +411,8 @@ def data_list(request, offset):
     if request.method == 'GET':
         tasks = Task.objects.all()
         links = Link.objects.all()
-        taskData = TaskSerializer(tasks, many="True)"
-        linkData = LinkSerializer(links, many="True)"
+        taskData = TaskSerializer(tasks, many=True)
+        linkData = LinkSerializer(links, many=True)
         return Response({
             "tasks": taskData.data,
             "links": linkData.data
@@ -422,7 +422,7 @@ def data_list(request, offset):
 @api_view(['POST'])
 def task_add(request):
     if request.method == 'POST':
-        serializer = TaskSerializer(data="request.data)"
+        serializer = TaskSerializer(data=request.data)
         print(serializer)
 
         if serializer.is_valid():
@@ -433,12 +433,12 @@ def task_add(request):
 @api_view(['PUT', 'DELETE'])
 def task_update(request, pk):
     try:
-        task = Task.objects.get(pk="pk)"
+        task = Task.objects.get(pk=pk)
     except Task.DoesNotExist:
         return JsonResponse({'action':'error2'})
 
     if request.method == 'PUT':
-        serializer = TaskSerializer(task, data="request.data)"
+        serializer = TaskSerializer(task, data=request.data)
         print(serializer)
         if serializer.is_valid():
             serializer.save()
@@ -453,7 +453,7 @@ def task_update(request, pk):
 @api_view(['POST'])
 def link_add(request):
     if request.method == 'POST':
-        serializer = LinkSerializer(data="request.data)"
+        serializer = LinkSerializer(data=request.data)
         print(serializer)
 
         if serializer.is_valid():
@@ -464,12 +464,12 @@ def link_add(request):
 @api_view(['PUT', 'DELETE'])
 def link_update(request, pk):
     try:
-        link = Link.objects.get(pk="pk)"
+        link = Link.objects.get(pk=pk)
     except Link.DoesNotExist:
         return JsonResponse({'action':'error'})
 
     if request.method == 'PUT':
-        serializer = LinkSerializer(link, data="request.data)"
+        serializer = LinkSerializer(link, data=request.data)
         if serializer.is_valid():
             serializer.save()
             return JsonResponse({'action':'updated'})
@@ -524,14 +524,14 @@ DHTMLX Gantt — это клиентская библиотека. Она не �
 
 ~~~js title="gantt/models.py"
 class Task(models.Model):
-    id = models.AutoField(primary_key="True," editable="False)"
-    text = models.CharField(blank="True," max_length="100)"
+    id = models.AutoField(primary_key=True, editable=False)
+    text = models.CharField(blank=True, max_length=100)
     start_date = models.DateTimeField()
     end_date = models.DateTimeField()
     duration = models.IntegerField()
     progress = models.FloatField()
-    parent = models.CharField(max_length="100)")
-    sort_order = models.IntegerField(default="0)")
+    parent = models.CharField(max_length=100)
+    sort_order = models.IntegerField(default=0)
 ~~~
 
 Затем нужно добавить это свойство в файл *gantt/serializers.py*:

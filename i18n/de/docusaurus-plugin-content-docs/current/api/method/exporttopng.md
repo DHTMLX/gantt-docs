@@ -70,8 +70,8 @@ Die [](api/method/exporttopng.md) Methode nimmt als Parameter ein Objekt mit ein
 | **start** | (*string*) legt das Startdatum des Datenbereichs fest, der im ausgegebenen Gantt-Diagramm dargestellt wird. Das Datumsformat wird durch die [](api/config/date_format.md)-Konfiguration festgelegt |
 | **end** | (*string*) legt das Enddatum des Datenbereichs fest, der im ausgegebenen Gantt-Diagramm dargestellt wird. Das Datumsformat wird durch die [](api/config/date_format.md)-Konfiguration festgelegt |
 | **data** | (*object*) legt eine benutzerdefinierte Datenquelle fest, die im ausgegebenen Gantt-Diagramm dargestellt wird |
-| **header** | (*string*) legt die Kopfzeile fest, die dem ausgegebenen PDF-Bild hinzugefügt wird. Sie können hier beliebiges HTML verwenden |
-| **footer** | (*string*) legt die Fußzeile fest, die dem ausgegebenen PDF-Bild hinzugefügt wird. Sie können hier beliebiges HTML verwenden |
+| **header** | (*string*) legt die Kopfzeile fest, die dem ausgegebenen PNG-Bild hinzugefügt wird. Sie können hier beliebiges HTML verwenden |
+| **footer** | (*string*) legt die Fußzeile fest, die dem ausgegebenen PNG-Bild hinzugefügt wird. Sie können hier beliebiges HTML verwenden |
 | **server** | (*string*) legt den API-Endpunkt für die Anfrage fest. Kann mit der lokalen Installation des Exportdienstes verwendet werden. Der Standardwert ist `https://export.dhtmlx.com/gantt` |
 | **raw** | (*boolean*) legt fest, dass das gesamte Gantt-Markup so exportiert wird, wie es ist, einschließlich aller benutzerdefinierten Elemente. Standardmäßig *false*. [Details lesen](guides/export.md#exportingcustommarkupandstyles) |
 | **callback** | (*function*) Wenn Sie eine URL zum Herunterladen einer erzeugten PNG-Datei erhalten möchten, kann die Eigenschaft callback verwendet werden. Sie erhält ein JSON-Objekt mit der Eigenschaft url |

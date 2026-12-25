@@ -176,8 +176,8 @@ grep -rin evaluation
 **在 Windows 上**，你可以在命令行使用以下命令：
 
 ~~~js
-findstr /mis "dhtmlxGantt v" path_to_your_app*
-findstr /mis "evaluation" path_to_your_app*
+findstr /mis "dhtmlxGantt v" path_to_your_app\*
+findstr /mis "evaluation" path_to_your_app\*
 ~~~
 
 之后你即可按照上述方法安装 Gantt 图表的 Pro 版本。

@@ -113,7 +113,7 @@ It means that by default the grouped tasks will have the 'key' and 'value' prope
 2. Group items are added into the data set as items with the type 'project' and the 'readonly' property enabled. They can be detected by the '$virtual' property, and handled as regular data items:
 
 ~~~js
-gantt.templates.task_class="function(start," end, task){
+gantt.templates.task_class=function(start, end, task){
     if(task.$virtual)
     return "summary-bar";
 };

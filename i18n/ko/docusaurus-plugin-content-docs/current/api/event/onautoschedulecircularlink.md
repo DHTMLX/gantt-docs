@@ -43,8 +43,13 @@ gantt.attachEvent("onAutoScheduleCircularLink",function(groups){
 ~~~js
 [ 
     { 
-        tasks: ["10", "12"], 
-        links: ["1", "2"]
+        tasks: [/* 루프에 연결된 작업의 ID들 */], 
+        links: [/* 루프에 연결된 링크의 ID들 */]
+    },
+    {
+        
+        tasks: [...], 
+        links: [...]
     }
 ]
 ~~~

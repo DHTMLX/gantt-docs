@@ -247,14 +247,14 @@ And include *app/gantt.php* into *app/routes.php*:
 
 ~~~js title="app/routes.php"
 <?php
-declare(strict_types="1);"
+declare(strict_types=1);
  
-use AppApplicationActionsUserListUsersAction;
-use AppApplicationActionsUserViewUserAction;
-use PsrHttpMessageResponseInterface as Response;
-use PsrHttpMessageServerRequestInterface as Request;
-use SlimApp;
-use SlimInterfacesRouteCollectorProxyInterface as Group;
+use App\Application\Actions\User\ListUsersAction;
+use App\Application\Actions\User\ViewUserAction;
+use Psr\Http\Message\ResponseInterface as Response;
+use Psr\Http\Message\ServerRequestInterface as Request;
+use Slim\App;
+use Slim\Interfaces\RouteCollectorProxyInterface as Group;
  
 // Add dhtmlxGantt CRUD
 require __DIR__ . "/gantt.php";
@@ -312,14 +312,14 @@ So now we need to add these routes to our app and implement the required logic. 
 ~~~js title="app/routes.php"
 <?php
 
-declare(strict_types="1);"
+declare(strict_types=1);
  
-use AppApplicationActionsUserListUsersAction;
-use AppApplicationActionsUserViewUserAction;
-use PsrHttpMessageResponseInterface as Response;
-use PsrHttpMessageServerRequestInterface as Request;
-use SlimApp;
-use SlimInterfacesRouteCollectorProxyInterface as Group;
+use App\Application\Actions\User\ListUsersAction;
+use App\Application\Actions\User\ViewUserAction;
+use Psr\Http\Message\ResponseInterface as Response;
+use Psr\Http\Message\ServerRequestInterface as Request;
+use Slim\App;
+use Slim\Interfaces\RouteCollectorProxyInterface as Group;
  
 // Add dhtmlxGantt CRUD
 require __DIR__ . "/gantt.php";

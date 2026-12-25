@@ -1017,7 +1017,7 @@ gantt.templates.resource_cell_class = gantt.ext.resources.editableResourceCellCl
 
 下面的示例提供了一个带有可编辑单元格的模板。如果需要，你可以对其进行自定义：
 
-**相关示例**: [Customizable resource diagram template](https://snippet.dhtmlx.com/libwuna4?tag="gantt")
+**相关示例**: [Customizable resource diagram template](https://snippet.dhtmlx.com/libwuna4?tag=gantt)
 
 ## 资源的自定义样式 {#custom-styling-of-resources}
 

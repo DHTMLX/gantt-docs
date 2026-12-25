@@ -72,14 +72,14 @@ rails server
 <html>
 <head>
   <title>dhtmlxGantt</title>
-  (= stylesheet_link_tag 'application', media:'all','data-turbolinks-track' => true )
-  (= javascript_include_tag 'application', 'data-turbolinks-track' => true )  
-  (= yield(:head) ) /*!*/
-  (= csrf_meta_tags )
+  <%= stylesheet_link_tag 'application', media:'all','data-turbolinks-track' => true %>
+  <%= javascript_include_tag 'application', 'data-turbolinks-track' => true %>  
+  <%= yield(:head) %> /*!*/
+  <%= csrf_meta_tags %>
 </head>
 <body>
 
-    (= yield )
+    <%= yield %>
 
 </body>
 </html>
@@ -88,10 +88,10 @@ rails server
 그다음 *gantt/index* 뷰로 이동하여 거기에 Gantt 차트를 추가합니다:
 
 ~~~js title="app/views/gantt/index.html.erb"
-( content_for :head do )
-    (= stylesheet_link_tag 'https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.css' )
-    (= javascript_include_tag 'https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.js' )
-( end )
+<% content_for :head do %>
+    <%= stylesheet_link_tag 'https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.css' %>
+    <%= javascript_include_tag 'https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.js' %>
+<% end %>
 
 <div id="gantt_here" style='width:100%; height:800px;'></div>
 
@@ -127,20 +127,20 @@ development:
 Task 모델을 만들려면 작업 속성을 포함하는 명령을 실행합니다:
 
 ~~~js
-rails generate model Task 
-    text:string 
-    start_date:datetime 
-    duration:integer 
-    parent:integer 
+rails generate model Task \
+    text:string \
+    start_date:datetime \
+    duration:integer \
+    parent:integer \
     progress:decimal
 ~~~
 
 링크(Link) 모델은 비슷하지만 더 짧은 명령을 사용합니다:
 
 ~~~js
-rails generate model Link 
-    source:integer 
-    target:integer 
+rails generate model Link \
+    source:integer \
+    target:integer \
     link_type:string:limit1
 ~~~
 
@@ -412,12 +412,12 @@ gantt.init("gantt_here");
 이 변경을 백엔드에도 반영해야 합니다. 순서 정보를 모델에 추가해야 하며 이름은 *sortorder*로 하겠습니다. 업데이트된 모델 선언은 다음과 같을 수 있습니다:
 
 ~~~js
-rails generate model Task 
-    text:string 
-    start_date:datetime 
-    duration:integer 
-    parent:integer 
-    progress:decimal  
+rails generate model Task \
+    text:string \
+    start_date:datetime \
+    duration:integer \
+    parent:integer \
+    progress:decimal \
     sortorder:integer  /*!*/
 ~~~
 

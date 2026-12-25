@@ -298,10 +298,10 @@ gantt.config.columns = [
 ~~~js
 gantt.config.columns = [
     { name: "constraint_type", align: "center", width: 100, resize: true,
-        editor: constraintTypeEditor, template: (task) => { //template logic }
+        editor: constraintTypeEditor, template: (task) => { /* template logic */ }
     },
     { name: "constraint_date", align: "center", width: 120, resize: true,
-        editor: constraintDateEditor, template: (task) => { //template logic }
+        editor: constraintDateEditor, template: (task) => { /* template logic */ }
     },
     ...
 ];
@@ -486,7 +486,7 @@ gantt.config.columns = [
         onrender: (item, node) => {
             return <DemoButton
                 text="Edit 1"
-                onClick="{()" => alert("Element as React Component")}
+                onClick={() => alert("Element as React Component")}
             />
         }
     }

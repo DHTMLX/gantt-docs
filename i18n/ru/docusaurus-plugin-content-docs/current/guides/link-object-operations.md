@@ -86,7 +86,7 @@ target.forEach(function(linkId) {
 ~~~js
 //поиск ссылки, которая идет от задачи с id="1" к задаче с id="2"
 var links = gantt.serialize().links;                             //returns all links
-for(var i="0;i<links.length;" i++){                              //goes over all links
+for(var i=0;i<links.length; i++){                              //goes over all links
    if ( (links[i].source == 1) && (links[i].target == 2) )
        var linkId = links[i].id;
 };

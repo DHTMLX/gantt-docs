@@ -15,7 +15,7 @@ sidebar_label: "Отображение содержимого задач"
 Чтобы изменить формат по умолчанию полос задач, можно использовать шаблон [task_text](api/template/task_text.md):
 
 ~~~js
-gantt.templates.task_text="function(start,end,task){"
+gantt.templates.task_text=function(start, end, task){
     return "<b>Text:</b> "+task.text+",<b> Holders:</b> "+task.users;
 };
 ~~~

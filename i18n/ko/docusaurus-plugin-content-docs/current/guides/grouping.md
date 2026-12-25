@@ -110,7 +110,7 @@ gantt.groupBy({
 2. 그룹 아이템은 데이터 세트에 타입이 'project'이고 'readonly' 속성이 활성화된 항목으로 추가됩니다. 이들은 '$virtual' 속성으로 감지되며 일반 데이터 아이템처럼 처리됩니다:
 
 ~~~js
-gantt.templates.task_class="function(start," end, task){
+gantt.templates.task_class=function(start, end, task){
     if(task.$virtual)
     return "summary-bar";
 };

@@ -502,7 +502,7 @@ When a user drags a task to a new position, Gantt adds a `target` property to th
 Your save handler should forward this value to the backend so it can recalculate `sortorder` for the affected rows:
 
 ~~~ts
-save: (entity, action, item, id) => {
+save: async (entity, action, item, id) => {
   if (entity === "task" && action === "update") {
     // item.target contains the drop position, e.g. "14" or "next:14"
     await fetch(`/api/task/${id}`, {

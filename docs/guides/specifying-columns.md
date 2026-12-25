@@ -263,7 +263,7 @@ gantt.parse({
 });
 ~~~
 
-and we want to get the WBS code of the task with id="3." For this, we pass the object of a task as a parameter to the [getWBSCode](api/method/getwbscode.md) method. It will return a string with the WBS code of the task:
+and we want to get the WBS code of the task with id="3". For this, we pass the object of a task as a parameter to the [getWBSCode](api/method/getwbscode.md) method. It will return a string with the WBS code of the task:
 
 ~~~js
 const wbsCode = gantt.getWBSCode(gantt.getTask(3)); // -> returns "1.2"
@@ -301,10 +301,10 @@ These columns have the "constraint_type" and "constraint_date" names, correspond
 ~~~js
 gantt.config.columns = [
     { name: "constraint_type", align: "center", width: 100, resize: true,
-        editor: constraintTypeEditor, template: (task) => { //template logic }
+        editor: constraintTypeEditor, template: (task) => { /* template logic */ }
     },
     { name: "constraint_date", align: "center", width: 120, resize: true,
-        editor: constraintDateEditor, template: (task) => { //template logic }
+        editor: constraintDateEditor, template: (task) => { /* template logic */ }
     },
     ...
 ];
@@ -489,7 +489,7 @@ gantt.config.columns = [
         onrender: (item, node) => {
             return <DemoButton
                 text="Edit 1"
-                onClick="{()" => alert("Element as React Component")}
+                onClick={() => alert("Element as React Component")}
             />
         }
     }

@@ -137,7 +137,7 @@ app.listen(port, () =>{
 ~~~html title="index.html"
 <!DOCTYPE html>
 <head>
-  <meta http-equiv="Content-type" content="text/html; charset="utf-8"">
+  <meta http-equiv="Content-type" content="text/html; charset=utf-8">
 
   <script src="https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.js"></script>
   <link href="https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.css" rel="stylesheet">
@@ -429,7 +429,7 @@ app.post("/data/link", (req, res) => {
 app.put("/data/link/:id", (req, res) => {
     let sid = req.params.id,
         link = getLink(req.body);
-    const { source, target, type, sid } = link;
+    const { source, target, type } = link;
 
     db.query("UPDATE gantt_links SET source = ?, target = ?, type = ? WHERE id = ?",
         [source, target, type, sid])
@@ -522,7 +522,7 @@ CREATE TABLE `gantt_tasks` (
   `progress` float NOT NULL DEFAULT 0,
   `parent` int(11) NOT NULL,
   `sortorder` int(11) NOT NULL /*!*/
-) ENGINE="InnoDB" DEFAULT CHARSET="utf8" COLLATE="utf8_unicode_ci;"
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 ~~~
 
 Или добавьте столбец к уже существующей таблице:

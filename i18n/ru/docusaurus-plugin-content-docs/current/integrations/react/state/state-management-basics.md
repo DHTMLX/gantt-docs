@@ -500,7 +500,7 @@ gantt.config.order_branch_free = true;
 Ваш обработчик сохранения должен передать это значение на бэкенд, чтобы тот мог пересчитать `sortorder` для затронутых строк:
 
 ~~~ts
-save: (entity, action, item, id) => {
+save: async (entity, action, item, id) => {
   if (entity === "task" && action === "update") {
     // item.target contains the drop position, e.g. "14" or "next:14"
     await fetch(`/api/task/${id}`, {

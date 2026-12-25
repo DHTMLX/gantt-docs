@@ -36,8 +36,8 @@ gantt.attachEvent("onCircularLinkError",function(link, group){
 
 ~~~js
 { 
-    tasks: [//ids of tasks connected in a loop], 
-    links: [//ids of links connected in a loop]
+    tasks: [/* ids of tasks connected in a loop */], 
+    links: [/* ids of links connected in a loop */]
 }
 ~~~
 

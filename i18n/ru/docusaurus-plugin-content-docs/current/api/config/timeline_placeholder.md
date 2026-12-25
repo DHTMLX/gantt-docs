@@ -36,19 +36,19 @@ gantt.init("gantt_here");
 Чтобы выделить столбцы и клетки в фоновую сетку, используйте шаблон [`timeline_cell_class`](api/template/timeline_cell_class.md):
 
 ~~~js
-gantt.templates.timeline_cell_class = function (task, date) (
-    if (!gantt.isWorkTime(( date: date, task: task ))) (
+gantt.templates.timeline_cell_class = function (task, date) {
+    if (!gantt.isWorkTime({ date: date, task: task })) {
         return "weekend";
-    )
-);
+    }
+};
 ~~~
 
 Для фоновых строк в шаблон будет добавлен временный объект задачи. Объект можно идентифицировать по его id:
 
 ~~~js
-if(task.id === "timeline_placeholder_task")(
+if(task.id === "timeline_placeholder_task"){
     ...
-)
+}
 ~~~
 
 ### Related API

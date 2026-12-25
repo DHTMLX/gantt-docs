@@ -165,7 +165,7 @@ Therefore, you need to convert the shift value from millimeters to pixels.
 
 ~~~js
 const widthMM = 297;
-const width = widthMM / (25.4 inch / 96 PDF PPI);
+const width = widthMM / (25.4 /* inch */ / 96 /* PDF PPI */);
 ~~~
 
 **Related sample**: [Export to the file of defined format ](https://snippet.dhtmlx.com/qt54zfuw )

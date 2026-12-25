@@ -36,19 +36,19 @@ oder wenn die Zeilen mit Aufgaben die Timeline nicht vollständig ausfüllen:
 Um Spalten und Zellen im Hintergrundgitter hervorzuheben, verwenden Sie das [`timeline_cell_class`](api/template/timeline_cell_class.md) Template:
 
 ~~~js
-gantt.templates.timeline_cell_class = function (task, date) (
-    if (!gantt.isWorkTime(( date: date, task: task ))) (
+gantt.templates.timeline_cell_class = function (task, date) {
+    if (!gantt.isWorkTime({ date: date, task: task })) {
         return "weekend";
-    )
-);
+    }
+};
 ~~~
 
 Für Hintergrundzeilen wird dem Template ein temporäres Task-Objekt hinzugefügt. Das Objekt kann anhand seiner ID identifiziert werden:
 
 ~~~js
-if(task.id === "timeline_placeholder_task")(
+if(task.id === "timeline_placeholder_task"){
     ...
-)
+}
 ~~~
 
 ### Related API

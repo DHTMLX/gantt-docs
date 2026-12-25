@@ -498,7 +498,7 @@ gantt.config.order_branch_free = true;
 你的保存处理程序应将此值转发给后端，以便后端为受影响的行重新计算 `sortorder`：
 
 ~~~ts
-save: (entity, action, item, id) => {
+save: async (entity, action, item, id) => {
   if (entity === "task" && action === "update") {
     // item.target contains the drop position, e.g. "14" or "next:14"
     await fetch(`/api/task/${id}`, {

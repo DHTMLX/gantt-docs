@@ -99,8 +99,8 @@ gantt.skin = "material";
 v6.3부터 Material 스킨에서 `Roboto` 글꼴의 임포트가 제거되었습니다. 필요하면 수동으로 `Roboto` 글꼴을 추가할 수 있습니다. 예시는 다음과 같습니다:
 
 ~~~js
-<link rel="stylesheet" href="'https://fonts.googleapis.com/css?'+
-    +'family="Open+Sans|Roboto:regular,medium,thin,bold"'">
+<link rel="stylesheet" 
+    href="https://fonts.googleapis.com/css?family=Open+Sans|Roboto:regular,medium,thin,bold">
 ~~~
 
 ## 'Contrast Black' 스킨 {#contrastblackskin}

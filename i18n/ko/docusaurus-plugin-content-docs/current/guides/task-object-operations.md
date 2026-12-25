@@ -66,9 +66,9 @@ gantt.getTaskBarHeight(1); // -> 45
 var tasks = {
       data:[
          { id: 1, text: "Project #2", start_date: "01-04-2018", duration: 18, 
-             progress: 0.4, open: true, bar_height: "full", row:height: 50 }, 
+             progress: 0.4, open: true, bar_height: "full", row_height: 50 }, 
         { id: 2, text: "Task #1", start_date: "02-04-2018", duration: 8, 
-            progress: 0.6, parent: 1, bar_height: 25, row:height: 50 },
+            progress: 0.6, parent: 1, bar_height: 25, row_height: 50 },
        ]
 };
 gantt.init("gantt_here");
@@ -140,7 +140,7 @@ var targetLinks = taskObj.$target;  //-> ["l5","l8"] - 들어오는 링크의 ID
 가장 가까운 들어오는 작업을 얻으려면 [getTaskByTime](api/method/gettaskbytime.md) 메서드를 아래와 같이 사용합니다:
 
 ~~~js
-var tasks = gantt.getTaskByTime(new Date(), new Date(9999,1,1);    
+var tasks = gantt.getTaskByTime(new Date(), new Date(9999,1,1));    
 // tasks - 가장 가까운 들어오는 작업들의 목록
 tasks.sort(function(a,b){ return (a.start_date > b.start_date ? 1 : -1); });
 // tasks[0] - 가장 가까운 들어오는 사건
@@ -164,7 +164,7 @@ tasks.sort(function(a,b){ return (a.start_date > b.start_date ? 1 : -1); });
 
 ~~~js
 var tasks = gantt.getTaskByTime();   //returns all tasks
-for(var i="0;i" < tasks.length; i++){  //필요한 작업을 찾기 위해 모든 작업 순회
+for(var i=0;i < tasks.length; i++){  //필요한 작업을 찾기 위해 모든 작업 순회
     if (tasks[i].text == "Task #3") 
         var taskId = tasks[i].id;
 };
@@ -174,7 +174,7 @@ for(var i="0;i" < tasks.length; i++){  //필요한 작업을 찾기 위해 모�
 
 ~~~js
 var tasks = gantt.getTaskByTime(new Date(2020,05,01),new Date(2020,05,10)); 
-for(var i="0;i" < tasks.length; i++){  
+for(var i=0;i < tasks.length; i++){  
     if (tasks[i].text == "Task #3") 
         var taskId = tasks[i].id;
 };

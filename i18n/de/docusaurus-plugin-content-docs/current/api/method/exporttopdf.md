@@ -159,7 +159,7 @@ Daher müssen Sie den Verschiebungswert von Millimetern in Pixel umrechnen.
 
 ~~~js
 const widthMM = 297;
-const width = widthMM / (25.4 inch / 96 PDF PPI);
+const width = widthMM / (25.4 /* inch */ / 96 /* PDF PPI */);
 ~~~
 
 **Zugehöriges Beispiel**: [Export to the file of defined format ](https://snippet.dhtmlx.com/qt54zfuw )

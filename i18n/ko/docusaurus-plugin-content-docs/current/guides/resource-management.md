@@ -1022,7 +1022,7 @@ gantt.templates.resource_cell_class = gantt.ext.resources.editableResourceCellCl
 
 다음 예제에는 편집 가능한 셀을 가진 템플릿이 제공됩니다. 필요에 따라 이를 커스터마이즈할 수 있습니다:
 
-**관련 샘플**: [사용자 정의 가능한 리소스 다이어그램 템플릿](https://snippet.dhtmlx.com/libwuna4?tag="gantt")
+**관련 샘플**: [사용자 정의 가능한 리소스 다이어그램 템플릿](https://snippet.dhtmlx.com/libwuna4?tag=gantt)
 
 ## 리소스의 사용자 정의 스타일링 {#custom-styling-of-resources}
 

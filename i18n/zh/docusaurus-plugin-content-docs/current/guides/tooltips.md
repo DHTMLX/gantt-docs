@@ -41,9 +41,7 @@ sidebar_label: "甘特图元素的工具提示"
 
 ~~~js
 gantt.templates.tooltip_text = (start, end, task) => 
-    `<b>Task:</b> ${task.text}
-
-<b>Duration:</b> ${task.duration}`;
+    `<b>Task:</b> ${task.text}<br/><b>Duration:</b> ${task.duration}`;
 ~~~
 
 ## 工具提示 API {#tooltipapi}

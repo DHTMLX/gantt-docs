@@ -39,8 +39,8 @@ Jedes Element des *cycles*-Arrays ist eine Gruppe von Aufgaben (Tasks) und Verkn
 ~~~js
 [ 
     { 
-        tasks: [//IDs der Tasks, die an einem Zyklus beteiligt sind], 
-        links: [//IDs der Links, die an einem Zyklus beteiligt sind]
+        tasks: [/* IDs der Tasks, die an einem Zyklus beteiligt sind */], 
+        links: [/* IDs der Links, die an einem Zyklus beteiligt sind */]
     },
     {
         

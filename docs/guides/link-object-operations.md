@@ -91,7 +91,7 @@ If you want to get the id of link(s) with a specific "*target*", "*source*" or "
 ~~~js
 //searching for a link that goes from the task with id="1" to the task with id="2"
 var links = gantt.serialize().links;                             //returns all links
-for(var i="0;i<links.length;" i++){                              //goes over all links
+for(var i=0;i<links.length; i++){                              //goes over all links
    if ( (links[i].source == 1) && (links[i].target == 2) )
        var linkId = links[i].id;
 };

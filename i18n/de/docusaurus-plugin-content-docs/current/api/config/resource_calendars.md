@@ -48,7 +48,7 @@ var johnCalendarId = gantt.addCalendar({
     worktime: {
         days: [0, 1, 1, 1, 1, 1, 0]
     }
-}),
+});
 
 // binding the calendar to a user
 gantt.config.resource_calendars = {

@@ -498,7 +498,7 @@ Wenn ein Benutzer eine Aufgabe an eine neue Position zieht, fügt Gantt dem Aufg
 Ihr Speicher-Handler sollte diesen Wert an das Backend weiterleiten, damit es `sortorder` für die betroffenen Zeilen neu berechnen kann:
 
 ~~~ts
-save: (entity, action, item, id) => {
+save: async (entity, action, item, id) => {
   if (entity === "task" && action === "update") {
     // item.target contains the drop position, e.g. "14" or "next:14"
     await fetch(`/api/task/${id}`, {

@@ -39,8 +39,8 @@ Each element of the *cycles* array is a group of tasks and links which make a lo
 ~~~js
 [ 
     { 
-        tasks: [//ids of tasks connected in a loop], 
-        links: [//ids of links connected in a loop]
+        tasks: [/* ids of tasks connected in a loop */], 
+        links: [/* ids of links connected in a loop */]
     },
     {
         

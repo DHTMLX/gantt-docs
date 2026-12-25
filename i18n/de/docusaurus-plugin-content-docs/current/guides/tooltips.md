@@ -45,9 +45,7 @@ Um benutzerdefinierten Text für Tooltips festzulegen, verwenden Sie die [toolti
 
 ~~~js
 gantt.templates.tooltip_text = (start, end, task) => 
-    `<b>Task:</b> ${task.text}
-
-<b>Duration:</b> ${task.duration}`;
+    `<b>Task:</b> ${task.text}<br/><b>Duration:</b> ${task.duration}`;
 ~~~
 
 

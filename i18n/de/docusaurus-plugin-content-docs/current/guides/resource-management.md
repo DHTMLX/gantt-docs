@@ -1019,7 +1019,7 @@ Normalerweise müssen Sie diese Templates für ein bearbeitbares Diagramm nicht 
 
 Im untenstehenden Beispiel wird ein Template mit bearbeitbaren Zellen bereitgestellt. Falls gewünscht, können Sie es anpassen:
 
-**Verwandtes Beispiel**: [Customizable resource diagram template](https://snippet.dhtmlx.com/libwuna4?tag="gantt")
+**Verwandtes Beispiel**: [Customizable resource diagram template](https://snippet.dhtmlx.com/libwuna4?tag=gantt)
 
 ## Benutzerdefiniertes Styling von Ressourcen {#custom-styling-of-resources}
 

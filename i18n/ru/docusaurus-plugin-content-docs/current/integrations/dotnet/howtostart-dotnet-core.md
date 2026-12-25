@@ -361,14 +361,13 @@ namespace DHX.Gantt.Models
 ~~~js title="appsettings.json"
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server="(localdb)mssqllocaldb;"
-        Database=GanttDatabase;Trusted_Connection=True;"
+    "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=GanttDatabase;Trusted_Connection=True;"
   }
 }
 ~~~
 
 Контекст базы данных будет зарегистрирован через
-[внедрение зависимостей](https://learn.microsoft.com/en-us/aspnet/core/data/ef-rp/intro?view=aspnetcore-9.0&viewFallbackFrom=aspnetcore-2.1&tabs=visual-studio)." 
+[внедрение зависимостей](https://learn.microsoft.com/en-us/aspnet/core/data/ef-rp/intro?view=aspnetcore-9.0&viewFallbackFrom=aspnetcore-2.1&tabs=visual-studio). 
 
 Добавьте следующие пространства имён в **Program.cs**:
 
@@ -856,7 +855,7 @@ namespace DHX.Gantt.Controllers
 
 ## Обработка ошибок {#error-handling}
 
-Чтобы обрабатывать ошибки, нужно объявить специальный [класс middleware](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/startup?view=aspnetcore-9.0)", 
+Чтобы обрабатывать ошибки, нужно объявить специальный [класс middleware](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/startup?view=aspnetcore-9.0), 
 который будет перехватывать исключения во время выполнения и записывать ответы. Затем его добавят в конвейер обработки запросов приложения. Выполните следующие шаги:
 
 1. Создайте middleware-класс на основе шаблона в папке проекта.

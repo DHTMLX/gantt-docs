@@ -18,5 +18,5 @@ description: "라이트박스의 HTML 객체 요소를 가져옵니다"
 ### Example
 
 ~~~jsx
-gantt.getLightbox(); //-><div class=​"dhx_cal_light">​...</div>
+gantt.getLightbox(); //-><div class="dhx_cal_light">...</div>
 ~~~

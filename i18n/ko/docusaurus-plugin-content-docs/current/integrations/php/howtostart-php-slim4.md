@@ -243,14 +243,14 @@ function getGanttData($request, $response, $args) {
 
 ~~~js title="app/routes.php"
 <?php
-declare(strict_types="1);"
+declare(strict_types=1);
  
-use AppApplicationActionsUserListUsersAction;
-use AppApplicationActionsUserViewUserAction;
-use PsrHttpMessageResponseInterface as Response;
-use PsrHttpMessageServerRequestInterface as Request;
-use SlimApp;
-use SlimInterfacesRouteCollectorProxyInterface as Group;
+use App\Application\Actions\User\ListUsersAction;
+use App\Application\Actions\User\ViewUserAction;
+use Psr\Http\Message\ResponseInterface as Response;
+use Psr\Http\Message\ServerRequestInterface as Request;
+use Slim\App;
+use Slim\Interfaces\RouteCollectorProxyInterface as Group;
  
 // Add dhtmlxGantt CRUD
 require __DIR__ . "/gantt.php";
@@ -307,14 +307,14 @@ DataProcessor는 클라이언트에서 차트에 데이터를 추가하거나 �
 ~~~js title="app/routes.php"
 <?php
 
-declare(strict_types="1);"
+declare(strict_types=1);
  
-use AppApplicationActionsUserListUsersAction;
-use AppApplicationActionsUserViewUserAction;
-use PsrHttpMessageResponseInterface as Response;
-use PsrHttpMessageServerRequestInterface as Request;
-use SlimApp;
-use SlimInterfacesRouteCollectorProxyInterface as Group;
+use App\Application\Actions\User\ListUsersAction;
+use App\Application\Actions\User\ViewUserAction;
+use Psr\Http\Message\ResponseInterface as Response;
+use Psr\Http\Message\ServerRequestInterface as Request;
+use Slim\App;
+use Slim\Interfaces\RouteCollectorProxyInterface as Group;
  
 // Add dhtmlxGantt CRUD
 require __DIR__ . "/gantt.php";

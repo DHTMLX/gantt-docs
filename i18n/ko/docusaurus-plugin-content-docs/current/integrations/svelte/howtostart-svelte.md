@@ -120,7 +120,7 @@ import "@dhx/trial-gantt/codebase/dhtmlxgantt.css";
     });
 </script>
 
-<div bind:this="{container}" style="width: 100%; height: 100%;"></div>
+<div bind:this={container} style="width: 100%; height: 100%;"></div>
 ~~~
 
 Gantt 컨테이너가 본문 전체 공간을 차지하도록 만들려면, ***src/*** 폴더에 위치한 ***app.css*** 파일의 기본 스타일을 제거하고 아래 스타일을 추가해야 합니다:
@@ -200,7 +200,7 @@ export function getData() {
   import { getData } from "./data.js";
 </script>
 
-<Gantt tasks="{getData()}" />
+<Gantt tasks={getData()} />
 ~~~
 
 그리고 Gantt 컴포넌트에서 **gantt.parse()** 메서드에 props를 사용합니다:
@@ -225,7 +225,7 @@ export function getData() {
     });
 </script>
 
-<div bind:this="{container}" style="width: 100%; height: 100%;"></div>
+<div bind:this={container} style="width: 100%; height: 100%;"></div>
 ~~~
 
 이제 앱 페이지를 다시 열면 작업이 있는 Gantt가 보일 것입니다:
@@ -239,8 +239,8 @@ Gantt에서 변경 사항을 포착하려면 서버 측 백엔드와의 통신�
 다음은 API 메서드인 **createDataProcessor()**를 통해 DataProcessor를 생성하고 변경 내용을 캡처하는 예시입니다:
 
 ~~~
-gantt.createDataProcessor(function(entity, action, data, id) {​
-    gantt.message(`${​entity} ${​action}`);
+gantt.createDataProcessor(function(entity, action, data, id) {
+    gantt.message(`${entity} ${action}`);
 });
 ~~~
 

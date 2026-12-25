@@ -331,7 +331,7 @@ Attach the dhtmlxDataProcessor object to the dhtmlxGantt object with the <code>d
 gantt.init("gantt_here");
 gantt.load('data.php');
         
-var dp="new" gantt.dataProcessor("data.php"); /*!*/ 
+var dp=new gantt.dataProcessor("data.php"); /*!*/ 
 dp.init(gantt); /*!*/ 
 ~~~
 

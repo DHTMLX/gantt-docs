@@ -67,9 +67,9 @@ Der Rückgabewert kann auch dem im Task-Objekt angegebenen **bar_height**-Wert e
 var tasks = {
       data:[
          { id: 1, text: "Project #2", start_date: "01-04-2018", duration: 18, 
-             progress: 0.4, open: true, bar_height: "full", row:height: 50 }, 
+             progress: 0.4, open: true, bar_height: "full", row_height: 50 }, 
         { id: 2, text: "Task #1", start_date: "02-04-2018", duration: 8, 
-            progress: 0.6, parent: 1, bar_height: 25, row:height: 50 },
+            progress: 0.6, parent: 1, bar_height: 25, row_height: 50 },
        ]
 };
 gantt.init("gantt_here");
@@ -141,7 +141,7 @@ var targetLinks = taskObj.$target;  //-> ["l5","l8"] - IDs der eingehenden Verkn
 Um die nächste aufkommende Aufgabe zu erhalten, verwenden Sie die [getTaskByTime](api/method/gettaskbytime.md) Methode wie folgt:
 
 ~~~js
-var tasks = gantt.getTaskByTime(new Date(), new Date(9999,1,1);    
+var tasks = gantt.getTaskByTime(new Date(), new Date(9999,1,1));    
 // tasks - die Liste aller aufkommenden Aufgaben
 tasks.sort(function(a,b){ return (a.start_date > b.start_date ? 1 : -1); });
 // tasks[0] - die nächste aufkommende Aufgabe
@@ -165,7 +165,7 @@ Wenn Sie die ID der Aufgabe nicht aus dem Datensatz erhalten können, verwenden 
 
 ~~~js
 var tasks = gantt.getTaskByTime();   //liefert alle Aufgaben
-for(var i="0;i" < tasks.length; i++){  //geht über alle Aufgaben, um die benötigte zu finden
+for(var i=0;i < tasks.length; i++){  //geht über alle Aufgaben, um die benötigte zu finden
     if (tasks[i].text == "Task #3") 
         var taskId = tasks[i].id;
 };
@@ -175,7 +175,7 @@ for(var i="0;i" < tasks.length; i++){  //geht über alle Aufgaben, um die benöt
 
 ~~~js
 var tasks = gantt.getTaskByTime(new Date(2020,05,01),new Date(2020,05,10)); 
-for(var i="0;i" < tasks.length; i++){  
+for(var i=0;i < tasks.length; i++){  
     if (tasks[i].text == "Task #3") 
         var taskId = tasks[i].id;
 };

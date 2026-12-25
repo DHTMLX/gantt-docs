@@ -439,8 +439,8 @@ The <b>target</b> parameter will contain the id of the nearest task that goes ri
 
 Its value may come in one of two formats:
 
- - *target="targetId*"  - the current task should go right <b>before</b> the targetId task
- - *target="next:targetId*" - the current task should go right <b>after</b> the targetId task
+ - *target="targetId"*  - the current task should go right <b>before</b> the targetId task
+ - *target="next:targetId"* - the current task should go right <b>after</b> the targetId task
 
 Applying of the order changes usually involves updating of multiple tasks, here is a pseudo code example of how it can be implemented:
 

@@ -78,9 +78,7 @@ gantt.form_blocks["my_editor"] = {
     render: function (sns) {
         return "<div class='dhx_cal_ltext' style='height:60px;'>"+
             "Text&nbsp;<input class='editor_description' type='text'>"+
-            "
-
-Holders&nbsp;<input class='editor_holders' type='text'>"+
+            "<br/>Holders&nbsp;<input class='editor_holders' type='text'>"+
             "</div>";
     },
     set_value: function (node, value, task) {
@@ -126,13 +124,13 @@ Gantt 차트에서 jQuery Chosen 기반 컨트롤을 사용하려면:
 
 ~~~html
 <script
-    src="https://code.jquery.com/jquery-3.3.1.min.js?v="5.2.4""
+    src="https://code.jquery.com/jquery-3.3.1.min.js?v=5.2.4"
     integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8="
     crossorigin="anonymous"></script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/chosen/1.8.7/chosen.jquery.js?v="5.2.4""></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chosen/1.8.7/chosen.jquery.js?v=5.2.4"></script>
 <link rel="stylesheet" type="text/css" 
-    href="https://cdnjs.cloudflare.com/ajax/libs/chosen/1.8.7/chosen.css?v="5.2.4"">
+    href="https://cdnjs.cloudflare.com/ajax/libs/chosen/1.8.7/chosen.css?v=5.2.4">
 ~~~
 
 

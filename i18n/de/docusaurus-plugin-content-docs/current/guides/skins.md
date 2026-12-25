@@ -98,8 +98,8 @@ gantt.skin = "material";
 Ab Version 6.3 wurde der Import der Schriftart `Roboto` aus dem Material Skin entfernt. Falls erforderlich, können Sie die Schriftart `Roboto` manuell hinzufügen, wie folgt:
 
 ~~~js
-<link rel="stylesheet" href="'https://fonts.googleapis.com/css?'+
-    +'family="Open+Sans|Roboto:regular,medium,thin,bold"'">
+<link rel="stylesheet" 
+    href="https://fonts.googleapis.com/css?family=Open+Sans|Roboto:regular,medium,thin,bold">
 ~~~
 
 ## 'Contrast Black' skin {#contrastblackskin}

@@ -54,7 +54,7 @@ All methods can take as parameters either:
   url: string,
   method: "PUT|GET|POST|DELETE",
   data: string | object,
-  async: true|false
+  async: true|false,
   callback: function,
   headers: object
 }
@@ -158,7 +158,7 @@ gantt.ajax.put("server.php", "keep_alive=1&version=std", function(){
 gantt.ajax.put({
    url: "https://…",
    callback: function() {…},
-   headers: { "Content-Type": "application/json" }
+   headers: { "Content-Type": "application/json" },
    data: {}
 });
 ~~~
@@ -191,7 +191,7 @@ gantt.ajax.post("server.php", "keep_alive=1&version=std", function(){
 gantt.ajax.post({
       url: "https://…",
       callback: function() {…},
-      headers: { "Content-Type": "application/json" }
+      headers: { "Content-Type": "application/json" },
       data: {}
 });
 ~~~

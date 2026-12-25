@@ -328,7 +328,7 @@ $gantt->render_table("gantt_tasks","id",
 gantt.init("gantt_here");
 gantt.load('data.php');
         
-var dp="new" gantt.dataProcessor("data.php"); /*!*/ 
+var dp=new gantt.dataProcessor("data.php"); /*!*/ 
 dp.init(gantt); /*!*/ 
 ~~~
 

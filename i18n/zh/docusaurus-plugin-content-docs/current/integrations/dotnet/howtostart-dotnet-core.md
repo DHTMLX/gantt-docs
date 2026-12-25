@@ -360,8 +360,7 @@ namespace DHX.Gantt.Models
 ~~~js title="appsettings.json"
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server="(localdb)mssqllocaldb;"
-        Database=GanttDatabase;Trusted_Connection=True;"
+    "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=GanttDatabase;Trusted_Connection=True;"
   }
 }
 ~~~
@@ -854,7 +853,7 @@ namespace DHX.Gantt.Controllers
 
 ## 错误处理 {#error-handling}
 
-为了处理错误，您需要声明一个特殊的 [中间件类](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/startup?view=aspnetcore-9.0)"，
+为了处理错误，您需要声明一个特殊的 [中间件类](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/startup?view=aspnetcore-9.0)，
 该中间件会捕获运行时异常并写出响应。接下来将其加入应用程序请求管道。请按以下步骤进行：
 
 1. 从项目文件夹中的模板创建一个中间件类。

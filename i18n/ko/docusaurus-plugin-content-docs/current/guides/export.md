@@ -473,7 +473,7 @@ Gantt 차트를 PNG 및 PDF 형식으로 내보낼 때는, HTML 요소가 보안
 }
 ~~~
 
-관련 예제: [Exporting safe and insecure HTML elements to PDF](https://snippet.dhtmlx.com/hj6w4dk3?text="gantt")
+관련 예제: [Exporting safe and insecure HTML elements to PDF](https://snippet.dhtmlx.com/hj6w4dk3?text=gantt)
 
 만약 내보내기 모듈이 있고 온라인 내보내기 서버에서 지원되지 않는 HTML 요소를 내보내야 하는 경우, 모듈의 제한을 제거하기 위한 변경 방법에 대한 지침을 받으려 지원 요청을 제출할 수 있습니다. 다만 이 경우 서버가 XSS 공격에 취약해질 수 있음을 유의해야 합니다.
 
