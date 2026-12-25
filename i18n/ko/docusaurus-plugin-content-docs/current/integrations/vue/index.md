@@ -7,6 +7,10 @@ image: /img/frameworks/vue.png
 
 Vue Gantt는 DHTMLX Gantt를 위한 공식 Vue 래퍼입니다. 이 래퍼는 Vue 3를 대상으로 하며 Gantt API에 대한 전체 접근성을 유지하면서 Vue 친화적인 props, 이벤트 및 컴포저블을 추가합니다.
 
+:::tip AI 지원 개발
+AI 코딩 어시스턴트를 사용하는 경우, [DHTMLX Vue Gantt 에이전트 스킬](integrations/ai-tools/agent-skills.md#available-skills)을 사용하면 어시스턴트가 올바른 래퍼 통합 패턴을 따를 수 있습니다. 즉, CSS 가져오기 일치, 명시적인 높이 체인 제공, 데이터 소유 모델 선택, 날짜 정규화(`data.save` / `data.batchSave` 기준), Gantt CSS 변수를 통한 앱 테마 매핑을 지원합니다. 실시간 API 참조를 위해서는 [DHTMLX MCP 서버](integrations/ai-tools/mcp-server.md)를 연결하십시오.
+:::
+
 ## 래퍼로 얻을 수 있는 것
 
 - props를 통한 선언적 설정 (`config`, `templates`, `plugins`, `theme`, `locale`)
@@ -46,7 +50,7 @@ import "@dhtmlx/trial-vue-gantt/dist/vue-gantt.css";
 
 생명주기 및 동기화 로직을 얼마나 직접 관리하고 싶은지에 따라 통합 경로를 선택하세요.
 
-- Vue props/events, wrapper-managed 동기화 및 타입이 보장된 보조 API를 위한 **공식 래퍼** (`@dhtmlx/trial-vue-gantt` 또는 `@dhx/vue-gantt`)를 사용하세요.
+- Vue props/events, 래퍼 관리 동기화 및 타입이 보장된 보조 API를 위한 **공식 래퍼** (Community의 경우 `@dhtmlx/vue-gantt-community`, 또는 `@dhtmlx/trial-vue-gantt` 또는 `@dhx/vue-gantt`)를 사용하세요.
 - 인스턴스 생명주기 및 수동 API 오케스트레이션에 대한 직접 제어가 필요할 때만 **로우-레벨 JS 통합**을 사용하세요.
 
 로우-레벨 경로의 경우, [dhtmlxGantt with Vue.js (Low-Level Integration)](integrations/vue/js-gantt-vue.md)를 사용하세요.

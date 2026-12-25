@@ -48,7 +48,7 @@ var johnCalendarId = gantt.addCalendar({
     worktime: {
         days: [0, 1, 1, 1, 1, 1, 0]
     }
-}),
+});
 
 // 캘린더를 사용자에 연결
 gantt.config.resource_calendars = {

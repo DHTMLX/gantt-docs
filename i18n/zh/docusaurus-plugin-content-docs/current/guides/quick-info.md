@@ -33,7 +33,7 @@ gantt.init("gantt_here");
 The Quick Info 扩展提供一组 API，允许您操作 Quick Info 的设置、控制其行为或修改弹出窗口的外观。
 
 
-您可以使用 [gantt.ext.quickInfo 对象 API](guides/quick-info.md #quickinfoobject) 或下面列出的 dhtmlxGantt 公共 API：
+您可以使用 [gantt.ext.quickInfo 对象 API](guides/quick-info.md#quickinfoobject) 或下面列出的 dhtmlxGantt 公共 API：
 
 **方法**
 
@@ -168,9 +168,7 @@ gantt.attachEvent("onLinkClick", function(id,e){
             title: `${linkDescr} link`,
             date: ""
         },
-        content: `Source: ${sourceTask.text}
-
-
+        content: `Source: ${sourceTask.text}<br>
                     Target: ${targetTask.text}`,
         buttons: []
     });
@@ -233,11 +231,11 @@ gantt.ext.quickInfo.setContent({
 [$click](api/other/click.md) 对象允许您为放置在弹出编辑表单中的自定义按钮添加自定义行为：
 
 ~~~js
-gantt.config.quickinfo_buttons="[""icon_delete","icon_edit","advanced_details_button"];
+gantt.config.quickinfo_buttons=["icon_delete","icon_edit","advanced_details_button"];
 gantt.locale.labels["advanced_details_button"] = "Advanced Info";
 gantt.init("gantt_here");
  
-gantt.$click.buttons.advanced_details_button="function(id){"
+gantt.$click.buttons.advanced_details_button=function(id){
     gantt.message("These are advanced details");
     return false; //阻止默认行为
 };

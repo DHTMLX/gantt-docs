@@ -318,7 +318,7 @@ dp.init(gantt) 명령으로 dhtmlxDataProcessor 객체를 dhtmlxGantt 객체에 
 gantt.init("gantt_here");
 gantt.load('data.php');
         
-var dp="new" gantt.dataProcessor("data.php"); /*!*/ 
+var dp=new gantt.dataProcessor("data.php"); /*!*/ 
 dp.init(gantt); /*!*/ 
 ~~~
 

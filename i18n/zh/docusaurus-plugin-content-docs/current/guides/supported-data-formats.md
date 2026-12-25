@@ -14,7 +14,11 @@ dhtmlxGantt 可以加载以下数据格式：
 
 你也可以 [向 Gantt 数据添加任意自定义属性](guides/supported-data-formats.md#custom-properties-in-data)。
 
+有关序列化数据结构（包括资源、分配和基线）的逐字段概述，请参阅 [数据模型](guides/data-model.md)。
+
 ## JSON
+
+下面的示例展示了序列化后的任务和链接数据。仅在运行时使用的 `$...` 字段属于客户端对象状态，不是 JSON 格式的一部分。
 
 ### 任务与连线
 

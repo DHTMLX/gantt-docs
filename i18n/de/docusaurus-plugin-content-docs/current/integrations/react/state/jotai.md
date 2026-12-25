@@ -1,7 +1,7 @@
 ---
 title: React Gantt mit Jotai
 sidebar_label: Jotai
-description: "Wie man Gantt-Aufgaben, Verknüpfungen und Ressourcen in Jotai-Atomen speichert und sie über den Save-Callback aktualisiert. Ein minimalistischer, flexibler Ansatz zur Zustandsverwaltung für React Gantt."
+description: "So speichern Sie Gantt-Aufgaben und -Links in Jotai-Atomen und aktualisieren sie über den save-Callback. Ein minimaler, flexibler Ansatz zur Zustandsverwaltung für React Gantt."
 ---
 
 

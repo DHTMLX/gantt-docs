@@ -113,7 +113,7 @@ gantt.groupBy({
 2. Элементы групп добавляются в набор данных как элементы типа 'project' с включенным свойством 'readonly'. Их можно распознавать по свойству '$virtual' и обрабатывать как обычные элементы данных:
 
 ~~~js
-gantt.templates.task_class="function(start," end, task){
+gantt.templates.task_class=function(start, end, task){
     if(task.$virtual)
     return "summary-bar";
 };

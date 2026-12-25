@@ -14,7 +14,7 @@ Ein Text in der Nähe des Aufgabenbalkens ermöglicht es, zusätzliche Informati
 Um das Standardformat der Aufgabenbalken zu ändern, können Sie die [task_text](api/template/task_text.md)-Vorlage verwenden:
 
 ~~~js
-gantt.templates.task_text="function(start,end,task){"
+gantt.templates.task_text=function(start, end, task){
     return "<b>Text:</b> "+task.text+",<b> Holders:</b> "+task.users;
 };
 ~~~

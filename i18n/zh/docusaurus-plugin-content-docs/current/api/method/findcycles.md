@@ -39,8 +39,8 @@ var cycles = gantt.findCycles();
 ~~~js
 [ 
     { 
-        tasks: [//参与循环的任务ID], 
-        links: [//参与循环的链接ID]
+        tasks: [/* 参与循环的任务ID */], 
+        links: [/* 参与循环的链接ID */]
     },
     {
         

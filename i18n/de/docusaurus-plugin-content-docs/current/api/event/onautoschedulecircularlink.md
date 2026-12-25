@@ -6,19 +6,19 @@ description: "Wird ausgelöst, wenn während der automatischen Terminplanung Abh
 
 # onAutoScheduleCircularLink
 :::info
-Diese Funktionalität ist ausschließlich in der PRO-Edition verfügbar.
+Diese Funktionalität ist ausschließlich in der PRO-Edition verfügbar. 
 :::
-### Description
+### Description {#description}
 
 @short: Wird ausgelöst, wenn während der automatischen Terminplanung Abhängigkeits-Schleifen gefunden wurden
 
-@signature: onAutoScheduleCircularLink: (groups: any[]) => void;
+@signature: onAutoScheduleCircularLink: (groups: any[]) =\> void;
 
-### Parameters
+### Parameters {#parameters}
 
 - `groups` - (erforderlich) *Array* - ein Array von Abhängigkeits-Schleifen, die im Gantt gefunden wurden
 
-### Example
+### Example {#example}
 
 ~~~jsx
 gantt.attachEvent("onAutoScheduleCircularLink",function(groups){
@@ -26,16 +26,16 @@ gantt.attachEvent("onAutoScheduleCircularLink",function(groups){
 });
 ~~~
 
-### Related samples
-- [Auto Scheduling-Erweiterung](https://docs.dhtmlx.com/gantt/samples/02_extensions/12_auto_scheduling.html)
+### Related samples {#related-samples}
+- [Auto-Scheduling-Erweiterung](https://docs.dhtmlx.com/gantt/samples/02_extensions/12_auto_scheduling.html)
 
-### Details
+### Details {#details}
 
 :::note
-Die Methode erfordert das [auto_scheduling](guides/extensions-list.md#autoscheduling) Plugin, das aktiviert werden muss. 
+Die Methode erfordert, dass das [auto_scheduling](guides/extensions-list.md#autoscheduling)-Plugin aktiviert ist. 
 :::
 
-Tasks werden nicht geändert, wenn dieses Ereignis ausgelöst wird. 
+Aufgaben werden nicht geändert, wenn dieses Ereignis ausgelöst wird. 
 
 Der *groups*-Parameter repräsentiert ein Array von Abhängigkeits-Schleifen, die im Gantt gefunden wurden. 
 Jedes Element des Arrays ist eine Gruppe von Aufgaben und Links, die eine Schleife bilden.
@@ -43,8 +43,13 @@ Jedes Element des Arrays ist eine Gruppe von Aufgaben und Links, die eine Schlei
 ~~~js
 [ 
     { 
-        tasks: ["10", "12"], 
-        links: ["1", "2"]
+        tasks: [/* IDs der Tasks, die an einem Zyklus beteiligt sind */], 
+        links: [/* IDs der Links, die an einem Zyklus beteiligt sind */]
+    },
+    {
+        
+        tasks: [...], 
+        links: [...]
     }
 ]
 ~~~
@@ -67,7 +72,7 @@ Der *groups*-Parameter wird das folgende Gruppenobjekt enthalten:
 ]
 ~~~
 
-### Related API
+### Related API {#related-api}
 - [auto_scheduling](api/config/auto_scheduling.md)
 - [auto_scheduling_descendant_links](api/config/auto_scheduling_descendant_links.md)
 - [auto_scheduling_initial](api/config/auto_scheduling_initial.md)
@@ -83,8 +88,9 @@ Der *groups*-Parameter wird das folgende Gruppenobjekt enthalten:
 - [onBeforeTaskAutoSchedule](api/event/onbeforetaskautoschedule.md)
 - [onCircularLinkError](api/event/oncircularlinkerror.md)
 
-### Related Guides
+### Related Guides {#related-guides}
 - [Auto Scheduling](guides/auto-scheduling.md)
 
-### Change log
+### Change log {#change-log}
 - hinzugefügt in Version 4.1
+

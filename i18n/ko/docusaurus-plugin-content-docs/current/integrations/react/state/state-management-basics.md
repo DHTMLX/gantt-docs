@@ -6,6 +6,8 @@ description: "Redux, Zustand, MobX, Jotai, XState, 또는 Valtio를 통합하기
 
 # React Gantt의 데이터 바인딩 및 상태 관리
 
+Community는 작업 및 링크 데이터를 지원합니다. 예제의 리소스, 할당 및 기준선 컬렉션에는 PRO 또는 평가 빌드가 필요합니다. [래퍼 기능 지원 표](guides/editions-comparison.md#wrappers)를 참조하십시오.
+
 React Gantt는 **두 가지 데이터 바인딩 패턴**을 지원합니다:
 
 1. **진실의 원천으로서의 React 상태** - _대부분의 React 앱에 권장됩니다_.
@@ -98,6 +100,13 @@ export default function ReactStateGantt() {
 ~~~ts
 (entity: string, action: string, item: any, id: string|number) => {...}
 ~~~
+
+여기서:
+
+- `entity`는 `"task" | "link" | "resource" | "resourceAssignment"`입니다
+- `action`은 `"create" | "update" | "delete"`입니다
+- `item`은 생성/업데이트/삭제된 객체입니다
+- `id`는 객체의 ID입니다
 
 다음은 간단하게 React 상태를 직접 업데이트하는 예제입니다:
 
@@ -467,6 +476,40 @@ data.save = async (entity, action, item, id) => {
 gantt.changeTaskId(tempId, realId);
 gantt.changeLinkId(tempId, realId);
 ~~~
+
+## 작업 순서 저장 {#storingtaskorder}
+
+Gantt는 `tasks` 배열에 들어온 순서대로 작업을 표시합니다. 애플리케이션에서 사용자가 행을 드래그하여 작업 순서를 변경할 수 있도록 하는 경우, 이후 로드 시 작업이 올바른 순서로 반환되도록 해당 순서를 저장해야 합니다.
+
+표준 방식은 백엔드 저장소에 숫자형 `sortorder` 열을 두고 데이터를 제공할 때 이 열로 작업을 정렬하는 것입니다. 클라이언트 측에서는 순서 변경을 활성화합니다:
+
+~~~js
+gantt.config.order_branch = true;
+gantt.config.order_branch_free = true;
+~~~
+
+사용자가 작업을 새 위치로 드래그하면 Gantt는 `data.save`(또는 `data.batchSave`) 콜백에 전달되는 작업 객체에 `target` 속성을 추가합니다. 이 값은 작업을 놓은 위치를 백엔드에 알려 줍니다:
+
+- `target="taskId"` - 이 작업을 지정한 작업 **앞에** 배치합니다
+- `target="next:taskId"` - 이 작업을 지정한 작업 **뒤에** 배치합니다
+
+저장 핸들러는 백엔드가 영향받는 행의 `sortorder`를 다시 계산할 수 있도록 이 값을 백엔드로 전달해야 합니다:
+
+~~~ts
+save: async (entity, action, item, id) => {
+  if (entity === "task" && action === "update") {
+    // item.target contains the drop position, e.g. "14" or "next:14"
+    await fetch(`/api/task/${id}`, {
+      method: "PUT",
+      body: JSON.stringify(item), // includes target
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+  // ...
+}
+~~~
+
+백엔드 구현 패턴 전체(데이터베이스 스키마, 초기값, 순서 변경 로직)는 서버 측 통합 가이드의 [작업 순서 저장](guides/server-side.md#storingtheorderoftasks)을 참조하십시오.
 
 ## 다음 단계
 

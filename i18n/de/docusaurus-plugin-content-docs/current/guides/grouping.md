@@ -110,7 +110,7 @@ Das bedeutet, dass standardmäßig die gruppierten Aufgaben die Eigenschaften 'k
 2. Gruppenelemente werden in den Datensatz als Elemente vom Typ 'project' mit aktivierter 'readonly'-Eigenschaft eingefügt. Sie können am '$virtual'-Eigenschaft erkannt und wie reguläre Datenelemente behandelt werden:
 
 ~~~js
-gantt.templates.task_class="function(start," end, task){
+gantt.templates.task_class=function(start, end, task){
     if(task.$virtual)
     return "summary-bar";
 };

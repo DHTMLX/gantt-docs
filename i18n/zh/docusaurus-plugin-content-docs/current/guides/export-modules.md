@@ -20,7 +20,7 @@ gantt.exportToPDF({
 | 模块 | 构建技术 | 格式 | 要求 | 安装 | 版本历史 |
 |---|---|---|---|---|---|
 | PDF/PNG/Excel 模块 | Node.js，也提供 Docker 镜像 | PDF、PNG、Excel（导出和导入）、iCal、JSON | [系统要求](guides/export-requirements.md#pdfpngexcel-service) | [用于 PDF、PNG、Excel 和 iCal 的导出模块](guides/pdf-export-module.md) | [新功能](guides/pdf-export-module-whatsnew.md) |
-| MS Project/P6 模块 | .NET (C#) | MS Project 和 Primavera P6（导出和导入） | [系统要求](guides/export-requirements.md#import-and-export-from-ms-project-and-primavera-p6) | [用于 MS Project 和 Primavera P6 的导出模块](guides/msp-export-module.md) | [新功能](guides/msp-export-module-whatsnew.md) |
+| MS Project/P6 模块 | .NET (C#)，也提供 Docker 镜像 | MS Project 和 Primavera P6（导出和导入） | [系统要求](guides/export-requirements.md#import-and-export-from-ms-project-and-primavera-p6) | [用于 MS Project 和 Primavera P6 的导出模块](guides/msp-export-module.md) | [新功能](guides/msp-export-module-whatsnew.md) |
 
 你可以在[客户端区域](https://dhtmlx.com/clients/)的 Downloads 选项卡中下载这两个模块。
 
@@ -28,16 +28,16 @@ gantt.exportToPDF({
 
 每个模块只处理它自己的格式：
 
-- PDF/PNG/Excel 模块创建 PDF、PNG、Excel、iCal 和 JSON 文件，并导入 Excel 文件。它无法转换 MS Project 和 Primavera P6 文件。当它收到 MS Project 或 Primavera P6 请求时，会将该请求转发到 MS Project 服务。
+- PDF/PNG/Excel 模块创建 PDF、PNG、Excel、iCal 和 JSON 文件，并导入 Excel 文件。它无法转换 MS Project 和 Primavera P6 文件。当它收到 MS Project 或 Primavera P6 请求时，会将该请求转发到 `MSP_SERVICE_ENDPOINT` 中指定地址处的 MS Project 服务。从 0.9.0 版本开始，如果未设置此变量，模块会返回错误，并且不转发任何内容。
 - MS Project/P6 模块只处理 MS Project 和 Primavera P6 请求。其他请求，例如 `gantt.exportToPDF({server: "msp-module-url"})`，将无法工作。
 
 | 方法 | PDF/PNG/Excel 模块对请求的处理方式 |
 |---|---|
 | `exportToPDF()`、`exportToPNG()`、`exportToExcel()`、`importFromExcel()`、`exportToICal()`、`exportToJSON()` | 自行处理 |
-| `exportToMSProject()`、`importFromMSProject()`、`exportToPrimaveraP6()`、`importFromPrimaveraP6()` | 将其转发到 `MSP_SERVICE_ENDPOINT` 环境变量中的地址。默认地址是在线服务 `https://export.dhtmlx.com/msproject` |
+| `exportToMSProject()`, `importFromMSProject()`, `exportToPrimaveraP6()`, `importFromPrimaveraP6()` | 将其转发到 `MSP_SERVICE_ENDPOINT` 环境变量中的地址。从 0.9.0 版本开始，该变量没有默认值，在你设置它之前请求会失败 |
 
 :::warning
-默认情况下，你服务器上的 PDF/PNG/Excel 模块会将所有 MS Project 和 Primavera P6 数据发送到 `https://export.dhtmlx.com/msproject` 的在线导出服务。若要将这些数据保留在你的网络内，请安装 MS Project/P6 模块，并将 `MSP_SERVICE_ENDPOINT` 设置为它的地址。
+将 `MSP_SERVICE_ENDPOINT` 设置为你的 MS Project/P6 模块的地址，以便将 MS Project 和 Primavera P6 数据保留在你的网络内。如果将其设置为 `https://export.dhtmlx.com/msproject` 的在线导出服务，PDF/PNG/Excel 模块会将这些数据发送到 DHTMLX 服务器。在未设置该变量时，0.8.4 及更早版本的 PDF/PNG/Excel 模块会将数据发送到在线导出服务。请参阅 [MS Project 和 Primavera P6 请求](guides/pdf-export-module-migration.md#msp-service-endpoint)。
 :::
 
 你也可以将 MS Project 和 Primavera P6 请求直接发送到 MS Project/P6 模块：将 `exportToMSProject()`、`importFromMSProject()`、`exportToPrimaveraP6()` 和 `importFromPrimaveraP6()` 的 `server` 参数设置为它的地址。

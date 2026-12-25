@@ -3,14 +3,34 @@ title: "链接属性"
 sidebar_label: "链接属性"
 ---
 
-# 链接属性
+# 链接属性 
 
 在本页面，你将看到链接对象可能包含的所有属性的完整列表。
 
+本文介绍数据加载后在 Gantt 内部使用的客户端运行时链接对象。有关 [gantt.parse()](api/method/parse.md)、[gantt.load()](api/method/load.md) 以及后端数据交换中使用的序列化 JSON 结构，请参阅[数据模型](guides/data-model.md)。
+
 任务对象的完整属性列表请参阅 [任务属性](guides/task-properties.md) 文章。
 
+## 运行时结构概览 {#runtime-shape-at-a-glance}
 
-## 必填属性
+~~~ts
+// Exported from @dhx/gantt as "Link"
+interface Link {
+    id: string | number;
+    source: string | number;
+    target: string | number;
+    type: string;
+    lag?: number;
+    readonly?: boolean;
+    editable?: boolean;
+    [customProperty: string]: any;
+}
+~~~
+
+运行时链接对象与序列化链接具有相同的结构——它们是由 `gantt.getLink()` 等方法返回的客户端对象。有关序列化结构，请参阅[数据模型 - SerializedLink](guides/data-model.md#serializedlink)。
+
+
+## 必填属性 {#required-properties}
 
 <table>
   <tbody>
@@ -25,12 +45,12 @@ sidebar_label: "链接属性"
   <tr>
   <td><b class="subproperty">source</b></td>
   <td><i>string | number</i></td>
-  <td>依赖关系将从该任务的 id 开始</td>
+  <td>作为依赖关系起点的任务的 id</td>
   </tr>
   <tr>
   <td><b class="subproperty">target</b></td>
   <td><i>string | number</i></td>
-  <td>依赖关系将以该任务的 id 结束</td>
+  <td>作为依赖关系终点的任务的 id</td>
   </tr>
   <tr>
   <td><b class="subproperty">type</b></td>
@@ -48,7 +68,7 @@ gantt.config.links.start_to_start = "start2start";
 
 注意，这些值仅影响依赖类型的存储方式，而不影响可视化的行为。 
 
-## 可选属性
+## 可选属性 {#optional-properties}
 
 <table>
   <tbody>
@@ -78,18 +98,22 @@ gantt.config.links.start_to_start = "start2start";
   </tbody>
 </table>
 
-## 示例
+## 示例 {#example}
 
 ~~~js
-var data = {
+gantt.parse({
     tasks: [
-        {id:1, text:"Project #1", start_date:"01-04-2020", duration:18},
-         {id:2, text:"Task #1", start_date:"02-04-2020", duration:8, parent:1},
-         {id:3, text:"Task #2", start_date:"11-04-2020", duration:8, parent:1}
+        { id: 1, text: "Project #1", start_date: "2026-04-01", duration: 18 },
+        { id: 2, text: "Task #1", start_date: "2026-04-02", duration: 8, parent: 1 }
     ],
-    links:[
-        {id:1, source:1, target:2, type:"1"},
-        {id:2, source:2, target:3, type:"0"}
+    links: [
+        { id: 1, source: 1, target: 2, type: "0" }
     ]
-};
+});
+
+const link = gantt.getLink(1);
+
+console.log(link.type); // "0"
+console.log(link.source); // 1
 ~~~
+

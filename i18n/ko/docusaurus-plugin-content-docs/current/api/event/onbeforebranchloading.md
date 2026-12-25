@@ -24,7 +24,7 @@ description: "동적 로딩이 활성화된 경우, 사용자가 작업 분기�
 ~~~jsx
 gantt.attachEvent("onBeforeBranchLoading", function(settings){
     var task = gantt.getTask(settings.taskId);
-    config.url += "&value=" + encodeURIComponent(task.text);
+    settings.url += "&value=" + encodeURIComponent(task.text);
     return true;
 });
 ~~~
@@ -42,7 +42,7 @@ gantt.attachEvent("onBeforeBranchLoading", function(settings){
 
 코드 내에서 요청 URL을 직접 수정할 수 있습니다.
 
-이 이벤트는 [Dynamic loading](guides/loading.md)이 활성화된 경우에만 발생합니다.
+이 이벤트는 [dynamic loading](guides/dynamic-loading.md)이 활성화되고 [branch_loading](api/config/branch_loading.md)이 설정된 경우, 브랜치 요청 전에 발생합니다.
 
 이벤트를 차단할 수도 있으며, *false*를 반환하면 동적 로딩 요청이 취소됩니다.
 
@@ -52,5 +52,7 @@ gantt.attachEvent("onBeforeBranchLoading", function(settings){
 - [branch_loading_property](api/config/branch_loading_property.md)
 
 ### Related Guides
+- [동적 로딩(수요에 따라)](guides/dynamic-loading.md)
 - [데이터 로딩](guides/loading.md)
+- [성능: 개선 방법](guides/performance.md)
 

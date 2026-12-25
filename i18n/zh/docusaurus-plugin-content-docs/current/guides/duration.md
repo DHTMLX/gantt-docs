@@ -9,14 +9,15 @@ sidebar_label: "持续时间控件"
 
 ![duration_control](/img/duration_control.png)
 
-~~~js
-gantt.config.lightbox.sections="["
-    {name:"description", height:70, map_to:"text", type:"textarea", focus:true},
-    {name:"time",        height:72, map_to:"auto", type:"duration"} /*!*/
+~~~js {3}
+gantt.config.lightbox.sections = [
+    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    { name: "time",        height: 72, map_to: "auto", type: "duration" }
 ];
 ~~~
 
-[Basic initialization](https://docs.dhtmlx.com/gantt/samples/01_initialization/01_basic_init.html)
+
+**相关示例**: [基本初始化](https://docs.dhtmlx.com/gantt/samples/01_initialization/01_basic_init.html)
 
 
 ## 初始化
@@ -25,11 +26,11 @@ gantt.config.lightbox.sections="["
 
 1) 在灯箱配置中添加一个分区：
 
-~~~js
-gantt.config.lightbox.sections="["
-    {name:"description", height:70, map_to:"text", type:"textarea",focus:true},
-    {name:"time2",       height:72, map_to:"auto", type:"duration"}, /*!*/
-    {name:"time",        height:72, map_to:"auto", type:"duration"}
+~~~js {3}
+gantt.config.lightbox.sections = [
+    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    { name: "time2",       height: 72, map_to: "auto", type: "duration" },
+    { name: "time",        height: 72, map_to: "auto", type: "duration" }
 ];
 ~~~
   
@@ -63,11 +64,10 @@ gantt.locale.labels.section_time2 = "实际持续时间";
 
 要在“时间段”部分配置选择器，请使用 [time_format](api/config/lightbox.md) 属性（参见 [Date Format Specification](guides/date-format.md)）：
 
-**将时间选择器添加到“时间段”部分**
-~~~js
+~~~js {3} title="Adding the time selector to the 'Time period' section"
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"time",type:"duration",map_to:"auto",time_format:["%d","%m","%Y","%H:%i"]}/*!*/
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "time", type: "duration", map_to: "auto", time_format: ["%d","%m","%Y","%H:%i"] }
 ];
 ~~~
 
@@ -80,17 +80,17 @@ gantt.config.lightbox.sections = [
 
 你可以仅更改数组中这些成员的顺序和数量，但不能更改数据呈现的格式。
 
- 例如，你可以按如下格式更改：
+例如，你可以按如下格式更改：
 
 ~~~js
-// 时间在前
-time_format:["%H:%i", "%m", "%d", "%Y"] 
-// 月份在前
-time_format:["%m","%d", "%Y", "%H:%i"]
-// 去掉年选择器
-time_format:["%H:%i", "%m", "%d"]
-// 不正确
-time_format:["%H:%i", "%M", "%d", "%Y"] //"%m" 被改为 "%M"
+// time goes first
+time_format: ["%H:%i", "%m", "%d", "%Y"] 
+// month goes first
+time_format: ["%m","%d", "%Y", "%H:%i"]
+// the year selector is removed
+time_format: ["%H:%i", "%m", "%d"]
+// incorrect
+time_format: ["%H:%i", "%M", "%d", "%Y"] // "%m" was changed to "%M"
 ~~~
 
 ## 映射到自定义起始/结束日期时间属性
@@ -103,22 +103,20 @@ time_format:["%H:%i", "%M", "%d", "%Y"] //"%m" 被改为 "%M"
 
 若要将控件映射到自定义日期属性（而不是 'start_date'、'end_date'），请使用 **map_to** 属性的对象表示法：
 
-~~~js
+~~~js {4,5}
 gantt.config.lightbox.sections = [
-    {name: "description", height: 72, type: "textarea", map_to:"text", focus: true},
-    {name: "time",           height: 72, type: "duration", map_to:"auto"},
-    {name: "baseline",    height: 72, type: "duration", /*!*/
-     map_to:{start_date:"planned_start",end_date:"planned_end"}} /*!*/
+    { name: "description", height: 72, type: "textarea", map_to: "text", focus: true },
+    { name: "time",        height: 72, type: "duration", map_to: "auto" },
+    { name: "baseline",    height: 72, type: "duration",
+     map_to: { start_date: "planned_start", end_date: "planned_end" } }
 ];
 ~~~
 
-
-[Display baselines](https://docs.dhtmlx.com/gantt/samples/04_customization/15_baselines.html)
-
+**相关示例**: [显示基线](https://docs.dhtmlx.com/gantt/samples/04_customization/15_baselines.html)
 
 作为对象，**map_to** 有 3 个属性： 
 
-1. **start_date**- 将存储在输入中设定的起始日期的数据属性的名称
+1. **start_date** - 将存储在输入中设定的起始日期的数据属性的名称
 2. **end_date** - 可选，存储输入中设定的结束日期的数据属性的名称 
 3. **duration** - 可选，存储由输入定义的持续时间的数据属性的名称
 
@@ -126,14 +124,15 @@ gantt.config.lightbox.sections = [
 如果某些属性未指定，控件将采用相关的强制日期属性的值。
 :::
 
+
 ## 切换分区可见性
 
 如果在为灯箱配置该分区时指定 **type:"duration_optional"** 和 **button: true**，就可以切换持续时间分区的可见性：
 
-~~~js
+~~~js {3}
 gantt.config.lightbox.sections = [
-  {name: "description", height: 70, map_to: "text", type: "textarea", focus: true},
-  {name: "time", map_to: "auto", button: true, type: "duration_optional"} /*!*/
+  { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+  { name: "time", map_to: "auto", button: true, type: "duration_optional" }
 ];
 ~~~
 
@@ -164,6 +163,7 @@ gantt.getTask(1);
 
 此功能在需要将任务设为未计划状态或从 UI 直接定义不应在页面上显示基线的任务时非常有用。请查看相关示例：
 
-**相关示例** [未计划任务](https://snippet.dhtmlx.com/5/81f51a96d)
+**相关示例**: [未计划任务](https://snippet.dhtmlx.com/5/81f51a96d)
 
-**相关示例** [基线](https://snippet.dhtmlx.com/6qvjoa7i)
+**相关示例**: [基线](https://snippet.dhtmlx.com/6qvjoa7i)
+

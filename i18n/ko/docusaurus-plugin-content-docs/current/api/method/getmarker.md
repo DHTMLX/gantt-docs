@@ -25,7 +25,7 @@ description: "마커의 객체를 가져옵니다"
 const todayMarker = gantt.addMarker({
     start_date: new Date(),
     css: "today",
-    text:"Now"
+    text:"Now",
     title:date_to_str( new Date())
 });
 gantt.getMarker(todayMarker); //->{css:"today", text:"Now", id:...}

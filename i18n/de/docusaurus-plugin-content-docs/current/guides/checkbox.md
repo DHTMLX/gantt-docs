@@ -13,25 +13,27 @@ Zum Beispiel ist es nützlich für:
 
 ![Kontrollkästchen-Steuerung](/img/checkbox_control.png)
 
-[Kontrollkästchen-Steuerung](https://docs.dhtmlx.com/gantt/samples/05_lightbox/02_checkbox.html)
+
+**Verwandtes Beispiel**: [Kontrollkästchen-Steuerung](https://docs.dhtmlx.com/gantt/samples/05_lightbox/02_checkbox.html)
+
 
 - Wechseln zwischen dem Split-Modus und dem Baum-Modus für geteilte Aufgaben
 
 ![Split-Aufgaben-Checkbox](/img/split_task_checkbox.png)
 
 
-~~~js
+~~~js {3-5}
 gantt.config.lightbox.project_sections = [
-    {name: "description", height: 70, map_to: "text", type: "textarea", focus: true},
-    {name: "split", type:"checkbox", map_to: "render", options:[    /*!*/
-        {key:"split", label:"Split Task"}                            /*!*/                        
-    ]},                                                                /*!*/
-    {name: "time", type: "duration", readonly: true, map_to: "auto"}
+    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    { name: "split", type: "checkbox", map_to: "render", options: [
+        { key: "split", label: "Split Task" }
+    ] },
+    { name: "time", type: "duration", readonly: true, map_to: "auto" }
 ];
 ~~~
 
 
-[Split task](https://docs.dhtmlx.com/gantt/samples/04_customization/11_split_task.html)
+**Verwandtes Beispiel**: [Split task](https://docs.dhtmlx.com/gantt/samples/04_customization/11_split_task.html)
 
 
 ## Initialization
@@ -40,15 +42,15 @@ Um das **Kontrollkästchen**-Steuerelement zum Lightbox hinzuzufügen, folgen Si
 
 1) Fügen Sie dem Lightbox-Konfigurations-Block eine Sektion hinzu:
 
-~~~js
+~~~js {6}
 var opts = [
-    {key:"split", label:"Split Task"}                                        
+    { key: "split", label: "Split Task" }
 ];
 
 gantt.config.lightbox.sections = [
-    {name: "description", height: 70, map_to: "text", type: "textarea", focus: true},
-    {name: "split", type:"checkbox", map_to: "render", options:opts},            /*!*/
-    {name: "time", type: "duration", readonly: true, map_to: "auto"}
+    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    { name: "split", type: "checkbox", map_to: "render", options: opts },
+    { name: "time", type: "duration", readonly: true, map_to: "auto" }
 ];
 ~~~
 
@@ -57,9 +59,8 @@ gantt.config.lightbox.sections = [
 ~~~js
 gantt.locale.labels.section_split = "Display";
 ~~~
-  
 
-[Split task](https://docs.dhtmlx.com/gantt/samples/04_customization/11_split_task.html)
+**Verwandtes Beispiel**: [Split task](https://docs.dhtmlx.com/gantt/samples/04_customization/11_split_task.html)
 
 
 ## Eigenschaften
@@ -83,9 +84,9 @@ Im Allgemeinen, um Werte für das **Kontrollkästchen**-Steuerelement festzulege
 
 ~~~js
 gantt.config.lightbox.sections = [
-    {name: "split", type:"checkbox", map_to: "render", options:[
-        {key:"split", label:"Split Task"}
-    ]}                                                                
+    { name: "split", type: "checkbox", map_to: "render", options: [
+        { key: "split", label: "Split Task" }
+    ] }
 ];
 ~~~
 
@@ -93,3 +94,4 @@ Elemente im Parameter [options](api/config/lightbox.md) haben 2 Pflicht-Eigensch
 
 - **key** - (*string*) die Option-ID
 - **label** - (*string*) die Options-Bezeichnung
+

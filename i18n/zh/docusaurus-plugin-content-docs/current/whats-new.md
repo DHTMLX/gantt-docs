@@ -9,6 +9,23 @@ sidebar_label: "更新日志"
 从较早版本更新？请参阅 [迁移指南](migration.md) 了解所需变更和更新步骤。
 :::
 
+## 10.1.2
+
+<span class='release_date'>2026年12月18日。缺陷修复版本</span>
+
+### 更新
+
+- 新增采用 MIT 许可的 [用于 React、Vue 和 Angular 的 Community 版封装](guides/editions-comparison.md#wrappers)
+- PRO 版和私有评估版封装现在会将匹配的 Gantt 核心库作为依赖项安装。公开的 npm 试用版仍内置核心库。请参阅 [封装迁移说明](migration.md#wrapper-core-dependency)
+
+### 修复
+
+- 修复即使指针停留在同一任务上，水平滚动也会隐藏 [工具提示](guides/tooltips.md) 的问题
+- 修复 React Gantt 在 Gantt 移除 [external_render](api/config/external_render.md) 门户的容器后仍保留这些门户的问题
+- 修复首次渲染后添加的 [任务图层](api/method/addtasklayer.md) 或 [链接图层](api/method/addlinklayer.md) 在下一次调用 `gantt.render()` 之前一直不可见的问题
+- 修复当指针离开 Gantt 容器或浏览器窗口时工具提示仍然可见的问题
+- 通过避免多余的链接重绘，加快启用 [自动排程](guides/auto-scheduling.md) 和 [DataProcessor](api/other/dataprocessor.md) 时的任务编辑速度
+
 ## 10.1.1
 
 <span class='release_date'>2026年12月2日。缺陷修复版本</span>
@@ -181,10 +198,12 @@ sidebar_label: "更新日志"
 - 修复对没有链接的任务不触发 [onBeforeTaskAutoSchedule](api/event/onbeforetaskautoschedule.md) 事件的问题，因此它们无法在排程中被排除
 - 修复 Start-to-Finish 和 Start-to-Start 链路的总松弛时间（Total Slack）及关键路径计算错误
 - 修复当前驱任务被负滞后链接使后继任务提前完成时，前驱未被高亮为关键路径的问题
+- 修复在禁用 [自动排程](guides/auto-scheduling.md) 且后继任务早于其前驱任务结束时，未为前驱任务计算 [关键路径](guides/critical-path.md) 的问题
 - 修复当项目仅包含单个父任务且无子任务时，`getTotalSlack` 抛出的 `invalid end_date argument` 错误
 - 修复当子任务具有 ASAP 行为且同级存在 MSO/MFO 约束、父项目通过 Finish-to-Finish 或 Start-to-Finish 链接连接时，在每次 Auto Scheduling 运行中子任务在日期之间来回跳动的问题
 - 修复启用 auto_scheduling_compatibility 时，Auto Scheduling 仍对 MSO/MFO 任务应用约束逻辑的问题
 - 修复当其链接使用的负滞后大于后继任务的持续时间且父项目通过 Finish-to-Finish 或 Start-to-Finish 链接连接时，相关子任务的排程不正确的问题
+- 修复在链接更改后重新排程父项目时，已链接子项目中各子任务的相对位置未被保留的问题
 
 其他修复：
 
@@ -428,7 +447,7 @@ sidebar_label: "更新日志"
 - 防止在将 `parent` 属性类型从数字更改为字符串后，任务错误地移动到分支底部
 - 通过调整靠近滚动条的调整器改善滚动条行为
 - 确保在 [gantt.batchUpdate](api/method/batchupdate.md) 内添加任务时，[resource assignments](guides/resource-management.md#managingresourceassignments) 保持不变
-- 修复 [infinite scale](guides/configuring-time-scale.md#wuxiangundong) 拖拽操作导致任务消失的问题
+- 修复 [infinite scale](guides/configuring-time-scale.md#infinite-scroll) 拖拽操作导致任务消失的问题
 - 确保多次解析数据后 [lightbox](guides/default-edit-form.md) 能正确显示资源名称
 - 修复在使用 [duration_step](api/config/duration_step.md) 配置时，[`getClosestWorkTime`](api/method/getclosestworktime.md) 计算日期不正确的问题
 - 允许取消 [onColumnDragMove](api/config/reorder_grid_columns.md) 事件
@@ -474,7 +493,7 @@ sidebar_label: "更新日志"
 - 防止通过 lightbox 更新时 [resource assignment](guides/resource-management.md#managingresourceassignments) 被移除
 - 修复在 [resource_cell_value](api/template/resource_cell_value.md) 中，启用 [resource_render_empty_cells](api/config/resource_render_empty_cells.md) 时非工作日任务数组为空的问题
 - 修正点击 [lightbox](guides/default-edit-form.md) 区域内嵌按钮时报错的问题
-- 确保 [resource panel](guides/resource-management.md#resourceviewpanel) 与 [zoom levels](guides/zooming.md#neizhisuofangmokuai) 保持同步
+- 确保 [resource panel](guides/resource-management.md#resourceviewpanel) 与 [zoom levels](guides/zooming.md#built-in-zooming-module) 保持同步
 - 防止 [Inline Editors](guides/inline-editors-ext.md) 事件在 [reinitializing](api/method/init.md) Gantt 或 [resetting the layout](api/method/resetlayout.md) 后丢失
 - 修复 [redoing](guides/undo-redo.md) 更改后未恢复展开状态的问题
 
@@ -507,7 +526,7 @@ sidebar_label: "更新日志"
 - 修复了启用 [smart_rendering](api/config/smart_rendering.md) 时，拖动链接位置错误的回归问题
 - 修复了 [lightbox](guides/default-edit-form.md) 的 [Resource Control](guides/resources.md) 超出容器范围的回归问题
 - 修正了自定义 CSS 高亮最后一行时，[time scale](guides/configuring-time-scale.md) 单元格底部边框缺失的问题
-- 修复了禁用 [smart_scales](api/config/smart_scales.md) 时 [sticky labels](guides/configuring-time-scale.md#nianxingbiaoqian) 行为不正确的问题
+- 修复了禁用 [smart_scales](api/config/smart_scales.md) 时 [sticky labels](guides/configuring-time-scale.md#sticky-labels) 行为不正确的问题
 - 解决了右键点击后 Gantt 继续[垂直拖动](api/config/order_branch.md)任务的问题
 - 修复了调用 [resetLayout](api/method/resetlayout.md) 后，[S-Curve Overlay](guides/baselines.md#extra-overlay-for-the-chart) 插件功能失效的问题
 - 防止 [predecessor editor](guides/inline-editing.md#types-of-editors) 创建重复链接
@@ -529,13 +548,13 @@ sidebar_label: "更新日志"
 - 新增[暗色皮肤](guides/skins.md#darkskin)
 - 内置支持 [baselines](guides/inbuilt-baselines.md)
 - 现在支持[手动安排的汇总任务](guides/custom-projects-dates.md)
-- [时间刻度的粘性标签](guides/configuring-time-scale.md#nianxingbiaoqian)
+- [时间刻度的粘性标签](guides/configuring-time-scale.md#sticky-labels)
 
 ### 更新
 
 - 更新了 [Terrace skin](guides/skins.md#terraceskin)
 - 新增了 [deadlines](guides/inbuilt-baselines.md#deadlines-and-constraints) 的默认显示
-- 新增了 [task constraints](guides/inbuilt-baselines.md#taskconstraints) 的默认显示
+- 新增了 [task constraints](guides/inbuilt-baselines.md#task-constraints) 的默认显示
 - [皮肤源文件](guides/custom-skins.md) 现已包含在包内
 - [Undo 插件](guides/undo-redo.md) 增加了 `setUndoStack` 和 `setRedoStack` 方法，用于管理撤销/重做栈
 - 支持通过 npm [安装 Gantt 专业版](guides/installation.md)
@@ -668,7 +687,7 @@ sidebar_label: "更新日志"
 
 ### 修复
 
-- 修复了 [DataProcessor](guides/server-side.md#resources_crud) 未跟踪 [资源数据存储](guides/resource-management.md#shiyongziyuanshitumianban) 变更的问题
+- 修复了 [DataProcessor](guides/server-side.md#resources_crud) 未跟踪 [资源数据存储](guides/resource-management.md#working-with-resource-view-panel) 变更的问题
 - 解决了在禁用 [process_resource_assignments](api/config/process_resource_assignments.md) 配置后拖动任务发生的错误
 - 修复了以分钟为单位减去日期时，[gantt.calculateEndDate](api/method/calculateenddate.md) 工作不正确的问题
 - 对含有 [可见性分组](guides/layout-config.md#kejianxingfenzu) 的布局进行了小幅性能提升
@@ -723,7 +742,7 @@ sidebar_label: "更新日志"
 - 资源管理更新:
     - 资源和资源分配现在可以[与数据一起加载](guides/supported-data-formats.md#json)
     - 可通过 [DataProcessor](guides/server-side.md#resources_crud) 捕获资源和资源分配的变更
-    - 使用 [资源面板](guides/resource-management.md#shiyongziyuanshitumianban) 所需的样板代码减少
+    - 使用 [资源面板](guides/resource-management.md#working-with-resource-view-panel) 所需的样板代码减少
 - 分组任务功能现在可以保留组内原始甘特树结构:
     - [groupBy()](api/method/groupby.md) 方法新增 **save_tree_structure** 参数
 - [空状态界面](guides/empty-state-screen.md):
@@ -890,8 +909,8 @@ sidebar_label: "更新日志"
 - 修复了[总浮动](api/method/gettotalslack.md)值计算不正确的问题
 - 提升了[总浮动](guides/critical-path.md#gettingfreeandtotalslack)计算的性能
 - 修复了[Material](guides/skins.md#materialskin)皮肤下[lightbox](guides/edit-form.md)的样式问题
-- 修复了[Zoom 插件](guides/zooming.md#neizhisuofangmokuai)的问题，该问题导致在[gantt.init](api/method/init.md)之后调用[zoom.init](guides/zoom.md)方法无法生效
-- 修复了将[inherit_calendar](guides/working-time.md#assigningcalendartoproject)配置与[gantt.groupBy](guides/grouping.md)方法一起使用时产生的脚本错误
+- 修复了[Zoom 插件](guides/zooming.md#built-in-zooming-module)的问题，该问题导致在[gantt.init](api/method/init.md)之后调用[zoom.init](guides/zoom.md)方法无法生效
+- 修复了将[inherit_calendar](guides/working-time.md#assigning-calendar-to-project)配置与[gantt.groupBy](guides/grouping.md)方法一起使用时产生的脚本错误
 - 修复了在激活[placeholder task](api/config/placeholder_task.md)时，通过[gantt.batchUpdate](api/method/batchupdate.md)添加任务会抛出脚本错误的问题
 - 修复了允许[placeholder task](api/config/placeholder_task.md)被排序、重新排序或接受子任务的问题
 - 修复了[网格列](guides/specifying-columns.md)尺寸不正确的问题
@@ -1595,7 +1614,7 @@ sidebar_label: "更新日志"
 
 - 可为 dhtmlxGantt [所有元素创建提示](guides/tooltips.md#tooltipsfordifferentelements)
 - [dataProcessor 路由选项](guides/server-side.md#customrouting)
-- [项目级工作日历](guides/working-time.md#assigningcalendartoproject)（PRO）
+- [项目级工作日历](guides/working-time.md#assigning-calendar-to-project)（PRO）
 - 支持以 ES6 模块方式 [导入 dhtmlxGantt](guides/initializing-gantt-chart.md#moduleimport)
 
 ## 6.0.7

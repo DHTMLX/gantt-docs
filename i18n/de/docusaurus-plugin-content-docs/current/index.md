@@ -52,8 +52,8 @@ Sie können DHTMLX Gantt als Vanilla-JavaScript-Widget verwenden oder in ein mod
 
 React, Angular und Vue unterstützen zwei Integrationsansätze:
 
-- Offizielle [React Gantt](integrations/react/quick-start.md), [Angular Gantt](integrations/angular/quick-start.md) und [Vue Gantt](integrations/vue/quick-start.md) Wrappers (empfohlen für PRO- und Evaluierungsprojekte)
-- Direkte Integration der Kern-JavaScript-Gantt-Komponente mit [React](integrations/react/js-gantt-react.md), [Angular](integrations/angular/js-gantt-angular.md), [Vue](integrations/vue/js-gantt-vue.md) (Community-Edition)
+- Offizielle [React Gantt](integrations/react/quick-start.md), [Angular Gantt](integrations/angular/quick-start.md) und [Vue Gantt](integrations/vue/quick-start.md) Wrapper für Community-, Evaluierungs- und PRO-Projekte. Die Community-Pakete sind `@dhtmlx/react-gantt-community`, `@dhtmlx/vue-gantt-community` und `@dhtmlx/angular-gantt-community`.
+- Direkte Integration der Kern-JavaScript-Gantt-Komponente mit [React](integrations/react/js-gantt-react.md), [Angular](integrations/angular/js-gantt-angular.md), [Vue](integrations/vue/js-gantt-vue.md)
 
 ## Live-Demos
 

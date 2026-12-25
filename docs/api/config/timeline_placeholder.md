@@ -36,19 +36,19 @@ or if the rows with tasks don't fill the whole timeline:
 To highlight columns and cells in the background grid, use the [`timeline_cell_class`](api/template/timeline_cell_class.md) template:
 
 ~~~js
-gantt.templates.timeline_cell_class = function (task, date) (
-    if (!gantt.isWorkTime(( date: date, task: task ))) (
+gantt.templates.timeline_cell_class = function (task, date) {
+    if (!gantt.isWorkTime({ date: date, task: task })) {
         return "weekend";
-    )
-);
+    }
+};
 ~~~
 
 For background rows, a temporary task object will be added to the template. The object can be identified by its id:
 
 ~~~js
-if(task.id === "timeline_placeholder_task")(
+if(task.id === "timeline_placeholder_task"){
     ...
-)
+}
 ~~~
 
 ### Related API

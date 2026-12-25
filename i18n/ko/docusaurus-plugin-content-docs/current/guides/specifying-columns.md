@@ -298,10 +298,10 @@ gantt.config.columns = [
 ~~~js
 gantt.config.columns = [
     { name: "constraint_type", align: "center", width: 100, resize: true,
-        editor: constraintTypeEditor, template: (task) => { //template logic }
+        editor: constraintTypeEditor, template: (task) => { /* template logic */ }
     },
     { name: "constraint_date", align: "center", width: 120, resize: true,
-        editor: constraintDateEditor, template: (task) => { //template logic }
+        editor: constraintDateEditor, template: (task) => { /* template logic */ }
     },
     ...
 ];
@@ -486,7 +486,7 @@ gantt.config.columns = [
         onrender: (item, node) => {
             return <DemoButton
                 text="Edit 1"
-                onClick="{()" => alert("Element as React Component")}
+                onClick={() => alert("Element as React Component")}
             />
         }
     }
@@ -556,6 +556,8 @@ gantt.config.layout = {
 ~~~
 
 그리드와 타임라인에 대해 별도의 스크롤바를 표시할 수 있기 때문에 두 스크롤바의 가시성을 동기화시켜두 스크롤바가 동시에 보이거나 숨겨지도록 할 수 있습니다. 
+
+![scrollable_grid](/img/scrollable_grid.png)
 
 다음과 같이 동일한 그룹에 두 스크롤바를 배정하면 됩니다:
 

@@ -92,7 +92,7 @@ Wenn Sie die ID von Link(s) mit einem bestimmten "*target*", "*source*" oder "*t
 ~~~js
 //Suche nach einer Verknüpfung, die von der Aufgabe mit der ID="1" zur Aufgabe mit der ID="2" geht
 var links = gantt.serialize().links;                             //gibt alle Verknüpfungen zurück
-for(var i="0;i<links.length;" i++){                              //geht über alle Verknüpfungen
+for(var i=0;i<links.length; i++){                              //geht über alle Verknüpfungen
    if ( (links[i].source == 1) && (links[i].target == 2) )
        var linkId = links[i].id;
 };

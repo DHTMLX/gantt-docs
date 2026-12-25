@@ -1,38 +1,43 @@
---- 
+---
 title: React Gantt Überblick
 sidebar_label: Überblick
-description: "Übersicht der offiziellen React-Hülle: Funktionen, Props, Thematisierung, Ereignisse und Zugriff auf die zugrunde liegende Gantt-API" 
---- 
+description: "Übersicht über den offiziellen React-Wrapper: Funktionen, Props, Theming, Ereignisse und Zugriff auf die zugrunde liegende Gantt-API"
+
+---
 
 # React Gantt Überblick
 
 :::note
-React Gantt ist verfügbar unter [Commercial-, Enterprise- und Ultimate-Lizenzen](https://dhtmlx.com/docs/products/licenses.shtml).
-Wenn Sie die kostenlose Community-Edition (v10+) verwenden, eine Legacy GPL-Edition (v9.x und älter) oder die Individual-Edition von Gantt nutzen, lesen Sie bitte den [Erste Schritte](integrations/react/js-gantt-react.md) Artikel für React.
+Der PRO-Wrapper ist unter [Commercial-, Enterprise- und Ultimate-Lizenzen](https://dhtmlx.com/docs/products/licenses.shtml) verfügbar.
+Für Community (MIT) siehe die [Tabelle zur Wrapper-Verfügbarkeit](guides/editions-comparison.md#wrappers). Wenn Sie eine Legacy-GPL-Edition (v9.x und älter) oder die Individual-Edition von Gantt nutzen, lesen Sie bitte den Artikel [Erste Schritte](integrations/react/js-gantt-react.md) für React.
 :::
 
-## Übersicht
+## Übersicht {#overview}
 
-DHTMLX Gantt ist eine reine JavaScript-Komponente, die in jeder Browserumgebung funktionieren kann. Die kommerzielle und höherwertige Editionen von Gantt beinhalten eine **React Gantt**-Komponente, die DHTMLX Gantt kapselt und Ihnen erlaubt, sie nativ mit React zu verwenden.
+DHTMLX Gantt ist eine reine JavaScript-Komponente, die in jeder Browserumgebung funktionieren kann. Die Commercial-Edition und höhere Editionen von Gantt beinhalten eine **React Gantt**-Komponente, die DHTMLX Gantt kapselt und Ihnen erlaubt, sie nativ mit React zu verwenden.
 
-Der Wrapper ermöglicht es, ein voll funktionsfähiges Gantt-Diagramm in Ihren React-Anwendungen zu erstellen, basierend auf dem vertrauten Props/State-Modell. Hinter den Kulissen verwaltet er eine Standard-DHTMLX-Gantt-Instanz und übersetzt Ihre React-Props (wie Tasks und Config) in die entsprechenden Gantt-Initialisierungs- und Datenstrukturen.
+Der Wrapper ermöglicht es, ein voll funktionsfähiges Gantt-Diagramm in Ihren React-Anwendungen zu erstellen, basierend auf dem vertrauten Props/State-Modell. Hinter den Kulissen verwaltet er eine Standard-DHTMLX-Gantt-Instanz und übersetzt Ihre React-Props (wie Aufgaben und Config) in die entsprechenden Gantt-Initialisierungs- und Datenstrukturen.
 
 **Kernfunktionen**
 
-- Deklarative Datenverwaltung: Übergeben Sie ein Array von Tasks, Verbindungen, Ressourcen usw. als Props.
+- Deklarative Datenverwaltung: Übergeben Sie ein Array von Aufgaben, Links, Ressourcen usw. als Props.
 - Konfigurierbar: Ordnen Sie React-Props dem zugrunde liegenden *gantt.config*, *gantt.templates*, *gantt.plugins* usw. zu.
 - Zugriff auf die vollständige Gantt-API: Verwenden Sie eine Ref, um Methoden wie [getTask](api/method/gettask.md), [updateTask](api/method/updatetask.md) oder [addTaskLayer](api/method/addtasklayer.md) aufzurufen.
 - Einfache Anpassung: Verwenden Sie React-Komponenten für Templates, Lightbox-Formulare oder Inline-Editoren.
 
-Wenn Sie neu bei DHTMLX Gantt sind, sehen Sie sich die [DHTMLX Gantt-Dokumentation](guides.md) an, um einen Überblick über Funktionen wie [Work Time Calculation](guides/working-time.md), [Auto Scheduling](guides/auto-scheduling.md), [Resource Management](guides/resource-management.md) und mehr zu erhalten.
+Wenn Sie neu bei DHTMLX Gantt sind, sehen Sie sich die [DHTMLX Gantt-Dokumentation](guides.md) an, um einen Überblick über Funktionen wie [Arbeitszeitberechnung](guides/working-time.md), [Auto-Scheduling](guides/auto-scheduling.md), [Ressourcenverwaltung](guides/resource-management.md) und mehr zu erhalten.
 
-:::tip AI-gestützte Entwicklung
-Wenn Sie einen KI-Codierungsassistenten verwenden, kann die [DHTMLX React Gantt-Agentenkompetenz](integrations/ai-tools/agent-skills.md#available-skills) dabei helfen, korrekte Integrationsmuster zu befolgen und häufige Fehler zu vermeiden. Für eine Echtzeit-API-Referenz verbinden Sie den [DHTMLX MCP-Server](integrations/ai-tools/mcp-server.md).
+
+:::tip KI-gestützte Entwicklung
+Wenn Sie einen KI-Codierungsassistenten verwenden, kann der [DHTMLX React Gantt Agent-Skill](integrations/ai-tools/agent-skills.md#available-skills) dabei helfen, korrekte Integrationsmuster zu befolgen und häufige Fehler zu vermeiden. Für eine Echtzeit-API-Referenz verbinden Sie den [DHTMLX MCP-Server](integrations/ai-tools/mcp-server.md). Für die Generierung mit Lovable siehe den [Lovable-KI-Leitfaden](integrations/ai-tools/lovable-ai.md) und den [React Gantt Lovable Starter](https://github.com/DHTMLX/react-gantt-lovable-starter).
 :::
 
-## Installation und NPM-Zugang
 
-Für aktuelle Installationsanweisungen sowohl für die Evaluations- als auch die Professional-Builds, einschließlich der Konfiguration des npm-Registrys und Offline-Beispielen, siehe die [Installationsanleitung](integrations/react/installation.md).
+## Installation und NPM-Zugang {#installation-and-npm-access}
+
+Für aktuelle Installationsanweisungen für die Community-, Evaluations- und Professional-Builds, einschließlich der Konfiguration der npm-Registry und Offline-Beispielen, siehe die [Installationsanleitung](integrations/react/installation.md).
+
+Das Community-Paket (`@dhtmlx/react-gantt-community`) installiert `dhtmlx-gantt`. Der PRO-Wrapper installiert `@dhx/gantt`. Die öffentliche npm-Testversion enthält den Core.
 
 Sobald Sie das Paket installiert haben, können Sie den Wrapper in Ihrem React-Code wie folgt importieren:
 
@@ -46,13 +51,13 @@ import ReactGantt from '@dhx/react-gantt';
 import '@dhx/react-gantt/dist/react-gantt.css';
 ~~~
 
-## Versionsanforderungen
+## Versionsanforderungen {#version-requirements}
 
 - React `v18.0.0` oder neuer
 
-## Grundlegende Verwendung
+## Grundlegende Verwendung {#basic-usage}
 
-Hier ist ein minimales Beispiel, das zeigt, wie man den Gantt-Diagramm importiert und rendert:
+Hier ist ein minimales Beispiel, das zeigt, wie man das Gantt-Diagramm importiert und rendert:
 
 ~~~jsx
 import { useState } from 'react';
@@ -112,7 +117,8 @@ export const demoData = {
   ]
 };
 export {demoData};
-~~~ 
+~~~
+
 
 ## Bindung von Daten {#bindingdata}
 
@@ -123,15 +129,17 @@ Der **React Gantt**-Wrapper bietet flexible Wege zum Laden und Speichern von Dat
 
 Beide Ansätze sind gültig, aber wählen Sie einen aus und verfolgen Sie ihn konsequent, um unerwartetes Verhalten zu vermeiden.
 
+Wenn Sie extern verwaltete Daten typisieren (Store-Zustand, API-Antworten, anfängliche Daten), verwenden Sie `SerializedTask` für Aufgaben und `SerializedLink` für Links. Diese Typen akzeptieren Datumswerte als Zeichenfolgen und schließen die internen Eigenschaften von Gantt aus. Verwenden Sie `Task` und `Link` nur für Daten innerhalb von Gantt-Ereignis-Handlern, wo Gantt die Werte bereits geparst hat.
+
 :::info Auf der Suche nach einer tieferen Erklärung?
 
 Dieser Abschnitt bietet eine grobe Übersicht über die beiden Bindungsmodelle.
-Für eine detailliertere Anleitung, einschließlich vollständiger Beispiele, siehe [React state as the source of truth](integrations/react/state/state-management-basics.md#reactstateasthesourceoftruth).
+Für eine detailliertere Anleitung, einschließlich vollständiger Beispiele, siehe [](integrations/react/state/state-management-basics.md).
 :::
 
-### React (oder ein Zustandsmanager) als Quelle der Wahrheit
+### React (oder ein Zustandsmanager) als Quelle der Wahrheit {#react-or-a-state-manager-as-the-source-of-truth}
 
-In diesem Muster erhält **ReactGantt** alle Task-/Link-Daten über Props (aus `useState`, Redux, Zustand, usw.). Jedes Mal, wenn der Benutzer Tasks oder Links im Diagramm ändert, ruft Gantt den Callback `data.save` auf. In diesem Callback aktualisieren Sie Ihren Anwendungszustand. Wenn sich der Zustand ändert, rendert React **ReactGantt** neu, und die Gantt-Instanz wird mit den neuesten Daten synchronisiert.
+In diesem Muster erhält **ReactGantt** alle Aufgaben- und Link-Daten über Props (aus `useState`, Redux, Zustand, usw.). Jedes Mal, wenn der Benutzer Aufgaben oder Links im Diagramm ändert, ruft Gantt den Callback `data.save` auf. In diesem Callback aktualisieren Sie Ihren Anwendungszustand. Wenn sich der Zustand ändert, rendert React **ReactGantt** neu, und die Gantt-Instanz wird mit den neuesten Daten synchronisiert.
 
 ~~~tsx
 import { useMemo, useState } from 'react';
@@ -184,9 +192,9 @@ export function MyGanttApp({ initialTasks, initialLinks }: {
 }
 ~~~
 
-Diese Vorgehensweise macht Ihren React-(oder globalen) Zustand zur einzigen Quelle der Wahrheit. Er funktioniert natürlich mit Zustandsmanagern wie Redux Toolkit, Zustand, MobX, Jotai, XState oder Valtio – Sie ersetzen einfach `useState` durch Ihre Store-Hooks/Selectoren und verlagern die Aktualisierungslogik in den Store.
+Diese Vorgehensweise macht Ihren React-(oder globalen) Zustand zur einzigen Quelle der Wahrheit. Sie funktioniert ganz selbstverständlich mit Zustandsmanagern wie Redux Toolkit, Zustand, MobX, Jotai, XState oder Valtio – Sie ersetzen einfach `useState` durch Ihre Store-Hooks/Selektoren und verlagern die Aktualisierungslogik in den Store.
 
-Für weitere Beispiele (einschließlich Integrationen mit bestimmten Managern) siehe [React state as the source of truth](integrations/react/state/state-management-basics.md#reactstateasthesourceoftruth).
+Für weitere Beispiele (einschließlich Integrationen mit bestimmten Managern) siehe [React-State als Quelle der Wahrheit](integrations/react/state/state-management-basics.md#reactstateasthesourceoftruth).
 
 #### Zeilenreihenfolge des Arrays tasks {#taskorder}
 
@@ -211,9 +219,9 @@ Beachten Sie Folgendes:
 - Eine Zeilenreihenfolge, die der Benutzer im Diagramm herstellt und die die Anwendung nicht in ihr Array übernimmt, bleibt bestehen, bis die Anwendung die Reihenfolge dieses Zweigs in ihrem Array ändert. Beispiele sind Drag-and-drop mit der Konfiguration [order_branch](api/config/order_branch.md) oder Sortieren mit [sort()](api/method/sort.md) bzw. per Klick auf eine Spaltenüberschrift im Grid. Drag-and-drop mit `order_branch` funktioniert mit dem Standardwert. Verwenden Sie `"never"` nur, wenn das Diagramm und nicht das Array die Zeilenreihenfolge bestimmt.
 - React Gantt wendet die Reihenfolge mit [sort()](api/method/sort.md) an, daher wird das Ereignis [onAfterSort](api/event/onaftersort.md) ausgelöst, wenn sich die Reihenfolge ändert. Die Umordnung löst die Ereignisse [onBeforeTaskMove](api/event/onbeforetaskmove.md) und [onAfterTaskMove](api/event/onaftertaskmove.md) nicht aus, wird nicht über `data.save` oder `data.batchSave` gesendet und nicht zum Undo-Verlauf hinzugefügt.
 
-### Gantt als Quelle der Wahrheit
+### Gantt als Quelle der Wahrheit {#gantt-as-the-source-of-truth}
 
-In diesem Ansatz behält **Gantt selbst** die autoritative Kopie der Daten. Sie initialisieren oder laden Tasks und Links weiterhin (über Props oder URLs), doch sobald das Diagramm läuft, kümmert sich Gantt intern um Änderungen und leitet Aktualisierungen an Ihr Backend oder einen benutzerdefinierten Handler weiter, ohne bei jedem Bearbeiten den React-State zu durchlaufen.
+In diesem Ansatz behält **Gantt selbst** die autoritative Kopie der Daten. Sie initialisieren oder laden Aufgaben und Links weiterhin (über Props oder URLs), doch sobald das Diagramm läuft, kümmert sich Gantt intern um Änderungen und leitet Aktualisierungen an Ihr Backend oder einen benutzerdefinierten Handler weiter, ohne bei jeder Bearbeitung den React-State zu durchlaufen.
 
 ~~~tsx
 import ReactGantt from '@dhtmlx/trial-react-gantt';
@@ -223,7 +231,7 @@ export function GanttTransportExample() {
   return (
     <ReactGantt
       data={{
-        load: '/api/gantt/data',  // Gantt lädt Aufgaben/Verbindungen von diesem Endpunkt
+        load: '/api/gantt/data',  // Gantt lädt Aufgaben/Verknüpfungen von diesem Endpunkt
         save: '/api/gantt/data',  // Gantt sendet Änderungen hierher zurück
       }}
     />
@@ -234,16 +242,17 @@ export function GanttTransportExample() {
 In diesem Modus:
 
 - die lokale Gantt-Instanz bleibt der primäre Inhaber der aktuellen Daten
-- React rendert nicht bei jeder Änderung von Tasks/Links neu
+- React rendert nicht bei jeder Änderung von Aufgaben oder Links neu
 - Bulk-Operationen wie Auto Scheduling sind kostengünstiger, weil sie keine wiederholten React-Updates auslösen.
 
-Wenn Sie dennoch eine Representation von Tasks/Links in React-State halten, seien Sie vorsichtig, Gantts interne State nicht mit veralteten Daten zu überschreiben.
+Wenn Sie dennoch eine Repräsentation von Aufgaben/Links im React-State halten, achten Sie darauf, den internen State von Gantt nicht mit veralteten Daten zu überschreiben.
 
 Für weitere Details siehe [Gantt als Quelle der Wahrheit](integrations/react/state/state-management-basics.md#ganttasthesourceoftruth).
 
 ## Konfiguration & Props {#configuration--props}
 
 Der React-Wrapper akzeptiert die `config`-Prop (zu [gantt.config](api/overview/properties-overview.md) gemappt) und die `templates`-Prop (zu [gantt.templates](api/overview/templates-overview.md) gemappt).
+
 
 ~~~js
 <ReactGantt
@@ -284,7 +293,7 @@ ReactGantt übergibt Gantt eine eigene Kopie jedes `config`-Werts. Die Prop `con
 - Wenn sich `config` ändert, werden nur die geänderten Werte angewendet. Zur Laufzeit geänderte Werte bleiben erhalten: eine geänderte Spaltenbreite, die Skalen der aktuellen Zoomstufe oder ein über `ref.current.instance.config` gesetzter Wert. Um einen solchen Wert zurückzusetzen, setzen Sie ihn auf der Instanz oder übergeben Sie einen geänderten Wert.
 - Eine eingefrorene Klasseninstanz in der `config` einer Layout-Zelle (zum Beispiel ein `formatter` eines Spalteneditors in `config.columns` einer Grid-Zelle) löst weiterhin einen Fehler aus. Legen Sie solche Spalten in `config.columns` ab oder frieren Sie die Instanz nicht ein (in Valtio mit `ref()` umschließen).
 
-### Verwendung von React-Komponenten in Templates
+### Verwendung von React-Komponenten in Templates {#using-react-components-in-templates} 
 
 Wenn Sie Templates in Props angeben, können Sie React-Elemente aus Ihren Template-Funktionen zurückgeben:
 
@@ -303,7 +312,7 @@ function PriorityBadge({ priority }) {
 ~~~
 
 :::note
-Internally manipuliert DHTMLX Gantt das DOM auf nicht-React-Weise. Wenn Sie React-Komponenten aus Templates zurückgeben, werden sie über Portale in Hindernissen von Gantt in das HTML eingebettet. Beachten Sie, dass bei großen Datensätzen das Rendern komplexer React-Komponenten die Leistung beeinflussen kann.
+Intern manipuliert DHTMLX Gantt das DOM auf eine Weise, die nicht dem React-Ansatz entspricht. Wenn Sie React-Komponenten aus Templates zurückgeben, werden sie über Portale in das HTML von Gantt eingebettet. Beachten Sie, dass bei großen Datensätzen das Rendern komplexer React-Komponenten die Leistung beeinflussen kann.
 :::
 
 Sie können viele Aspekte mithilfe von Templates überschreiben:
@@ -311,13 +320,13 @@ Sie können viele Aspekte mithilfe von Templates überschreiben:
 - [task_text](api/template/task_text.md), [task_class](api/template/task_class.md) für die Balken
 - [Formatierung der Skala](guides/configuring-time-scale.md#dateformat) für Timeline-Header
 - [Spalten-Templates](guides/specifying-columns.md#datamappingandtemplates) für die linken Grid-Zellen
-- und vieles mehr. Bitte beachten Sie die verfügbaren Guides (guides.md) zu Gantt
+- und vieles mehr. Weitere Informationen finden Sie in den [verfügbaren Guides](guides.md) zu Gantt
 
 Die vollständige Liste der von React Gantt unterstützten Props finden Sie im folgenden Artikel: [](integrations/react/configuration-props.md)
 
-## Themen & Styling
+## Themen & Styling {#themes--styling}
 
-Gantt wird mit mehreren integrierten Themen ausgeliefert, die über die **theme**-Prop aktiviert werden können und dynamisch gewechselt werden können:
+Gantt wird mit mehreren integrierten Themen ausgeliefert, die über die **theme**-Prop aktiviert und dynamisch gewechselt werden können:
 
 ~~~jsx
 import { useEffect, useRef } from 'react';
@@ -333,10 +342,11 @@ export default function BasicInitDemo() {
     setTheme((prevTheme) => (prevTheme === "terrace" ? "dark" : "terrace"));
   };
 
+
   return (
     <div style={{height: '600px'}}>
       <div>
-        <button onClick={switchTheme}>Theme wechseln</button>
+        <button onClick={switchTheme}>Switch Theme</button>
       </div>
       <ReactGantt
         tasks={tasks}
@@ -348,7 +358,7 @@ export default function BasicInitDemo() {
 }
 ~~~
 
-Detailbeschreibungen der vorhandenen Themen finden Sie in diesem Artikel (this article) [this article](guides/skins.md).
+Detailbeschreibungen der vorhandenen Themen finden Sie in [diesem Artikel](guides/skins.md).
 
 Themen können zusätzlich mit benutzerdefinierten Stilen und durch Überschreiben von CSS-Variablen angepasst werden:
 
@@ -360,11 +370,11 @@ Themen können zusätzlich mit benutzerdefinierten Stilen und durch Überschreib
 }
 ~~~
 
-Für weitere Konfigurationen lesen Sie bitte den Guide [Skins Customization](guides/custom-skins.md).
+Für weitere Konfigurationen lesen Sie bitte den Guide [Anpassung von Skins](guides/custom-skins.md).
 
-## Ersatz des Lightbox
+## Ersatz der Lightbox {#replacing-the-lightbox}
 
-DHTMLX Gantt wird mit einem integrierten, konfigurierbaren Task-Editor namens [Lightbox](guides/default-edit-form.md) geliefert.
+DHTMLX Gantt wird mit einem integrierten, konfigurierbaren Aufgaben-Editor namens [Lightbox](guides/default-edit-form.md) geliefert.
 
 Falls nötig, können Sie ihn durch ein React-basiertes Modal oder eine andere Komponente ersetzen, und zwar auf eine der folgenden Arten:
 
@@ -377,6 +387,7 @@ import React, { useState } from 'react';
 
 export interface CustomLightboxProps {
   data: any;
+  gantt: any;
   onSave: (task: any) => void;
   onCancel: () => void;
   onDelete: () => void;
@@ -384,6 +395,7 @@ export interface CustomLightboxProps {
 
 const CustomLightbox: React.FC<CustomLightboxProps> = ({
   data,
+  gantt,
   onSave,
   onCancel,
   onDelete
@@ -454,15 +466,16 @@ export default function BasicInitDemo() {
 }
 ~~~
 
-### Durch Verwendung des onBeforeLightbox-Ereignisses
+### Durch Verwendung der Ereignis-Prop onBeforeLightbox {#by-using-onbeforelightbox-event-prop}
 
-Für komplexere Szenarien können Sie das [onBeforeLightbox](api/event/onbeforelightbox.md)-Ereignis erfassen (ausgelöst, wenn Lightbox aufgerufen wird) und das Standardverhalten überschreiben:
+Für komplexere Szenarien können Sie das [onBeforeLightbox](api/event/onbeforelightbox.md)-Ereignis erfassen (ausgelöst, wenn die Lightbox aufgerufen wird) und das Standardverhalten überschreiben:
 
 ~~~js
 import { useEffect, useRef } from 'react';
 import ReactGantt from "@dhx/react-gantt";
 import "@dhx/react-gantt/dist/react-gantt.css";
 import { useNavigate } from 'react-router-dom';
+
 
 export default function BasicInitDemo() {
   const ganttRef = useRef<any>(null);
@@ -486,11 +499,11 @@ export default function BasicInitDemo() {
 }
 ~~~
 
-### Durch die Verwendung der JS Gantt-API
+### Durch die Verwendung der JS Gantt-API {#by-using-js-gantt-api}
 
-Bitte beziehen Sie sich auf [Custom Lightbox](guides/custom-edit-form.md) für weitere Details zum Überschreiben oder Erweitern des integrierten Lightbox.
+Weitere Details zum Überschreiben oder Erweitern der integrierten Lightbox finden Sie unter [Benutzerdefinierte Lightbox](guides/custom-edit-form.md).
 
-## Ersatz integrierter Modals
+## Ersatz integrierter Modals {#replacing-built-in-modals}
 
 Die Standard-UI enthält zwei modale Popups:
 
@@ -524,16 +537,17 @@ Beide können über die `modals`-Prop von ReactGantt überschrieben werden:
   }}
   ...
 />
+
 ~~~
 
 Sie können diese Props verwenden, um Ihre benutzerdefinierten Modals zu aktivieren, wann immer Gantt einen Bestätigungsdialog aufruft.
-Durch Aufrufen von `callback()` in den Argumenten wird die Löschung der entsprechenden Aufgabe oder Verknüpfung abgeschlossen. Um die Löschung abzubrechen, schließen Sie einfach das Modal, ohne den Callback aufzurufen.
+Durch Aufrufen des in den Argumenten bereitgestellten `callback()` wird die Löschung der entsprechenden Aufgabe oder Verknüpfung abgeschlossen. Um die Löschung abzubrechen, schließen Sie einfach das Modal, ohne den Callback aufzurufen.
 
-## Verwendung von React-Komponenten im Grid
+## Verwendung von React-Komponenten im Grid {#using-react-components-in-grid}
 
-### In den Headers
+### In den Headern {#in-headers}
 
-Die Eigenschaft `label` einer Grid-Spalte kann entweder ein `string` oder ein `ReactElement` sein. Dadurch können Sie React-basierte Filter, Buttons oder andere UI direkt in den Spaltenkopf einbetten:
+Die Eigenschaft **label** einer Grid-Spalte kann entweder ein `string` oder ein `ReactElement` sein. Dadurch können Sie React-basierte Filter, Buttons oder andere UI direkt in den Spaltenkopf einbetten:
 
 ~~~js
 const config: GanttConfig = {
@@ -543,7 +557,7 @@ const config: GanttConfig = {
     // Einbettung eines React-Elements direkt
     { name: "start_date", label: <DateFilter />, width: 150, 
         align: "center", resize: true },
-    // Alternativ, eine Funktion, die ein React-Element zurückgibt:
+    // Alternativ mit einer Funktion, die ein React-Element zurückgibt:
     { name: "end_date", label: () => <DateFilter />, width: 150, 
         align: "center", resize: true },
     ...
@@ -555,9 +569,9 @@ const config: GanttConfig = {
 
 Wenn der Wrapper ein React-Element im Label oder in einer anderen Template-Eigenschaft erkennt, wird dieses Element mithilfe eines React-Portals in der Header-Zelle des Grids gerendert.
 
-### In Zellen
+### In Zellen {#in-cells}
 
-Grid-Zellen werden durch die Eigenschaft **template** der Spalte definiert. Diese Template-Funktion erhält ein Task-Objekt und muss entweder einen reinen `string` oder ein `ReactElement` zurückgeben:
+Grid-Zellen werden durch die Eigenschaft **template** der Spalte definiert. Diese Template-Funktion erhält ein Aufgabenobjekt und muss entweder einen reinen `string` oder ein `ReactElement` zurückgeben:
 
 ~~~jsx
 import { useRef } from 'react';
@@ -600,11 +614,12 @@ export default function GanttWithGridCells({ handleButtonClick, ganttRef }) {
 }
 ~~~
 
-Indem Sie ein React-Element aus Ihrer Column-Template-Funktion zurückgeben, können Sie in jeder Zelle des Gantt-Grids vollständig interaktive Inhalte erstellen (Buttons, Dropdowns, Badges usw.). Intern wird der Wrapper diese Elemente per Portals in die DOM-Knoten injizieren, die Gantt verwaltet.
+Indem Sie ein React-Element aus Ihrer Column-Template-Funktion zurückgeben, können Sie in jeder Zelle des Gantt-Grids vollständig interaktive Inhalte erstellen (Buttons, Dropdowns, Badges usw.). Intern wird der Wrapper diese Elemente über Portale in die DOM-Knoten injizieren, die Gantt verwaltet.
 
-### In Inline-Editoren
+### In Inline-Editoren {#in-inline-editors}
 
-DHTMLX Gantt unterstützt [Inline-Editing für Grid-Zellen](guides/inline-editing.md). In diesem React-Wrapper können Sie eigene benutzerdefinierte React-Editoren bereitstellen, indem Sie ein Editor-Objekt in der **column**-Config angeben und dann einem Editor-Namen in der `inlineEditors`-Prop eine React-Komponente zuordnen. Siehe das Beispiel unten.
+DHTMLX Gantt unterstützt [Inline-Bearbeitung für Grid-Zellen](guides/inline-editing.md). In diesem React-Wrapper können Sie eigene benutzerdefinierte React-Editoren bereitstellen, indem Sie ein Editor-Objekt in der **column**-Config angeben und dann einem Editor-Namen in der `inlineEditors`-Prop eine React-Komponente zuordnen. Siehe das Beispiel unten.
+
 
 Definieren Sie eine React-basierte Inline-Editor-Komponente:
 
@@ -615,6 +630,7 @@ import React, {
     useImperativeHandle
 } from 'react';
 import { InlineEditorMethods, InlineEditorProps } from '@dhx/react-gantt';
+
 
 const MyInlineEditor = forwardRef<InlineEditorMethods, InlineEditorProps>(
     ({ initialValue, task, save, cancel, ganttInstance }, ref) => {
@@ -683,29 +699,30 @@ function Demo() {
 }
 ~~~
 
-Wenn der Benutzer eine Spaltenzelle doppelt anklickt, zeigt Gantt Ihren Editor-Komponenten direkt an Ort und Stelle an. Der Wrapper ruft intern die Methoden (getValue, setValue, etc.) auf, die Sie über `useImperativeHandle(ref, ...)` freigeben, um sicherzustellen, dass die Gantt-Instanz mit den Änderungen in Ihrer Komponente synchron bleibt.
+Wenn der Benutzer eine Spaltenzelle doppelt anklickt, zeigt Gantt Ihre Editor-Komponente direkt an Ort und Stelle an. Der Wrapper ruft intern die Methoden (getValue, setValue, etc.) auf, die Sie über `useImperativeHandle(ref, ...)` freigeben, um sicherzustellen, dass die Gantt-Instanz mit den Änderungen in Ihrer Komponente synchron bleibt.
 
-Der Wert von `type` des Editor-Objekts muss mit dem Schlüssel in `inlineEditors` übereinstimmen.
+Der Wert von `type` des Editor-Objekts muss mit dem Schlüssel in `inlineEditors` übereinstimmen. 
 
-Die Eigenschaft `map_to` gibt die Eigenschaft des Task-Objekts an, aus der der Editor Werte liest und schreibt. Bitte lesen Sie den Artikel zu [Inline Editing](guides/inline-editing.md) für weitere Details.
+Die Eigenschaft `map_to` gibt die Eigenschaft des Aufgabenobjekts an, aus der der Editor Werte liest und in die er sie schreibt. Bitte lesen Sie den Artikel zur [Inline-Bearbeitung](guides/inline-editing.md) für weitere Details.
 
-Wenn Sie einen Editor implementieren, der mehr als das Speichern eines Wertes in einer Task-Eigenschaft macht – müssen Sie eine erforderliche Logik im **save**-Funktion implementieren und die `map_to`-Option des Eingabefelds auf **"auto"** setzen. In diesem Fall wird die Gantt-Instanz das Task-Objekt nicht ändern, sondern ruft die **save**-Funktion auf, wenn es Zeit ist, die im Editor vorgenommenen Änderungen anzuwenden. Der `initialValue` des Editors wird als `null` übergeben.
+Wenn Sie einen Editor implementieren, der mehr als das Speichern eines Wertes in einer Aufgabeneigenschaft macht, müssen Sie die erforderliche Logik in der **save**-Funktion implementieren und die `map_to`-Option des Eingabefelds auf **"auto"** setzen. In diesem Fall wird die Gantt-Instanz das Aufgabenobjekt nicht ändern, sondern ruft die **save**-Funktion auf, wenn es Zeit ist, die im Editor vorgenommenen Änderungen anzuwenden. Der `initialValue` des Editors wird als `null` übergeben.
 
 :::note
-Beachten Sie, dass Sie Nicht-React-Inline-Editoren über die Eigenschaft [`editor_types`](guides/inline-editing.md#custominlineeditor) der **config**-Eigenschaft definieren können.
- :::
+Beachten Sie, dass Sie Nicht-React-Inline-Editoren über die Eigenschaft [editor_types](guides/inline-editing.md#custominlineeditor) der **config**-Eigenschaft definieren können.
+:::
 
-#### Editor-Komponenten-Eigenschaften
+#### Editor-Komponenten-Eigenschaften {#editor-component-properties}
 
 - <span class="subproperty">**initialValue**</span> - (*any*) - der anfängliche Wert des Editors
-- <span class="subproperty">**task**</span> - (*Task*) - der Task, der bearbeitet wird
-- <span class="subproperty">**save**</span> - (*function*) - teilt dem gantt mit, zu speichern und den Editor zu schließen
-- <span class="subproperty">**cancel**</span> - (*function*) - teilt dem gantt mit, den Editor ohne Speichern zu schließen
+- <span class="subproperty">**task**</span> - (*Task*) - die Aufgabe, die bearbeitet wird
+- <span class="subproperty">**save**</span> - (*function*) - teilt dem Gantt mit, zu speichern und den Editor zu schließen
+- <span class="subproperty">**cancel**</span> - (*function*) - teilt dem Gantt mit, den Editor ohne Speichern zu schließen
 - <span class="subproperty">**ganttInstance**</span> - (*GanttStatic*) - die aktuelle Instanz des zugrunde liegenden Gantt-Objekts
 
-## Filtering
 
-Verwenden Sie die `filter`-Prop, um einen Filter für die Tasks festzulegen, die angezeigt werden sollen:
+## Filtern {#filtering}
+
+Verwenden Sie die `filter`-Prop, um einen Filter für die Aufgaben festzulegen, die angezeigt werden sollen:
 
 ~~~jsx
 const [filter, setFilter] = useState<((task: Task) => boolean) | null>(null);
@@ -724,9 +741,10 @@ return (
     ...
   />
 );
+
 ~~~
 
-Um Ressourcen im [Resource Panel](guides/resource-management.md) zu filtern, verwenden Sie die `resourceFilter`-Prop:
+Um Ressourcen im [Ressourcenpanel](guides/resource-management.md) zu filtern, verwenden Sie die `resourceFilter`-Prop:
 
 ~~~js
 function handleResourceSelectChange(resourceId: string | null) {
@@ -752,6 +770,7 @@ return (
     plugins={{auto_scheduling: true }}
   />
 );
+
 ~~~
 
 ## Arbeitskalender {#working-calendars}
@@ -799,9 +818,10 @@ return (
     />
   </div>
 );
+
 ~~~
 
-Um Arbeitszeit im Gantt-Timeline hervorzuheben oder Arbeitszeitberechnungen durchzuführen, können Sie den bereitgestellten Hook `useWorkTime` verwenden:
+Um Arbeitszeit in der Gantt-Timeline hervorzuheben oder Arbeitszeitberechnungen durchzuführen, können Sie den bereitgestellten Hook `useWorkTime` verwenden:
 
 ~~~jsx
 import ReactGantt, { useWorkTime, Calendar } from "@dhx/react-gantt";
@@ -857,15 +877,15 @@ Alternativ können Sie auf das [innere Gantt-Objekt](#accessingtheunderlyinggant
 
 ## Gruppierung von Aufgaben {#groupingtasks}
 
-Verwenden Sie die `groupTasks`-Prop, um Aufgaben nach einer der Eigenschaften der Aufgabe zu gruppieren:
+Verwenden Sie die `groupTasks`-Prop, um [Aufgaben](guides/grouping.md) nach einer der Eigenschaften der Aufgabe zu gruppieren:
 
 ~~~js
   const [grouping, setGrouping] = useState<GroupConfig | boolean>({
     relation_property: 'status',
     groups:[
-      {id: 1, name: "Neu"},
-      {id: 2, name: "In Bearbeitung"},
-      {id: 3, name: "Fertig"}
+      {id: 1, name: "New"},
+      {id: 2, name: "In Progress"},
+      {id: 3, name: "Done"}
     ],
     group_id: "key",
     group_text: "label"
@@ -887,7 +907,8 @@ Um die Gruppierung zu deaktivieren, setzen Sie `groupTasks` auf `false`:
 setGrouping(false);
 ~~~
 
-## Vertikale Marker im Timeline-Bereich
+
+## Vertikale Marker im Timeline-Bereich {#vertical-markers-in-timeline-area}
 
 [Vertikale Marker](guides/markers.md) können zu **ReactGantt** über die `markers`-Eigenschaft hinzugefügt werden:
 
@@ -895,13 +916,13 @@ setGrouping(false);
   const projectStartMarker = {
     id: "marker1",
     start_date: new Date(2025, 3, 2),
-    text: "Projektstart!",
+    text: "Project start!",
     css: "project-start"
   };
   const projectEndMarker = {
     id: "marker2",
     start_date: new Date(2025, 3, 16),
-    text: "Projektende",
+    text: "Project end",
     css: "project-end"
   };
 
@@ -922,18 +943,18 @@ setGrouping(false);
 ~~~
 
 :::note
-Hinweis: Die **text**-Eigenschaft des Marker-Objekts akzeptiert entweder HTML-String oder React-Element
+Hinweis: Die **text**-Eigenschaft des Marker-Objekts akzeptiert entweder einen HTML-String oder ein React-Element
 :::
 
 ## Zugriff auf die zugrunde liegende Gantt-API {#accessingtheunderlyingganttapi}
 
-In den meisten Fällen reichen die Props von ReactGantt aus, um Ihre Grafik zu konfigurieren. Manchmal benötigen Sie jedoch direkten Zugriff auf die DHTMLX Gantt-API für fortgeschrittene Operationen (z. B. Arbeitszeitberechnungen, gantt.showDate, gantt.unselectTask oder benutzerdefinierte Zoomstufen).
+In den meisten Fällen reichen die Props von ReactGantt aus, um Ihr Diagramm zu konfigurieren. Manchmal benötigen Sie jedoch direkten Zugriff auf die DHTMLX Gantt-API für fortgeschrittene Operationen (z. B. Arbeitszeitberechnungen, gantt.showDate, gantt.unselectTask oder benutzerdefiniertes Zoomen).
 
-### Verwendung eingebauter Hooks
+### Verwendung eingebauter Hooks {#using-built-in-hooks}
 
-ReactGantt bietet sofort einsatzbereite Hooks, die einige Methoden der Gantt-API freischalten. Bitte prüfen Sie den zugehörigen Artikel [](integrations/react/configuration-props.md).
+ReactGantt bietet Hooks für Ereignis-Abonnements, Ressourcenverwaltung, Undo/Redo, Zoom, Auswahl, Datenspeicherzugriff und Berechnungen der Arbeitszeit. Die vollständige API finden Sie in der **[Hooks-Referenz](integrations/react/hooks.md)**.
 
-### Verwendung eines Refs
+### Verwendung einer Ref {#using-a-ref}
 
 Für Fälle, in denen deklarative Props und integrierte Hooks nicht ausreichen, ermöglicht der Wrapper den Zugriff auf die interne Gantt-Instanz über `ref`:
 
@@ -948,8 +969,8 @@ export function DirectRefExample({ tasks, links }) {
     const gantt = ganttRef.current?.instance;
     if (!gantt) return;
 
-    // hier können Sie jede Gantt-API-Methode aufrufen
-    console.log('Alle Tasks:', gantt.getTaskByTime());
+    // hier können Sie JEDE Gantt-API-Methode aufrufen
+    console.log('All tasks:', gantt.getTaskByTime());
     gantt.showDate(new Date());
   }, []);
 
@@ -961,30 +982,32 @@ export function DirectRefExample({ tasks, links }) {
     />
   );
 }
-~~~ 
+~~~
+
 
 Siehe die DHTMLX Gantt [API-Referenz](api/overview/methods-overview.md) für die vollständige Liste der Methoden.
 
-#### Konflikte mit React-Props vermeiden
+#### Konflikte mit React-Props vermeiden {#avoid-conflicts-with-react-props}
 
 - Wenn Sie manuell `gantt.parse({ tasks, links })` oder `gantt.addTask()` in Ihrem Code aufrufen, achten Sie darauf, die React-Props synchron zu halten. Ansonsten könnte beim nächsten Rendern durch React Ihre manuelle Änderung überschrieben werden.
-- Der empfohlene Ansatz ist, sich auf die Wrapper-Props für Tasks und Links zu verlassen oder diese in Ihrem React-State zu verwalten. Lassen Sie dann den Wrapper erneut parsen.
+- Der empfohlene Ansatz ist, sich auf die Wrapper-Props für Aufgaben und Links zu verlassen oder diese in Ihrem React-State zu verwalten. Lassen Sie dann den Wrapper erneut parsen.
 
-## Kompatibilität mit SSR-Frameworks (Next.js, Remix)
+
+## Kompatibilität mit SSR-Frameworks (Next.js, Remix) {#compatibility-with-ssr-frameworks-nextjs-remix}
 
 :::note
-Ab ReactGantt v9.0.12 ist der Wrapper SSR-ready. Sie können ihn in Next.js oder Remix importieren, ohne SSR zu deaktivieren. Falls Sie ältere Versionen verwenden – Sie müssen SSR für jede Route oder Komponente, die ReactGantt verwendet, deaktivieren oder verzögert ausführen.
+Ab ReactGantt v9.0.12 ist der Wrapper SSR-ready. Sie können ihn in Next.js oder Remix importieren, ohne SSR zu deaktivieren. Falls Sie ältere Versionen verwenden, müssen Sie SSR für jede Route oder Komponente, die ReactGantt verwendet, deaktivieren oder verzögert ausführen.
 :::
 
 :::note
 Während des Server-Side-Renderings gibt die Komponente lediglich einen Platzhalter `<div>` aus; das eigentliche Gantt-Markup wird während der clientseitigen Hydration erzeugt.
 :::
 
-#### Next.js
+#### Next.js {#nextjs}
 
 ReactGantt ist SSR-kompatibel, aber Ihre eigene Komponente muss in den meisten realen Szenarien eine Client-Komponente sein.
 
-Sie müssen am Anfang Ihrer Komponente `"use client"` hinzufügen, wann immer Sie einen `ref` verwenden, um auf die Gantt-Instanz zuzugreifen, Ereign handler oder Callbacks zu übergeben, React-Elemente aus Templates zurückzugeben,
+Sie müssen am Anfang Ihrer Komponente `"use client"` hinzufügen, wann immer Sie einen `ref` verwenden, um auf die Gantt-Instanz zuzugreifen, Event-Handler oder Callbacks übergeben, React-Elemente aus Templates zurückgeben, 
 
 Dies ist typischerweise so konfiguriert:
 
@@ -1003,7 +1026,7 @@ export default function GanttPage() {
 }
 ~~~
 
-Wenn Sie legacy-Versionen (v9.0.11 oder älter) verwenden, müssen Sie Ihre ReactGantt-Komponente dynamisch importieren und SSR deaktivieren:
+Wenn Sie Legacy-Versionen (v9.0.11 oder älter) verwenden, müssen Sie Ihre ReactGantt-Komponente dynamisch importieren und SSR deaktivieren:
 
 ~~~jsx
 import dynamic from 'next/dynamic';
@@ -1021,7 +1044,8 @@ export default function GanttPage() {
 }
 ~~~
 
-#### Remix
+
+#### Remix {#remix}
 
 Ab v9.0.12 ist kein `<ClientOnly>`-Wrapper mehr nötig:
 
@@ -1038,6 +1062,7 @@ export default function GanttPage() {
   );
 }
 ~~~
+
 
 Wenn Sie ältere Versionen (v9.0.11 oder älter) verwenden, müssen Sie die Gantt-Komponente nur auf dem Client bedingt rendern:
 
@@ -1060,7 +1085,7 @@ export default function GanttPage() {
 }
 ~~~
 
-## Nächste Schritte
+## Nächste Schritte {#next-steps}
 
-- Für weitere Informationen zur Konfiguration von ReactGantt siehe [dieser Artikel](integrations/react/configuration-props.md)
-- Für fortgeschrittene Nutzung siehe [DHTMLX Gantt-Dokumentation](guides.md)
+- Für weitere Informationen zur Konfiguration von ReactGantt siehe [diesen Artikel](integrations/react/configuration-props.md)
+- Für fortgeschrittene Nutzung siehe die [DHTMLX Gantt-Dokumentation](guides.md)

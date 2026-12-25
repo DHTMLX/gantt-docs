@@ -1024,7 +1024,7 @@ Normally, you won't need to assign these templates for the editable diagram manu
 
 In the example below, a template with editable cells is provided. You can customize it if needed:
 
-**Related sample**: [Customizable resource diagram template](https://snippet.dhtmlx.com/libwuna4?tag="gantt")
+**Related sample**: [Customizable resource diagram template](https://snippet.dhtmlx.com/libwuna4?tag=gantt)
 
 ## Custom styling of resources
 

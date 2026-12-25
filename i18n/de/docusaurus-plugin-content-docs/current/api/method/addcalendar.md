@@ -6,61 +6,104 @@ description: "fügt einen Kalender in das Gantt-Diagramm ein"
 
 # addCalendar
 
-### Description
+### Description {#description}
 
 @short: Fügt einen Kalender in das Gantt-Diagramm ein
 
 @signature: addCalendar: (calendar: CalendarConfig) =\> string
 
-### Parameters
+### Parameters {#parameters}
 
-- `calendar` - (required) *CalendarConfig* - ein Objekt, das die Konfiguration des Kalenders enthält
+- `calendar` - (erforderlich) *CalendarConfig* - ein Objekt, das die Konfiguration des Kalenders enthält
 
-### Returns
+### Returns {#returns}
 - ` calendarId` - (string) - die Kennung des Kalenders
 
-### Example
+### Example {#example}
 
 ~~~jsx
-// Hinzufügen eines bestehenden Kalenders
-var calendarId = gantt.addCalendar(calendar);
+// Hinzufügen eines zuvor erstellten Kalenders
+const calendarId = gantt.addCalendar(calendar);
 
-// Hinzufügen eines Kalenders mit einer neuen Konfiguration
-var calendarId = gantt.addCalendar({
-    id:"custom", // optional
+// Hinzufügen eines Kalenders mit einer neuen Konfiguration (die Eigenschaft "days" ist als Array angegeben)
+const calendarId = gantt.addCalendar({
+    id: "custom", // optional
     worktime: {
         hours: ["8:00-17:00"],
-        days: [ 1, 1, 1, 1, 1, 1 ,1]
+        days: [1, 1, 1, 1, 1, 1, 1]
     }
 });
 
-var calendar = gantt.getCalendar(calendarId);
+// Hinzufügen eines Kalenders mit einer neuen Konfiguration (die Eigenschaft "days" ist als Objekt angegeben)
+const calendarId = gantt.addCalendar({
+    id: "global", // the calendar id is optional
+    worktime: {
+      hours: ["8:00-12:00", "13:00-17:00"], // global work hours for weekdays
+      days: {
+        weekdays: [0, 1, 1, 1, 1, 1, 0],
+        dates: {
+          "2025-04-06": true,  // override work hours for a specific date
+          "2025-04-08": false,
+          "2025-04-09":  ["9:00-15:00"]
+        }
+      },
+      customWeeks: {
+        lastMonthOfTheYear: {
+          from: new Date(2025, 11, 1),
+          to: new Date(2026, 0, 1),
+          hours: ["9:00-13:00"],
+          days: {
+            weekdays: [0, 1, 1, 1, 1, 0, 0],
+            dates: {
+              "2025-12-08": true,
+              "2025-12-09":  false,
+              "2025-12-10":  ["9:00-15:00"]
+            }
+          }
+        }
+      }
+    }
+});
+
+const calendar = gantt.getCalendar(calendarId);
 ~~~
 
-### Related samples
+### Related samples {#related-samples}
 - [Task level calendars](https://docs.dhtmlx.com/gantt/samples/09_worktime/06_task_calendars.html)
 - [Resource level calendars](https://docs.dhtmlx.com/gantt/samples/09_worktime/07_resource_calendars.html)
 - [Different worktimes for different time periods](https://docs.dhtmlx.com/gantt/samples/09_worktime/12_calendar_ranges.html)
 
-### Details
+### Details {#details}
 
 Das Kalender-Konfigurationsobjekt kann die folgenden Eigenschaften enthalten:
 
 - **id?** - (*string | number*) - optional, die Kennung des Kalenders
-- **worktime?** - (*object*) - definiert die Arbeitstage und Arbeitszeiten. Es kann enthalten:
-    - **_hours?_** - (*string[] | number[] | boolean*) - optional, ein Array zur Angabe globaler Arbeitszeiten, die Start- und Endzeiten der Aufgaben definieren
-    - **_days?_** - (*WorkDaysTuple*) - optional, ein Array mit 7 Elementen, die die Wochentage repräsentieren (0 - Sonntag bis 6 - Samstag), wobei 1/true einen Arbeitstag und 0/false einen freien Tag bedeutet
-    - **_customWeeks?_** - (*object*) - optional, ein Objekt, das unterschiedliche Arbeitszeitregelungen für verschiedene Zeiträume definiert. Es besteht aus Schlüssel-Wert-Paaren, wobei der Schlüssel der Name des Zeitraums ist und der Wert ein Objekt mit dessen Eigenschaften.
-        - **_[timespan: string]_** - (*object*) - der Zeitraum mit seinen Arbeitszeiteinstellungen. Der Schlüssel dient als Name des Zeitraums.
-            - **_from_** - (*Date*) - das Anfangsdatum des Zeitraums
-            - **_to_** - (*Date*) - das Enddatum des Zeitraums
-            - **_hours?_** - (*Array&lt;string | number&gt; | boolean*) - optional, ein Array von Arbeitszeitintervallen als 'von'-'bis' Paare. Ein Wert 'false' markiert einen freien Tag, während 'true' (Standard) die Standardzeiten (["8:00-17:00"]) anwendet
-            - **_days?_** - (*WorkDaysTuple | boolean*) - optional, ein Array mit 7 Elementen, die die Wochentage repräsentieren (0 - Sonntag bis 6 - Samstag), wobei 1/true einen Arbeitstag und 0/false einen freien Tag anzeigt.
+- **worktime?** - (*object*) - ein Objekt, das die Arbeitszeit in Tagen und Stunden festlegt. Es kann Folgendes enthalten:
+- **_hours?_** - (*string[] | number[] | boolean*) - optional, ein Array zur Angabe globaler Arbeitszeiten, die Start- und Endzeiten der Aufgaben definieren
+- **_days?_** - (*WorkDaysTuple* | *object*) - optional, es kann sein:
+    -  entweder ein Array mit den 7 Wochentagen (von 0 - Sonntag bis 6 - Samstag), wobei 1/true einen Arbeitstag und 0/false einen freien Tag bedeutet
+    - oder ein Objekt, das Wochentage und Datumsangaben enthält. Es kann enthalten:
+        - **_weekdays?_** - (*WorkDaysTuple*) - optional, ein Array mit 7 Elementen, die die Wochentage repräsentieren (0 - Sonntag bis 6 - Samstag), wobei 1/true einen Arbeitstag und 0/false einen freien Tag bedeutet
+        - **_dates?_** - (*object*) optional, ein Objekt mit Arbeitszeiteinstellungen für bestimmte Daten. Das Objekt kann mehrere Schlüssel-Wert-Paare enthalten, wobei:
+            - der Schlüssel ein als Zeichenkette angegebenes Datum ist 
+            - der Wert entweder ein Array von Arbeitsstunden als 'von'-'bis' Paare oder ein Boolean ist (ein Wert 'false' markiert einen freien Tag, 'true' wendet die Standardzeiten (["8:00-17:00"]) an)
+- **_customWeeks?_** - (*object*) - optional, ein Objekt, das unterschiedliche Arbeitszeitregelungen für verschiedene Zeiträume definiert. Das Objekt kann mehrere Schlüssel-Wert-Paare enthalten, wobei der Schlüssel der Name eines Zeitraums und der Wert ein Objekt mit einer Liste von Attributen ist.
+    - **_[timespan: string]_** - (*object*) - der Zeitraum mit seinen Arbeitszeiteinstellungen. Der Schlüssel dient als Name des Zeitraums.
+        - **_from_** - (*Date*) - das Datum, an dem der Zeitabschnitt beginnen soll
+        - **_to_** - (*Date*) - das Datum, an dem der Zeitabschnitt abgeschlossen werden soll
+        - **_hours?_** - (*Array&lt;string | number&gt; | boolean*) - optional, ein Array von Arbeitsstunden als 'von'-'bis' Paare. Ein Wert 'false' markiert einen freien Tag, während 'true' (Standard) die Standardzeiten (["8:00-17:00"]) anwendet
+        - **_days?_** - (*WorkDaysTuple* | *object*) - optional, es kann sein:
+            -  entweder ein Array mit den 7 Wochentagen (von 0 - Sonntag bis 6 - Samstag), wobei 1/true einen Arbeitstag und 0/false einen freien Tag bedeutet
+            - oder ein Objekt, das Wochentage und Datumsangaben enthält. Es kann enthalten:
+                - **_weekdays?_** - (*WorkDaysTuple*) - optional, ein Array mit 7 Elementen, die die Wochentage repräsentieren (0 - Sonntag bis 6 - Samstag), wobei 1/true einen Arbeitstag und 0/false einen freien Tag bedeutet
+                - **_dates?_** - (*object*) optional, ein Objekt mit Arbeitszeiteinstellungen für bestimmte Daten. Das Objekt kann mehrere Schlüssel-Wert-Paare enthalten, wobei:
+                    - der Schlüssel ein als Zeichenkette angegebenes Datum ist 
+                    - der Wert entweder ein Array von Arbeitsstunden als 'von'-'bis' Paare oder ein Boolean ist (ein Wert 'false' markiert einen freien Tag, 'true' wendet die Standardzeiten (["8:00-17:00"]) an)
 
 
-## Benutzerdefinierte Arbeitszeiten für einen bestimmten Tag festlegen
+### Benutzerdefinierte Arbeitszeiten für einen bestimmten Tag festlegen {#setting-individual-working-hours-for-a-day}
 
-Anstatt nur die Tagesnummer der Woche anzugeben, ist es möglich, für diesen Tag benutzerdefinierte Arbeitszeiten einzustellen.<br>
+Anstelle der Zahl für einen Wochentag können Sie auch benutzerdefinierte Arbeitszeiten für diesen Tag festlegen.
 Zum Beispiel: 
 
 ~~~js
@@ -75,7 +118,7 @@ const calendar = {
 
 wobei ["12:00-17:00"] die Arbeitszeiten von 12:00 bis 17:00 Uhr für Donnerstag darstellen.
 
-### Setting worktime for different time intervals
+### Festlegen der Arbeitszeit für verschiedene Zeitintervalle {#setting-worktime-for-different-time-intervals}
 
 Es gibt die Möglichkeit, verschiedene Arbeitszeitregeln für unterschiedliche Zeiträume zu konfigurieren, indem man das Attribut **customWeeks** verwendet:
 
@@ -97,9 +140,7 @@ gantt.addCalendar({
 });
 ~~~
 
-
-
-### Setting worktime for certain dates
+### Festlegen der Arbeitszeit für bestimmte Daten {#setting-worktime-for-certain-dates}
 
 Sie können auch Arbeitszeiten für bestimmte Daten festlegen, indem Sie sie in der Eigenschaft **_dates_** des Objekts **_days_** setzen (sowohl für das **worktime**-Attribut als auch für die **customWeeks**-Eigenschaft). Zum Beispiel:  
 
@@ -109,10 +150,10 @@ const calendar = {
     worktime: {
         hours: ["8:00-17:00"],
         days: { 
-            dates: { 
-                "2025-04-09":  ["9:00-15:00"] 
-            } 
-        },
+        	dates: { 
+          		"2025-04-09":  ["9:00-15:00"] 
+        	} 
+    	},
         customWeeks: {
             winter: {
                 from: new Date(2025, 11, 1), // December 1st, 2025
@@ -129,18 +170,17 @@ const calendar = {
 }
 ~~~
 
-
-
-### Related API
+### Related API {#related-api}
 - [getCalendar](api/method/getcalendar.md)
 - [createCalendar](api/method/createcalendar.md)
 - [deleteCalendar](api/method/deletecalendar.md)
 - [calendar](api/other/calendar.md)
 
-### Related Guides
-- [Work Time Calculation](guides/working-time.md#multipleworktimecalendars)
+### Related Guides {#related-guides}
+- [Arbeitszeitberechnung](guides/working-time.md#multipleworktimecalendars)
 
-### Change log
+### Change log {#change-log}
 - Die Funktion, das **_days_**-Attribut in Form eines Objekts zu setzen, das Wochentage und Daten enthält, wurde in v9.1 hinzugefügt
 - Die Eigenschaft **customWeeks** wurde in v7.1 hinzugefügt;
-- In Version 4.2 wurde es hinzugefügt
+- hinzugefügt in Version 4.2
+

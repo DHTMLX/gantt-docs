@@ -1,14 +1,16 @@
 ---
-title: "리액트 Gantt 훅 모음"
+title: "React Gantt 훅 모음"
 sidebar_label: "훅"
-description: "DHTMLX Gantt를 위한 내장 React 훅 모음 - 이벤트 구독, 리소스 할당, 되돌리기/다시 실행, 확대/축소, 선택, 데이터스토어, 그리고 작업 시간 계산."
+description: "DHTMLX Gantt를 위한 내장 React 훅 모음 - 이벤트 구독, 리소스 할당, 실행 취소/다시 실행, 줌, 선택, 데이터스토어, 그리고 작업 시간 계산."
 ---
 
-# React Gantt Hooks
+# React Gantt 훅
+
+**PRO 전용** — `useResourceAssignments`, `useEffortDriven`, `useWBS`, `useTaskForm`, 그리고 `useUndoRedo`와 헬퍼 `getDefaultTaskFormSections`. Community에서는 `useGanttDatastore`를 태스크와 링크에만 사용하세요. `useWorkTime`은 모든 시간을 작업 시간으로 간주합니다. [래퍼 제공 여부 표](guides/editions-comparison.md#wrappers)를 참조하세요.
 
 `@dhx/react-gantt` 래퍼는 컴포넌트를 Gantt의 내부 API와 연결해 주는 일련의 React 훅을 제공합니다. 이 훅들은 Gantt 인스턴스에 직접 접근할 필요 없이 동작합니다. 이 훅들은 라이프사이클 관리를 자동으로 처리합니다 - 구독은 마운트 시 생성되고 언마운트 시 정리됩니다.
 
-모든 훅은 `ganttRef` 매개변수를 받습니다 - `ReactGantt` 컴포넌트에 대한 React ref 입니다:
+모든 훅은 `ganttRef` 매개변수를 받습니다 - `ReactGantt` 컴포넌트에 대한 React ref입니다:
 
 ~~~tsx
 import { useRef } from 'react';
@@ -22,7 +24,7 @@ function MyGanttApp() {
 }
 ~~~
 
-## useGanttEvent
+## useGanttEvent {#useganttevent}
 
 자동 라이프사이클 관리가 가능한 Gantt 이벤트 구독. 마운트 시 핸들러를 연결하고 언마운트 시 연결을 해제합니다.
 
@@ -69,7 +71,9 @@ function MyComponent({ ganttRef }) {
 
 이벤트나 대상이 사용 가능하지 않으면(예: 플러그인이 활성화되지 않음) 훅은 조용히 아무 것도 하지 않습니다.
 
-## useResourceAssignments
+## useResourceAssignments {#useresourceassignments}
+
+**PRO 전용.**
 
 Gantt의 리소스 할당 및 리소스 관리 메서드에 접근합니다.
 
@@ -79,9 +83,9 @@ import { useResourceAssignments } from '@dhx/react-gantt';
 
 **반환 값:**
 
-- `getResourceAssignments(resourceId, taskId?)` - [](api/method/getresourceassignments.md)으로의 브릿지. 리소스에 대한 할당을 반환하며, 필요 시 태스크로 필터링합니다.
-- `getTaskResources(taskId)` - [](api/method/gettaskresources.md)으로의 브릿지. 태스크에 할당된 고유 리소스를 반환합니다.
-- `getTaskAssignments(taskId)` - [](api/method/gettaskassignments.md)으로의 브릿지. 태스크에 대한 모든 할당을 반환합니다.
+- `getResourceAssignments(resourceId, taskId?)` - [](api/method/getresourceassignments.md)로의 브릿지. 리소스에 대한 할당을 반환하며, 필요 시 태스크로 필터링합니다.
+- `getTaskResources(taskId)` - [](api/method/gettaskresources.md)로의 브릿지. 태스크에 할당된 고유 리소스를 반환합니다.
+- `getTaskAssignments(taskId)` - [](api/method/gettaskassignments.md)로의 브릿지. 태스크에 대한 모든 할당을 반환합니다.
 - `getAllResources()` - 리소스 데이터스토어의 모든 항목을 반환합니다.
 - `setTaskAssignments(taskId, assignments)` - 특정 태스크의 모든 할당을 교체합니다. 각 할당은 `resource_id`를 가져야 하며, 필요 시 `value`도 포함할 수 있습니다.
 
@@ -112,7 +116,7 @@ function ResourcePanel({ ganttRef, taskId }) {
 }
 ~~~
 
-## useGanttDatastore
+## useGanttDatastore {#useganttdatastore}
 
 읽기 전용으로 Gantt의 데이터스토어에 접근합니다 - 작업, 링크, 리소스, 할당, 기준선, 혹은 커스텀 스토어 등.
 
@@ -129,10 +133,10 @@ const store = useGanttDatastore<T>(ganttRef, storeName)
 
 - `getItem(id)` - ID로 단일 아이템을 반환
 - `getItems()` - 모든 아이템을 반환
-- `hasChild(id)` - 트리 데이터스토어에서 자식이 있는지 확인
+- `hasChild(id)` - 아이템에 자식이 있는지 확인(트리 데이터스토어)
 - `getChildren(id)` - 자식 ID를 반환(트리 데이터스토어)
 - `eachItem(callback)` - 데이터스토어의 모든 아이템을 순회
-- `find(filter)` - predicate 함수와 일치하는 아이템을 반환
+- `find(filter)` - 조건(predicate) 함수와 일치하는 아이템을 반환
 - `count()` - 전체 아이템 수를 반환
 - `exists(id)` - 아이템이 존재하는지 확인
 
@@ -158,7 +162,9 @@ function ResourceList({ ganttRef }) {
 }
 ~~~
 
-## useUndoRedo
+## useUndoRedo {#useundoredo}
+
+**PRO 전용.**
 
 Undo/Redo 스택의 상태를 추적하고 액션을 제공합니다. 작업 및 링크 변경 이벤트를 자동으로 구독하여 상태를 최신 상태로 유지합니다.
 
@@ -197,9 +203,9 @@ function UndoRedoButtons({ ganttRef }) {
 ~~~
 :::
 
-## useZoom
+## useZoom {#usezoom}
 
-타임라인의 확대/축소 레벨을 관리하고 현재 줌 상태를 추적합니다. 줌 확장 기능을 자동으로 초기화합니다.
+타임라인의 줌 레벨을 관리하고 현재 줌 상태를 추적합니다. 줌 확장 기능을 자동으로 초기화합니다.
 
 ~~~ts
 import { useZoom } from '@dhx/react-gantt';
@@ -213,7 +219,7 @@ const zoom = useZoom(ganttRef, levels?)
 **매개변수:**
 
 - `ganttRef` - ReactGantt 컴포넌트에 대한 ref
-- `levels` - *(선택적)* 줌 레벨 구성의 배열. 기본적으로 5개의 내장 레벨: Day, Week, Month, Quarter, Year.
+- `levels` - *(선택적)* `ZoomLevel` 구성의 배열. 기본값은 5개의 내장 레벨(Day, Week, Month, Quarter, Year)입니다.
 
 **반환 값:**
 
@@ -263,7 +269,30 @@ const customLevels = [
 const zoom = useZoom(ganttRef, customLevels);
 ~~~
 
-## useSelection
+`levels` 인수는 반응형입니다. 다른 레벨 집합을 전달하면 훅이 차트에 다시 적용합니다. 새 집합에 동일한 `name`을 가진 레벨이 있으면 현재 활성 레벨이 유지되고, 그렇지 않으면 가장 가까운 줌 깊이가 사용됩니다:
+
+~~~tsx
+const [zoomLevels, setZoomLevels] = useState(quarterlyLevels);
+
+const { currentLevel, levels, setLevel } = useZoom(ganttRef, zoomLevels);
+
+// the chart switches to the new scales, "month" stays active if both sets define it
+<button onClick={() => setZoomLevels(monthlyLevels)}>Monthly scales</button>
+~~~
+
+:::tip
+렌더링할 때마다 배열을 인라인으로 다시 만들어도 안전합니다. 훅은 레벨 정의를 값으로 비교하므로 실제로 변경될 때만 확장이 재설정됩니다.
+:::
+
+:::info
+`ZoomLevel`은 [`zoom` 구성](guides/zoom.md#zoom-levels)에서 사용하는 것과 같은 타입이므로 `useZoom`과 `config.zoom` 간에 레벨 배열을 공유할 수 있습니다:
+
+~~~tsx
+import type { ZoomLevel } from '@dhx/react-gantt';
+~~~
+:::
+
+## useSelection {#useselection}
 
 Gantt 차트에서 현재 선택된 태스크를 추적합니다.
 
@@ -281,13 +310,15 @@ import { useSelection } from '@dhx/react-gantt';
 function TaskDetails({ ganttRef }) {
   const { selectedId } = useSelection(ganttRef);
 
-  if (!selectedId) return <p>태스크를 선택해 세부 정보를 확인하세요.</p>;
+  if (!selectedId) return <p>Select a task to see details.</p>;
 
-  return <p>선택된 태스크: {selectedId}</p>;
+  return <p>Selected task: {selectedId}</p>;
 }
 ~~~
 
-## useWBS
+## useWBS {#usewbs}
+
+**PRO 전용.**
 
 React 래퍼에서 [저장된 WBS 코드](guides/wbs-and-task-numbering.md)를 읽고 편집하려면 `useWBS(ganttRef)`를 사용합니다. 확장 기능은 `plugins={{ wbs: true }}`로 활성화하세요.
 
@@ -312,9 +343,9 @@ export function ProjectGantt() {
 
 이 훅은 저장된 코드 작업, 개요 번호 조회, 그리고 적용된 WBS 작업이 코드를 변경할 때 업데이트되는 `lastOperation`을 노출합니다. 행 번호를 읽으려면 Gantt 인스턴스를 사용하세요.
 
-## useWorkTime
+## useWorkTime {#useworktime}
 
-Gantt의 내장 작업 시간 계산 기능에 연결합니다. 비작업 시간 하이라이트 및 작업 달력에 맞춘 날짜 연산에 사용합니다.
+Gantt의 내장 작업 시간 계산 기능에 연결합니다. 비작업 시간 하이라이트 및 작업 캘린더에 맞춘 날짜 연산에 사용합니다.
 
 ~~~ts
 import { useWorkTime } from '@dhx/react-gantt';
@@ -323,7 +354,7 @@ import { useWorkTime } from '@dhx/react-gantt';
 **반환 값:**
 
 - `isWorkTime({ date, unit?, task? })` - [](api/method/isworktime.md)으로의 브릿지
-- `calculateEndDate({ start, duration, unit?, task? })` - [](api/method/calculateenddate.md)으로의 브릿지
+- `calculateEndDate({ start, duration, unit?, task? })` - [](api/method/calculateenddate.md)로의 브릿지
 - `calculateDuration({ start, end, task? })` - [](api/method/calculateduration.md)으로의 브릿지
 - `getClosestWorkTime({ date, unit, task?, dir? })` - [](api/method/getclosestworktime.md)으로의 브릿지
 
@@ -346,9 +377,11 @@ function GanttWithWeekends() {
 
 ## useEffortDriven {#useeffortdriven}
 
+**PRO 전용.**
+
 [노력 기반 태스크](guides/effort-driven-tasks.md)로 구성된 차트에서 `useEffortDriven(ganttRef)`를 사용합니다. 차트가 마운트된 후 콜백에서 반환된 헬퍼를 호출하세요.
 
-| Helper | Effect |
+| 헬퍼 | 효과 |
 | --- | --- |
 | `isEnabled()` | 노력 계산이 활성화되어 있는지 반환합니다. |
 | `getTaskWork(id)`, `setWork(id, work)` | 구성된 작업 단위로 태스크의 작업량을 읽거나 설정합니다. |
@@ -380,9 +413,9 @@ function EffortChart({ config, tasks, resources }: Pick<ReactGanttProps, "config
 
 이 예제는 태스크 `1`이 존재하며 `config.effort`가 시간 단위의 노력 계산을 활성화한다고 가정합니다.
 
-## Composing hooks
+## 훅 조합하기 {#composing-hooks}
 
-도메인 특화 훅을 내장 훅을 조합해 만듭니다. 예를 들어 리소스 히스토그램 훅:
+내장 훅을 조합해 도메인 특화 훅을 만듭니다. 예를 들어 리소스 히스토그램 훅:
 
 ~~~ts
 import { useMemo, useCallback } from 'react';
@@ -413,7 +446,7 @@ export function useResourceHistogram(ganttRef) {
 }
 ~~~
 
-## Direct access to Gantt instance
+## Gantt 인스턴스에 직접 접근 {#direct-access-to-gantt-instance}
 
 훅이 대부분의 고급 요구를 처리하더라도, ref를 통해 전체 Gantt 인스턴스에 직접 접근할 수 있습니다:
 

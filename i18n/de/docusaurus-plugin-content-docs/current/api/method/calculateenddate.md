@@ -6,42 +6,42 @@ description: "Berechnet das Enddatum einer Aufgabe"
 
 # calculateEndDate
 
-### Description
+### Description {#description}
 
 @short: Berechnet das Enddatum einer Aufgabe
 
 @signature: calculateEndDate: (config: object, duration: number) =\> Date
 
-### Parameters
+### Parameters {#parameters}
 
 - `config` - (erforderlich) *object | Date* - entweder das <a href="#configuration-object-properties">Konfigurationsobjekt</a> eines Zeitraums oder das Startdatum der Aufgabe
 - `duration` - (optional) *number* - die Dauer der Aufgabe. Der Parameter ist erforderlich, wenn der erste Parameter als start_date angegeben wird
 
-### Returns
+### Returns {#returns}
 - ` end_date` - (Date) - das Datum, an dem eine Aufgabe voraussichtlich abgeschlossen wird
 
-### Example
+### Example {#example}
 
 ~~~jsx
 gantt.config.work_time = true;
 gantt.init("gantt_here");
  
 // ermittelt das Enddatum basierend auf den globalen Arbeitszeiteinstellungen
-gantt.calculateEndDate({start_date: new Date(2026,02,15), duration: 48});
+gantt.calculateEndDate({start_date: new Date(2013,02,15), duration: 48});
 // oder
-gantt.calculateEndDate(new Date(2026,02,15), 48);
+gantt.calculateEndDate(new Date(2013,02,15), 48);
 
 // ermittelt das Enddatum für einen spezifischen Aufgaben-Kalender
-gantt.calculateEndDate({start_date: new Date(2026,02,15), duration: 48, task:task});
-// oder, eine Abkürzung:
+gantt.calculateEndDate({start_date: new Date(2013,02,15), duration: 48, task:task});
+// oder in Kurzform:
 // verwendet den Kalender, der der Aufgabe zugewiesen ist, sowie das eigene start_date und die Dauer der Aufgabe
 gantt.calculateEndDate(task);
 ~~~
 
-### Details
+### Details {#details}
 
 :::note
-Wenn die Option [work_time](api/config/work_time.md) aktiviert ist, berücksichtigt die Methode die Dauer als Arbeitszeit. 
+Wenn die Option [work_time](api/config/work_time.md) aktiviert ist, betrachtet die Methode die Dauer als Arbeitszeit. 
 :::
 
 - Bei aktivierter Arbeitszeit verwendet die Methode den Kalender der Aufgabe, wenn Sie `task` übergeben. Andernfalls verwendet sie einen expliziten `calendar` oder den [globalen Arbeitszeitkalender](guides/working-time.md#multipleworktimecalendars).
@@ -52,7 +52,7 @@ Wenn die Option [work_time](api/config/work_time.md) aktiviert ist, berücksicht
 Sie können auch das Startdatum berechnen, indem Sie die Methode **calculateEndDate** verwenden:
 
 ~~~js
-// ermittelt das Startdatum:
+//ermittelt das Startdatum:
 task.start_date = gantt.calculateEndDate({
     start_date: task.end_date,
     duration: -task.duration
@@ -66,9 +66,10 @@ Das Konfigurationsobjekt kann folgende Eigenschaften enthalten:
 - **start_date** - (*Date*) das Datum, an dem eine Aufgabe voraussichtlich beginnt
 - **duration** - (*number*) die Dauer einer Aufgabe
 * **unit** - (*string*) optional, die Zeiteinheit der Dauer: "minute", "hour", "day", "week", "month", "year"
-* **task** - (*object*) optional, das Objekt der Aufgabe, dessen Dauer berechnet werden soll
+* **task** - (*object*) optional, das Objekt der Aufgabe, deren Dauer berechnet werden soll
 * **calendar** - (*object*) optional, der Arbeitszeitkalender, der in der JavaScript-Objektform verwendet wird, wenn keine Aufgabe angegeben ist
 
-### Related API
+### Related API {#related-api}
 - [calculateDuration](api/method/calculateduration.md)
 - [calculateTaskLevel](api/method/calculatetasklevel.md)
+

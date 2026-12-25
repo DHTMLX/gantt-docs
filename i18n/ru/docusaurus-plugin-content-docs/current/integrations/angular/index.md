@@ -62,7 +62,7 @@ export class AppComponent {
 
 Выбирайте путь интеграции в зависимости от того, сколько интеграции с Angular вам требуется:
 
-- Выберите **официальную обертку** (`@dhtmlx/trial-angular-gantt` или `@dhx/angular-gantt`), если вам нужны входы/выходы Angular, интеграция жизненного цикла и синхронизация, управляемая оберткой.
+- Выберите **официальную обертку** (`@dhtmlx/angular-gantt-community` для Community, `@dhtmlx/trial-angular-gantt` или `@dhx/angular-gantt`), если вам нужны входы/выходы Angular, интеграция жизненного цикла и синхронизация, управляемая оберткой.
 - Выберите **низкоуровневую интеграцию JS** только если вам нужен полный ручной контроль над жизненным циклом Gantt и прямой интеграцией с DOM.
 
 Используйте [dhtmlxGantt with Angular (Low-Level Integration)](integrations/angular/js-gantt-angular.md) для нижнеуровневого пути.

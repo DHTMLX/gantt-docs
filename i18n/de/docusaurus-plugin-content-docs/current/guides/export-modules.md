@@ -20,7 +20,7 @@ Verwenden Sie ein Exportmodul, wenn Sie große Diagramme exportieren, den Export
 | Modul | Technologie | Formate | Anforderungen | Installation | Versionshistorie |
 |---|---|---|---|---|---|
 | PDF/PNG/Excel-Modul | Node.js, auch als Docker-Image verfügbar | PDF, PNG, Excel (Export und Import), iCal, JSON | [Systemvoraussetzungen](guides/export-requirements.md#pdfpngexcel-service) | [Export-Modul für PDF, PNG, Excel und iCal](guides/pdf-export-module.md) | [Neuigkeiten](guides/pdf-export-module-whatsnew.md) |
-| MS Project/P6-Modul | .NET (C#) | MS Project und Primavera P6 (Export und Import) | [Systemvoraussetzungen](guides/export-requirements.md#import-and-export-from-ms-project-and-primavera-p6) | [Export-Modul für MS Project und Primavera P6](guides/msp-export-module.md) | [Neuigkeiten](guides/msp-export-module-whatsnew.md) |
+| MS Project/P6-Modul | .NET (C#), auch als Docker-Image verfügbar | MS Project und Primavera P6 (Export und Import) | [Systemvoraussetzungen](guides/export-requirements.md#import-and-export-from-ms-project-and-primavera-p6) | [Export-Modul für MS Project und Primavera P6](guides/msp-export-module.md) | [Neuigkeiten](guides/msp-export-module-whatsnew.md) |
 
 Sie können beide Module im [Client-Bereich](https://dhtmlx.com/clients/) auf der Registerkarte Downloads herunterladen.
 
@@ -28,16 +28,16 @@ Sie können beide Module im [Client-Bereich](https://dhtmlx.com/clients/) auf de
 
 Jedes Modul verarbeitet nur seine eigenen Formate:
 
-- Das PDF/PNG/Excel-Modul erstellt PDF-, PNG-, Excel-, iCal- und JSON-Dateien und importiert Excel-Dateien. Es kann keine MS-Project- und Primavera-P6-Dateien konvertieren. Wenn es eine Anfrage für MS Project oder Primavera P6 erhält, leitet es die Anfrage an einen MS-Project-Dienst weiter.
+- Das PDF/PNG/Excel-Modul erstellt PDF-, PNG-, Excel-, iCal- und JSON-Dateien und importiert Excel-Dateien. Es kann keine MS-Project- und Primavera-P6-Dateien konvertieren. Wenn es eine Anfrage für MS Project oder Primavera P6 erhält, leitet es die Anfrage an den MS-Project-Dienst unter der Adresse in `MSP_SERVICE_ENDPOINT` weiter. Ab Version 0.9.0 gibt das Modul einen Fehler zurück und leitet nichts weiter, wenn diese Variable nicht gesetzt ist.
 - Das MS Project/P6-Modul verarbeitet nur Anfragen für MS Project und Primavera P6. Andere Anfragen, zum Beispiel `gantt.exportToPDF({server: "msp-module-url"})`, funktionieren nicht.
 
 | Methoden | Was das PDF/PNG/Excel-Modul mit der Anfrage macht |
 |---|---|
 | `exportToPDF()`, `exportToPNG()`, `exportToExcel()`, `importFromExcel()`, `exportToICal()`, `exportToJSON()` | Verarbeitet sie selbst |
-| `exportToMSProject()`, `importFromMSProject()`, `exportToPrimaveraP6()`, `importFromPrimaveraP6()` | Leitet sie an die Adresse in der Umgebungsvariable `MSP_SERVICE_ENDPOINT` weiter. Die Standardadresse ist der Online-Dienst `https://export.dhtmlx.com/msproject` |
+| `exportToMSProject()`, `importFromMSProject()`, `exportToPrimaveraP6()`, `importFromPrimaveraP6()` | Leitet sie an die Adresse in der Umgebungsvariable `MSP_SERVICE_ENDPOINT` weiter. Ab Version 0.9.0 hat die Variable keinen Standardwert, und die Anfrage schlägt fehl, bis Sie sie festlegen |
 
 :::warning
-Standardmäßig sendet ein PDF/PNG/Excel-Modul auf Ihrem Server alle Daten für MS Project und Primavera P6 an den Online-Exportdienst unter `https://export.dhtmlx.com/msproject`. Um diese Daten in Ihrem Netzwerk zu behalten, installieren Sie das MS Project/P6-Modul und legen Sie `MSP_SERVICE_ENDPOINT` auf dessen Adresse fest.
+Legen Sie `MSP_SERVICE_ENDPOINT` auf die Adresse Ihres MS Project/P6-Moduls fest, um die Daten für MS Project und Primavera P6 in Ihrem Netzwerk zu behalten. Wenn Sie die Variable auf den Online-Exportdienst unter `https://export.dhtmlx.com/msproject` festlegen, sendet das PDF/PNG/Excel-Modul diese Daten an die Server von DHTMLX. Die Versionen 0.8.4 und älter des PDF/PNG/Excel-Moduls senden die Daten an den Online-Exportdienst, wenn die Variable nicht gesetzt ist. Siehe [Anfragen für MS Project und Primavera P6](guides/pdf-export-module-migration.md#msp-service-endpoint).
 :::
 
 Sie können Anfragen für MS Project und Primavera P6 auch direkt an das MS Project/P6-Modul senden: Legen Sie dazu den Parameter `server` von `exportToMSProject()`, `importFromMSProject()`, `exportToPrimaveraP6()` und `importFromPrimaveraP6()` auf dessen Adresse fest.

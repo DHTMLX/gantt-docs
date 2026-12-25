@@ -30,7 +30,7 @@ gantt.init("gantt_here");
 
 **Quick Info** 확장은 Quick Info의 설정을 조작하고 동작을 제어하거나 팝업의 모양을 수정할 수 있는 API 세트를 제공합니다.
 
-다음 아래에 나열된 [gantt.ext.quickInfo 객체의 API](guides/quick-info.md #quickinfoobject) 또는 dhtmlxGantt의 공개 API를 사용할 수 있습니다:
+다음 아래에 나열된 [gantt.ext.quickInfo 객체의 API](guides/quick-info.md#quickinfoobject) 또는 dhtmlxGantt의 공개 API를 사용할 수 있습니다:
 
 **메서드(METHODS)**
 
@@ -163,9 +163,7 @@ gantt.attachEvent("onLinkClick", function(id,e){
             title: `${linkDescr} link`,
             date: ""
         },
-        content: `Source: ${sourceTask.text}
-
-
+        content: `Source: ${sourceTask.text}<br>
                     Target: ${targetTask.text}`,
         buttons: []
     });
@@ -227,11 +225,11 @@ gantt.ext.quickInfo.setContent({
 [$click](api/other/click.md) 객체를 사용하면 팝업 편집 양식에 위치한 커스텀 버튼에 대해 커스텀 동작을 추가할 수 있습니다:
 
 ~~~js
-gantt.config.quickinfo_buttons="[""icon_delete","icon_edit","advanced_details_button"];
+gantt.config.quickinfo_buttons=["icon_delete","icon_edit","advanced_details_button"];
 gantt.locale.labels["advanced_details_button"] = "Advanced Info";
 gantt.init("gantt_here");
  
-gantt.$click.buttons.advanced_details_button="function(id){"
+gantt.$click.buttons.advanced_details_button=function(id){
     gantt.message("These are advanced details");
     return false; //blocks the default behavior
 };

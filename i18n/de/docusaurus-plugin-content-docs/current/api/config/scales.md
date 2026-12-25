@@ -44,4 +44,6 @@ Es besteht auch die Möglichkeit, eine benutzerdefinierte Einheit festzulegen. L
     - **_date_** - (*Date*) - ein Datum, das konvertiert wird
 - **css? (date): any** - eine Funktion, die den Namen einer CSS-Klasse zurückgibt, die auf die Skalen-Einheiten angewendet wird. Nimmt ein Date-Objekt als Parameter.
     - **_date_** - (*Date*) - ein Datum, das überprüft wird
-- **sticky?** - (*boolean*) - macht die Skalenbeschriftung sichtbar, wenn die Zellenbreite größer als die Breite des Viewports ist
+- **sticky?** - (*boolean*) - macht die Skalenbeschriftung sichtbar, wenn die Zellenbreite größer als die Breite des Viewports ist.
+Wird nur angewendet, wenn die Konfiguration [smart_scales](api/config/smart_scales.md) aktiviert ist (das ist der Standardwert). Ist **smart_scales**
+deaktiviert, werden die Skalenbeschriftungen unabhängig vom Wert der Eigenschaft **sticky** immer zentriert in ihren Zellen angezeigt

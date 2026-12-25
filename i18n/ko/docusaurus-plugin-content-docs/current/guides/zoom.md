@@ -14,6 +14,7 @@ Zoom 확장은 일련의 스케일 설정을 사용하며 이들 사이를 빠�
 `ZoomLevel`은 스케일 설정을 담고 있는 객체입니다. 아래 속성을 포함합니다:
 
 - <span class="subproperty">**name**</span> - (*string*) - 레벨의 이름
+- <span class="subproperty">**label?**</span> - (*string*) - 줌 컨트롤(드롭다운, 버튼 모음)에 사용하는 레벨의 캡션. 차트 자체에서는 사용되지 않습니다
 - <span class="subproperty">**scale_height?**</span> - (*number*) - 스케일의 높이
 - <span class="subproperty">**height?**</span> - (*number*) - 스케일의 높이
 - <span class="subproperty">**min_column_width?**</span> - (*number*) - 칼럼의 최소 너비. 이는 minColumnWidth 및 maxColumnWidth보다 높은 우선순위를 가집니다
@@ -232,7 +233,7 @@ gantt.ext.zoom.resetZoom();
 
 - <span class="subproperty">**scope?**</span> - (*"all" | "visible"*) - 맞출 작업 범위: *"all"* (기본값) 은 접혀진 가지 아래의 작업을 포함한 모든 로드된 작업을 맞춥니다; *"visible"* 은 현재 확장된 행만 맞춥니다
 - <span class="subproperty">**taskId?**</span> - (*string | number*) - 단일 작업과 그 하위 트리를 함께 맞춥니다
-- <span class="subproperty">**range?**</span> - (*object*) - 시작 날짜와 끝 날짜를 가진 명시적 날짜 범위를 맞춥니다
+- <span class="subproperty">**range?**</span> - (*object*) - *start_date* 및 *end_date*(*Date*) 속성을 가진 명시적 날짜 범위를 맞춥니다
 - <span class="subproperty">**rangeMode?**</span> - (*"auto" | "preserve" | "target"*) - 표시된 `start_date`/`end_date`를 피팅된 범위로 덮어쓸지 여부. *"target"* 은 항상 피팅된 범위를 설정하고, *"preserve"* 는 현재 범위를 유지하며, *"auto"* (기본값) 는 명시적으로 설정된 경계값을 보존하고 그렇지 않으면 피팅된 범위를 설정합니다
 - <span class="subproperty">**padding?**</span> - (*number*) - 첫 번째 피팅된 날짜 이전과 마지막 피팅된 날짜 이후에 추가되는 열의 수. 기본값: *1*
 - <span class="subproperty">**minLevel?**</span> - (*string | number*) - `zoomToFit`이 선택할 수 있는 가장 자세한 줌 레벨

@@ -7,8 +7,8 @@ description: "使用 React Gantt 组件的逐步指南"
 # React Gantt 快速入门
 
 :::note
-本教程涵盖 DHTMLX Gantt 的商业版、企业版和终极版中包含的 React 包装器。 
-如果您使用的是免费版 Community（v10+）、遗留 GPL 版本（v9.x 及更早版本），或 Individual 版本，请按照替代指南：
+本教程使用试用版包装器。若要使用 Community 版（MIT），请在安装命令和导入语句（包括 CSS 路径）中将 `@dhtmlx/trial-react-gantt` 替换为 `@dhtmlx/react-gantt-community`。请参阅 [包装器可用性表](guides/editions-comparison.md#wrappers)。
+如果您使用的是旧版 **GPL** 版本（v9.x 及更早版本）或 **Individual** 版本，请按照替代指南：
 [How to Start with React](integrations/react/js-gantt-react.md).
 ::: 
 
@@ -50,7 +50,9 @@ yarn add @dhtmlx/trial-react-gantt
 
 ## 添加演示数据
 
-我们将在此示例中使用静态数据。创建一个名为 `src/demoData.ts` 的文件：
+我们将在此示例中使用静态数据。创建一个名为 `src/demoData.ts` 的文件。
+
+为初始数据添加类型时，任务可以使用 `SerializedTask`，链接可以使用 `SerializedLink`。这些类型接受字符串形式的日期，并且不包含 Gantt 内部以 `$` 为前缀的属性，因此非常适合在 Gantt 之外定义的数据（状态存储、API 响应、种子文件）：
 
 ~~~ts
 import type { Task, Link } from '@dhtmlx/trial-react-gantt';

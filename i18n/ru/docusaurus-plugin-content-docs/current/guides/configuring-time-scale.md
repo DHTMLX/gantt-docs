@@ -23,6 +23,7 @@ gantt.config.scales = [
 ];
 ~~~
 
+
 Можно настроить следующие аспекты шкалы времени (ось X):
 
 1. [Единица](#timeunits)
@@ -32,7 +33,9 @@ gantt.config.scales = [
 5. [Формат](#dateformat)
 6. [Стиль](#styling)
 
+
 Также можно добавить [пользовательскую шкалу](#customtimeunits).
+
 
 ## Единицы времени {#timeunits}
 
@@ -41,6 +44,7 @@ gantt.config.scales = [
 Чтобы задать единицу шкалы, используйте свойство **unit** в соответствующем объекте шкалы:
 
 Возможные значения: "minute", "hour", "day" (по умолчанию), "week", "quarter", "month", "year".
+
 
 ~~~js
 gantt.config.scales = [
@@ -51,7 +55,9 @@ gantt.config.scales = [
 gantt.init("gantt_here");
 ~~~
 
+
 [Обзор по месяцам](https://docs.dhtmlx.com/gantt/samples/03_scales/02_month_days.html)
+
 
 ## Диапазон {#range}
 
@@ -75,6 +81,7 @@ console.log(state.max_date);
 ~~~
 Диапазон шкалы пересчитывается при отрисовке [gantt](api/method/render.md). Если пользователь перемещает задачу за пределы отображаемого диапазона времени, строка задачи будет видна как элемент ряда, но сам элемент бара не будет виден до полной перерисовки.
 
+
 Чтобы автоматически подстроить шкалу, используйте конфигурацию [fit_tasks](api/config/fit_tasks.md).
 
 ~~~js
@@ -82,7 +89,9 @@ gantt.config.fit_tasks = true;
 gantt.init("gantt_here");
 ~~~
 
+
 [Автоматическая настройка шкалы](https://docs.dhtmlx.com/gantt/samples/03_scales/08_scale_autoconfig.html)
+
 
 ### Установка диапазона дат явно {#explicit_date_range}
 
@@ -101,11 +110,15 @@ gantt.init("gantt_here");
 gantt.init("gantt_here", new Date(2025, 02, 31), new Date(2025, 03, 09));
 ~~~
 
+
 [Определение отображаемого диапазона дат](https://docs.dhtmlx.com/gantt/samples/01_initialization/08_explicit_time_range.html)
+
 
 Задачи, которые не помещаются в указанный интервал, не будут отображаться на диаграмме Ганта, если только они не [помечены как несогласованные](guides/unscheduled-tasks.md).
 
+
 [Показ несогласованных задач](https://docs.dhtmlx.com/gantt/samples/01_initialization/19_tasks_without_dates.html)
+
 
 #### Примечание {#note}
 
@@ -262,6 +275,7 @@ gantt.init("gantt_here", new Date(2025, 1, 1), new Date(2025, 1, 7));
 
 [Задачи за пределами шкалы времени](https://docs.dhtmlx.com/gantt/samples/01_initialization/20_tasks_outside_timescale.html)
 
+
 В результате задачи с идентификаторами "1" и "2" будут отображаться на странице как пустые строки в области временной шкалы и с указанными именами и датами начала в гриде.
 
 ## Шкала времени: шаг {#timestep}
@@ -289,6 +303,7 @@ gantt.init("gantt_here");
 
 [Конфигурация шага для шкалы Quarter](https://docs.dhtmlx.com/gantt/samples/03_scales/03_full_year.html)
 
+
 ## Высота {#height}
 
 ![scale_height](/img/scale_height.png)
@@ -301,15 +316,19 @@ gantt.config.scale_height = 54; /*!*/
 gantt.init("gantt_here");
 ~~~
 
+
 [Дни часов](https://docs.dhtmlx.com/gantt/samples/03_scales/04_days.html)
 
+
 Если у вас несколько шкал, они будут делить указанную высоту поровну. Например, если **scale_height** равна 60 пикселей и у вас 3 шкалы, каждая шкала будет иметь высоту 60 / 3 = 20 пикселей.
+
 
 ## Формат даты {#dateformat}
 
 :::note
 См. статью [Date Format Specification](guides/date-format.md), чтобы узнать доступные символы формата
 :::
+
 
 Чтобы задать формат шкалы, используйте свойство **format** в соответствующем объекте шкалы. Формат даты можно задать как строку:
 
@@ -323,7 +342,9 @@ gantt.config.scales = [
 gantt.init("gantt_here");
 ~~~
 
+
 [Multiple scales](https://docs.dhtmlx.com/gantt/samples/03_scales/01_multiple_scales.html)
+
 
 ![multiple_scales](/img/multiple_scales.png)
 
@@ -337,9 +358,12 @@ gantt.config.scales = [
 ];
 ~~~
 
+
 [Custom scales](https://docs.dhtmlx.com/gantt/samples/03_scales/06_custom_scales.html)
 
+
 ![scale_template](/img/scale_template.png)
+
 
 ## Стилизация {#styling}
 
@@ -399,6 +423,7 @@ gantt.templates.scale_cell_class = date => gantt.isWorkTime(date) ? "" : "week_e
 ~~~
 
 Подробнее о применении пользовательского стиля к области временной шкалы читайте в статье [Highlighting Time Slots](guides/highlighting-time-slots.md).
+
 
 ## Пользовательские временные единицы {#customtimeunits}
 
@@ -512,6 +537,7 @@ if (nextDate.getHours() % 8 != 0) {
 
  *07:00 + (- 1 час) = 06:00*
 
+
 Значение первой ячейки равно **06**.
 
 Чтобы создать вторую ячейку "hour", Gantt следует той же логике, но использует положительное приращение
@@ -595,6 +621,7 @@ gantt.config.skip_off_time = true;
 
 *08:00 - 9 часов = 23:00*
 
+
 - Поскольку 23:00 — нерабочее время и не удовлетворяет ни одному из условий, Gantt снова уменьшит время, вычитая 8 часов:
 
 
@@ -625,9 +652,11 @@ gantt.config.skip_off_time = false;
 *23:00 + 8 часов = 7:00*
 - 7:00 1 апреля 2025 года — нерабочее время, которое меньше 8:00 (Утверждение 3). Значение следующей ячейки будет рассчитано так:
 
+
     - *diff = 08:00 - 07:00 = 1 час*
     - *diff * inc = 1 час * 1 = 1 час*
     - *07:00 + 1 час = 08:00*
+
 
 08:00 1 апреля 2025 года — дата нашей самой ранней задачи.
 
@@ -636,6 +665,7 @@ gantt.config.skip_off_time = false;
 :::note
 Все остальные ячейки создаются аналогичным образом.
 :::
+
 
 Как видно, если отключить свойство **skip_off_time**, Gantt может определить больше одной пустой ячейки перед задачей с минимальной датой. Если вы хотите, чтобы Gantt создавал только одну ячейку независимо от того, включено ли свойство, можно применить следующую логику:
 
@@ -723,6 +753,11 @@ gantt.config.scales = [
 gantt.init("gantt_here");
 ~~~
 
+:::note
+Для работы фиксированных меток требуется включить конфигурацию [smart_scales](api/config/smart_scales.md) (что является значением по умолчанию).
+
+:::
+
 ## Фиксированная ширина столбца {#fixed-column-width}
 
 По умолчанию таймлайны имеют гибкую ширину. Они либо растягиваются, чтобы заполнить ширину контейнера, либо уменьшаются до значения, заданного в 
@@ -777,6 +812,7 @@ gantt.config.scales = [
 
 [Связанный пример](https://docs.dhtmlx.com/gantt/samples/03_scales/15_scale_projection_modes.html)
 
+
 Доступны три режима проекции:
 
 - **режим по умолчанию**
@@ -815,6 +851,7 @@ gantt.config.scales = [
 
 Этот режим предполагает использование календаря задач для расчета рабочих часов на каждой ячейке.  
 Если у ячейки нет рабочих часов, шкала возвращается к абсолютному позиционированию для этой ячейки.
+
 
 ~~~js
 gantt.config.scales = [

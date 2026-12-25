@@ -6,14 +6,14 @@ sidebar_label: "任务类型"
 # 任务类型
 
 :::info
-此功能仅在 PRO 版本中可用。
+此功能仅在 PRO 版中可用。
 :::
 
-在甘特图中可以显示三种预定义的任务类型（你也可以添加自定义类型）[you can also add a custom type](guides/task-types.md#creating-a-custom-type)：
+在甘特图中可以显示三种预定义的任务类型（[你也可以添加自定义类型](guides/task-types.md#creating-a-custom-type)）：
 
-1. [A regular task (default)](guides/task-types.md#regular-tasks) → [常规任务（默认）](guides/task-types.md#regular-tasks)
-2. [A project task](guides/task-types.md#project-tasks) → [一个项目任务](guides/task-types.md#project-tasks)
-3. [A milestone](guides/task-types.md#milestones) → [里程碑](guides/task-types.md#milestones)
+1. [常规任务（默认）](guides/task-types.md#regular-tasks)。
+2. [项目任务](guides/task-types.md#project-tasks)。
+3. [里程碑](guides/task-types.md#milestones)。
 
 
 ![task_types](/img/task_types.png)
@@ -21,7 +21,7 @@ sidebar_label: "任务类型"
 
 要设置任务的类型，请使用数据项的 [type](guides/loading.md#dataproperties) 属性（值存储在 [`types`](api/config/types.md) 对象中）:
 
-~~~jsx title="在数据集中指定任务的类型"
+~~~jsx title="Specifying the type of a task in the data set"
 const data = {
     tasks: [
         { id: 1, text: "Project #1", type: "project", open: true },
@@ -42,11 +42,11 @@ const data = {
 
 ## 常规任务 {#regular-tasks}
 
-默认情况下，dhtmlxGantt 提供创建常规任务（**type="task"** 的任务）。
+默认情况下，dhtmlxGantt 支持创建常规任务（**type="task"** 的任务）。
 
 ![type_task](/img/type_task.png)
 
-~~~jsx title="指定常规任务"
+~~~jsx title="Specifying regular tasks"
 const data = { 
     tasks: [
         { id: 2, text: "Task #1", start_date: "12-04-2025", duration: 3, parent: 1 }, 
@@ -84,7 +84,7 @@ const data = {
 
 ![type_project](/img/type_project.png)
 
-~~~jsx title="指定项目任务"
+~~~jsx title="Specifying project tasks"
 const data = {
     tasks: [
         { id: 1, text: "Project #1", type: "project", open: true }, 
@@ -109,16 +109,16 @@ const data = {
 - 项目的 **progress** 默认显式指定，与子任务无关。若你希望自动计算，需要自行编写代码实现。 [查看示例](guides/how-to.md#how-to-calculate-task-progress-depending-on-child-tasks)。
 
 :::note
-如需提供添加项目任务的可能性，请参阅文章 [Milestone](guides/milestones.md)。添加里程碑的可能性确保最终用户也可以添加项目任务。
+如需提供添加项目任务的可能性，请参阅文章 [里程碑](guides/milestones.md)。添加里程碑的可能性确保最终用户也可以添加项目任务。
 :::
 
-## Milestones {#milestones}
+## 里程碑 {#milestones}
 
-[Milestone](guides/milestones.md) 是一个零持续时间的任务，用来标记项目的重要日期（更多详情请参阅](guides/milestones.md)。
-  
+[里程碑](guides/milestones.md)是一个零持续时间的任务，用来标记项目的重要日期（[更多详情](guides/milestones.md)）。
+
 ![type_milestone](/img/type_milestone.png)
 
-~~~jsx title="指定里程碑"
+~~~jsx title="Specifying milestones"
 const data = {
     tasks: [
         { id: 3, text: "Alpha release", start_date: "16-04-2025", type: "milestone", parent: 1 }, 
@@ -136,11 +136,11 @@ const data = {
 - 不能被拖拽和调整大小。
 - 持续时间为零，并始终保持为零。
 - 忽略 **end_date**、**duration**、**progress** 属性。
-- 可以出现在父级项目中。详见 [details](guides/milestones.md#rolluptasksandmilestones)。
-- 可以在时间线中隐藏。详见 [details](guides/milestones.md#hiding-tasks-and-milestones)。
+- 可以出现在父级项目中。详见 [详细信息](guides/milestones.md#rolluptasksandmilestones)。
+- 可以在时间线中隐藏。详见 [详细信息](guides/milestones.md#hiding-tasks-and-milestones)。
 
 :::note
-为了提供添加里程碑的可能性，请阅读文章 [Milestone](guides/milestones.md)。
+为了提供添加里程碑的可能性，请阅读文章 [里程碑](guides/milestones.md)。
 :::
 
 ## 每种任务类型的专用灯箱 {#specificlightboxpertasktype}
@@ -152,7 +152,7 @@ const data = {
 
 - **gantt.config.lightbox.sections** - 适用于常规任务。
 - **gantt.config.lightbox.project_sections** - 适用于项目任务。
-- **gantt.config.lightbox.milestone_sections** - 适用于里程碑。
+- **gantt.config.lightbox.milestone_sections** - 用于里程碑。
 
 默认配置如下：
 
@@ -177,9 +177,9 @@ gantt.config.lightbox.milestone_sections = [
 
 当用户在相关下拉框中更改任务类型时，相应的配置将应用于灯箱弹出窗口，并会动态更新。
 
-您可以 [add a custom type](guides/task-types.md#creating-a-custom-type) 并为其指定适当的灯箱结构。
+您可以 [添加自定义类型](guides/task-types.md#creating-a-custom-type) 并为其指定适当的灯箱结构。
 
-要了解灯箱配置的详细信息，您可以阅读 [Configuring Edit Form](guides/edit-form.md) 章节。
+要了解灯箱配置的详细信息，您可以阅读 [配置编辑表单](guides/edit-form.md) 章节。
 
 
 ## 创建自定义类型 {#creating-a-custom-type}
@@ -192,7 +192,7 @@ gantt.config.lightbox.milestone_sections = [
 2. 为新类型定义单独的设置。
 
 
-设想，您想新增一个任务类型 - **meeting**。
+假设您想新增一个任务类型 - **meeting**。
 **Meeting** 将是一个普通任务，但会以不同的颜色显示并在灯箱中有不同的输入。
 
 ![custom_task_type](/img/custom_task_type.png)
@@ -212,7 +212,7 @@ gantt.config.types.meeting = "type_id";
 在“typeselect”控件中为新类型设置标签：
 
 ~~~jsx
-gantt.locale.labels.type_meeting = "会议";
+gantt.locale.labels.type_meeting = "Meeting";
 ~~~
 
 为新创建的类型指定灯箱的新结构：
@@ -226,8 +226,8 @@ gantt.config.lightbox.meeting_sections = [
     { name: "time", type: "time", map_to: "auto", height: 72 }
 ];
 
-gantt.locale.labels.section_title = "主题";
-gantt.locale.labels.section_details = "详情";
+gantt.locale.labels.section_title = "Subject";
+gantt.locale.labels.section_details = "Details";
 ~~~
 
 为新类型指定样式并通过 [task_class](api/template/task_class.md) 模板应用：
@@ -252,20 +252,20 @@ gantt.templates.task_class = (start, end, task) => {
 };
 ~~~
 
-使用 [task_text](api/template/task_text.md) 模板设置 "meeting" 任务的文本模板：
+使用 [task_text](api/template/task_text.md) 模板设置 "meeting" 任务的文本模板： 
 
 
 ~~~jsx
 gantt.templates.task_text = (start, end, task) =>
     task.type === gantt.config.types.meeting
-        ? `会议： <b>${task.text}</b>`
+        ? `Meeting: <b>${task.text}</b>`
         : task.text;
 ~~~
 
 **相关示例**: [Custom task type](https://docs.dhtmlx.com/gantt/samples/04_customization/12_custom_task_type.html)
 
 
-## 自定义任务类型的显示效果
+## 自定义任务类型的显示效果 {#custom-display-of-task-types}
 
 要自定义现有任务类型的外观，请使用 [type_renderers](api/config/type_renderers.md) 选项。该选项允许你重新定义在页面上显示不同任务类型时所调用的函数。
 
@@ -292,3 +292,4 @@ gantt.config.type_renderers["project"] = (task, defaultRender) => {
 ~~~
 
 **相关示例**: [Classic Look](https://docs.dhtmlx.com/gantt/samples/04_customization/17_classic_gantt_look.html)
+

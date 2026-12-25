@@ -554,6 +554,8 @@ gantt.getLink(2).color = "blue";
 }
 ~~~
 
+**관련 예제**: [Link color on hover](https://snippet.dhtmlx.com/z3friavt)
+
 ![link_hover_color](/img/link_hover_color.png)
 
 더 자세한 내용은 [Links Coloring and Styling](guides/colouring-lines.md)을 참조하십시오.

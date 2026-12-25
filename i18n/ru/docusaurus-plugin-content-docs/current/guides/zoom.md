@@ -14,6 +14,7 @@ sidebar_label: "Расширение Zoom"
 `ZoomLevel` — это объект, который содержит настройки масштаба. Он имеет следующие свойства:
 
 - <span class="subproperty">**name**</span> - (*string*) - имя уровня
+- <span class="subproperty">**label?**</span> - (*string*) - подпись уровня для элементов управления масштабом (выпадающий список, набор кнопок). Самой диаграммой не используется
 - <span class="subproperty">**scale_height?**</span> - (*number*) - высота шкалы
 - <span class="subproperty">**height?**</span> - (*number*) - высота шкалы
 - <span class="subproperty">**min_column_width?**</span> - (*number*) - минимальная ширина столбца. Он имеет больший приоритет, чем minColumnWidth и maxColumnWidth

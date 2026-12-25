@@ -13,7 +13,7 @@ Standardmäßig verwendet dhtmlxGantt die [englische Lokalisierung](api/other/lo
 
 ## Aktivieren einer Lokalisierung {#activating-a-locale}
 
-Um das Gantt-Diagramm in einer nicht-englischen Sprache zu implementieren, müssen Sie die erforderliche Lokalisierung über die Methode **setLocale** des [gantt.i18n](api/other/i18n.md) Objekts aktivieren. 
+Um das Gantt-Diagramm in einer nicht-englischen Sprache zu implementieren, müssen Sie die erforderliche Lokalisierung über die Methode **setLocale** des [gantt.i18n](api/other/i18n.md)-Objekts aktivieren. 
 
 ~~~js
 gantt.i18n.setLocale("fr");    
@@ -42,13 +42,13 @@ Das Set der gebündelten Lokalisierungen wurde deutlich erweitert und die Übers
 <table>
 <tr><td>Sprache</td><td>Sprachcode</td><td>Übersetzungsstatus</td></tr>
 <tr><td>Afrikaans</td><td>af</td><td>vollständig</td></tr>
-<tr><td>Albani(isch)</td><td>sq</td><td>vollständig</td></tr>
+<tr><td>Albanisch</td><td>sq</td><td>vollständig</td></tr>
 <tr><td>Arabisch</td><td>ar</td><td>vollständig</td></tr>
 <tr><td>Weißrussisch</td><td>be</td><td>vollständig</td></tr>
 <tr><td>Bosnisch</td><td>bs</td><td>vollständig</td></tr>
 <tr><td>Bulgarisch</td><td>bg</td><td>vollständig</td></tr>
 <tr><td>Katalanisch</td><td>ca</td><td>vollständig</td></tr>
-<tr><td>Chinesisch (Vereinfachtes)</td><td>cn</td><td>vollständig</td></tr>
+<tr><td>Chinesisch (vereinfacht)</td><td>cn</td><td>vollständig</td></tr>
 <tr><td>Chinesisch (Hongkong)</td><td>zh_hk</td><td>vollständig</td></tr>
 <tr><td>Chinesisch (Taiwan)</td><td>zh_tw</td><td>vollständig</td></tr>
 <tr><td>Kroatisch</td><td>hr</td><td>vollständig</td></tr>
@@ -94,19 +94,19 @@ Das Set der gebündelten Lokalisierungen wurde deutlich erweitert und die Übers
 <tr><td>Vietnamesisch</td><td>vi</td><td>vollständig</td></tr>
 </table>
 
-## Erstellung einer benutzerdefinierten Lokalisierung {#creating-a-custom-locale}
+## Erstellung einer benutzerdefinierten Lokalisierung {#creating-a-custom-locale} 
 
 :::note
-Das [gantt.i18n](api/other/i18n.md) Objekt wird in v7.0 hinzugefügt. In früheren Versionen wurde das [gantt.locale](api/other/locale.md) Objekt verwendet. Für weitere Informationen lesen Sie den [Migration-Artikel](migration.md#63---70).
+Das [gantt.i18n](api/other/i18n.md)-Objekt wurde in v7.0 hinzugefügt. In früheren Versionen wurde das [gantt.locale](api/other/locale.md)-Objekt verwendet. Für weitere Informationen lesen Sie den [Migrationsartikel](migration.md#63---70).
 :::
 
-Der einfachste Weg, eine benutzerdefinierte Lokalisierung zu erstellen, besteht darin, eine Kopie der Standard-(Englisch) Lokalisierung aus dem untenstehenden Muster zu erstellen und alle Zeichenfolgen daraus in die gewünschte Sprache zu übersetzen.
+Der einfachste Weg, eine benutzerdefinierte Lokalisierung zu erstellen, besteht darin, eine Kopie der standardmäßigen (englischen) Lokalisierung aus dem untenstehenden Muster zu erstellen und alle Zeichenfolgen daraus in die gewünschte Sprache zu übersetzen.
 
-Informationen zu den Beschriftungen, die Screenreader verwenden, finden Sie unter [Accessibility](guides/accessibility.md#translatable-screen-reader-names).
+Informationen zu den Beschriftungen, die Screenreader verwenden, finden Sie unter [Barrierefreiheit](guides/accessibility.md#translatable-screen-reader-names).
 
 Verwenden Sie die Labels `ui_toolbar_*` und `ui_theme_*` für die [Toolbar](guides/toolbar.md) und die Skin-Auswahl sowie die Labels `ui_menu_*` für das integrierte [Kontextmenü](guides/context-menu.md). Setzen Sie zum Beispiel `gantt.locale.labels.ui_menu_add_task = "Create task"`. Einige mitgelieferte Lokalisierungen verwenden englische Toolbar- und Theme-Labels. Die Menüschaltfläche der Toolbar verwendet `ui_toolbar_more` ("More") und in der eingeklappten Form `ui_toolbar_menu` ("Menu").
 
-Die benutzerdefinierte Lokalisierung kann dem Gantt-Diagramm auf zwei Arten angewendet werden:
+Die benutzerdefinierte Lokalisierung kann auf zwei Arten auf das Gantt-Diagramm angewendet werden:
 
 - entweder überschreiben Sie die aktuelle Lokalisierung, indem Sie ein Objekt der Lokalisierung als Parameter an die Methode **setLocale** übergeben:
 
@@ -114,7 +114,7 @@ Die benutzerdefinierte Lokalisierung kann dem Gantt-Diagramm auf zwei Arten ange
 gantt.i18n.setLocale(localeObject);    
 ~~~
 
-Hinweis, falls Sie ein partielles Lokalisierungsobjekt bereitstellen, wird gantt Ihre Labels in die aktuelle Lokalisierung hinzufügen:
+Beachten Sie: Falls Sie ein partielles Lokalisierungsobjekt bereitstellen, fügt gantt Ihre Labels zur aktuellen Lokalisierung hinzu:
 
 ~~~js
 gantt.i18n.setLocale({
@@ -124,7 +124,7 @@ gantt.i18n.setLocale({
 });    
 ~~~
 
-- oder, wenn Sie zwischen mehreren Lokalisierungen wechseln müssen, definieren Sie die Lokalisierung mit einem benutzerdefinierten Sprachcode und wechseln Sie den Gantt später darauf um:
+- oder, wenn Sie zwischen mehreren Lokalisierungen wechseln müssen, definieren Sie die Lokalisierung mit einem benutzerdefinierten Sprachcode und schalten Sie den Gantt später darauf um:
 
 ~~~js
 gantt.i18n.addLocale("lang", localeObject);    
@@ -134,13 +134,14 @@ gantt.i18n.setLocale("lang");
 **Hinweis**, 
 
 - Sie können Ihre benutzerdefinierte Lokalisierungsdatei an **info@dhtmlx.com** senden – dann wird sie in der nächsten Veröffentlichung berücksichtigt.
-- Die derzeit aktive Lokalisierung ist auch im **gantt.locale** Objekt verfügbar
+- Die derzeit aktive Lokalisierung ist auch im **gantt.locale**-Objekt verfügbar
 - **month_full** - die vollständigen Monatsnamen beginnend mit Januar;
 - **month_short** - die kurzen Monatsnamen beginnend mit Januar;
 - **day_full** - die vollständigen Wochentagsnamen beginnend mit Sonntag;
 - **day_short** - die kurzen Wochentagsnamen beginnend mit Sonntag.
 
-~~~js title="Englische Lokalisierungsdefinition"
+
+~~~js title="English locale definition"
 gantt.i18n.setLocale({
     date: {
         month_full: ["January", "February", "March", "April", "May", "June", 
@@ -231,5 +232,6 @@ gantt.i18n.setLocale({
 ~~~
 
 - Wenn das Label **confirm_closing** oder **confirm_deleting** nicht definiert ist, wird der zugehörige Bestätigungsdialog überhaupt nicht angezeigt (Auto-Bestätigung); 
-- Das Label **section_(name)** bezieht sich auf den Lightbox-Bereich des entsprechenden Namens.
-- Das Label **new_task** definiert den Standardtext eines neuen Tasks.
+- Das Label **section_(name)** bezieht sich auf den Lightbox-Abschnitt des entsprechenden Namens.
+- Das Label **new_task** definiert den Standardtext einer neuen Aufgabe.
+

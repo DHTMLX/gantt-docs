@@ -1,24 +1,37 @@
 ---
 title: Vue Gantt installieren
 sidebar_label: Installation
-description: "Wie man die Evaluierungs- oder professionelle Version von Vue Gantt über npm oder yarn installiert."
+description: "Wie man die Community-, Evaluierungs- oder PRO-Version von Vue Gantt über npm oder yarn installiert."
 ---
 
 # Vue Gantt installieren
 
-Vue Gantt ist in zwei Distributionen erhältlich:
+Vue Gantt gibt es in drei Distributionen.
 
-1. **Evaluierungsversion** öffentlich verfügbar auf npm, enthält ein Test-Wasserzeichen und kann optional mit einer kostenlosen Evaluierungsphase gekoppelt werden, die Zugang zu technischer Unterstützung gewährt.
-2. **Professionelle (kommerziell) Version** verfügbar aus dem privaten DHTMLX npm-Repository und für den Produktionseinsatz vorgesehen.
+1. **Community (MIT)** für die kostenlose Edition.
+2. **Evaluierungsversion** öffentlich verfügbar auf npm, enthält ein Test-Wasserzeichen und kann optional mit einer kostenlosen Evaluierungsphase gekoppelt werden, die Zugang zu technischer Unterstützung gewährt.
+3. **Professionelle (kommerzielle) Version** verfügbar aus dem privaten DHTMLX npm-Repository und für den Produktionseinsatz vorgesehen.
 
-Beide Pakete enthalten dieselbe API.
+Die Evaluierungs- und die Professional-Pakete haben dieselbe API. Welche Funktionen PRO erfordern, sehen Sie in der [Tabelle zur Wrapper-Verfügbarkeit](guides/editions-comparison.md#wrappers).
+
+Installieren Sie nur den Wrapper. Das PRO-Paket installiert `@dhx/gantt` in derselben Version. Die öffentliche npm-Testversion enthält die Kernbibliothek. Die private Testversion (`@dhx/trial-vue-gantt`) installiert `@dhx/trial-gantt` in derselben Version.
+
+## Community Edition (MIT)
+
+Installieren Sie den Community-Wrapper mit npm.
+
+~~~bash
+npm install @dhtmlx/vue-gantt-community
+~~~
+
+Dabei wird die passende Version von `dhtmlx-gantt` installiert. Verwenden Sie `@dhtmlx/vue-gantt-community` für Komponenten-Imports und `@dhtmlx/vue-gantt-community/dist/vue-gantt.css` für Stile.
 
 ## Voraussetzungen
 
 - Vue 3-Projekt (oder ein Projekt, in dem Sie Vue 3 hinzufügen möchten)
 - Node.js installiert
 - npm oder Yarn verfügbar
-- DHTMLX privater npm-Zugang (nur für das professionelle Paket)
+- DHTMLX privater npm-Zugang (für PRO- und private Testpakete)
 
 ## Installieren Sie das Evaluierungspaket (öffentliches npm)
 
@@ -115,13 +128,15 @@ import "@dhx/vue-gantt/dist/vue-gantt.css";
 
 Suchen Sie im Projekt nach verbleibenden Verweisen auf `@dhtmlx/trial-vue-gantt`, einschließlich des CSS-Importpfads – letzteres wird leicht übersehen. Ersetzen Sie die Abhängigkeit in `package.json`, installieren Sie erneut mit `npm install` und starten Sie die Anwendung. Wenn das Wasserzeichen verschwunden ist und der Rest der UI identisch funktioniert, ist der Austausch abgeschlossen.
 
-### Verwenden des Registries in CI- oder gemeinsam genutzten Build-Umgebungen
+## Verwenden des Registries in CI- oder gemeinsam genutzten Build-Umgebungen
 
 `npm login` funktioniert zwar local gut, CI-Laufzeiten und andere gemeinsame Build-Umgebungen können in der Regel kein interaktives Login durchführen. Dafür erzeugen Sie aus einer angemeldeten Maschine ein passives Zugriffstoken:
 
 ~~~bash
 npm token create --registry=https://npm.dhtmlx.com
 ~~~
+
+npm fragt nach einem Passwort. Verwenden Sie dasselbe Passwort, mit dem Sie sich beim privaten Repository angemeldet haben, also das Passwort aus dem Kundenbereich.
 
 Das Token wird einmal im Terminal-Ausgabe angezeigt – kopieren Sie es, bevor Sie die Sitzung schließen, da es später nicht erneut abgerufen werden kann. Dann geben Sie es über eine `.npmrc`-Datei frei, die der Build lesen kann:
 

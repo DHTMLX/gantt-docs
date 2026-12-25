@@ -78,7 +78,7 @@ gantt.exportToPrimaveraP6({
 });
 ~~~
 
-**관련 샘플**: [Custom properties for WBS tasks (PrimaveraP6's Summary tasks)](https://snippet.dhtmlx.com/r90hjlvo?tag="gantt")
+**관련 샘플**: [Custom properties for WBS tasks (PrimaveraP6's Summary tasks)](https://snippet.dhtmlx.com/r90hjlvo?tag=gantt)
 
 ### Export 설정 {#export-settings}
 
@@ -100,7 +100,7 @@ gantt.exportToPrimaveraP6({
 });
 ~~~
 
-- **skip_circular_links** - (boolean) 순환 링크를 제거할지 여부를 나타냅니다(참/참조: 기본값은 제거). 
+- **skip_circular_links** - (boolean) 순환 링크를 제거할지 여부를 나타냅니다(true - 제거됨(기본 모드), false - 제거되지 않음). 
 
 ~~~js
 gantt.exportToPrimaveraP6({
@@ -380,7 +380,7 @@ gantt.importFromPrimaveraP6({
     <input type="file" name="file" />
     <input type="hidden" name="type" value="primaveraP6-parse">
     <input type="hidden" name="data" 
-        value="{ "durationUnit": "hour" }" />
+        value='{ "durationUnit": "hour" }' />
     <button type="submit">Get</button>
 </form>
 ~~~
@@ -408,7 +408,7 @@ gantt.importFromPrimaveraP6({
     <input type="file" name="file" />
     <input type="hidden" name="type" value="primaveraP6-parse">
     <input type="hidden" name="data" 
-        value="{ "projectProperties": ["Author", "Title"] }" />
+        value='{ "projectProperties": ["Author", "Title"] }' />
     <button type="submit">Get</button>
 </form>
 ~~~
@@ -440,7 +440,7 @@ gantt.importFromPrimaveraP6({
     <input type="file" name="file" />
     <input type="hidden" name="type" value="primaveraP6-parse">
     <input type="hidden" name="data" 
-        value="{ "taskProperties": ["Contact", "Priority"] }" />
+        value='{ "taskProperties": ["Contact", "Priority"] }' />
     <button type="submit">Get</button>
 </form>
 ~~~
@@ -465,6 +465,8 @@ gantt.attachEvent("onTaskLoading", function(task) {
     return true;
 });
 ~~~
+
+**관련 샘플**: [Gantt. Import and export Primavera P6 files with additional project, task and resource properties and entities](https://snippet.dhtmlx.com/z1ewe48v)
 
 #### 작업 유형 얻기
 

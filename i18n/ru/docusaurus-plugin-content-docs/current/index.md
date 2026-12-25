@@ -52,8 +52,8 @@ import { FrameworkIcon } from '@site/src/components/FrameworkIcon';
 
 React, Angular и Vue поддерживают два подхода к интеграции:
 
-- Официальные обёртки [React Gantt](integrations/react/quick-start.md), [Angular Gantt](integrations/angular/quick-start.md) и [Vue Gantt](integrations/vue/quick-start.md) (рекомендуются для PRO и проектов-оценок)
-- Прямая интеграция базового JavaScript Gantt-компонента с [React](integrations/react/js-gantt-react.md), [Angular](integrations/angular/js-gantt-angular.md), [Vue](integrations/vue/js-gantt-vue.md) (Community edition)
+- Официальные обёртки [React Gantt](integrations/react/quick-start.md), [Angular Gantt](integrations/angular/quick-start.md) и [Vue Gantt](integrations/vue/quick-start.md) для проектов Community, пробных проектов и проектов PRO. Пакеты Community — `@dhtmlx/react-gantt-community`, `@dhtmlx/vue-gantt-community` и `@dhtmlx/angular-gantt-community`.
+- Прямая интеграция базового JavaScript Gantt-компонента с [React](integrations/react/js-gantt-react.md), [Angular](integrations/angular/js-gantt-angular.md), [Vue](integrations/vue/js-gantt-vue.md)
 
 ## Живые демо
 

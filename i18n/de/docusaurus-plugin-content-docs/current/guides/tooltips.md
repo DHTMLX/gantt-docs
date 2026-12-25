@@ -9,9 +9,10 @@ Tooltips ermöglichen es Ihnen, zusätzliche Informationen für Benutzer bereitz
 
 ![task_tooltip](/img/task_tooltip.png)
 
-Sie können Tooltips zu jedem Gantt-Element über die entsprechende API hinzufügen ([Tooltips zu jedem Gantt-Element](#tooltipsfordifferentelements)).
+Sie können über die entsprechende API [Tooltips zu jedem Gantt-Element hinzufügen](#tooltipsfordifferentelements). 
 
-## Activation
+
+## Aktivierung {#activation}
 
 Um Tooltips für Aufgaben zu aktivieren, aktivieren Sie das **tooltip**-Plugin mit der [gantt.plugins](api/method/plugins.md) Methode:
 
@@ -25,11 +26,14 @@ Um Tooltips für Aufgaben zu aktivieren, aktivieren Sie das **tooltip**-Plugin m
 </script>
 ~~~
 
+
 [Tooltip](https://docs.dhtmlx.com/gantt/samples/02_extensions/02_tooltip.html)
+
 
 Sobald die Erweiterung aktiviert ist, werden Tooltips automatisch mit den Standardeinstellungen angezeigt.
 
-## Benutzerdefinierter Text
+
+## Benutzerdefinierter Text {#custom-text} 
 
 Standardmäßig zeigen Tooltips drei Eigenschaften einer Aufgabe an:
 
@@ -41,40 +45,39 @@ Um benutzerdefinierten Text für Tooltips festzulegen, verwenden Sie die [toolti
 
 ~~~js
 gantt.templates.tooltip_text = (start, end, task) => 
-    `<b>Task:</b> ${task.text}
-
-<b>Duration:</b> ${task.duration>`;
+    `<b>Task:</b> ${task.text}<br/><b>Duration:</b> ${task.duration}`;
 ~~~
+
 
 ## Tooltip-API {#tooltipapi}
 
-### Tooltip-Objekt
+### Tooltip-Objekt {#tooltip-object}
 
 Sie können auf das Tooltip-Objekt als **gantt.ext.tooltips.tooltip** zugreifen. Dieses Objekt ermöglicht das Steuern von Position, Inhalt und Sichtbarkeit des Tooltips über eine Reihe von Methoden:
 
 - **getNode()** - gibt das HTML-Element des Tooltips zurück  
-- **setViewport()** - fixiert die Position des Tooltips an die Grenzen des angegebenen HTML-Elements
-    - **node** - (*HTMLElement*) das HTML-Element, unter dem sich der Mauszeiger befindet
+- **setViewport()** - beschränkt die Position des Tooltips auf den Bereich des angegebenen HTML-Elements
+    - **node** - (*HTMLElement*) das betreffende HTML-Element
 - **show()** - zeigt den Tooltip an bestimmten Koordinaten (relativ zu document.body). Die Methode kann je nach gewünschter Position unterschiedliche Parameter entgegennehmen:
-    - Um Tooltip an bestimmten Koordinaten (relativ zu document.body) anzuzeigen, übergeben Sie: 
+    - Um den Tooltip an bestimmten Koordinaten (relativ zu document.body) anzuzeigen, übergeben Sie: 
         - **left** - (*number*) die X-Koordinate
         - **top** - (*number*) die Y-Koordinate 
-    - Um Tooltip an Koordinaten des Mausereignisses anzuzeigen (Tooltip-Offset x/y und Viewport werden berücksichtigt), übergeben Sie:
+    - Um den Tooltip an den Koordinaten des Mausereignisses anzuzeigen (*tooltip_offset_x/y* und Viewport werden berücksichtigt), übergeben Sie:
         - **event** - (*Event*) das Mausereignisobjekt  
 - **hide()** - versteckt das Tooltip-Element
 - **setContent()**- fügt dem Tooltip HTML-Inhalt hinzu. Erwartet als Parameter:
-    - **html** - (*string*) ein String mit HTML-Inhalt für das Tooltip
+    - **html** - (*string*) ein String mit HTML-Inhalt für den Tooltip
 
 
-### Methoden
+### Methoden {#methods}
 
-Es gibt mehrere Methoden, die das Verhalten des Tooltips beim Hover über DOM-Elemente steuern lassen.
+Es gibt mehrere Methoden, mit denen sich das Verhalten des Tooltips beim Hover über DOM-Elemente steuern lässt.
 
 #### gantt.ext.tooltips.attach() {#attach}
 
-fügt Tooltip mit erweiterter Konfiguration hinzu. Die Methode nimmt ein Objekt mit Tooltip-Einstellungen als Parameter entgegen. Die über die Methode einstellbaren Einstellungen sind folgende:
+fügt einen Tooltip mit erweiterter Konfiguration hinzu. Die Methode nimmt ein Objekt mit Tooltip-Einstellungen als Parameter entgegen. Über die Methode lassen sich folgende Einstellungen anpassen:
 
-- **selector** - (*string*) definiert den CSS-Selektor für die Elemente, auf die Mausereignisse hören sollen
+- **selector** - (*string*) definiert den CSS-Selektor für die Elemente, deren Mausereignisse überwacht werden sollen
 - **onmouseenter** - (*function*) ein Handler, der aufgerufen wird, wenn der Mauszeiger das Element betritt. Die Parameter sind:
      - **event** - (*Event*) ein natives Mausereignis
     - **node** -  (*HTMLElement*) der HTML-Knoten
@@ -84,22 +87,22 @@ fügt Tooltip mit erweiterter Konfiguration hinzu. Die Methode nimmt ein Objekt 
 - **onmouseleave** - (*function*) ein Handler, der aufgerufen wird, wenn der Mauszeiger das Element verlässt. Die Parameter sind:    
     - **event** - (*Event*) ein natives Mausereignis
     - **node** -  (*HTMLElement*) der HTML-Knoten
-- **global** - (*boolean*) definiert, ob das Modul Mausereignisse auf der ganzen Seite (*true*) oder nur innerhalb eines Gantt-Elements (*false*) hört. Standardmäßig ist die Option auf *false* gesetzt.
+- **global** - (*boolean*) definiert, ob das Modul auf Mausereignisse auf der ganzen Seite (*true*) oder nur innerhalb eines Gantt-Elements (*false*) hört. Standardmäßig ist die Option auf *false* gesetzt.
 
 #### gantt.ext.tooltips.tooltipFor() {#tooltipfor}
 
-fügt einen Tooltip dem angegebenen Gantt-Element hinzu. Es handelt sich um eine vereinfachte Version der **attach()**-Methode. Die Methode nimmt als Parameter *ein Objekt mit Tooltip-Details* entgegen. Dieses Objekt hat folgende Eigenschaften:
+fügt dem angegebenen Gantt-Element einen Tooltip hinzu. Es handelt sich um eine vereinfachte Version der **attach()**-Methode. Die Methode nimmt als Parameter *ein Objekt mit Tooltip-Details* entgegen. Dieses Objekt hat folgende Eigenschaften:
 
 - **selector** - (*string*) ein CSS-Selektor des Gantt-Elements, dem ein Tooltip hinzugefügt werden soll
-- **html** - (*function*) eine Vorlage für das Tooltip. Die Vorlagenfunktion nimmt zwei Parameter entgegen:
+- **html** - (*function*) eine Vorlage für den Tooltip. Die Vorlagenfunktion nimmt zwei Parameter entgegen:
     - **event** - (*Event*) ein natives Maus-Ereignis
     - **node** -  (*HTMLElement*) der HTML-Knoten
   und gibt eine Zeichenkette mit einer Vorlage zurück.
-- **global** - (*boolean*) optional, definiert, ob das Modul Mausereignisse auf der ganzen Seite (*true*) oder nur innerhalb eines Gantt-Elements (*false*) hört. Standardmäßig ist diese Option auf *false* gesetzt.
+- **global** - (*boolean*) optional, definiert, ob das Modul auf Mausereignisse auf der ganzen Seite (*true*) oder nur innerhalb eines Gantt-Elements (*false*) hört. Standardmäßig ist diese Option auf *false* gesetzt. 
 
 #### gantt.ext.tooltips.detach() {#detach} 
 
-entfernt Tooltip. Als Parameter nimmt die Methode Folgendes:
+entfernt den Tooltip. Als Parameter nimmt die Methode entgegen:
 
 - **selector** - (*string*) der CSS-Selektor eines Gantt-Elements
 
@@ -109,7 +112,7 @@ zeigt einen Tooltip nach der Verzögerung, die durch [tooltip_timeout](api/confi
 
 Diese Methode ist **debounced**, was bedeutet, dass wiederholte Aufrufe innerhalb des Verzögerungsfensters den Timer zurücksetzen und der Tooltip nur einmal angezeigt wird.
 
-Als Parameter nimmt die Methode:
+Als Parameter nimmt die Methode Folgendes entgegen:
 
 - **event** - (*Event*) ein natives Maus-Ereignis, das verwendet wird, um die Position des Tooltips zu bestimmen
 - **tooltipText** - (*string*) der Text des Tooltips, gerendert als innerHTML
@@ -122,13 +125,14 @@ versteckt den aktuell angezeigten Tooltip nach einer Verzögerung, die durch [to
 
 Standardmäßig werden Tooltips nur zu den Gantt-Aufgaben hinzugefügt, aber Sie können Tooltips auch für jedes andere Gantt-Element festlegen. Zum Beispiel für einen Ressourcen-Marker:
 
-![Resource marker tooltip](/img/resource_marker_tooltip.png)
+![Tooltip für Ressourcen-Marker](/img/resource_marker_tooltip.png)
+
 
 Es gibt zwei entsprechende Methoden in der [Tooltip-API](#tooltipapi) hierfür:
 
 - die [**gantt.ext.tooltips.tooltipFor()**](#tooltipfor) Methode 
 
-Beispiel, so können Sie Tooltips für Zellen der Timeline-Skalierung hinzufügen:
+So können Sie beispielsweise Tooltips für Zellen der Timeline-Skala hinzufügen:
 
 ~~~js
 const domHelper = gantt.utils.dom;
@@ -153,7 +157,9 @@ gantt.attachEvent("onGanttReady", () => {
 });
 ~~~
 
-[Custom Tooltips](https://docs.dhtmlx.com/gantt/samples/02_extensions/22_tooltip_api.html)
+
+[Benutzerdefinierte Tooltips](https://docs.dhtmlx.com/gantt/samples/02_extensions/22_tooltip_api.html)
+
 
 Oder Sie können wie folgt vorgehen:
 
@@ -175,15 +181,16 @@ gantt.ext.tooltips.tooltipFor({
 
 Ein Tooltip, der auf diese Weise hinzugefügt wird, folgt dem Mauszeiger und verwendet die Einstellungen *[tooltip_offset_x](api/config/tooltip_offset_x.md)*, *[tooltip_offset_y](api/config/tooltip_offset_y.md)*, *[tooltip_timeout](api/config/tooltip_timeout.md)*, [tooltip_hide_timeout](api/config/tooltip_hide_timeout.md).
 
-- die [**gantt.ext.tooltips.attach()**](#attach) Methode
+- die [**gantt.ext.tooltips.attach()**](#attach) Methode 
 
 Diese Methode ermöglicht das Hinzufügen eines Tooltips mit erweiterter Konfiguration, um das Tooltip-Verhalten an die Bewegung des Mauszeigers anzupassen.
 
-## Anpassung des Tooltip-Verhaltens
+
+## Anpassung des Tooltip-Verhaltens {#customization-of-tooltip-behavior}
 
 Es besteht die Möglichkeit, das Standardverhalten des Tooltips zu ändern. Dies lässt sich erreichen, indem der integrierte Tooltip-Handler entfernt und durch einen benutzerdefinierten ersetzt wird:
 
-- Entfernen des integrierten Tooltip-Handlers von Aufgaben mit der [**gantt.ext.tooltips.detach**](#detach) Methode:
+- Entfernen Sie den integrierten Tooltip-Handler von Aufgaben mit der [**gantt.ext.tooltips.detach**](#detach) Methode:
 
 ~~~js
 // remove the built-in tooltip handler from tasks
@@ -212,7 +219,8 @@ gantt.ext.tooltips.tooltipFor({
 });
 ~~~
 
-## Timeout
+
+## Timeout {#timeout}
 
 Sie können die Zeiten zum Anzeigen und Verbergen von Tooltips über die entsprechenden Einstellungen konfigurieren.
 
@@ -231,7 +239,8 @@ gantt.config.tooltip_hide_timeout = 5000;
 gantt.init("gantt_here");
 ~~~
 
-## Position
+
+## Position {#position}
 
 Die Position eines Tooltips kann angepasst werden, indem die Offsets seiner Standardposition über zwei Konfigurations-Eigenschaften geändert werden:
 
@@ -245,7 +254,8 @@ gantt.config.tooltip_offset_y = 40;
 gantt.init("gantt_here");
 ~~~
 
-## Anzeigenbereich
+
+## Anzeigebereich {#displaying-area}
 
 Vor Version 6.1 wurden Tooltips nur im Timeline-Bereich angezeigt. Nach der Version 6.1 ist die Tooltip-Anzeige nicht mehr begrenzt, und ein Tooltip folgt der Bewegung des Mauszeigers.
 
@@ -260,3 +270,4 @@ gantt.attachEvent("onGanttReady", () => {
 gantt.init("gantt_here");
 gantt.parse(demo_tasks);
 ~~~
+

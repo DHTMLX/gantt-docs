@@ -55,7 +55,7 @@ gantt.isWorkTime({date: new Date(2023,3,3,17,00), unit:  "day"});
 //-> true，因为星期一是工作日
 ~~~
 
-## 配置对象属性
+## 配置对象属性 {#configuration-object-properties}
 
 配置对象可以包含以下属性:
 

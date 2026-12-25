@@ -1,4 +1,4 @@
---- 
+---
 title: "从 MS Project 导入的属性"
 sidebar_label: "导入属性"
 ---
@@ -56,23 +56,23 @@ sidebar_label: "导入属性"
 | ConstraintDate | GUID | OvertimeWork | Successors |
 | ConstraintType | HideBar | PercentComplete | Summary |
 | Contact | Hyperlink | PercentWorkComplete | SV |
-| Cost | HyperlinkAddress | PhysicalPercentComplete | SVPercent (internal MSP property that is not added to files) |
-| CostVariance | HyperlinkSubAddress | Placeholder | SV% (internal MSP property that is not added to files) |
-| CPI | ID (don't include it if it doesn't match the task ID) | Predecessors | TaskMode |
+| Cost | HyperlinkAddress | PhysicalPercentComplete | SVPercent（不会添加到文件中的 MSP 内部属性） |
+| CostVariance | HyperlinkSubAddress | Placeholder | SV%（不会添加到文件中的 MSP 内部属性） |
+| CPI | ID（如果与任务 ID 不一致，请不要包含它） | Predecessors | TaskMode |
 | CreateDate | IgnoreResourceCalendar | Project | TotalSlack |
 | Critical | Indicators | Publish | Type |
 | CV | IsPublished | Priority | UID |
-| CVPercent (internal MSP property that is not added to files) | IsSubproject | Recurring | UpdateNeeded |
-| CV%  (internal MSP property that is not added to files)| LateFinish | RegularWork | WBS |
+| CVPercent（不会添加到文件中的 MSP 内部属性） | IsSubproject | Recurring | UpdateNeeded |
+| CV%（不会添加到文件中的 MSP 内部属性）| LateFinish | RegularWork | WBS |
 | Deadline | LateStart | RemainingCost | Work |
 | Duration | LevelAssignments | RemainingDuration | WorkVariance |
 | DurationVariance | LevelingCanSplit | RemainingOvertimeCost | |
 </div>
 
 
-There are also the following supported task properties:
+此外还支持以下任务属性：
 
-<div class="msp-task-properties">
+<div class="msp-ext-properties">
 | Text | Number | Flag | Cost | Date | Start | Finish | Duration | OutlineCode |
 |:---|:---|:---|:---|:---|:---|:---|:---|:---|
 | Text1 | Number1 | Flag1 | Cost1 | Date1 | Start1 | Finish1 | Duration1 | OutlineCode1 |
@@ -196,26 +196,27 @@ There are also the following supported task properties:
 | Text8 | Number8 | Flag8 | Cost8 | Date8 | Start8 | Finish8 | Duration8 | OutlineCode8 | OutlineCode8Index |
 | Text9 | Number9 | Flag9 | Cost9 | Date9 | Start9 | Finish9 | Duration9 | OutlineCode9 | OutlineCode9Index |
 | Text10 | Number10 | Flag10 | Cost10 | Date10 | Start10 | Finish10 | Duration10 | OutlineCode10 | OutlineCode10Index |
-| Text11 | Number11 | Flag11 | | | | | | |
-| Text12 | Number12 | Flag12 | | | | | | |
-| Text13 | Number13 | Flag13 | | | | | | |
-| Text14 | Number14 | Flag14 | | | | | | |
-| Text15 | Number15 | Flag15 | | | | | | |
-| Text16 | Number16 | Flag16 | | | | | | |
-| Text17 | Number17 | Flag17 | | | | | | |
-| Text18 | Number18 | Flag18 | | | | | | |
-| Text19 | Number19 | Flag19 | | | | | | |
-| Text20 | Number20 | Flag20 | | | | | | |
-| Text21 | | | | | | | | |
-| Text22 | | | | | | | | |
-| Text23 | | | | | | | | |
-| Text24 | | | | | | | | |
-| Text25 | | | | | | | | |
-| Text26 | | | | | | | | |
-| Text27 | | | | | | | | |
-| Text28 | | | | | | | | |
-| Text29 | | | | | | | | |
-| Text30 | | | | | | | | |
+| Text11 | Number11 | Flag11 | | | | | | | |
+| Text12 | Number12 | Flag12 | | | | | | | |
+| Text13 | Number13 | Flag13 | | | | | | | |
+| Text14 | Number14 | Flag14 | | | | | | | |
+| Text15 | Number15 | Flag15 | | | | | | | |
+| Text16 | Number16 | Flag16 | | | | | | | |
+| Text17 | Number17 | Flag17 | | | | | | | |
+| Text18 | Number18 | Flag18 | | | | | | | |
+| Text19 | Number19 | Flag19 | | | | | | | |
+| Text20 | Number20 | Flag20 | | | | | | | |
+| Text21 | | | | | | | | | |
+| Text22 | | | | | | | | | |
+| Text23 | | | | | | | | | |
+| Text24 | | | | | | | | | |
+| Text25 | | | | | | | | | |
+| Text26 | | | | | | | | | |
+| Text27 | | | | | | | | | |
+| Text28 | | | | | | | | | |
+| Text29 | | | | | | | | | |
+| Text30 | | | | | | | | | |
+
 </div>
 
-**相关示例**：[Gantt. Import and export MSP files with additional and extended task and resource properties](https://snippet.dhtmlx.com/rveo6ukz)
+**相关示例**： [Gantt. 导入和导出带有附加及扩展任务与资源属性的 MSP 文件](https://snippet.dhtmlx.com/rveo6ukz)

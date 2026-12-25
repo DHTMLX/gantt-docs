@@ -1,6 +1,6 @@
---- 
-title: "时间线中的额外元素" 
-sidebar_label: "时间线中的额外元素" 
+---
+title: "时间线中的额外元素"
+sidebar_label: "时间线中的额外元素"
 ---
 
 # 时间线中的额外元素
@@ -13,29 +13,31 @@ sidebar_label: "时间线中的额外元素"
 默认情况下，dhtmlxGantt 将时间线区域的元素渲染为层，并按以下顺序进行：
 
 1. 时间线的网格
-2. 连线
+2. 链接
 3. 任务
 4. 附加元素
 
-Gantt 包括一些内置元素，如基线、截止日期和时间约束。除了默认的额外元素，您也可以 [创建自定义的附加层](guides/baselines.md)。
+Gantt 包括一些内置元素，如基线、截止日期和时间约束。您也可以不使用默认的额外元素，而是 [创建自定义的附加层](guides/baselines.md)。 
 
 ## 基线 {#baselines}
 
 在像甘特图这样的项目管理工具中，基线对于将计划的项目时间线与实际进度进行比较至关重要。Gantt API 提供对基线实体的内置支持，极大地简化了与这一重要元素相关的工作。
 
-![Inbuilt baselines](/img/inbuilt_baselines.png)
+![内置基线](/img/inbuilt_baselines.png)
+
 
 [显示基线](https://docs.dhtmlx.com/gantt/samples/04_customization/15_baselines.html)
 
-### 自定义 baselines
 
-如果默认的 baselines 功能不符合您的项目要求，您可以使用 [baselines] 配置选项将其禁用。
+### 自定义基线 {#customizing-baselines}
+
+如果默认的基线功能不符合您的项目要求，您可以使用 [baselines](api/config/baselines.md) 配置选项将其禁用。
 
 ~~~js
 gantt.config.baselines = false;
 ~~~
 
-之后，您可以通过以下任一方式自定义 baselines 的显示：
+之后，您可以通过以下任一方式自定义基线的显示：
 
 1. 使用 **gantt.config.baselines** 配置对象
 
@@ -46,9 +48,9 @@ gantt.config.baselines = false;
     - `false` - 基线不显示。
     - `"taskRow"` - 基线在与任务条同一行显示。
     - `"separateRow"` - 基线在一个单独的子行中显示，扩大任务行高度。
-    - `"individualRow"` - 每个基线在其下面的独立子行中显示。
+    - `"individualRow"` - 每个基线在任务下方各自独立的子行中显示。
 - **dataprocessor_baselines** (*boolean*) - 指定基线更新是否作为单独条目触发 DataProcessor。
-- **row_height** (*number*) - 定义 baselines 子行的高度，仅在 render_mode 设置为 `"separateRow"` 或 `"individualRow"` 时适用。
+- **row_height** (*number*) - 定义基线子行的高度，仅在 `render_mode` 设置为 `"separateRow"` 或 `"individualRow"` 时适用。
 - **bar_height** (*number*) - 设置基线条的高度。
 
 例如：
@@ -64,7 +66,7 @@ gantt.config.baselines = {
 gantt.init("gantt_here");
 ~~~
 
-如果你动态修改 **gantt.config.baselines** 配置的显示设置，应该使用 [adjustTaskHeightForBaselines](api/method/adjusttaskheightforbaselines.md) 方法以便正确显示基线元素。
+如果您动态修改 **gantt.config.baselines** 配置的显示设置，应该使用 [adjustTaskHeightForBaselines](api/method/adjusttaskheightforbaselines.md) 方法以便正确显示基线元素。
 
 ~~~js
 const task = gantt.getTask(taskId);
@@ -107,12 +109,11 @@ gantt.parse({
 });
 ~~~
 
+一旦基线加载完成，Gantt 将在时间线中自动显示它们，无需额外配置。
 
-一旦 baselines 加载完成，Gantt 将在时间线中自动显示它们，无需额外配置。
+### 获取任务基线 {#getting-task-baselines}
 
-### 获取任务基线
-
-您可以使用 [getTaskBaselines](api/method/gettaskbaselines.md) 方法获取特定任务的基线。
+您可以使用 [getTaskBaselines](api/method/gettaskbaselines.md) 方法获取特定任务的基线。 
 
 ~~~js
 gantt.getTaskBaselines(5);
@@ -120,7 +121,7 @@ gantt.getTaskBaselines(5);
 
 该方法将返回数据存储中指定任务的基线对象数组。
 
-~~~
+~~~js
 [
     {
         task_id: 5,
@@ -139,9 +140,9 @@ gantt.getTaskBaselines(5);
 ]
 ~~~
 
-### 基线在灯箱中的显示
+### 灯箱中的基线 {#baselines-in-the-lightbox}
 
-您可以通过灯箱控件管理基线。直接从任务详情中添加、编辑和删除基线。
+您可以通过灯箱控件管理基线。可直接在任务详情中添加、编辑和删除基线。
 
 ~~~js
 gantt.config.lightbox.sections = [
@@ -153,7 +154,7 @@ gantt.config.lightbox.sections = [
 
 ![基线灯箱](/img/baselines_lightbox.png)
 
-### Baselines rendering modes
+### 基线渲染模式 {#baselines-rendering-modes}
 
 Gantt 提供三种基线显示模式。您可以通过将 **gantt.config.baselines.render_mode** 配置选项设置为相应的值来选择最适合您需求的呈现模式。共有三种模式可用：
 
@@ -187,7 +188,7 @@ gantt.config.baselines.render_mode = "individualRow";
 
 ![单独行模式](/img/baselines_individual_row.png)
 
-### 设置基线文本
+### 设置基线文本 {#setting-baseline-text}
 
 要指定应在基线元素内显示的文本，请使用 [baseline_text](api/template/baseline_text.md) 模板：
 
@@ -203,9 +204,11 @@ gantt.templates.baseline_text = function(task, baseline, index) {
 
 ![截止日期](/img/deadlines.png)
 
+
 [显示截止日期](https://docs.dhtmlx.com/gantt/samples/04_customization/14_deadline.html)
 
-### 截止日期可视化
+
+### 截止日期可视化 {#deadlines-visualization}
 
 Gantt 支持 **task.deadline** 字段。若已指定，它将在图表上显示一个可视化指示器，从而简化对任务截止日期的跟踪。
 
@@ -224,7 +227,7 @@ gantt.parse({
 });
 ~~~
 
-### 自定义截止日期
+### 自定义截止日期 {#customizing-deadlines}
 
 如果默认的截止日期功能不符合您的项目需求，您可以使用 [deadlines](api/config/deadlines.md) 配置选项将其禁用。
 
@@ -236,9 +239,9 @@ gantt.config.deadlines = false;
 
 配置项 **gantt.config.deadlines** 启用或禁用任务的截止日期元素的显示。如果启用，Gantt 将检查 **task.deadline** 属性；如果包含有效日期，则在时间线中显示截止日期元素。
 
-### 任务约束 {#taskconstraints}
+### 任务约束 {#task-constraints}
 
-从 v9.0 开始，当启用并在约束模式下工作时（[自动排程](guides/auto-scheduling.md) 并且 [auto_scheduling_compatibility](api/config/auto_scheduling_compatibility.md) 设置为 *false*），Gantt 将在图表中自动显示约束日期。
+从 v9.0 开始，当 [自动排程](guides/auto-scheduling.md) 启用并在约束模式下工作时（[auto_scheduling_compatibility](api/config/auto_scheduling_compatibility.md) 设置为 *false*），Gantt 将在图表中自动显示约束日期。
 
 ~~~js
 gantt.parse({
@@ -266,4 +269,6 @@ gantt.config.auto_scheduling = {
 };
 ~~~
 
+
 [从项目开始的自动排程与约束](https://docs.dhtmlx.com/gantt/samples/02_extensions/19_constraints_scheduling.html)
+

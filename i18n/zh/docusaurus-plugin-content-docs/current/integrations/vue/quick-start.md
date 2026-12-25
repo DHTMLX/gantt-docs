@@ -7,8 +7,8 @@ description: "逐步指南，演示在一个 Vue 3 + Vite 应用中渲染官方 
 # Vue Gantt 快速上手
 
 :::note
-本教程涵盖 DHTMLX Gantt 的 Commercial、Enterprise 和 Ultimate 版本中包含的 Vue 封装。 
-如果您使用的是免费的 Community 版本（v10+）、旧版 GPL 版本（v9.x及更早）或 Individual 版本，请按照替代指南： 
+本教程使用试用版封装。若要使用 Community 版（MIT），请在安装命令和导入语句（包括 CSS 路径）中将 `@dhtmlx/trial-vue-gantt` 替换为 `@dhtmlx/vue-gantt-community`。请参阅 [封装可用性表](guides/editions-comparison.md#wrappers)。
+如果您使用的是旧版 **GPL** 版本（v9.x及更早）或 **Individual** 版本，请按照替代指南：
 [如何开始使用 Vue](integrations/vue/js-gantt-vue.md)。
 :::
 

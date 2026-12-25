@@ -45,3 +45,4 @@ gantt.config.scales = [
 - **css? (date): any** - 스케일 단위에 적용될 CSS 클래스의 이름을 반환하는 함수. Date 객체를 매개변수로 받습니다.
     - **_date_** - (*Date*) - 검사될 날짜
 - **sticky?** - (*boolean*) - 뷰포트 너비보다 스케일 셀이 더 큰 경우 스케일 레이블이 보이도록 합니다.
+[smart_scales](api/config/smart_scales.md) 설정이 활성화된 경우(기본값)에만 적용됩니다. **smart_scales**가 비활성화되어 있으면 **sticky** 속성을 어떻게 설정하든 스케일 레이블은 항상 셀 가운데에 표시됩니다.

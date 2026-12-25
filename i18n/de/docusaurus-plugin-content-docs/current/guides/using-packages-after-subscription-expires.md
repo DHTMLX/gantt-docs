@@ -48,6 +48,22 @@ Verweisen Sie in der `package.json` Ihres Projekts auf die lokalen `.tgz`-Dateie
 
 Dann führen Sie wie gewohnt `npm install` aus. npm löst die Abhängigkeit von der lokalen Datei auf, daher ist kein Zugriff auf das Registry erforderlich.
 
+Sichern Sie bei einem PRO-Wrapper, der von `@dhx/gantt` abhängt, beide Pakete in derselben Version. Geben Sie beide Tarballs an, damit npm die Kernbibliothek lokal auflösen kann. Ersetzen Sie zum Beispiel die Dateinamen unten durch die Archive Ihres React-Wrappers und der Kernbibliothek.
+
+~~~json
+"dependencies": {
+  "@dhx/react-gantt": "file:./lib/wrapper.tgz",
+  "@dhx/gantt": "file:./lib/core.tgz"
+}
+~~~
+
+Fügen Sie bei pnpm außerdem diesen Override zu `pnpm-workspace.yaml` im Stammverzeichnis des Workspace hinzu. Verwenden Sie dasselbe Archiv der Kernbibliothek.
+
+~~~yaml
+overrides:
+  "@dhx/gantt": "file:./lib/core.tgz"
+~~~
+
 ## Veröffentlichung in Ihrem eigenen privaten Registry
 
 Wenn Sie Ihr eigenes npm-Registry pflegen, können Sie die gesicherten Pakete dort erneut veröffentlichen, anstatt auf lokale Dateien zu verweisen. Extrahieren Sie das Paket in einen neuen Ordner (oder kopieren Sie es aus `node_modules/@dhx/<package-name>`), öffnen Sie dessen `package.json` und setzen Sie `publishConfig` auf Ihr Registry:

@@ -9,7 +9,7 @@ sidebar_label: "Ressourcenverwaltung"
 Diese Funktionalität ist nur in der PRO-Edition verfügbar.
 :::
 
-Gantt bietet vordefinierte Ressourcenansichten zur Hervorhebung der Ressourcen-Auslastung, Methoden zum Aufschlüsseln eines Projekts nach einer Ressource zum Lastenausgleich und arbeitszeitbezogene Kalender für Aufgaben- und Ressourcenarbeiten.
+Gantt bietet vordefinierte Ressourcenansichten zur Hervorhebung der Ressourcen-Auslastung, Methoden zum Aufschlüsseln eines Projekts nach Ressourcen zum Lastenausgleich sowie aufgaben- und ressourcenspezifische Arbeitszeitkalender.
 
 ![resource_panel](/img/resource_panel.png)
 
@@ -17,9 +17,9 @@ Gantt bietet vordefinierte Ressourcenansichten zur Hervorhebung der Ressourcen-A
 Obwohl Gantt selbst die Ressourcenauslastung nicht berechnet und keine out-of-the-box-Methoden bereitstellt, bietet Gantt Ihnen eine öffentliche API, um beliebiges benutzerdefiniertes Verhalten zu implementieren.
 :::
 
-## Ressourcen-Ansicht Panel {#resourceviewpanel}
+## Panel der Ressourcenansicht {#resourceviewpanel}
 
-dhtmlxGantt bietet zwei Arten vordefinierter Layout-Ansichten zur Anzeige der Ressourcen-Auslastung des Gantt: Ressourcen-Auslastungsdiagramm und Ressourcen-Histogramm.
+dhtmlxGantt bietet zwei Arten vordefinierter Layout-Ansichten zur Anzeige der Ressourcen-Auslastung im Gantt: Ressourcen-Auslastungsdiagramm und Ressourcen-Histogramm.
 
 ### Ressourcen-Auslastungsdiagramm {#resourceloaddiagram}
 
@@ -27,8 +27,8 @@ Es umfasst entsprechende Ansichten für das Grid und die Timeline: "resourceGrid
 
 ![resource_panel](/img/resource_panel.png)
 
-:::note
-Sie müssen für "resourceGrid" (zur Anzeige von Spalten für Ressourcen, nicht für Aufgaben) und "resourceTimeline" Ansichten jeweils eine separate [config](guides/layout-config.md#configs-and-templates-of-views) übergeben und [Templates](guides/layout-config.md#configs-and-templates-of-views), um die Anzeige der Ressourceneinsätze im Panel zu konfigurieren.
+:::info Hinweis
+Sie müssen für die Ansichten "resourceGrid" (zur Anzeige von Spalten für Ressourcen, nicht für Aufgaben) und "resourceTimeline" jeweils eine separate [config](guides/layout-config.md#configs-and-templates-of-views) übergeben und [Templates](guides/layout-config.md#configs-and-templates-of-views), um die Anzeige der Ressourcenzuweisungen im Panel zu konfigurieren.
 :::
 
 ~~~js
@@ -72,12 +72,61 @@ gantt.config.layout = {
 Nach der Initialisierung funktioniert *resourceGrid* wie die Standard-Grid-Ansicht, jedoch schreibgeschützt. *resourceTimeline* erbt die Skalenkonfiguration aus der Standard-Timeline und besitzt zwei Ebenen:
 
 - Hintergrundzeilen, die [task_row_class](api/template/task_row_class.md) und [timeline_cell_class](api/template/timeline_cell_class.md) erben. Die Templates von *resourceTimeline* können auf Layout-Ebene neu definiert werden.
-- Ressourcenschicht - eine Schicht, die speziell für *resourceTimeline* ist. Sie zeigt Blöcke in Zellen an, in denen der Resource Tasks zugewiesen sind. Der Stil der Blöcke und deren Inhalt können mit den Templates [resource_cell_class](api/template/resource_cell_class.md) und [resource_cell_value](api/template/resource_cell_value.md) definiert werden:
+- Ressourcenebene - eine Ebene, die speziell für *resourceTimeline* ist. Sie zeigt Blöcke in Zellen an, in denen der Ressource Aufgaben zugewiesen sind. Der Stil der Blöcke und deren Inhalt können mit den Templates [resource_cell_class](api/template/resource_cell_class.md) und [resource_cell_value](api/template/resource_cell_value.md) definiert werden:
 
 ~~~js
-gantt.templates.resource_cell_value = (startDate, endDate, resource, tasks, assignments) => 
+gantt.templates.resource_cell_value = function (start_date, end_date, resource, tasks) {
+    let result = 0;
+    // iterate all tasks
+    tasks.forEach(function (item) {
+        const assignments = gantt.getResourceAssignments(resource.id, item.id);
+        // add values from all assignments
+        assignments.forEach(function (assignment) {
+            const task = gantt.getTask(assignment.task_id);
+            result += assignment.value * 1;
+        });
+    });
+
+    if (result % 1) {
+        result = Math.round(result * 10) / 10;
+    }
+    return "<div>" + result + "</div>";
+};
+~~~
+
+Dieses Beispiel summiert für jede Aufgabe in der Zelle die Werte aller Zuweisungen, die für die Ressource gefunden werden. Da `getResourceAssignments` nicht auf den Datumsbereich der Zelle beschränkt ist, gibt die Summe den gesamten der Ressource für die Aufgabe zugewiesenen Wert wieder und nicht einen auf die Zellen verteilten Wert, über die sich die Aufgabe erstreckt. Daher erscheint dieselbe Summe in jeder Zelle, die die Aufgabe berührt.
+
+Sie können dieselbe Vorlage auch verwenden, um anstelle eines Zahlenwerts vollständig benutzerdefiniertes Markup zu rendern, wie unten gezeigt:
+
+~~~js
+gantt.templates.resource_cell_value = function (start_date, end_date, resource, tasks) {
+    // random bar heights, replace with real values in a production template
+    const capacity1 = `height: ${Math.round(Math.random(100) * 44)}px;`;
+    const capacity2 = `height: ${Math.round(Math.random(100) * 44)}px;`;
+
+    // half of the cell width so both bars fit side by side
+    const barWidth = `width: ${gantt.getScale().col_width / 2}px;`;
+
+    // two bars rendered inside the cell
+    var html = `
+        <div style="height:44px; display:flex; align-items: flex-end;">
+        <div style="background: plum; ${capacity1} ${barWidth}"></div>
+        <div style="background: orange; ${capacity2} ${barWidth}"></div>
+        </div>
+    `
+    return html;
+};
+~~~
+
+Wenn Sie eine ältere Gantt-Version verwenden, die keine Ressourcen-Zuweisungen unterstützt, oder die Ressourcen-Auslastung einfach ohne Ressourcen-Zuweisungen visualisieren möchten, können Sie stattdessen den folgenden Ansatz verwenden:
+
+~~~js
+// assume each task takes 8 hours
+gantt.templates.resource_cell_value = (start_date, end_date, resource, tasks, assignments) => 
     `<div>${tasks.length * 8}h</div>`;
 ~~~
+
+Dieses Beispiel schätzt die Auslastung der Ressource allein anhand der Anzahl der Aufgaben in der Zelle und geht von einem festen Arbeitsaufwand von 8 Stunden pro Aufgabe aus, anstatt die tatsächlichen Zuweisungswerte auszulesen.
 
 
 **Verwandtes Beispiel**: [Templates of the Resource diagram](https://docs.dhtmlx.com/gantt/samples/11_resources/05_resource_usage_templates.html)
@@ -87,11 +136,12 @@ gantt.templates.resource_cell_value = (startDate, endDate, resource, tasks, assi
 
 Diese Layout-Ansicht zur Anzeige der Ressourcen-Auslastung von Gantt umfasst die Ansichten "resourceGrid" und "resourceHistogram" für Grid bzw. Timeline.
 
-![Resource histogram](/img/resource_histogram.png)
+![Ressourcen-Histogramm](/img/resource_histogram.png)
 
-:::note
-Sie müssen für "resourceGrid" (zur Anzeige von Spalten für Ressourcen, nicht für Aufgaben) und "resourceHistogram" Ansichten jeweils eine separate [config](guides/layout-config.md#configs-and-templates-of-views) übergeben, und [Templates](guides/layout-config.md#configs-and-templates-of-views), um die Anzeige der Ressourceneinsätze im Panel zu konfigurieren.
+:::info Hinweis
+Sie müssen für die Ansichten "resourceGrid" (zur Anzeige von Spalten für Ressourcen, nicht für Aufgaben) und "resourceHistogram" jeweils eine separate [config](guides/layout-config.md#configs-and-templates-of-views) übergeben und [Templates](guides/layout-config.md#configs-and-templates-of-views), um die Anzeige der Ressourcenzuweisungen im Panel zu konfigurieren.
 :::
+
 
 ~~~js
 gantt.config.layout = { 
@@ -137,39 +187,81 @@ gantt.config.layout = {
 
 Wie im Ressourcen-Auslastungsdiagramm funktioniert auch hier *resourceGrid* wie die Standard-Grid-Ansicht, jedoch schreibgeschützt. *resourceHistogram* hat die folgenden zusätzlichen Templates:
 
-- *histogram_cell_class* - die CSS-Klasse, die auf eine Zelle des Ressourcen-Panel angewendet wird
+- *histogram_cell_class* - die CSS-Klasse, die auf eine Zelle des Ressourcen-Panels angewendet wird
 
 ~~~js
-gantt.templates.histogram_cell_class =
-    (start_date, end_date, resource, tasks, assignments) => "";
+gantt.templates.histogram_cell_class = function (start_date, end_date, resource, tasks) {
+    // total hours assigned to the resource within this cell
+    let result = 0;
+    tasks.forEach(function (item) {
+        const assignments = gantt.getResourceAssignments(resource.id, item.id);
+        assignments.forEach(function (assignment) {
+            result += assignment.value * 1;
+        });
+    });
+
+    return result > 8 ? "column_overload" : "";
+};
 ~~~
+
+Wenn Ihre Gantt-Version keine Ressourcen-Zuweisungen unterstützt oder Sie sich lieber nicht darauf stützen möchten, kann stattdessen diese einfachere Vorlage verwendet werden:
+
+~~~js
+// assume each task takes 8 hours per day
+gantt.templates.histogram_cell_class = (start_date, end_date, resource, tasks, assignments) =>
+    tasks.length * 8 > 8 ? "column_overload" : "";
+~~~
+
+Diese Variante schätzt denselben Überlastungszustand allein anhand der Anzahl der Aufgaben und geht davon aus, dass jede Aufgabe 8 Stunden pro Tag beansprucht, anstatt die tatsächlichen Zuweisungswerte zu verwenden.
 
 - *histogram_cell_label* - das Label innerhalb einer Zelle
 
 ~~~js
 gantt.templates.histogram_cell_label =
-    (start_date, end_date, resource, tasks, assignments) => tasks.length * 8;
+    function (start_date, end_date, resource, tasks, assignments) {
+        // total hours assigned to the resource within this cell
+        const hours = assignments.reduce((sum, assignment) => sum + assignment.value * 1, 0);
+        return `${hours}h`;
+    };
 ~~~
 
-- *histogram_cell_allocated* - die Höhe des gefüllten Bereichs im Histogramm. Der Wert kann von 0 bis *maxCapacity* festgelegt werden.
+Wenn Sie eine ältere Gantt-Version verwenden, die keine Ressourcen-Zuweisungen unterstützt, oder einfach eine einfachere Berechnung wünschen, verwenden Sie stattdessen diesen Ansatz:
+
+~~~js
+// assume each task takes 8 hours
+gantt.templates.histogram_cell_label = (start_date, end_date, resource, tasks, assignments) => tasks.length * 8;
+~~~
+
+Dieser Ansatz berechnet das Label allein anhand der Anzahl der Aufgaben und behandelt jede Aufgabe als 8-Stunden-Block, anstatt die tatsächlichen Zuweisungswerte heranzuziehen.
+
+- *histogram_cell_allocated* - die Höhe des gefüllten Bereichs im Histogramm. Der Wert kann von 0 bis *maxCapacity* * festgelegt werden.
 
 ~~~js
 gantt.templates.histogram_cell_allocated =
-    (start_date, end_date, resource, tasks, assignments) => tasks.length * 8;
+    function (start_date, end_date, resource, tasks, assignments) {
+        // height of the filled area matches the resource's total assigned hours for the cell
+        return assignments.reduce((sum, assignment) => sum + assignment.value * 1, 0);
+    };
 ~~~
 
-- *histogram_cell_capacity* - die Höhe der Linie, die die verfügbare Kapazität der Ressource definiert. Der Wert kann von -1 bis *maxCapacity* festgelegt werden. Werte kleiner als 0 rendern die Linie nicht.
+Wenn Ihre Gantt-Version zu alt ist, um Ressourcen-Zuweisungen zu unterstützen, oder Sie sich lieber nicht darauf stützen möchten, kann die Höhe des gefüllten Bereichs auch wie folgt angenähert werden:
 
 ~~~js
-gantt.templates.histogram_cell_capacity =
-    (start_date, end_date, resource, tasks, assignments) => 24;
+// assume each task takes 8 hours
+gantt.templates.histogram_cell_allocated = (start_date, end_date, resource, tasks, assignments) => tasks.length * 8;
+~~~
+
+Diese Alternative bemisst den gefüllten Bereich ausschließlich nach der Anzahl der Aufgaben und behandelt jede Aufgabe als 8-Stunden-Block, unabhängig davon, was der Ressource tatsächlich zugewiesen ist.
+
+- *histogram_cell_capacity* - die Höhe der Linie, die die verfügbare Kapazität der Ressource definiert. Der Wert kann von -1 bis *maxCapacity* * festgelegt werden. Werte kleiner als 0 rendern die Linie nicht.
+
+~~~js
+gantt.templates.histogram_cell_capacity = (start_date, end_date, resource, tasks, assignments) => 24;
 ~~~
 
 **Was maxCapacity bedeutet**
 
 Wenn jede Zeile des Histogramms als Balkendiagramm betrachtet wird, entspricht maxCapacity der Höhe der Y-Skala dieses Diagramms. Im untenstehenden Bild gilt maxCapacity = 24:
-
-
 
 
 ![maxCapacity](/img/maxcapacity.png)
@@ -180,7 +272,7 @@ Standardmäßig beträgt **maxCapacity** 24 für alle Ressourcen. Das bedeutet, 
 
 ![filled_capacity](/img/filled_capacity.png)
 
-Es gibt jedoch die Möglichkeit, **maxCapacity** für das gesamte Histogramm bzw. jedes Resource separat zu konfigurieren. Unten finden Sie ein Beispiel:
+Es gibt jedoch die Möglichkeit, **maxCapacity** für das gesamte Histogramm und für jede Ressource separat zu konfigurieren. Unten finden Sie ein Beispiel:
 
 **Verwandtes Beispiel**: [Configuring maxCapacity](https://snippet.dhtmlx.com/glnqcsgq)
 
@@ -206,13 +298,14 @@ resourcesStore.parse([
 Die Kapazität, die auf Ressourcenebene definiert ist, überschreibt die globale Kapazität des Histogramms für eine gegebene Ressource.
 :::
 
-## Arbeiten mit der Ressourcen-Ansicht {#working-with-resource-view-panel}
-Standardmäßig werden beide Ansichten (entweder "resourceGrid" und "resourceTimeline" oder "resourceGrid" und "resourceHistogram") mit dem Datenspeicher verbunden, der im
-[gantt.config.resource_store](api/config/resource_store.md) konfiguriert ist.
+## Arbeiten mit dem Panel der Ressourcenansicht {#working-with-resource-view-panel}
 
-### Automatische Erstellung des Datenspeichers
+Standardmäßig werden beide Ansichten (entweder "resourceGrid" und "resourceTimeline" oder "resourceGrid" und "resourceHistogram") mit dem Datenspeicher verbunden, dessen Name in der Konfigurationsoption
+[gantt.config.resource_store](api/config/resource_store.md) angegeben ist.
 
-Ab Version 8.0 wird der Datenspeicher für Ressourcen automatisch während der Initialisierung von Gantt erstellt und ist zur Zeit verfügbar, wenn `onGanttReady` aufgerufen wird. Um den von Gantt erstellten Datenspeicher zu verwenden, wenden Sie die Methode [gantt.getDatastore](api/method/getdatastore.md) an.
+### Automatische Erstellung des Datenspeichers {#auto-creation-of-data-store}
+
+Ab Version 8.0 wird der Datenspeicher für Ressourcen automatisch während der Initialisierung von Gantt erstellt und ist bereits verfügbar, wenn "onGanttReady" aufgerufen wird. Um den von Gantt erstellten Datenspeicher zu verwenden, wenden Sie die Methode [gantt.getDatastore](api/method/getdatastore.md) an.
 
 Wenn Sie eine zusätzliche Konfiguration für den Ressourcenspeicher benötigen, können Sie die neue Option [gantt.config.resources](api/config/resources.md) verwenden:
 
@@ -233,7 +326,7 @@ gantt.config.resources = {
 
 An den **resource_store** übergebene Einstellungen werden von Gantt verwendet, um den Standard-Ressourcen-Datenspeicher zu erstellen. Falls Sie den Ressourcendatenspeicher bereits in Ihrem Code erstellt haben, verwendet Gantt stattdessen Ihren Speicher.
 
-Um Ressourcen zu laden, können Sie Ressourcen entweder in die Methoden **gantt.parse()**/**gantt.load()** wie hier beschrieben übergeben (siehe guide: loading resources) oder Sie können den Datenspeicher durchsuchen und ihn mit der Methode **datastore.parse()** befüllen:
+Um Ressourcen zu laden, können Sie Ressourcen entweder in die Methoden **gantt.parse()**/**gantt.load()** wie [hier](guides/resource-management.md#loading-resources-and-resource-assignments) beschrieben übergeben, oder Sie können auf den Datenspeicher zugreifen und ihn mit der Methode **datastore.parse()** befüllen:
 
 ~~~js
 gantt.attachEvent("onGanttReady", () => {
@@ -247,7 +340,7 @@ gantt.attachEvent("onGanttReady", () => {
 });
 ~~~
 
-Der Ressourcen-Controller des Lightboxes wird automatisch mit der Ressourcenliste verbunden:
+Die Ressourcensteuerung der Lightbox wird automatisch mit der Ressourcenliste verbunden:
 
 ~~~js
 gantt.config.lightbox = {
@@ -261,14 +354,13 @@ gantt.config.lightbox = {
 
 ### Manuelle Erstellung des Datenspeichers {#manual-creation-of-data-store}
 
-Es ist auch möglich, den Datenspeicher manuell mithilfe der [createDatastore](api/method/createdatastore.md) Methode zu initialisieren:
+Es ist auch möglich, den Datenspeicher manuell mithilfe der Methode [createDatastore](api/method/createdatastore.md) zu initialisieren:
 
 ~~~js
 const resourcesStore = gantt.createDatastore({
     name: gantt.config.resource_store,
-    // Verwenden Sie treeDatastore, wenn Sie hierarchische Ressourcen haben 
-    // (z.B. Mitarbeiter/Abteilungen),
-    // lassen Sie das "type"-Feld weg, wenn Sie eine flache Struktur haben
+    // Verwenden Sie treeDatastore, wenn Sie hierarchische Ressourcen haben (z.B. Mitarbeiter/Abteilungen),
+    // lassen Sie das "type"-Feld weg, wenn Sie eine flache Struktur haben und die Zuweisungen nicht verwenden oder alles manuell rendern
     type: "treeDatastore",
     initItem: item => {
         item.parent = item.parent || gantt.config.root_id;
@@ -296,7 +388,7 @@ resourcesStore.parse([
 ]);
 ~~~
 
-Wenn Sie Ressourcen im Lightbox verwenden möchten, könnte es sinnvoll sein, dies über die [serverList](api/method/serverlist.md) Methode aus dem onParse-Ereignis des Datenspeichers zu tun:
+Wenn Sie Ressourcen in der Lightbox verwenden möchten, könnte es sinnvoll sein, dies über die Methode [serverList](api/method/serverlist.md) aus dem onParse-Ereignis des Datenspeichers zu tun:
 
 ~~~js
 resourcesStore.attachEvent("onParse", () => {
@@ -313,11 +405,11 @@ resourcesStore.attachEvent("onParse", () => {
 });
 ~~~
 
-### Ausklappbares Ressourcen-Panel {#expanding-resources-panel}
+### Ausklappen des Ressourcen-Panels {#expanding-resources-panel}
 
-Es ist möglich, das Ressourcen-Panel zu erweitern, um alle dem jeweiligen Resource zugewiesenen Aufgaben anzuzeigen, indem Sie während der Initialisierung des Datenspeichers die Eigenschaft fetchTasks aktivieren:
+Es ist möglich, das Ressourcen-Panel zu erweitern, um alle der jeweiligen Ressource zugewiesenen Aufgaben anzuzeigen, indem Sie während der Initialisierung des Datenspeichers die Eigenschaft fetchTasks aktivieren:
 
-![Expanded resource panel](/img/expanded_resource_panel.png)
+![Ausgeklapptes Ressourcen-Panel](/img/expanded_resource_panel.png)
 
 ~~~js
 gantt.config.resources = {
@@ -354,15 +446,15 @@ gantt.$resourcesStore = gantt.createDatastore({
 **Verwandtes Beispiel**: [Show all assigned tasks in the resource panel](https://docs.dhtmlx.com/gantt/samples/11_resources/11_resource_histogram_display_tasks.html)
 
 
-Mit der Eigenschaft **fetchTasks** auf *true* gesetzt, rendert Gantt alle Aufgaben, die einer bestimmten Ressource zugewiesen sind, im Ressourcen-Ansichtsbereich. Diese Funktionalität funktioniert sowohl für das Ressourcen-Diagramm als auch für das Ressourcen-Histogramm.
+Wenn die Eigenschaft **fetchTasks** auf *true* gesetzt ist, rendert Gantt im Panel der Ressourcenansicht alle Aufgaben, die einer bestimmten Ressource zugewiesen sind. Diese Funktionalität funktioniert sowohl für das Ressourcen-Diagramm als auch für das Ressourcen-Histogramm.
 
 Es gibt eine Kurzform, um alle einer Ressource zugewiesenen Aufgaben abzurufen - [getResourceAssignments](api/method/getresourceassignments.md).
 
 ~~~js
-gantt.getResourceAssignments("6"); 
+gantt.getResourceAssignments("6");
 ~~~
 
-## Zuordnungen von Ressourcen {#assigningresources}
+## Zuweisen von Ressourcen {#assigningresources}
 
 ### Ressourcen mit Aufgaben verbinden {#connecting-resources-to-tasks}
 
@@ -375,9 +467,9 @@ gantt.config.resource_property = "user_id";
 // task.user_id <-> resource.id
 ~~~
 
-Ressourcen können über Eigenschaften des Aufgabenobjekts auf Aufgaben zugewiesen werden, und zwar auf eine der folgenden Arten:
+Ressourcen können über Eigenschaften des Aufgabenobjekts Aufgaben zugewiesen werden, und zwar auf eine der folgenden Arten:
 
-- einer Ressource eine Aufgabe zuordnen
+- einer Aufgabe eine Ressource zuweisen
 
 ~~~js
 {
@@ -386,7 +478,7 @@ Ressourcen können über Eigenschaften des Aufgabenobjekts auf Aufgaben zugewies
 }
 ~~~
 
-- mehreren Ressourcen eine Aufgabe zuordnen
+- einer Aufgabe mehrere Ressourcen zuweisen
 
 ~~~js
 {
@@ -397,7 +489,7 @@ Ressourcen können über Eigenschaften des Aufgabenobjekts auf Aufgaben zugewies
 
 Sie können dieses Format mit dem [custom multiselect control](guides/custom-editor.md#customthirdpartyeditor) verwenden. 
 
-- mehreren Ressourcen zuordnen und deren Menge spezifizieren
+- mehrere Ressourcen zuweisen und deren Menge angeben
 
 ~~~js
 {
@@ -407,9 +499,9 @@ Sie können dieses Format mit dem [custom multiselect control](guides/custom-edi
 ~~~
 
 Die Ressourcen werden der Aufgabe "Task #1" wie folgt zugewiesen: die Ressource mit der id="2" mit einer Menge von 8 Einheiten, die Ressource mit der id="3" mit einer Menge von 4 Einheiten.
-Dieses Format wird vom [Resources Control](guides/resources.md) und dem [Resource Assignments control](guides/resource-assignments.md) des Lightboxes unterstützt.
+Dieses Format wird von der [Ressourcensteuerung](guides/resources.md) und der [Ressourcen-Zuweisungssteuerung](guides/resource-assignments.md) der Lightbox unterstützt.
 
-Seit Version 8.0 können Sie Ressourcenzuweisungen auch als separate Liste laden, und Gantt wird sie automatisch mit Tasks verknüpfen:
+Seit Version 8.0 können Sie Ressourcenzuweisungen auch als separate Liste laden, und Gantt wird sie automatisch mit Aufgaben verknüpfen:
 
 ~~~js
 gantt.parse({
@@ -422,10 +514,10 @@ gantt.parse({
 
 Weitere Informationen zu Datenformaten finden Sie [hier](guides/resource-management.md#loading-resources-and-resource-assignments).
 
-Beim Senden von Daten an den Server serialisiert DataProcessor die Werte der beschriebenen Eigenschaften in JSON. Um der Verarbeitung solcher Datensätze auf dem Server entgegenzukommen, verwenden Sie den Modus ["REST_JSON"](guides/server-side.md#restjson)
-dataprocessor.
+Beim Senden von Daten an den Server serialisiert DataProcessor die Werte der beschriebenen Eigenschaften in JSON. Um solche Datensätze auf dem Server einfach zu verarbeiten, verwenden Sie den Modus ["REST_JSON"](guides/server-side.md#restjson)
+des DataProcessors.
 
-In einigen Fällen möchten Sie Änderungen an Resource Assignments separat von Aufgabenobjekten speichern. In diesem Fall können Sie die folgende Konfiguration aktivieren:
+In einigen Fällen möchten Sie vielleicht Änderungen an Ressourcenzuweisungen separat von Aufgabenobjekten speichern. In diesem Fall können Sie die folgende Konfiguration aktivieren:
 
 ~~~js
 gantt.config.resources = {
@@ -439,9 +531,9 @@ Weitere Informationen dazu finden Sie in einem [separaten Artikel](guides/server
 
 ### Festlegung der Zeiten der Ressourcenzuweisungen {#resourceassignmenttime}
 
-Standardmäßig gilt, dass einer Ressourcenzuweisung die gesamte Dauer einer Aufgabe zugewiesen ist.
+Standardmäßig gilt die Ressource als für die gesamte Dauer einer Aufgabe zugewiesen.
 
-Bei einer [pausierten Aufgabe](guides/resource-leveling.md#assignments-and-resource-load) zählen die Verzögerung und die feste Dauer der Zuweisung als Arbeitszeit, wobei Pausen übersprungen werden. Inaktive Aufgaben werden bei der Berechnung der Ressourcenauslastung ausgeschlossen. Siehe [Inactive Tasks and Links](guides/inactive-tasks-links.md#how-gantt-determines-activity).
+Bei einer [pausierten Aufgabe](guides/resource-leveling.md#assignments-and-resource-load) werden die Verzögerung und die feste Dauer der Zuweisung in Arbeitszeit gerechnet, wobei Pausen übersprungen werden. Inaktive Aufgaben werden von der Berechnung der Ressourcenauslastung ausgeschlossen. Siehe [Inactive Tasks and Links](guides/inactive-tasks-links.md#how-gantt-determines-activity).
 
 Ab Version 7.1 kann das Objekt der Ressourcenzuweisung zusätzliche optionale Parameter enthalten, die das Festlegen der Zuweisungsdaten innerhalb der Aufgabe ermöglichen. 
 
@@ -486,7 +578,7 @@ Die zusätzlichen Eigenschaften sind:
 **Verwandtes Beispiel**: [Assign resource values to specific days](https://docs.dhtmlx.com/gantt/samples/11_resources/13_resource_assignments_for_days.html)
 
 
-1. Die *start- und end dates* der Ressourcenzuweisung werden im Ressourcendiagramm und -histogramm reflektiert.
+1. Die *Start- und Enddaten* der Ressourcenzuweisung werden im Ressourcenhistogramm und -diagramm widergespiegelt.
 
 2. Die optionale *id*-Eigenschaft der Zuweisung kann dem Ressourcenzuweisungsobjekt hinzugefügt werden:
 
@@ -502,18 +594,18 @@ Die zusätzlichen Eigenschaften sind:
 }
 ~~~
 
-Das Zuweisungsobjekt wird dem Gantt-API über diese ID zugänglich sein:
+Das Zuweisungsobjekt wird für die Gantt-API über diese ID zugänglich sein:
 
 ~~~js
 const assignment = gantt.getDatastore("resourceAssignments").getItem(5);
 ~~~
 
-:::note
-Der [resourceAssignments](api/config/resource_assignment_store.md) Datastore ist nur verfügbar, wenn die Konfiguration [process_resource_assignments](api/config/process_resource_assignments.md) aktiviert ist.
+:::info Hinweis
+Der [resourceAssignments](api/config/resource_assignment_store.md)-Datenspeicher ist nur verfügbar, wenn die Konfiguration [process_resource_assignments](api/config/process_resource_assignments.md) aktiviert ist.
 :::
 
 
-3. Die Arbeit der restlichen Eigenschaften wird durch den Wert der Eigenschaft **mode** bestimmt:
+3. Die Funktionsweise der übrigen Eigenschaften wird durch den Wert der Eigenschaft **mode** bestimmt:
 
 - **_der Modus "default"_**
 
@@ -527,15 +619,16 @@ Der [resourceAssignments](api/config/resource_assignment_store.md) Datastore ist
 }
 ~~~
 
-Wenn der *mode* nicht angegeben ist oder auf den Wert "default" gesetzt ist, werden die *start_date* und *end_date* der Zuweisung aus den Daten der Aufgabe berechnet. Standardmäßig entspricht der Starttermin der Zuordnung dem Starttermin der Aufgabe. Die gleiche Vorgehensweise gilt für das Enddatum.
+Wenn der *mode* nicht angegeben ist oder auf den Wert "default" gesetzt ist, werden die *start_date* und *end_date* der Zuweisung aus den Daten der Aufgabe berechnet. Standardmäßig entspricht das Startdatum der Zuweisung dem Startdatum der Aufgabe. Die gleiche Vorgehensweise gilt für das Enddatum.
 
-Die *delay*-Eigenschaft funktioniert ähnlich wie die *Delay*-Eigenschaft von <a href="https://support.microsoft.com/en-us/office/assignment-delay-fields-427ac799-225c-4e10-9dcb-f58e524c8173">MS Project</a>.
+Die *delay*-Eigenschaft funktioniert ähnlich wie die *Delay*-Eigenschaft von <a href="https://support.microsoft.com/en-us/office/assignment-delay-fields-427ac799-225c-4e10-9dcb-f58e524c8173">MS Project</a>. 
 
-Wird eine Verzögerung angegeben, wird der *start_date* der Zuweisung berechnet als 
+Wird eine Verzögerung angegeben, wird das *start_date* der Zuweisung berechnet als 
 
 `gantt.calculateEndDate({start_date:task.start_date, duration:assignment.delay, task:task})`.
 
 Die Ressourcenzuweisung beginnt mit der angegebenen Verzögerung ab dem Start der Aufgabe. Das Enddatum der Zuweisung entspricht dem Enddatum der Aufgabe.
+
 
 Wann immer das Aufgabenobjekt aktualisiert wird, werden die Start-/Enddaten der Zuweisung entsprechend aktualisiert.
 
@@ -552,13 +645,13 @@ Wann immer das Aufgabenobjekt aktualisiert wird, werden die Start-/Enddaten der 
 }
 ~~~
 
-Der *start_date* der Zuweisung wird auf dieselbe Weise berechnet wie im **default**-Modus.
+Das *start_date* der Zuweisung wird auf dieselbe Weise berechnet wie im **default**-Modus.
 
-Das *Enddatum* ist nicht mehr an das Enddatum der Aufgabe gebunden. Es wird stattdessen berechnet als
+Das *end_date* ist nicht mehr an das Enddatum der Aufgabe gebunden. Es wird stattdessen berechnet als
 
  `gantt.calculateEndDate({start_date:assignment.start_date, duration:assignment.delay, task:task})`.
 
-Wann immer die Aufgabe aktualisiert wird, werden die Daten der Zuweisungen neu berechnet und die Dauern der Zuweisungen bleiben unverändert.
+Wann immer das Aufgabenobjekt aktualisiert wird, werden die Daten der Zuweisungen neu berechnet und die Dauern der Zuweisungen bleiben unverändert.
 
 - **_der Modus "fixedDates"_**
 
@@ -572,7 +665,7 @@ Wann immer die Aufgabe aktualisiert wird, werden die Daten der Zuweisungen neu b
 }
 ~~~
 
-In diesem Modus haben die Daten der Ressourcenzuweisung genau die gleichen Werte wie in den Daten angegeben und werden bei Änderungen der Aufgabe nicht geändert.
+In diesem Modus haben die Termine der Ressourcenzuweisung genau die in den Daten angegebenen Werte und werden bei Änderungen der Aufgabe nicht geändert.
 
 Das *delay*-Feld beeinflusst die Daten der Zuweisung nicht, wenn der Modus **"fixedDates"** verwendet wird.
 
@@ -595,7 +688,7 @@ Nachfolgend eine kurze Zusammenfassung, wie Zuweisungsdaten in jedem Modus berec
   - assignment.end_date = assignment.end_date
 
 
-### Aufgaben, denen eine Ressource zugewiesen ist abrufen 
+### Abrufen der Aufgaben, denen eine Ressource zugewiesen ist {#getting-tasks-a-resource-is-assigned-to} 
 
 Es gibt eine Kurzform, um alle Aufgaben abzurufen, denen eine Ressource zugewiesen ist - [getResourceAssignments](api/method/getresourceassignments.md).
 
@@ -626,7 +719,7 @@ Jedes Objekt enthält die folgenden Eigenschaften:
 
 - *task_id* - die ID der Aufgabe
 - *resource_id* - die ID der Ressource
-- *value* - die Zuordnungsmenge der Ressource zu einer Aufgabe
+- *value* - die Menge der Ressource, die einer Aufgabe zugewiesen ist
 - *delay* - der Unterschied zwischen dem Startdatum der Zuweisung und dem Startdatum der Aufgabe
 - *duration* - die Dauer der Zuweisung
 - *start_date* - das Datum, an dem die Zuweisung beginnen soll
@@ -635,7 +728,7 @@ Jedes Objekt enthält die folgenden Eigenschaften:
 - *mode* - der Berechnungsmodus der Zeit der Ressourcenzuweisung: "default"|"fixedDates"|"fixedDuration"
 
 
-### Ressourcen-Zuweisungen einer Aufgabe abrufen
+### Ressourcen-Zuweisungen einer Aufgabe abrufen {#getting-resource-assignments-of-a-task}
 
 Die Methode [getTaskAssignments](api/method/gettaskassignments.md) ermöglicht das Abrufen der geparsten Ressourcenzuweisungen einer bestimmten Aufgabe aus dem Datenspeicher:
 
@@ -656,10 +749,9 @@ Die Methode nimmt als Parameter die ID der Aufgabe und gibt ein Array von Objekt
 ]
 ~~~
 
-Das Rückgabe-Objekt enthält dieselbe Liste von Eigenschaften wie das Rückgabe-Objekt der Methode getResourceAssignments(api/method/getresourceassignments.md).
+Das Rückgabe-Objekt enthält dieselbe Liste von Eigenschaften wie das Rückgabe-Objekt der Methode [getResourceAssignments](api/method/getresourceassignments.md).
 
-
-### Verbindung via Lightbox herstellen
+### Verbindung via Lightbox herstellen {#setting-connection-via-lightbox}
 
 Ressourcen können jeder Eigenschaft des Aufgabenobjekts über die integrierte Lightbox zugewiesen werden.
 
@@ -682,9 +774,9 @@ gantt.config.lightbox.sections = [
 ];
 ~~~
 
-Lesen Sie, wie Sie die Ressourcensteuerung des Lightboxes konfigurieren, in den Artikeln Resources Control und Resource Assignments control.
+Lesen Sie, wie Sie die Ressourcensteuerung der Lightbox konfigurieren, in den Artikeln [Ressourcensteuerung](guides/resources.md) und [Ressourcen-Zuweisungssteuerung](guides/resource-assignments.md).
 
-### Laden von Sammlungen
+### Laden von Sammlungen {#loading-collections}
 
 Sammlungen, die als Server-Listen angegeben sind, können dynamisch geladen und aktualisiert werden, nachdem Gantt initialisiert wurde:
 
@@ -715,13 +807,13 @@ gantt.updateCollection("people", [
 **Verwandtes Beispiel**: [Assigning owners to tasks](https://docs.dhtmlx.com/gantt/samples/11_resources/01_assigning_resources.html)
 
 
-Wenn Sie Ressourcen über die *serverList* Sammlung definieren, können sie zusammen mit dem Rest der Daten geladen werden; andernfalls müssen Sie sie manuell laden.
+Wenn Sie Ressourcen über die *serverList* Sammlung definieren, können sie [zusammen mit dem Rest der Daten geladen werden](guides/supported-data-formats.md#jsonwithcollections); andernfalls müssen Sie sie manuell laden.
 
-Lesen Sie, wie Sie die Ressourcensteuerung des Lightboxes konfigurieren, in den Artikeln Resources control und Resource Assignments control.
+Lesen Sie, wie Sie die Ressourcensteuerung der Lightbox konfigurieren, in den Artikeln [Ressourcensteuerung](guides/resources.md) und [Ressourcen-Zuweisungssteuerung](guides/resource-assignments.md).
 
 ## Laden von Ressourcen und Ressourcenzuweisungen {#loading-resources-and-resource-assignments}
 
-Seit Version 8.0 können Ressourcen und Ressourcenzuweisungen in Gantt mit [gantt.parse()](api/method/parse.md) oder [gantt.load()](api/method/load.md) Methoden geladen werden:
+Seit Version 8.0 können Ressourcen und Ressourcenzuweisungen in Gantt mit den Methoden [gantt.parse()](api/method/parse.md) oder [gantt.load()](api/method/load.md) geladen werden:
 
 ~~~js
 gantt.parse({
@@ -756,7 +848,7 @@ gantt.parse({
 });
 ~~~
 
-Ressourcenzuweisungen können separat von Aufgaben in das Objekt übergeben werden:
+Ressourcenzuweisungen können separat von Aufgaben an die Methode übergeben werden:
 
 ~~~js
 gantt.parse({
@@ -796,27 +888,27 @@ gantt.parse({
 
 ## Verwalten von Ressourcenzuweisungen {#managingresourceassignments}
 
-### Parsen von Ressourcenzuweisungen
+### Parsen von Ressourcenzuweisungen {#parsing-resource-assignments}
 
-Ab Version 7.1 können Sie mit den [resource assignments](guides/resource-management.md#resourceassignmenttime) genauso arbeiten wie mit Objekten des Datenspeichers.
+Ab Version 7.1 können Sie mit den [Ressourcenzuweisungen](guides/resource-management.md#resourceassignmenttime) genauso arbeiten wie mit Objekten des Datenspeichers. 
 
 Die neue Eigenschaft [process_resource_assignments](api/config/process_resource_assignments.md) ermöglicht das Parsen der Werte aus dem [gantt.config.resource_property](api/config/resource_property.md) von Aufgaben in die internen Objekte der Ressourcenzuweisungen. Dadurch können Sie die Ressourcenzuweisungen über das DataStore-Objekt manipulieren. Beispielsweise können Sie das benötigte Zuweisungsobjekt abrufen oder es aktualisieren.
 
-Hinweis: Diese Funktionalität ist erforderlich, wenn Sie die gewünschte Dauer und Zeit für die Ressourcen festlegen möchten, wenn Sie das Resource Diagramm und Histogramm erstellen (Guides Resource Management).
+**Hinweis**: Diese Funktionalität ist erforderlich, wenn Sie beim Erstellen des Ressourcen-Diagramms und -Histogramms [die gewünschte Dauer und Zeit für die Ressourcen festlegen](guides/resource-management.md#resourceassignmenttime) möchten.
 
-Der Prozess kann zu deutlich spürbaren Leistungs Einbußen führen und bei Großprojekten die Arbeit verlangsamen. Wenn Sie Zeit oder Dauer der Zuweisung nicht benötigen, können Sie das Parsen der Ressourcenzuweisungen über die Konfiguration deaktivieren:
+Der Prozess kann zu deutlich spürbaren Leistungseinbußen führen und bei Großprojekten die Arbeit verlangsamen. Wenn Sie Zeit oder Dauer der Zuweisung nicht benötigen, können Sie das Parsen der Ressourcenzuweisungen über die Konfiguration deaktivieren:
 
 ~~~js
 gantt.config.process_resource_assignments = false;
 ~~~
 
-Wenn die Konfiguration deaktiviert ist, steht der Datastore `gantt.getDatastore("resourceAssignments")` nicht zur Verfügung und die Zuweisungsobjekte verfügen über keine dynamischen Eigenschaften. Das Ressourcendiagramm und das Histogramm gehen davon aus, dass Ressourcen der gesamten Dauer der Aufgabe zugewiesen sind.
+Wenn die Konfiguration deaktiviert ist, steht der Datenspeicher `gantt.getDatastore("resourceAssignments")` nicht zur Verfügung und die Zuweisungsobjekte verfügen über keine dynamischen Eigenschaften. Das Ressourcendiagramm und das Histogramm gehen davon aus, dass Ressourcen der gesamten Dauer der Aufgabe zugewiesen sind.
 
-### Aktualisieren von Ressourcenzuweisungen
+### Aktualisieren von Ressourcenzuweisungen {#updating-resource-assignments}
 
-Die Ressourcenzuweisungen werden im [Data Store](api/config/resource_assignment_store.md) gespeichert, der automatisch erstellt wird.
+Die Ressourcenzuweisungen werden im [Datenspeicher](api/config/resource_assignment_store.md) gespeichert, der automatisch erstellt wird. 
 
-Standardmäßig wird der Zuweisungs-Store aus den Aufgabenobjekten befüllt. Das bedeutet, dass, wenn Sie die Ressourceneigenschaft des Aufgabenobjekts (z. B. task.users) ändern, die Änderungen automatisch im Datenspeicher widergespiegelt werden.
+Standardmäßig wird der Datenspeicher der Zuweisungen aus den Aufgabenobjekten befüllt. Das bedeutet, dass, wenn Sie die Ressourceneigenschaft des Aufgabenobjekts (z. B. task.users) ändern, die Änderungen automatisch im Datenspeicher widergespiegelt werden.
 
 ~~~js
 task[gantt.config.resource_property] = [
@@ -831,7 +923,7 @@ task[gantt.config.resource_property] = [
 gantt.updateTask(taskId);
 ~~~
 
-Sie müssen jedoch möglicherweise die Daten der Zuweisungen in die andere Richtung aktualisieren. Das bedeutet, Sie müssen die Änderungen am Aufgabenobjekt nach Modifikationen der Zuweisungen über den Datastore auf das Aufgabenobjekt übertragen, indem Sie die Methode [gantt.updateTaskAssignments()](api/method/updatetaskassignments.md) aufrufen:
+Sie müssen jedoch möglicherweise die Daten der Zuweisungen in die andere Richtung aktualisieren. Das bedeutet, Sie müssen möglicherweise die Änderungen auf das Aufgabenobjekt anwenden, nachdem die Ressourcenzuweisungen über die API des Datenspeichers geändert wurden. In diesem Fall müssen Sie die Ressourceneigenschaft des Aufgabenobjekts mit den Werten aus dem Datenspeicher aktualisieren, indem Sie die Methode [gantt.updateTaskAssignments()](api/method/updatetaskassignments.md) aufrufen:
 
 ~~~js
 const assignmentStore = gantt.getDatastore(gantt.config.resource_assignment_store);
@@ -846,15 +938,15 @@ assignmentStore.removeItem(assignment.id);
 assignmentStore.updateItem(assignment.id);
 
 // nachdem die Zuweisungen im Datastore aktualisiert wurden, müssen Sie 
-// `updateTaskAssignments` aufrufen, um die Änderungen auf das Aufgabenobjekt zu schreiben:
+// `updateTaskAssignments` aufrufen, um die Änderungen in das Aufgabenobjekt zu schreiben:
 gantt.updateTaskAssignments(taskId);
 ~~~
 
-### Neu rendern von Ressourcenzuweisungen während des Task-Drag-Vorgangs
+### Erneutes Rendern von Ressourcenzuweisungen beim Ziehen von Aufgaben {#re-rendering-resource-assignments-during-task-drag}
 
-Wenn eine Aufgabe gezogen wird, wird das Ressourcen-Panel erneut gerendert, aber die Ressourcenzuweisungen werden nicht geändert. Nur die Zellen des Ressourcen-Panels, die vom Ziehen der Aufgabe betroffen sind (standardmäßig nur jene innerhalb der Aufgaben-Daten), werden erneut gerendert.
+Wenn eine Aufgabe gezogen wird, wird das Ressourcen-Panel erneut gerendert, aber die Ressourcenzuweisungen werden nicht geändert. Nur die Zellen des Ressourcen-Panels, die vom Ziehen der Aufgabe betroffen sind (standardmäßig nur jene innerhalb des Datumsbereichs der Aufgabe), werden erneut gerendert. 
 
-Um die Ressourcenzuweisungen in allen Zellen zu aktualisieren, müssen Sie entweder die [process_resource_assignments](api/config/process_resource_assignments.md) Konfigurationsoption deaktivieren oder alle Ressourcenzuweisungen der Aufgabe manuell aktualisieren, wie im folgenden Beispiel gezeigt:
+Um die Ressourcenzuweisungen in allen Zellen zu aktualisieren, müssen Sie entweder die Konfigurationsoption [process_resource_assignments](api/config/process_resource_assignments.md) deaktivieren oder alle Ressourcenzuweisungen der Aufgabe manuell aktualisieren, wie im folgenden Beispiel gezeigt: 
 
 ~~~js
 gantt.attachEvent("onTaskDrag", (id, mode, task, original) => {
@@ -868,9 +960,9 @@ gantt.attachEvent("onTaskDrag", (id, mode, task, original) => {
 });
 ~~~
 
-## Anzeigen des Aufgaben-Ressourcen-Namens
+## Anzeigen der Ressource einer Aufgabe {#showing-task-resource}
 
-Der Ressourcenname kann als Teil der Aufgabenbeschreibung oder als Beschriftung einer der Spalten im Grid angezeigt werden.
+Der Ressourcenname kann als Teil der Aufgabenbeschreibung oder als Beschriftung in einer der Zellen des Grids angezeigt werden.
 Gantt bietet keine fertige Methode, um ein in der Serverliste angegebenes Element anhand seiner ID abzurufen, daher müssen Sie eine kleine Hilfsfunktion implementieren:
 
 ~~~js
@@ -898,7 +990,7 @@ gantt.templates.rightside_text =
 **Verwandtes Beispiel**: [Assigning owners to tasks](https://docs.dhtmlx.com/gantt/samples/11_resources/01_assigning_resources.html)
 
 
-## Bearbeitbare Ressourcen-Diagramm
+## Bearbeitbares Ressourcen-Diagramm {#editable-resource-diagram}
 
 Um Ressourcenzuweisungen im Ressourcen-Diagramm bearbeitbar zu machen, können Sie die folgende Konfiguration verwenden:
 
@@ -927,24 +1019,27 @@ Normalerweise müssen Sie diese Templates für ein bearbeitbares Diagramm nicht 
 
 Im untenstehenden Beispiel wird ein Template mit bearbeitbaren Zellen bereitgestellt. Falls gewünscht, können Sie es anpassen:
 
-**Verwandtes Beispiel**: [Customizable resource diagram template](https://snippet.dhtmlx.com/libwuna4?tag="gantt")
+**Verwandtes Beispiel**: [Customizable resource diagram template](https://snippet.dhtmlx.com/libwuna4?tag=gantt)
 
-## Benutzerdefiniertes Styling von Ressourcen
+## Benutzerdefiniertes Styling von Ressourcen {#custom-styling-of-resources}
 
-Für Farbgebung benötigen Sie üblicherweise die folgenden Templates:
+Für die Farbgebung benötigen Sie üblicherweise die folgenden Templates:
 
 - [gantt.templates.grid_row_class](api/template/grid_row_class.md) - die CSS-Klasse einer Zeile im linken Grid
-- [gantt.templates.task_row_class](api/template/task_row_class.md) - der Hintergrund der Timeline-Zeile (wird nicht aufgerufen, falls [smart_rendering](api/config/smart_rendering.md) aktiviert ist)
+- [gantt.templates.task_row_class](api/template/task_row_class.md) - die Hintergrundzeile in der Timeline (wird nicht aufgerufen, falls [smart_rendering](api/config/smart_rendering.md) aktiviert ist)
 - [gantt.templates.task_class](api/template/task_class.md) - die CSS-Klasse eines Aufgabenbalkens
 
-Je nach Kontext können Sie
-- entweder vordefinierte Klassen für jede Ressource verwenden, oder
-- Styling laden, z. B. Hintergrund- und Textfarben zusammen mit den Ressourcen. In diesem Fall müssen Sie [CSS dynamisch auf der Seite generieren](guides/colouring-tasks.md#loadingcolorswithdata)
+
+Je nach Kontext können Sie 
+
+- entweder [vordefinierte Klassen für jede Ressource](guides/colouring-tasks.md#redefiningthetaskstemplate) verwenden
+- oder das Styling, z. B. Einstellungen für Hintergrund- und Textfarben, zusammen mit den Ressourcen laden. In diesem Fall müssen Sie [CSS dynamisch auf der Seite generieren](guides/colouring-tasks.md#loadingcolorswithdata)
+
 
 **Verwandtes Beispiel**: [Assigning owners to tasks](https://docs.dhtmlx.com/gantt/samples/11_resources/01_assigning_resources.html)
 
 
-## Ressourcenkalender
+## Ressourcenkalender {#resource-calendars}
 
 Gantt unterstützt die Funktion der benutzerdefinierten Arbeitszeitkalender. Arbeitszeitkalender können bestimmten Ressourcen zugeordnet werden.
 
@@ -963,43 +1058,47 @@ gantt.config.resource_calendars = {
 };
 ~~~
 
-Sie können jede Eigenschaft verwenden, um Kalender Ressourcen zuzuordnen. Wenn die Ressourcen-Eigenschaft dynamisch geändert wird, berechnet Gantt automatisch die Zeiten der Tasks mit dem neuen Kalender neu.
+Sie können jede Eigenschaft verwenden, um Kalender Ressourcen zuzuordnen. Wenn die Ressourcen-Eigenschaft dynamisch geändert wird, berechnet Gantt automatisch die Zeiten der Aufgaben mit dem neuen Kalender neu.
+
 
 **Verwandtes Beispiel**: [Resource calendars](https://docs.dhtmlx.com/gantt/samples/11_resources/02_resource_calendars.html)
 
 
-Falls mehreren Ressourcen einem Task zugewiesen werden können, kann Gantt automatisch einen gemeinsamen Kalender für alle zugewiesenen Ressourcen generieren:
+Wenn einer einzelnen Aufgabe mehrere Ressourcen zugewiesen werden können, kann Gantt für alle zugewiesenen Ressourcen [automatisch einen gemeinsamen Kalender generieren](api/config/dynamic_resource_calendars.md).
 
-Siehe dazu den entsprechenden Artikel [Dynamic Resource Calendars](api/config/dynamic_resource_calendars.md) bzw. guides/working-time.md#assigningcalendartoresource.
+Sie können [weitere Informationen im entsprechenden Artikel erhalten](guides/working-time.md#assigningcalendartoresource).
+
 
 ## Ausgleichen der Ressourcen-Auslastung {#balancingresourceload}
 
 Um einen ausgeglichenen Zeitplan zu berechnen, der Überlastungen reduziert, verwenden Sie einen [Scheduling-Provider mit Resource Leveling](guides/planning-engine.md#resource-scheduling). Wie Gantt die resultierenden Verzögerungen und Pausen speichert und anzeigt, lesen Sie unter [Resource Leveling and Paused Tasks](guides/resource-leveling.md).
 
-Sie können die [Grouping-Erweiterung](guides/extensions-list.md#grouping) verwenden, um das gesamte Projekt nach der Eigenschaft **resource** aufzuschlüsseln.
+Sie können die [Grouping-Erweiterung](guides/extensions-list.md#grouping) verwenden, um das gesamte Projekt nach der Eigenschaft **resource** aufzuschlüsseln. 
 
 ![resource_break_down](/img/resource_break_down.png)
 
 Diese Funktion kann zur Ausbalancierung der Ressourcen-Auslastung im Kalender verwendet werden.
+
 
 **Verwandtes Beispiel**: [Break down by resources](https://docs.dhtmlx.com/gantt/samples/11_resources/03_break_down_by_resource.html)
 
 
 Weitere Informationen zur Gruppierung von Aufgaben finden Sie im [verwandten Artikel](guides/grouping.md). 
 
-### Gruppierung von Aufgaben nach mehreren Ressourcen 
+### Gruppierung von Aufgaben nach mehreren Ressourcen {#grouping-tasks-by-multiple-resources} 
 
-Falls Sie mehreren Ressourcen eine Aufgabe zuweisen, werden Aufgaben nach den zugewiesenen Ressourcen gruppiert. Das bedeutet, dass eine Aufgabe, die zwei Personen zugewiesen ist, nicht für jede von ihnen dupliziert wird. Stattdessen wird sie einmal gerendert, wobei beide Personen zugewiesen sind. Beachten Sie, dass gruppierte Aufgaben nach dem Startdatum sortiert werden.
+Falls Sie einer Aufgabe mehrere Ressourcen zuweisen, werden Aufgaben nach den zugewiesenen Ressourcen gruppiert. Das bedeutet, dass eine Aufgabe, die zwei Personen zugewiesen ist, nicht für jede von ihnen dupliziert wird. Stattdessen wird sie einmal gerendert, wobei ihr beide Personen zugewiesen sind. Beachten Sie, dass gruppierte Aufgaben nach dem Startdatum sortiert werden.
 
-![Group resources](/img/grouping_resources.png)
+![Ressourcen gruppieren](/img/grouping_resources.png)
 
 
 **Verwandtes Beispiel**: [Group by multiple resources](https://docs.dhtmlx.com/gantt/samples/11_resources/08_resource_usage_groups.html)
 
 
-- Wenn in den geladenen Daten mehreren Ressourcen eine Aufgabe zugewiesen sind, erstellt Gantt automatisch Gruppen dafür. 
-- Für Aufgaben ohne zugewiesene Ressourcen erstellt Gantt die Standardgruppe Not assigned. Falls eine solche Gruppe bereits in den in die Gruppe übergebenen Daten vorhanden ist und die Methode **groupBy()** verwendet wird, sollte diese Gruppe mit der Einstellung *default:true* konfiguriert sein, um das automatische Erzeugen einer solchen Gruppe zu verhindern.
+- Wenn Aufgaben in den geladenen Daten mehrere Ressourcen zugewiesen sind, erstellt Gantt automatisch Gruppen dafür. 
+- Für Aufgaben ohne zugewiesene Ressourcen erstellt Gantt die Standardgruppe "Not assigned". Falls eine solche Gruppe bereits in den an die Methode **groupBy()** übergebenen Daten vorhanden ist, sollte für sie die Einstellung *default:true* angegeben sein, um das automatische Erzeugen einer solchen Gruppe zu verhindern.
 
 :::note
 Bitte beachten Sie, dass das Ziehen von Aufgaben, die nach mehreren Ressourcen gruppiert sind, unmöglich ist.
 :::
+

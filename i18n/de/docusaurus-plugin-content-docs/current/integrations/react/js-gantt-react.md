@@ -122,7 +122,7 @@ export default function GanttView() { /*!*/
     }; /*!*/
   }, []); /*!*/
 
-  return <div ref="{container}" style="{" {width: "100%", height: "100%"} }></div>; /*!*/
+  return <div ref={container} style={ {width: "100%", height: "100%"} }></div>; /*!*/
 } /*!*/
 ~~~ 
 
@@ -205,7 +205,7 @@ import Gantt from "./Gantt";
 import { getData } from "./data.js";
 
 function App() {
-  return <Gantt tasks="{getData()}" />;
+  return <Gantt tasks={getData()} />;
 }
 
 export default App;
@@ -232,7 +232,7 @@ export default function GanttView(props) {
     };
   }, []);
 
-  return <div ref="{container}" style="{" {width: "100%", height: "100%"} }></div>;
+  return <div ref={container} style={ {width: "100%", height: "100%"} }></div>;
 }
 ~~~ 
 
@@ -247,8 +247,8 @@ Um Änderungen im Gantt zu erfassen, können Sie einen [dataProcessor](api/metho
 Sie können einen **DataProcessor** über die API-Methode **createDataProcessor()** erstellen und Änderungen so erfassen:
 
 ~~~ 
-gantt.createDataProcessor(function(entity, action, data, id) {​
-    gantt.message(`${​entity} ${​action}`);
+gantt.createDataProcessor(function(entity, action, data, id) {
+    gantt.message(`${entity} ${action}`);
 });
 ~~~
 

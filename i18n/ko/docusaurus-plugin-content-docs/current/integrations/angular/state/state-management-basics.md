@@ -6,6 +6,8 @@ description: "적절한 데이터 소유권 모델을 선택하고, 콜백 계�
 
 # Angular Gantt의 데이터 바인딩 및 상태 관리
 
+Community는 작업 및 링크 데이터를 지원합니다. 예제의 리소스, 할당 및 기준선 컬렉션에는 PRO 또는 평가 빌드가 필요합니다. [래퍼 기능 지원 표](guides/editions-comparison.md#wrappers)를 참조하십시오.
+
 Angular Gantt는 두 가지 데이터 소유권 모델을 지원합니다:
 
 1. **진실의 원천으로서의 Angular 상태/스토어** (대부분의 애플리케이션에 권장).

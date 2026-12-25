@@ -18,7 +18,7 @@ DHTMLX Gantt 支持大型数据集。最多包含 100,000 个任务的数据集�
 3. 使用更粗的时间刻度（将 [scales](api/config/scales.md) 选项的 **unit** 属性设置为 "month" 或 "year"，或增大其 **step**）
 4. 缩小可显示日期的范围（使用 [start_date](api/config/start_date.md) 和 [end_date](api/config/end_date.md) 选项）
 5. 提升刻度渲染的速度（若未启用，请启用 [smart_scales](api/config/smart_scales.md) 选项）
-6. 如果你使用 [work time calendars](guides/working-time.md)，请在加载数据到甘特图之前设置工作时间设置。如果在加载后更改工作时间设置，则必须重新计算受影响任务的持续时间。这可能不会自动发生，因此你的代码可能需要执行此操作（[查看方法](guides/working-time.md#动态更改日历)）。这种重新计算可能会增加应用程序的初始化时间。
+6. 如果你使用 [work time calendars](guides/working-time.md)，请在加载数据到甘特图之前设置工作时间设置。如果在加载后更改工作时间设置，则必须重新计算受影响任务的持续时间。这可能不会自动发生，因此你的代码可能需要执行此操作（[查看方法](guides/working-time.md#changing-calendar-dynamically)）。这种重新计算可能会增加应用程序的初始化时间。
 7. 如果将 [duration_unit](api/config/duration_unit.md) 配置设置为 "hour" 或 "minute"，请确保将 [duration_step](api/config/duration_step.md) 设置为 1。这种组合在工作时间计算中激活某些优化，只有步长设置为 1 时才起作用。请注意，"优化" 模式与 "非优化" 模式之间存在显著的性能差异。
 8. 若要通过一次重绘应用多个任务或链接的更改，请使用 [batchUpdate](api/method/batchupdate.md)。
 9. 为保持智能渲染有效，请勿对大型图表启用 [autosize](api/config/autosize.md) 选项。在 autosize 模式下，Gantt 会增大其容器以显示所有任务，因此所有行都位于可见区域内，并且所有行都会被渲染。

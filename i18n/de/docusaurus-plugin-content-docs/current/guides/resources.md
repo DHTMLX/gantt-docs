@@ -13,39 +13,39 @@ Eine komplexe Steuerung, die verwendet wird, um mehreren Ressourcen und deren Me
 
 ![Ressourcensteuerung Serveroptionen](/img/resources_control.png)
 
-~~~js
+~~~js {3}
 gantt.config.lightbox.sections = [
- { name: "description", height: 38, map_to: "text", type: "textarea", focus: true},
- { name: "owner", height: 60, type: "resources", default_value: 8},   /*!*/
- { name: "time", type: "duration", map_to: "auto"}
+ { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+ { name: "owner", height: 60, type: "resources", default_value: 8 },
+ { name: "time", type: "duration", map_to: "auto" }
 ];
 ~~~
 
 
-[Mehrere Ressourcen zuweisen](https://docs.dhtmlx.com/gantt/samples/11_resources/07_assign_multiple_resources.html)
+**Verwandtes Beispiel**: [Mehrere Ressourcen zuweisen](https://docs.dhtmlx.com/gantt/samples/11_resources/07_assign_multiple_resources.html)
 
 
 oder
 
 ![Ressourcensteuerung Optionen](/img/resources_control2.png)
 
-~~~js
+~~~js {3-9}
 gantt.config.lightbox.sections = [
-  { name: "description", height: 38, map_to:"text", type: "textarea", focus: true },
+  { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
   { name: "time", type: "duration", map_to: "auto" },
-  { name: "rooms", type: "resources", map_to: "rooms", options: [  /*!*/
-  	  { key: 1, label: "room 1", unit: "hours" },    /*!*/
-	  { key: 2, label: "room 2", unit: "hours" },   /*!*/
-	  { key: 3, label: "room 3", unit: "hours" }   /*!*/
-    ]  /*!*/
-  }	   /*!*/
+  { name: "rooms", type: "resources", map_to: "rooms", options: [
+      { key: 1, label: "room 1", unit: "hours" },
+      { key: 2, label: "room 2", unit: "hours" },
+      { key: 3, label: "room 3", unit: "hours" }
+    ]
+  }
 ];
 
 gantt.locale.labels.section_rooms = "Rooms";
 ~~~
 
 
-[Resources control](https://docs.dhtmlx.com/gantt/samples/05_lightbox/13_resources.html)
+**Verwandtes Beispiel**: [Resources control](https://docs.dhtmlx.com/gantt/samples/05_lightbox/13_resources.html)
 
 
 :::note
@@ -58,11 +58,11 @@ Um die **Ressourcen**-Steuerung dem Lightbox hinzuzufügen, befolgen Sie die fol
 
 1. Fügen Sie eine Sektion zur Lightbox-Konfiguration hinzu:
 
-~~~js
+~~~js {5}
 gantt.config.lightbox.sections = [
   { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
   { name: "time", type: "duration", map_to: "auto" },
-  { name: "rooms", type:"resources" }	   /*!*/
+  { name: "rooms", type: "resources" }
 ];
 ~~~
 
@@ -72,8 +72,7 @@ gantt.config.lightbox.sections = [
 gantt.locale.labels.section_resources = "Rooms";
 ~~~
 
-
-[Resources control](https://docs.dhtmlx.com/gantt/samples/05_lightbox/13_resources.html)
+**Verwandtes Beispiel**: [Resources control](https://docs.dhtmlx.com/gantt/samples/05_lightbox/13_resources.html)
 
 
 ## Eigenschaften
@@ -143,8 +142,8 @@ Generell gilt: Um Werte für die **resources**-Steuerung festzulegen, verwende d
 
 ~~~js
 gantt.config.lightbox.sections = [
-    { name:"rooms",type:"resources",map_to:"rooms",
-        options:[
+    { name: "rooms", type: "resources", map_to: "rooms",
+        options: [
             { key: 1, label: "room 1", unit: "hours" },
             { key: 2, label: "room 2", unit: "hours" },
             { key: 3, label: "room 3", unit: "hours" }
@@ -166,10 +165,10 @@ Um die Steuerung vom Server aus zu befüllen, setzen Sie die [options](api/confi
 
 ~~~js
 gantt.config.lightbox.sections = [
- {name: "description", height: 38, map_to: "text", type: "textarea", focus: true},
- {name: "resources", type: "resources", map_to: "owner_id", default_value:8,
-     options: gantt.serverList("resourceOptions")},
- {name: "time", type: "duration", map_to: "auto"}
+ { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+ { name: "resources", type: "resources", map_to: "owner_id", default_value: 8,
+     options: gantt.serverList("resourceOptions") },
+ { name: "time", type: "duration", map_to: "auto" }
 ];
 
 gantt.init("gantt_here");
@@ -188,4 +187,5 @@ gantt.updateCollection("resourceOptions", [
 ~~~
 
 
-[Mehrere Ressourcen zuweisen](https://docs.dhtmlx.com/gantt/samples/11_resources/07_assign_multiple_resources.html)
+**Verwandtes Beispiel**: [Mehrere Ressourcen zuweisen](https://docs.dhtmlx.com/gantt/samples/11_resources/07_assign_multiple_resources.html)
+

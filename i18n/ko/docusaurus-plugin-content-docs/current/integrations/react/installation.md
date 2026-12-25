@@ -1,17 +1,30 @@
 ---
 title: React Gantt 설치
 sidebar_label: 설치
-description: "npm를 통해 React Gantt의 평가 버전 또는 상용 버전을 설치하는 방법."
+description: "npm을 통해 React Gantt의 Community, 평가 또는 PRO 버전을 설치하는 방법."
 ---
 
 # React Gantt 설치
 
-React Gantt는 두 가지 배포판으로 제공됩니다:
+React Gantt는 세 가지 배포판으로 제공됩니다.
 
-1. **평가 버전**은 공개 npm에 공개되어 있으며, 평가 워터마크가 포함되며 기술 지원에 접근할 수 있는 무료 평가 기간과 함께 사용할 수 있습니다.
-2. **전문 버전(상용 버전)**은 비공개 DHTMLX npm 저장소에서 제공되며 프로덕션 사용을 위한 것입니다.
+1. 무료 에디션을 위한 **Community (MIT)**.
+2. **평가 버전**은 공개 npm에 공개되어 있으며, 평가 워터마크가 포함되며 기술 지원에 접근할 수 있는 무료 평가 기간과 함께 사용할 수 있습니다.
+3. **전문 버전(상용 버전)**은 비공개 DHTMLX npm 저장소에서 제공되며 프로덕션 사용을 위한 것입니다.
 
-두 패키지는 동일한 API를 포함합니다.
+평가판과 Professional 패키지는 동일한 API를 제공합니다. PRO가 필요한 기능은 [래퍼 기능 지원 표](guides/editions-comparison.md#wrappers)를 참조하십시오.
+
+래퍼만 설치하십시오. PRO 패키지는 동일한 버전의 `@dhx/gantt`를 설치합니다. 공개 npm 평가판에는 코어가 포함되어 있습니다. 비공개 평가판(`@dhx/trial-react-gantt`)은 동일한 버전의 `@dhx/trial-gantt`를 설치합니다.
+
+## Community 에디션 (MIT) {#community-edition-mit}
+
+npm으로 Community 래퍼를 설치합니다.
+
+~~~bash
+npm install @dhtmlx/react-gantt-community
+~~~
+
+일치하는 버전의 `dhtmlx-gantt`가 함께 설치됩니다. 컴포넌트 import에는 `@dhtmlx/react-gantt-community`를, 스타일에는 `@dhtmlx/react-gantt-community/dist/react-gantt.css`를 사용하십시오.
 
 ## 공개 npm에서 평가 버전 설치(평가판)
 
@@ -89,6 +102,7 @@ import "@dhx/react-gantt/dist/react-gantt.css";
 
 프로젝트에서 남아 있는 `@dhtmlx/trial-react-gantt`의 언급을 모두 검색하고, CSS import 경로까지 확인합니다. 이 종속성을 `package.json`에서 교체한 후 `npm install`을 실행하고 앱을 실행합니다. 워터마크가 없어지고 UI의 나머지 부분이 동일하게 작동하면 교환이 완료된 것입니다.
 
+
 ## CI 또는 공유 빌드 환경에서 레지스트리 사용
 
 개발자 머신에서 `npm login`은 문제가 없지만 CI 러너나 기타 공유 빌드 환경은 대화형 로그인을 일반적으로 사용할 수 없습니다. 이를 위해 로그인 상태의 머신에서 대화형이 아닌 접근 토큰을 생성합니다:
@@ -129,3 +143,5 @@ Lovable 빌드가 `npm.dhtmlx.com`에 대해 40x로 실패하고 비밀을 깔�
 - [](integrations/react/overview.md)
 - [](integrations/react/state/state-management-basics.md)
 - [프레임워크 가이드](/category/framework-integrations/)
+
+

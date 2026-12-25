@@ -440,8 +440,8 @@ const dp = gantt.createDataProcessor({
 
 그 값은 두 가지 형식 중 하나일 수 있습니다:
 
- - *target="targetId"*  - 현재 작업은 targetId 작업보다 바로 앞에 위치해야 합니다
- - *target="next:targetId"* - 현재 작업은 targetId 작업보다 바로 뒤에 위치해야 합니다
+ - *target="targetId"*  - 현재 작업은 targetId 작업보다 바로 <b>앞</b>에 위치해야 합니다
+ - *target="next:targetId"* - 현재 작업은 targetId 작업보다 바로 <b>뒤</b>에 위치해야 합니다
 
 정렬 변경의 적용은 일반적으로 여러 작업의 업데이트를 수반합니다. 아래는 이를 구현하는 의사 코드 예시입니다:
 

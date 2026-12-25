@@ -9,9 +9,9 @@ sidebar_label: "Ressourcen-Zuweisungssteuerung"
 Diese Funktionalität ist nur in der Gantt PRO-Edition verfügbar.
 :::
 
-Eine erweiterte Steuerung, mit der mehrere Ressourcen und deren Menge einer Aufgabe zugewiesen werden können ([mehrere Ressourcen und deren Menge einer Aufgabe zuweisen](guides/resource-management.md#assigningresources)).
+Eine erweiterte Steuerung, um [mehrere Ressourcen und deren Menge einer Aufgabe zuzuweisen](guides/resource-management.md#assigningresources).
 
-Hier ist ein Beispiel für die Ressourcenzuweisungssteuerung mit der Standardkonfiguration:
+Hier ist ein Beispiel für die Ressourcenzuweisungssteuerung mit der Standardkonfiguration: 
 
 ![Ressourcen-Zuweisungssteuerung](/img/resource_assignments_control.png)
 
@@ -23,13 +23,13 @@ gantt.config.lightbox.sections = [
 ];
 ~~~
 
-[Ressourcen-Zuweisungssteuerung](https://docs.dhtmlx.com/gantt/samples/11_resources/07_assign_multiple_resources.html)
+**Verwandtes Beispiel**: [Ressourcen-Zuweisungssteuerung](https://docs.dhtmlx.com/gantt/samples/11_resources/07_assign_multiple_resources.html)
 
 Sie können [die Spalten des Ressourcenrasters der Steuerung konfigurieren](#configuring-resource-grid-columns-in-the-lightbox) und die benötigten Ressourcenoptionen bereitstellen:
 
-![Ressourcen-Zuweisungssteuerung Optionen](/img/resource_assignments_control_options.png)
+![Optionen der Ressourcen-Zuweisungssteuerung](/img/resource_assignments_control_options.png)
 
-~~~js
+~~~js {38,39}
 // resource options
 const usageMap = [
     { key: 1, label: "wood", text: "wood", unit: "box" },
@@ -67,23 +67,24 @@ const resourceLightboxConfig = {
 gantt.config.lightbox.sections = [
     { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
     { name: "time", type: "duration", map_to: "auto" },
-    { name: "resource_selector", type: "resource_selector", map_to: "auto", /*!*/
-        config: resourceLightboxConfig } /*!*/
+    { name: "resource_selector", type: "resource_selector", map_to: "auto",
+        config: resourceLightboxConfig }
 ];
 
 gantt.locale.labels.section_resource_selector = "Resources";
-~~~  
-[Ressourcen-Zuweisungssteuerung](https://snippet.dhtmlx.com/id54i1b3)
+~~~
+
+**Verwandtes Beispiel**: [Ressourcen-Zuweisungssteuerung](https://snippet.dhtmlx.com/id54i1b3)
 
 :::note
- Sie können auch eine benutzerdefinierte Steuerung erstellen, um mehreren Ressourcen eine Aufgabe zuweisen zu können. ([custom editor](guides/custom-editor.md#customthirdpartyeditor))
+ Sie können auch [eine benutzerdefinierte Steuerung erstellen, um einer Aufgabe mehrere Ressourcen zuzuweisen](guides/custom-editor.md#customthirdpartyeditor).
 :::
 
-## Initialisierung
+## Initialisierung {#initialization}
 
-Um die **resource_selector**-Steuerung dem Lightbox hinzuzufügen, führen Sie die folgenden Schritte aus:
+Um die **resource_selector**-Steuerung zur Lightbox hinzuzufügen, führen Sie die folgenden Schritte aus:
 
-1\. Fügen Sie eine Sektion zur Lightbox-Konfiguration hinzu:
+1\. Fügen Sie einen Abschnitt zur Lightbox-Konfiguration hinzu:
 
 ~~~js
 gantt.config.lightbox.sections = [
@@ -91,34 +92,34 @@ gantt.config.lightbox.sections = [
     { name: "resource_selector", type: "resource_selector", map_to: "auto" },
     { name: "time", type: "duration", map_to: "auto" }
 ];
-~~~  
+~~~
 
 :::note
-Standardmäßig wird die Resource-Steuerung der Eigenschaft gemappt, die in der [api/config/resource_property.md] Konfiguration angegeben ist, sodass die **map_to**-Option weggelassen werden kann.
+Standardmäßig wird die Ressourcensteuerung auf die Eigenschaft gemappt, die in der [](api/config/resource_property.md)-Konfiguration angegeben ist, sodass die **map_to**-Option weggelassen werden kann.
 :::
 
-2\. Legen Sie eine Bezeichnung für die Sektion fest:
+2\. Legen Sie eine Bezeichnung für den Abschnitt fest:
 
 ~~~js
 gantt.locale.labels.section_resource_selector = "Resources";
 ~~~
 
-## Eigenschaften
+## Eigenschaften {#properties}
 
 Die folgenden Eigenschaften sind überwiegend wichtig und werden typischerweise für die **resource_selector**-Steuerung gesetzt:
 
-- **name** - (*string*) der Name der Sektion 
-- **map_to** - (*string*) der Name einer Dateneigenschaft, die der Sektion zugeordnet wird
-- **type** - (*string*) der Typ der [Section-Control](guides/default-edit-form.md#lightboxcontrols)
-- **label** - (*string | number | any*) die Beschriftung der Sektion
+- **name** - (*string*) der Name des Abschnitts 
+- **map_to** - (*string*) der Name einer Dateneigenschaft, die dem Abschnitt zugeordnet wird
+- **type** - (*string*) der Typ der [Abschnittssteuerung](guides/default-edit-form.md#lightboxcontrols)
+- **label** - (*string*) die Beschriftung des Abschnitts
 - **config** - (*object*) die Ressourcenraster-Konfiguration in der Lightbox, um die erforderlichen Spalten anzuzeigen
 - **templates** - (*object*) Vorlagen für das Ressourcenraster in der Lightbox
     
 :::note
- Die initialen *start_date*, *end_date* und *duration*-Eigenschaften können `null`-Werte haben. Falls ja, werden sie mit den entsprechenden Werten aus dem Aufgabenobjekt initialisiert.
- :::
+Die initialen *start_date*, *end_date* und *duration*-Eigenschaften können `null`-Werte haben. Falls ja, werden sie mit den entsprechenden Werten aus dem Aufgabenobjekt initialisiert.
+:::
 
-## Configuring resource grid columns in the lightbox
+## Konfiguration der Spalten des Ressourcenrasters in der Lightbox {#configuring-resource-grid-columns-in-the-lightbox}
 
 Die Spalte Hours/Day ist standardmäßig 90 px und die Spalte Delete 60 px breit. Der Editor von Hours/Day behält sein numerisches Eingabefeld und verzichtet auf die Schaltflächen zum Erhöhen und Verringern, wenn der Stepper schmaler als 90 px ist.
 
@@ -200,7 +201,7 @@ const defaultResourceLightboxConfig = {
 };
 ~~~
 
-### Details
+### Details {#details}
 
 Jedes Objekt im Array **columns** definiert eine einzelne Spalte. Ein Objekt kann die folgenden Attribute besitzen:
 
@@ -214,18 +215,18 @@ Jedes Objekt im Array **columns** definiert eine einzelne Spalte. Ein Objekt kan
 - **template? (assignment): any** - setzt eine Datenvorlage.
     - **assignment** - (*Assignment*) - das Assignment-Objekt;
 - **onrender? (assignment, node): any** - optional, eine Callback-Funktion zum Rendern einer Zelle ins DOM. 
-Die Funktion nimmt ein Assignment-Objekt und das DOM-Element der Rasterzelle als Parameter entgegen und kann eine Komponente des Frameworks zurückgeben. Siehe Details [hier](guides/specifying-columns.md#modifyingcellsafterrendering);
+Die Funktion nimmt ein Zuweisungsobjekt und das DOM-Element der Rasterzelle als Parameter entgegen und kann eine Komponente des Frameworks zurückgeben. Siehe Details [hier](guides/specifying-columns.md#modifyingcellsafterrendering);
     - **assignment** - (*Assignment*) - das Assignment-Objekt;
     - **_node_** - (*HTMLElement*) - das HTML-Element der Rasterzelle;
 - **editor?** - (*object*) - der angehängte [Inline-Editor](guides/inline-editing.md);
     - **_type_** - (*string*) - der Typ des Inline-Editors;
-    - **_map_to_** - (*string*) - gibt an, welche Eigenschaft des Assignments vom Inline-Editor aktualisiert werden soll;
+    - **_map_to_** - (*string*) - gibt an, welche Eigenschaft der Zuweisung vom Inline-Editor aktualisiert werden soll;
     - **_min?_** - (*Date | number*) - der minimale Wert für die Typen Datum und Dauer;
     - **_max?_** - (*Date | number*) - der maximale Wert für die Typen Datum und Dauer;
-    - **_options?_** - (*Array &lt;any&gt;*) - ein Array mit Optionen für die Selekt-Typen;
+    - **_options?_** - (*Array &lt;any&gt;*) - ein Array mit Optionen für die Select-Typen;
     - **_formatter?_** - (*DurationFormatter | LinkFormatter*) - Formatter für Datums- und Vorgänger-Typen.
 
-Sie können das standardmäßig hinzugefügte Assignment ändern, indem Sie die folgende Eigenschaft in der Resource-Lightbox-Konfiguration angeben:
+Sie können die standardmäßig hinzugefügte Zuweisung ändern, indem Sie die folgende Eigenschaft in der Konfiguration der Ressourcen-Lightbox angeben:
 
 - **resource_default_assignment** - (*object*) das Konfigurationsobjekt der Standardzuweisung (die durch den Button "Add Assignment" hinzugefügt wird)
     - **start_date** - (*Date | string | null*) das Datum, an dem die Zuweisung beginnen soll
@@ -239,15 +240,16 @@ Sie können das standardmäßig hinzugefügte Assignment ändern, indem Sie die 
 Das **template**-Attribut ist eine Funktion, die ein Data-Item-Objekt als Parameter entgegennimmt und die endgültige Datenvorlage zurückgibt. Die Funktionsdefinition ermöglicht es, nahezu jeden Inhalt darzustellen.
 :::
 
-## Befüllung der Steuerung mit Daten
 
-Wenn Sie den standardmäßigen Resource-Datastore verwenden, der von Gantt erstellt wird, ist die **resource_selector**-Steuerung mit der Sammlung **gantt.serverList("resourceOptions")** verbunden. Diese Sammlung wird mit den Ressourcen aus dem Resource-Datastore befüllt. Sie können auf die Optionen zugreifen, indem Sie folgende Codezeile verwenden:
+## Befüllung der Steuerung mit Daten {#populating-control-with-data}
+
+Wenn Sie den standardmäßigen Ressourcen-Datenspeicher verwenden, der von Gantt erstellt wird, ist die **resource_selector**-Steuerung mit der Sammlung **gantt.serverList("resourceOptions")** verbunden. Diese Sammlung wird mit den Ressourcen aus dem Ressourcen-Datenspeicher befüllt. Sie können auf die Optionen zugreifen, indem Sie folgende Codezeile verwenden:
 
 ~~~js
 const options = gantt.serverList("resourceOptions");
 ~~~
 
-Beachten Sie, dass das Optionen-Array leer sein wird, bevor die Ressourcen in den Datastore geladen werden.
+Beachten Sie, dass das Optionen-Array leer sein wird, bevor die Ressourcen in den Datenspeicher geladen werden.
 
 Sie können diese Sammlung auch mit der benutzerdefinierten Liste von Optionen wie folgt aktualisieren:
 
@@ -257,9 +259,9 @@ gantt.updateCollection("resourceOptions", [...]);
 
 Beachten Sie, dass, falls Sie danach Ressourcen in den Gantt laden, der Gantt diese Sammlung aktualisiert und Ihre Änderungen überschreibt.
 
-## Befüllung der Steuerung mit Daten vom Server
+## Befüllung der Steuerung mit Daten vom Server {#populating-control-with-data-from-the-server}
 
-Um die Steuerung vom Server zu befüllen, verwenden Sie die Methode [serverList()](api/method/serverlist.md) in den Optionen des Resource-Editors:
+Um die Steuerung vom Server zu befüllen, verwenden Sie die Methode [serverList()](api/method/serverlist.md) in den Optionen des Ressourcen-Editors:
 
 ~~~js
 const resourceEditor = { 
@@ -282,7 +284,7 @@ const defaultResourceLightboxConfig = {
 }
 ~~~
 
-Der Inhalt von `gantt.serverList("resourceOptions")` kann definiert werden, sobald die Optionen verfügbar werden, mithilfe der Methode [updateCollection()](api/method/updatecollection.md):
+Der Inhalt von `gantt.serverList("resourceOptions")` kann mithilfe der Methode [updateCollection()](api/method/updatecollection.md) definiert werden, sobald die Optionen verfügbar sind:
 
 ~~~js
 gantt.updateCollection("resourceOptions", [
@@ -299,3 +301,6 @@ gantt.updateCollection("resourceOptions", [
     { id: 10, text: "Floe", parent: 3 }
 ]);
 ~~~
+
+
+

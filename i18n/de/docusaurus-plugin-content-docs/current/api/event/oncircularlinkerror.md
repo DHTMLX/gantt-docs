@@ -36,8 +36,8 @@ Der **group** Parameter repräsentiert ein Objekt, das eine Gruppe von Aufgaben 
 
 ~~~js
 { 
-    tasks: [//IDs der in der Schleife verbundenen Tasks], 
-    links: [//IDs der in der Schleife verbundenen Links]
+    tasks: [/* IDs der in der Schleife verbundenen Tasks */], 
+    links: [/* IDs der in der Schleife verbundenen Links */]
 }
 ~~~
 

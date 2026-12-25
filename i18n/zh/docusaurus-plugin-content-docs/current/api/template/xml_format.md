@@ -1,23 +1,25 @@
 ---
 sidebar_label: xml_format
 title: xml_format template
-description: "将日期对象转换为符合此模板的字符串。此方法用于将数据发送回服务器。"
+description: "将日期对象转换为符合此模板的字符串。用于将数据发送回服务器。"
 ---
 
 # xml_format
+:::warning
+此模板已被弃用。
+:::
+### Description {#description}
 
-### Description
+@short: 将日期对象转换为符合此模板的字符串。用于将数据发送回服务器。
 
-@short: 将日期对象转换为符合此模板的字符串。此方法用于将数据发送回服务器。
-
-### Parameters
+### Parameters {#parameters}
 
 - `date` - (required) *Date* - 需要格式化的日期。
 
-### Returns
+### Returns {#returns}
 - ` text` - (string) - 将在甘特图中显示的HTML文本。
 
-### Example
+### Example {#example}
 
 ~~~jsx
 gantt.templates.xml_format = function(date){
@@ -25,16 +27,16 @@ gantt.templates.xml_format = function(date){
 };
 ~~~
 
-### Details
+### Details {#details}
 
 :::note
- 此模板已被弃用。请改用 [format_date](api/template/format_date.md): 
+此模板已被弃用。请改用 [format_date](api/template/format_date.md):
 :::
 
 ~~~js
 var dateToStr = gantt.date.date_to_str("%Y-%m-%d %H:%i");
 gantt.templates.format_date = function(date){
-    return dateToStr(date);
+    return dateToStr (date);
 };
 ~~~
 
@@ -50,7 +52,8 @@ gantt.templates.format_date = function(date){
 - **parent**:3
 - **end_date**:1503694800
 
-则甘特配置可设置如下:
+
+甘特图配置应如下设置：
 
 ~~~js
 gantt.attachEvent("onTemplatesReady", function(){
@@ -67,15 +70,15 @@ dp.init(gantt);
 dp.setTransactionMode("REST");
 ~~~
 
-### Related API
+### Related API {#related-api}
 - [xml_date](api/config/xml_date.md)
 - [date](api/other/date.md)
 - [xml_date](api/template/xml_date.md)
 
-### Related Guides
+### Related Guides {#related-guides}
 - [日期转换模板](guides/conversion-templates.md)
 - [服务器端集成](guides/server-side.md)
 
-### Change log
+### Change log {#change-log}
 - 自v6.2起弃用，自v7.0起移除
 

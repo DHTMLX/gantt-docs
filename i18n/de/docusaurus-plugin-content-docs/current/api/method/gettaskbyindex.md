@@ -25,7 +25,7 @@ description: "gibt eine Aufgabe anhand ihres globalen Aufgabenindex zurück"
 const globalTaskIndex = gantt.getGlobalTaskIndex(19); // -> 10
 
 const task = gantt.getTaskByIndex(10); 
-// -> {id:"19", text:"Task name", type:"project", order:"10", progress:0.4, …}
+// -> {id:"19", text:"Task name", type:"project", order:"10", progress:0.4, …}
 ~~~
 
 ### Related API

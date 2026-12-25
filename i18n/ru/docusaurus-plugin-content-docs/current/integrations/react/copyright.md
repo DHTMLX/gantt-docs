@@ -7,7 +7,7 @@ sidebar_label: "Лицензии сторонних разработчиков"
 
 Эта страница перечисляет уведомления об использовании стороннего программного обеспечения и условия лицензирования компонентов, распространяемых в составе **DHTMLX React Gantt**.
 
-DHTMLX React Gantt является объединённой дистрибуцией, которая включает библиотеку DHTMLX Gantt JavaScript. В результате все сторонние компоненты, распространяемые вместе с DHTMLX Gantt, также применяются к React Gantt.
+DHTMLX React Gantt использует библиотеку DHTMLX Gantt JavaScript. PRO-обёртка устанавливает эту библиотеку как зависимость. В результате все сторонние компоненты, распространяемые вместе с DHTMLX Gantt, также применяются к React Gantt.
 
 Эта страница дополнительно перечисляет сторонние компоненты, специфичные для обёртки React и для необязательного примера приложения на React.
 
@@ -17,68 +17,133 @@ DHTMLX React Gantt является объединённой дистрибуц�
 
 Copyright 2020 The Inter Project Authors ([https://github.com/rsms/inter](https://github.com/rsms/inter))
 
-Это программное обеспечение шрифта лицензировано по SIL Open Font License, версия 1.1.
-Эта лицензия приведена ниже и доступна также с FAQ по адресу:
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
 [https://openfontlicense.org](https://openfontlicense.org)
+
+
 
 #### SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 
 PREAMBLE
-Цели лицензии SIL Open Font License (OFL) — стимулировать всемирное развитие совместных проектов шрифтов, поддерживать усилия по созданию шрифтов в академических и лингвистических сообществах и предоставлять свободную и открытую основу, в которой шрифты могут быть совместно использоваться и улучшаться в партнёрстве с другими.
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
 
-OFL позволяет использовать лицензированные шрифты, изучать, модифицировать и свободно перераспределять их, пока они не продаются сами по себе. Шрифты, включая любые производные работы, могут быть упакованы, встроены, перераспределяться и/или продаваться вместе с любым программным обеспечением при условии, что любые зарезервированные имена не используются производными работами. Шрифты и производные работы, однако, не могут быть выпущены под любым другим типом лицензии. Требование сохранять шрифты под этой лицензией не применяется к любым документам, созданным с использованием шрифтов или их производных.
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
 
 DEFINITIONS
-"Font Software" относится к набору файлов, выпущенных Правообладателем(ями) по этой лицензии и ясно помеченных как таковые. Это может включать исходные файлы, скрипты сборки и документацию.
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
 
-"Reserved Font Name" относится к любым именам, указанным как таковые после заявления об авторском праве.
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
 
-"Original Version" относится к набору компонентов Font Software, как они распространяются Правообладателем(ями).
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
 
-"Modified Version" относится к любому производному изделию, созданному путём добавления, удаления или замены — частично или полностью — любых компонентов Original Version, путём изменения форматов или портирования Font Software в новую среду.
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
 
-"Author" относится к любому дизайнеру, инженеру, программисту, техническому писателю или другому лицу, которое внесло вклад в Font Software.
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
 
 PERMISSION & CONDITIONS
-Разрешено бесплатно любому лицу копировать Font Software, использовать, изучать, копировать, объединять, встраивать, модифицировать, перераспределять и продавать_MODIFIED_ и не_MODIFIED_ копии Font Software, при условии соблюдения следующих условий:
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
 
-1) Ни Font Software, ни какой-либо из его отдельных компонентов, в оригинальных или изменённых версиях, не может быть продан независимо.
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
 
-2) Оригинальные или изменённые версии Font Software могут быть упакованы, перераспространяться и/или продаваться вместе с любым ПО, при условии, что каждая копия содержит вышеуказанное уведомление об авторском праве и эту лицензию. Их можно включать либо как автономные текстовые файлы, либо как читаемые человеком заголовки, либо в соответствующие машинно-читаемые поля метаданных внутри текстовых или двоичных файлов, при условии, что эти поля легко просматриваются пользователем.
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
 
-3) Ни одна изменённая версия Font Software не может использовать Зарезервированное имя шрифта(ы), если не получено явное письменное разрешение соответствующего правообладателя. Это ограничение применяется только к основному имени шрифта, представленному пользователям.
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
 
-4) Имя(я) Правообладателя(ей) или Автора(ов) Font Software не должны использоваться для продвижения, поддержки или рекламы какой-либо изменённой версии, за исключением упоминания вклада(ов) правообладателя(ей) и Автора(ов) или с их явным письменным разрешением.
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
 
-5) Font Software, изменённый или нет, полностью подлежит распространению по этой лицензии и не может распространяться под любую другую лицензию. Требование сохранения шрифтов под этой лицензией не применяется к документам, созданным с использованием Font Software.
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
 
 TERMINATION
-Эта лицензия становится недействительной, если вышеупомянутые условия не выполняются.
+This license becomes null and void if any of the above conditions are
+not met.
 
 DISCLAIMER
-Font Software предоставляется "как есть" без какой-либо гарантии, явной или подразумеваемой, включая, но не ограничиваясь гарантиями товарной пригодности, пригодности для конкретной цели и нарушений авторских прав, патентов, торговых марок или других прав. Ни правообладатель не несёт ответственности за любые претензии, убытки или другую ответственность, независимо от того, возникает ли она из договора, деликта или иным образом, из использования Font Software или невозможности использовать его или из иных действий с Font Software.
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ### lodash-es
 
 Обёртка React Gantt включает **[lodash-es](https://www.npmjs.com/package/lodash-es)** для выполнения во время работы.
 
-Авторские права OpenJS Foundation и другие участники https://openjsf.org/
+Copyright OpenJS Foundation and other contributors https://openjsf.org/
 
-Основано на Underscore.js, авторские права у Jeremy Ashkenas, DocumentCloud и Investigative Reporters & Editors http://underscorejs.org/
+Based on Underscore.js, copyright Jeremy Ashkenas,
+DocumentCloud and Investigative Reporters & Editors http://underscorejs.org/
 
-Это программное обеспечение состоит из добровольных вкладов множества людей. Для точной истории вклада смотрите историю изменений, доступную на https://github.com/lodash/lodash
+This software consists of voluntary contributions made by many
+individuals. For exact contribution history, see the revision history
+available at https://github.com/lodash/lodash
 
-Следующая лицензия применяется ко всем частям этого программного обеспечения, кроме как указано ниже:
+The following license applies to all parts of this software except as
+documented below:
 
 #### MIT License
 
-Разрешается любое действие с копией этого программного обеспечения и сопутствующей документации (далее — «Программное обеспечение»): использовать, копировать, модифицировать, объединять, публиковать, распространять, sublicense и/или продавать копии Программного обеспечения и позволять лицам, которым оно предоставлено, делать это по условиям, изложенным ниже:
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
 
-1) В вышеупомянутом уведомлении об авторском праве и в этом разрешении должно быть указано.
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
 
-2) Программное обеспечение предоставляется "как есть", без какой-либо гарантии, явной или подразумеваемой, включая, но не ограничивая гарантии товарной пригодности, пригодности для конкретной цели и ненарушения прав.
-
-КАКИЕ-ЛИБО ЛИЦА НЕ ПРИНИМАЮТ ОТВЕТСТВЕННОСТЬ ЗА КАКИЕ-ЛИБО ПРЕТЕНЗИИ, УЩЕРБЫ ИЛИ ДЛЯ ДРУГОЙ ОТВЕТСТВЕННОСТИ, БУДЬ ТО ОПЕРАЦИЯ ДОГОВОРОМ, ДЕЛИКТОМ ИЛИ ИНОЕ, ВОЗНИКАЮЩИЕ ИЗ ИЗ ПРЕДОСТАВЛЕНИЯ ИЛИ ИСПОЛЬЗОВАНИЯ Программного обеспечения.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ====
 

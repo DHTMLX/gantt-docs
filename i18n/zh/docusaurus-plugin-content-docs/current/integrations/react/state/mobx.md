@@ -224,7 +224,7 @@ const DemoMobXBasic: React.FC = observer(() => {
   useEffect(() => {  
     document.title = 'DHTMLX React Gantt | MobX';  
   }, []);
-}
+});
 ~~~
 
 我们使用 `observer()` 来自 `mobx-react-lite` 包装组件，以自动跟踪可观察状态的变化。这确保了当相关的存储属性（tasks、links、config）发生变化时，组件会重新渲染。

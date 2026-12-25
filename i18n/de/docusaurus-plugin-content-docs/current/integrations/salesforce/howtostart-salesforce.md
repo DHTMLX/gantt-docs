@@ -20,8 +20,8 @@ Wenn Sie eine andere Technologie verwenden, prüfen Sie die untenstehende Liste 
 - [dhtmlxGantt mit PHP:Slim](integrations/php/howtostart-php-slim4.md)
 - [dhtmlxGantt mit Ruby on Rails](integrations/other/howtostart-ruby.md)
 
-Wir verwenden die Salesforce CLI, um eine Lightning Web Component zu erstellen und sie in einer Organisation hochzuladen. 
-Sie können auch das Salesforce Extension Pack installieren [Visual Studio Code], um mit Entwicklungs-Orggos zu arbeiten.
+Wir verwenden die [Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli), um eine Lightning Web Component zu erstellen und in eine Organisation hochzuladen. 
+Sie können außerdem das [Salesforce Extension Pack](https://marketplace.visualstudio.com/)" in Visual Studio Code installieren, um mit Entwicklungs-Orgs zu arbeiten. 
 
 :::note
 Der vollständige Quellcode der in diesem Tutorial erstellten Demo ist [auf GitHub verfügbar](https://github.com/DHTMLX/salesforce-gantt-demo).
@@ -58,25 +58,25 @@ Erstellen Sie ein Salesforce DX-Projekt über die CLI:
 ~~~
 $ cd ~/salesforce
 $ sfdx project generate -n gantt-salesforce-app  
-    target dir = C:UsersUsersalesforce
-        create gantt-salesforce-appconfigproject-scratch-def.json
-        create gantt-salesforce-appREADME.md
-        create gantt-salesforce-appsfdx-project.json
-        create gantt-salesforce-app.huskypre-commit
-        create gantt-salesforce-app.vscodeextensions.json
-        create gantt-salesforce-app.vscodelaunch.json
-        create gantt-salesforce-app.vscodesettings.json
-        create gantt-salesforce-appforce-appmaindefaultlwc.eslintrc.json
-        create gantt-salesforce-appforce-appmaindefaultaura.eslintrc.json
-        create gantt-salesforce-appscriptssoqlaccount.soql
-        create gantt-salesforce-appscriptsapexhello.apex
-        create gantt-salesforce-app.eslintignore
-        create gantt-salesforce-app.forceignore
-        create gantt-salesforce-app.gitignore
-        create gantt-salesforce-app.prettierignore
-        create gantt-salesforce-app.prettierrc
-        create gantt-salesforce-appjest.config.js
-        create gantt-salesforce-apppackage.json
+    target dir = C:\Users\User\salesforce
+        create gantt-salesforce-app\config\project-scratch-def.json
+        create gantt-salesforce-app\README.md
+        create gantt-salesforce-app\sfdx-project.json
+        create gantt-salesforce-app\.husky\pre-commit
+        create gantt-salesforce-app\.vscode\extensions.json
+        create gantt-salesforce-app\.vscode\launch.json
+        create gantt-salesforce-app\.vscode\settings.json
+        create gantt-salesforce-app\force-app\main\default\lwc\.eslintrc.json
+        create gantt-salesforce-app\force-app\main\default\aura\.eslintrc.json
+        create gantt-salesforce-app\scripts\soql\account.soql
+        create gantt-salesforce-app\scripts\apex\hello.apex
+        create gantt-salesforce-app\.eslintignore
+        create gantt-salesforce-app\.forceignore
+        create gantt-salesforce-app\.gitignore
+        create gantt-salesforce-app\.prettierignore
+        create gantt-salesforce-app\.prettierrc
+        create gantt-salesforce-app\jest.config.js
+        create gantt-salesforce-app\package.json
 ~~~
 
 Gehen Sie zum erstellten Projekt:
@@ -84,6 +84,7 @@ Gehen Sie zum erstellten Projekt:
 ~~~js
 $ cd gantt-salesforce-app
 ~~~
+
 
 ## Schritt 2. Autorisierung
 
@@ -98,6 +99,7 @@ Successfully authorized ... with org ID ...
 Aktualisieren Sie Ihre Projektkonfigurationsdatei (*sfdx-project.json*). Setzen Sie den Parameter "sfdcLoginUrl" auf Ihre "My Domain URL". Die "My Domain URL" Ihres Organisations finden Sie auf der Seite "My Domain" in der Einrichtung. Zum Beispiel:
 
 ![sf_mydomain](/img/sf_mydomain.png)
+
 
 ~~~js title="gantt-salesforce-app/sfdx-project.json"
 "sfdcLoginUrl" : "https://xbs2-dev-ed.my.salesforce.com"
@@ -196,6 +198,7 @@ Erstellen Sie ein Feld "Progress". Wählen Sie "Number" als Datentyp.
 
 Drücken Sie erneut "Next" (Unter Akzeptieren aller Standardoptionen) bis "Save & New" verfügbar ist.
 
+
 - **Startdatum**
 
 Erstellen Sie ein Feld "Start Date". Wählen Sie "Date/Time" als Datentyp.
@@ -207,6 +210,7 @@ Drücken Sie erneut "Next" (Unter Akzeptieren aller Standardoptionen) bis "Save"
 Am Ende sollte es so aussehen:
 
 ![sf_gantttask](/img/sf_gantttask.png)
+
 
 ### **Link-Objekt**
 
@@ -252,6 +256,7 @@ Am Ende sollte es so aussehen:
 
 ![sf_ganttlink](/img/sf_ganttlink.png)
 
+
 ## Schritt 5. Erstellen einer Lightning Web Component
 
 Um eine Lightning Web Component zu erstellen, führen Sie den Befehl aus:
@@ -260,13 +265,14 @@ Um eine Lightning Web Component zu erstellen, führen Sie den Befehl aus:
 $ sfdx lightning generate component --type lwc -n gantt -d force-app/main/default/lwc
 
 target dir = 
-C:UsersUsersourcesalesforcegantt-salesforce-appforce-appmaindefaultlwc
-   create force-appmaindefaultlwcganttgantt.js
-   create force-appmaindefaultlwcganttgantt.html
-   create force-appmaindefaultlwcganttgantt.js-meta.xml
+C:\Users\User\source\salesforce\gantt-salesforce-app\force-app\main\default\lwc
+   create force-app\main\default\lwc\gantt\gantt.js
+   create force-app\main\default\lwc\gantt\gantt.html
+   create force-app\main\default\lwc\gantt\gantt.js-meta.xml
 ~~~
 
 Ändern Sie die Komponentendefinition in *gantt.js-meta.xml*, um sie im Lightning App Builder freizugeben:
+
 
 ~~~html title="force-app/main/default/lwc/gantt/gantt.js-meta.xml"
 <?xml version="1.0" encoding="UTF-8"?>
@@ -286,6 +292,7 @@ C:UsersUsersourcesalesforcegantt-salesforce-appforce-appmaindefaultlwc
 
 Öffnen Sie *gantt.html* und fügen Sie den folgenden Code dort ein:
 
+
 ~~~html title="force-app/main/default/lwc/gantt/gantt.html"
 <template>
     <div class="thegantt" lwc:dom="manual" style='width: 100%;'></div>
@@ -293,6 +300,7 @@ C:UsersUsersourcesalesforcegantt-salesforce-appforce-appmaindefaultlwc
 ~~~
 
 Öffnen Sie *gantt.js* und fügen Sie den folgenden Code dort ein:
+
 
 ~~~js title="force-app/main/default/lwc/gantt/gantt.js"
 /* eslint-disable guard-for-in */
@@ -458,18 +466,19 @@ Der nächste Schritt besteht darin, eine Klasse zu erstellen, die Interaktionen 
 $ sfdx apex generate class -n GanttData -d force-app/main/default/classes
 
 target dir = 
-C:UsersUsersalesforcegantt-salesforce-appforce-appmaindefaultclasses
-   create force-appmaindefaultclassesGanttData.cls
-   create force-appmaindefaultclassesGanttData.cls-meta.xml
+C:\Users\User\salesforce\gantt-salesforce-app\force-app\main\default\classes
+   create force-app\main\default\classes\GanttData.cls
+   create force-app\main\default\classes\GanttData.cls-meta.xml
 ~~~ 
 
 Nachdem sie erstellt wurde, öffnen Sie *GanttData.cls* und fügen Sie den folgenden Code ein:
+
 
 ~~~js title="force-app/main/default/classes/GanttData.cls"
 public with sharing class GanttData {
  
     @RemoteAction
-    @AuraEnabled(cacheable="true)"
+    @AuraEnabled(cacheable=true)
     public static Map<String, Object> getTasks() {
        
         // fetching the Records via SOQL
@@ -537,6 +546,7 @@ Wenn alles gut gelaufen ist, sehen Sie eine einfache Gantt-Demo, die in der Ligh
 
 ![sf_final_page](/img/sf_final_page.png)
 
+
 ## Anwendungssicherheit
 
 Gantt bietet keine Mittel, um eine Anwendung vor verschiedenen Bedrohungen zu schützen, wie SQL-Injections oder XSS- und CSRF-Angriffen. Wichtig ist, dass die Verantwortung für die Sicherheit einer Anwendung bei den Entwicklern liegt, die die Anwendung implementieren. Die Details finden Sie [im entsprechenden Artikel](guides/app-security.md). Salesforce ist sicherheitsorientiert gebaut, um Ihre Daten und Anwendungen zu schützen. Sie können auch ein eigenes Sicherheitskonzept implementieren, das der Struktur und den Bedürfnissen Ihrer Organisation entspricht. Für weitere Informationen lesen Sie bitte den [Salesforce Security Guide](https://developer.salesforce.com/docs/atlas.en-us.securityImplGuide.meta/securityImplGuide/salesforce_security_guide.htm). [Hier](https://developer.salesforce.com/docs/atlas.en-us.secure_coding_guide.meta/secure_coding_guide/secure_coding_lightning_security.htm) erfahren Sie, was Sie benötigen, um sicher zu arbeiten.
@@ -544,6 +554,7 @@ Gantt bietet keine Mittel, um eine Anwendung vor verschiedenen Bedrohungen zu sc
 ## Fehlerbehebung
 
 Wenn Sie die obigen Schritte zur Integration von Gantt mit Salesforce abgeschlossen haben, Gantt jedoch keine Aufgaben und Verknüpfungen auf einer Seite rendert, schauen Sie sich den Artikel [Troubleshooting Backend Integration Issues](guides/troubleshooting.md) an. Er beschreibt die Möglichkeiten zur Identifizierung der Ursachen der Probleme.
+
 
 ## Was kommt als Nächstes
 

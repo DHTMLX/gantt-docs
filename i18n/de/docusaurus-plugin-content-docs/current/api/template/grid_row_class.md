@@ -48,7 +48,6 @@ Durch Standardwerte werden die Stile nur auf gerade Zeilen angewendet. Um ungera
 ~~~css
 .gantt_row.odd, .gantt_task_row.odd,
 .gantt_row, .gantt_task_row {
-{
     background: white;
 }
 ~~~

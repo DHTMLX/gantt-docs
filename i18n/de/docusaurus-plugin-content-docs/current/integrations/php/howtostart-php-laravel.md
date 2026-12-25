@@ -5,7 +5,7 @@ sidebar_label: "PHP: Laravel"
 
 # dhtmlxGantt mit PHP: Laravel 
 
-Dieses Tutorial beschreibt, wie man dhtmlxGantt in eine [Laravel](https://laravel.com/) App integriert.
+Dieses Tutorial beschreibt, wie man dhtmlxGantt in eine [Laravel](https://laravel.com/)-App integriert.
 
 Es gibt Tutorials, die die serverseitige Integration mit Hilfe anderer Plattformen behandeln:
 
@@ -25,9 +25,9 @@ Sie können sich die Videoanleitung ansehen, die zeigt, wie man mit PHP Laravel 
 
 <iframe width="704" height="400" src="https://www.youtube.com/embed/eu5R86a-9jA" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-## Schritt 1. Initialisierung eines Projekts
+## Schritt 1. Initialisierung eines Projekts {#step-1-initializing-a-project}
 
-### Neues Projekt erstellen
+### Neues Projekt erstellen {#creating-a-project}
 
 Erstellen Sie eine neue Anwendung mit [Composer](https://getcomposer.org/):
 
@@ -53,9 +53,9 @@ An diesem Punkt sollten Sie eine Standard-Laravel-Seite sehen:
 
 ![how_to_start_laravel_blank_page](/img/how_to_start_laravel_blank_page.png)
 
-## Schritt 2. Hinzufügen von Gantt zur Seite
+## Schritt 2. Hinzufügen von Gantt zur Seite {#step-2-adding-gantt-to-the-page}
 
-### Eine View hinzufügen
+### Eine View hinzufügen {#adding-a-view}
 
 Zunächst fügen wir unserer App eine neue Seite mit dhtmlxGantt hinzu.
 Wechseln Sie in den Ordner *resources/views* und erstellen Sie eine neue View mit dem Namen *gantt.blade.php*:
@@ -86,10 +86,11 @@ Wechseln Sie in den Ordner *resources/views* und erstellen Sie eine neue View mi
 </body>
 ~~~
 
-Hier haben wir ein einfaches HTML-Layout definiert, die Quellen von dhtmlxGantt von [CDN](guides/cdn-links-list.md) hinzugefügt und gantt mit der **init**-Methode initialisiert.
+Hier haben wir ein einfaches HTML-Layout definiert, die Quellen von dhtmlxGantt aus dem [CDN](guides/cdn-links-list.md) hinzugefügt und gantt mit der [](api/method/init.md)-Methode initialisiert.
+
 Beachten Sie, dass wir auch **100% Höhe** für den Dokumentenkörper und den Gantt-Container festgelegt haben. Gantt verwendet die Größe seines Containers, daher sind einige Anfangsgrößen erforderlich.
 
-### Die Standardroute ändern
+### Die Standardroute ändern {#changing-the-default-route}
 
 Nachdem wir eine neue Seite hinzugefügt haben, muss sie über einen Browser zugänglich sein. In diesem Tutorial werden wir unseren gantt zur Standardseite einer App machen.
 
@@ -108,11 +109,11 @@ Starten Sie die Anwendung erneut, um sicherzustellen, dass es funktioniert hat:
 
 ![how_to_start_laravel_empty_gantt](/img/how_to_start_laravel_empty_gantt.png)
 
-## Schritt 3. Erstellen von Modellen und Migrationen
+## Schritt 3. Erstellen von Modellen und Migrationen {#step-3-creating-models-and-migrations}
 
 Wir haben also ein leeres Gantt-Diagramm. Verbinden wir es mit der Datenbank und füllen es mit Daten.
 
-### Erstellen einer Datenbank
+### Erstellen einer Datenbank {#creating-a-database}
 
 Aktualisieren Sie die Datenbankkonfiguration in *.env*, zum Beispiel:
 
@@ -128,7 +129,7 @@ DB_PASSWORD=
 
 
 Der nächste Schritt besteht darin, [Modellklassen](https://laravel.com/docs/12.x/eloquent) und
-[Migrationen](https://laravel.com/docs/12.x/migrations) zu erstellen. Sie können Klassen und Migration-Dateien mit dem Artisan-Befehl erzeugen:
+[Migrationen](https://laravel.com/docs/12.x/migrations) zu erstellen. Sie können Klassen und Migrationsdateien mit dem Artisan-Befehl erzeugen:
 
 ~~~js
 php artisan make:model Task --migration
@@ -211,8 +212,8 @@ Und führen Sie die Migration aus:
 php artisan migrate
 ~~~
 
-Wärenddessen können wir auch einige Testdaten für unsere App erzeugen. 
-Erzeugen Sie eine [Seeder]-Klasse mit dem Artisan-Befehl:
+Währenddessen können wir auch einige Testdaten für unsere App erzeugen.
+Erzeugen Sie eine [Seeder](https://laravel.com/docs/12.x/seeding)-Klasse mit dem Artisan-Befehl:
 
 ~~~php
 php artisan make:seeder TasksTableSeeder
@@ -279,7 +280,7 @@ class LinksTableSeeder extends Seeder
 	}
 }
 ~~~
-Und rufen Sie die Tabellen-Seeder von **DatabaseSeeder.php** auf:
+Und rufen Sie die Tabellen-Seeder aus **DatabaseSeeder.php** auf:
 
 
 ~~~php title="database/seeds/DatabaseSeeder.php"
@@ -309,13 +310,13 @@ Danach können wir unsere Datenbank über die Befehlszeile seeden:
 php artisan db:seed
 ~~~
 
-### Definieren von Modellklassen
+### Definieren von Modellklassen {#defining-model-classes}
 
-Die Daten werden über die [Eloquent-Modelle](https://laravel.com/docs/12.x/eloquent) verwaltet. Wir haben bereits Klassen für Tasks und Links im vorherigen Schritt erzeugt.
+Die Daten werden über die [Eloquent-Modell](https://laravel.com/docs/12.x/eloquent)-Klassen verwaltet. Wir haben bereits Klassen für Tasks und Links im vorherigen Schritt erzeugt.
 Sie sind einsatzbereit und benötigen keine Änderungen, um mit dem gantt zu arbeiten. 
 
-Was wir jedoch tun können, ist, dem Task-Modell ein **open**-[Attribut] der Task-Klasse (guides/loading.md#dataproperties) zur 
-[JSON-Antwort](https://laravel.com/docs/12.x/eloquent-serialization) hinzuzufügen. Dadurch wird der Projektbaum erweitert, wenn Aufgaben auf der Client-Seite geladen werden. 
+Was wir jedoch tun können, ist, ein **open**-[Attribut der Task-Klasse](guides/loading.md#dataproperties) zur
+[JSON-Antwort](https://laravel.com/docs/12.x/eloquent-serialization) hinzuzufügen. Dadurch wird der Projektbaum aufgeklappt, wenn Aufgaben auf der Client-Seite geladen werden.
 Andernfalls würden alle Verzweigungen zunächst geschlossen bleiben: 
 
 Das Task-Modell sieht so aus:
@@ -353,7 +354,7 @@ class Link extends Model
 }
 ~~~
 
-## Schritt 4. Laden von Daten
+## Schritt 4. Laden von Daten {#step-4-loading-data}
 
 Sobald die Datenbank erstellt ist und die Modelle definiert sind, können wir Daten in unseren gantt laden. 
 Die Client-Seite erwartet Datumsangaben im [folgenden Format](guides/supported-data-formats.md), daher erstellen wir einen Controller mit einer Aktion, die solches JSON erzeugt:
@@ -433,29 +434,29 @@ gantt.init("gantt_here");
 
 gantt.load("/api/data");/*!*/
 ~~~
-[gantt.load](api/method/load.md) sendet eine AJAX-Anfrage an die angegebene URL und erwartet eine [JSON-Antwort], wie wir vorher definiert haben.
+[gantt.load](api/method/load.md) sendet eine AJAX-Anfrage an die angegebene URL und erwartet eine [JSON-Antwort](guides/supported-data-formats.md), wie wir vorher definiert haben.
 
-Außerdem haben wir den [date_format](api/config/date_format.md) Wert angegeben. So sagen wir dem Gantt, welches Datumsformat die Datenquelle verwendet, damit die Client-Seite sie parsen kann. 
+Außerdem haben wir den [date_format](api/config/date_format.md)-Wert angegeben. So sagen wir dem Gantt, welches Datumsformat die Datenquelle verwendet, damit die Client-Seite sie parsen kann. 
 
 Wenn Sie die App jetzt prüfen, sollten Sie sehen, dass nun Aufgaben in unserem Gantt-Diagramm vorhanden sind:
 
 ![how_to_start_laravel_complete](/img/how_to_start_laravel_complete.png)
 
-## Schritt 5. Änderungen speichern
+## Schritt 5. Änderungen speichern {#step-5-saving-changes}
 
-Für jetzt kann unser gantt Daten vom Backend lesen. Lassen Sie es Änderungen wieder in die Datenbank schreiben.
+Bisher kann unser gantt Daten vom Backend lesen. Sorgen wir nun dafür, dass er Änderungen zurück in die Datenbank schreibt.
 
-Die Client-Seite wird im REST-Modus arbeiten, was bedeutet, dass sie POST/PUT/DELETE-Anfragen für Aufgaben- und Link-Aktionen sendet. 
-Sie finden das Format der Anfragen und alle Routen, die der gantt verwenden wird [hier](guides/server-side.md#requestresponsedetails). 
+Die Client-Seite wird im REST-Modus arbeiten, was bedeutet, dass sie POST/PUT/DELETE-Anfragen für Aufgaben- und Link-Aktionen sendet.
+Sie finden das Format der Anfragen und alle Routen, die der gantt verwenden wird, [hier](guides/server-side.md#requestresponsedetails). 
 
-Was wir jetzt brauchen, ist die Definition von Controllern, die Aktionen beider Modelle behandeln, Routen dafür erstellen und das Speichern von Daten auf der Client-Seite ermöglichen.
+Was wir jetzt brauchen, ist, Controller zu definieren, die Aktionen auf beiden Modellen verarbeiten, Routen für sie zu erstellen und das Speichern von Daten auf der Client-Seite zu aktivieren.
 
-### Controller hinzufügen
+### Controller hinzufügen {#adding-controllers}
 
-Fangen wir mit den Controllern an. Wir erstellen jeweils einen RESTful [Resource Controller](https://laravel.com/docs/12.x/controllers) für jedes Modell. 
+Fangen wir mit den Controllern an. Wir erstellen einen RESTful [Resource Controller](https://laravel.com/docs/12.x/controllers) für jedes Modell.
 Er wird Methoden zum Hinzufügen/Löschen und Aktualisieren des Modells enthalten. 
 
-#### Controller für Tasks
+#### Controller für Tasks {#controller-for-tasks}
 
 ~~~php title="app/Http/Controllers/TaskController.php"
 <?php
@@ -507,11 +508,10 @@ class TaskController extends Controller
 ~~~
 
 
-#### Konfigurieren des Task-Modells
+#### Konfigurieren des Task-Modells {#configuring-the-task-model}
 
-Bevor die Controller-Methoden funktionieren, müssen wir das `Task`-Modell so konfigurieren, dass Massenzuweisung erlaubt ist. Die Massenzuweisungssicherheit von Laravel erfordert, explizit anzugeben, welche Attribute mit den `create()`- und `update()`-Methoden befüllt werden dürfen. 
-Aktualisieren Sie Ihr Task-Modell, um die `$fillable`-Eigenschaft einzuschließen:
-
+Bevor die Controller-Methoden funktionieren, müssen wir das `Task`-Modell so konfigurieren, dass Massenzuweisung erlaubt ist. Die [Massenzuweisungssicherheit von Laravel](https://laravel.com/docs/11.x/eloquent#mass-assignment) erfordert, explizit anzugeben, welche Attribute mit den `create()`- und `update()`-Methoden befüllt werden dürfen.
+Aktualisieren Sie Ihr Task-Modell so, dass es die `$fillable`-Eigenschaft enthält:
 
 ~~~php title="app/Models/Task.php"
 <?php
@@ -552,13 +552,13 @@ Route::resource('task', TaskController::class); /*!*/
 Ein paar Hinweise zu diesem Code:
 
 - Wenn eine neue Aufgabe eingefügt wird, geben wir ihre ID dem Client in der Eigenschaft **tid** der Antwort zurück
-- Wir weisen dem Parameter **progress** einen Standardwert zu. 
-Viele Anforderungsparameter sind optional, was bedeutet, dass eine clientseitige Aufgabe sie nicht besitzt, sie daher nicht an die Serveraktion sendet.
-- Die Antwort-JSON kann beliebig viele zusätzliche Eigenschaften enthalten, sie können alle vom [client-seitigen Handler](guides/server-side.md#error-handling) abgerufen werden
+- Wir weisen dem Parameter **progress** einen Standardwert zu.
+Viele Anforderungsparameter sind optional, was bedeutet, dass sie nicht an die Serveraktion gesendet werden, wenn sie bei einer clientseitigen Aufgabe nicht gesetzt sind.
+- Das Antwort-JSON kann beliebig viele zusätzliche Eigenschaften enthalten, sie können alle vom [clientseitigen Handler](guides/server-side.md#error-handling) abgerufen werden
 
 Nun implementieren wir dasselbe für einen LinkController.
 
-#### Controller für Links
+#### Controller für Links {#controller-for-links}
 
 ~~~php title="app/Http/Controllers/LinkController.php"
 <?php
@@ -602,7 +602,7 @@ class LinkController extends Controller
 }
 ~~~
 
-#### Konfigurieren des Link-Modells
+#### Konfigurieren des Link-Modells {#configuring-the-link-model}
 
 Ähnlich wie beim Task-Modell müssen wir auch das Link-Modell für die Massenzuweisung konfigurieren:
 
@@ -636,7 +636,7 @@ Route::resource('task', TaskController::class);
 Route::resource('link', LinkController::class); /*!*/
 ~~~
 
-### Datenspeicherung auf der Client-Seite aktivieren
+### Datenspeicherung auf der Client-Seite aktivieren {#enabling-data-saving-on-the-client-side}
 
 Schließlich konfigurieren wir [die Client-Seite](guides/server-side.md#technique), um die soeben implementierte API zu verwenden:
 
@@ -656,16 +656,16 @@ Nun haben Sie ein vollständig interaktives Gantt-Diagramm mit der Möglichkeit,
 
 ![how_to_start_laravel_crud](/img/how_to_start_laravel_crud.png)
 
-Bitte sehen Sie sich weitere [unserer Guides](guides.md) für weitere Funktionen von dhtmlxGantt an oder Tutorials zur [Integration von Gantt mit anderen Backend-Frameworks](integrations/howtostart-guides.md).
+Weitere Funktionen von dhtmlxGantt finden Sie in [unseren Guides](guides.md).
 
 ## Speichern der Reihenfolge der Aufgaben {#storingtheorderoftasks}
 
-Der clientseitige Gantt erlaubt das [Neuordnen von Aufgaben](guides/reordering-tasks.md) per Drag & Drop. Wenn Sie diese Funktion verwenden, müssen Sie diese Reihenfolge in der Datenbank speichern. 
+Der clientseitige Gantt erlaubt das [Neuordnen von Aufgaben](guides/reordering-tasks.md) per Drag-and-Drop. Wenn Sie diese Funktion verwenden, müssen Sie diese Reihenfolge in der Datenbank speichern.
 Sie können die gängige [Beschreibung hier](guides/server-side.md#storingtheorderoftasks) nachlesen.
 
 Lassen Sie uns diese Funktion nun zu unserer App hinzufügen.
 
-### Aufgaben-Neuordnung auf dem Client aktivieren
+### Aufgaben-Neuordnung auf dem Client aktivieren {#enable-tasks-reordering-on-the-client}
 
 Zuallererst müssen wir den Benutzern erlauben, die Aufgabenreihenfolge in der UI zu ändern. Öffnen Sie die *Index*-Ansicht und aktualisieren Sie die Konfiguration von gantt:
 
@@ -677,7 +677,7 @@ gantt.config.order_branch_free = true;/*!*/
 gantt.init("gantt_here");
 ~~~
 
-### Aufgaben-Neuordnung auf dem Server aktivieren
+### Aufgaben-Neuordnung auf dem Server aktivieren {#enable-tasks-reordering-on-the-server}
 
 Nun spiegeln wir diese Änderungen im Backend wider. Wir werden die Reihenfolge in der Spalte namens "sortorder" speichern. Ein vollständiges Schema der Aufgaben kann wie folgt aussehen:
 
@@ -701,6 +701,7 @@ php artisan make:migration add_sortorder_to_tasks_table --table=tasks
 ~~~
 
 Der Code der Migrationsdatei ist:
+
 
 ~~~php title="database/migrations/_add_sortorder_to_tasks_table.php"
 <?php
@@ -735,7 +736,7 @@ php artisan migrate
 
 Danach müssen wir das CRUD in unseren Controllern aktualisieren.
 
-1 . <b>GET /data</b> muss Aufgaben sortiert nach der `sortorder`-Spalte zurückgeben:
+1 . <b>GET /data</b> muss Aufgaben sortiert nach der `sortorder`-Spalte zurückgeben: 
 
 
 ~~~php title="app/Http/Controllers/GanttController.php"
@@ -759,7 +760,7 @@ class GanttController extends Controller
 	}
 }
 ~~~
-2 . Neu hinzugefügte Aufgaben müssen den Anfangswert `sortorder` erhalten:
+2 . Neu hinzugefügte Aufgaben müssen den Anfangswert `sortorder` erhalten: 
 
 
 ~~~php title="app/Http/Controllers/TaskController.php"
@@ -778,7 +779,7 @@ public function store(Request $request)
 }
 ~~~
 
-3 . Schließlich, wenn ein Benutzer Aufgaben neu ordnet, müssen die Aufgabenreihenfolgen [aktualisiert](guides/server-side.md#storingtheorderoftasks) werden:
+3 . Schließlich müssen, wenn ein Benutzer Aufgaben neu ordnet, die Aufgabenreihenfolgen [aktualisiert](guides/server-side.md#storingtheorderoftasks) werden:
 
 
 ~~~php title="app/Http/Controllers/TaskController.php"
@@ -833,17 +834,19 @@ private function updateOrder($taskId, $target)
 ~~~
 
 
-## Anwendungssicherheit
+## Anwendungssicherheit {#application-security}
 
 Gantt bietet keine Mittel, um eine Anwendung vor verschiedenen Bedrohungen zu schützen, wie SQL-Injektionen oder XSS- und CSRF-Angriffe. Es ist wichtig, dass die Verantwortung für die Sicherheit der Anwendung von den Entwicklern übernommen wird, die das Backend implementieren. Lesen Sie die Details [im entsprechenden Artikel](guides/app-security.md).
 
 
-## Troubleshooting
+## Troubleshooting {#trouble-shooting}
 
-Falls Sie die oben beschriebenen Schritte zur Integration von Gantt mit PHP abgeschlossen haben, Gantt aber keine Aufgaben und Links auf einer Seite rendert, schauen Sie sich den [](guides/troubleshooting.md) Artikel an. Er beschreibt Wege, die Wurzeln der Probleme zu identifizieren.
+Falls Sie die oben beschriebenen Schritte zur Integration von Gantt mit PHP abgeschlossen haben, Gantt aber keine Aufgaben und Links auf einer Seite rendert, schauen Sie sich den Artikel [](guides/troubleshooting.md) an. Er beschreibt Wege, die Ursachen der Probleme zu identifizieren.
 
-## Was kommt als Nächstes
+## Was kommt als Nächstes {#whats-next}
 
 Nun haben Sie ein vollständig funktionsfähiges Gantt. Den vollständigen Code können Sie auf [GitHub](https://github.com/DHTMLX/gantt-howto-php-laravel) ansehen, klonen oder herunterladen und für Ihre Projekte verwenden.
 
-Sie können auch [Guides zu den zahlreichen Funktionen von gantt](guides.md) oder Tutorials zur [Integration von Gantt mit anderen Backend-Frameworks](integrations/howtostart-guides.md) prüfen.
+Sie können sich auch [Guides zu den zahlreichen Funktionen von gantt](guides.md) oder Tutorials zur [Integration von Gantt mit anderen Backend-Frameworks](integrations/howtostart-guides.md) ansehen.
+
+

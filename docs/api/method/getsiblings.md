@@ -35,7 +35,7 @@ const tasks = {
 gantt.init("gantt_here");
 gantt.parse(tasks);
  
-gantt.getSiblings("t_1"); ->  ["t_1", "t_2] /*!*/
+gantt.getSiblings("t_1"); ->  ["t_1", "t_2"] /*!*/
 ~~~
 
 ### Details

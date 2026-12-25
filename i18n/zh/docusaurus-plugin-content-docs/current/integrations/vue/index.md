@@ -1,11 +1,15 @@
 ---
 title: "Vue Gantt"
 sidebar_label: Vue Gantt
-description: "在 Vue 中安装、配置并使用 DHTMLX Gantt，使用官方封装。"
+description: "在 Vue 中安装、配置并使用 DHTMLX Gantt，使用官方封装器。"
 image: /img/frameworks/vue.png
 ---
 
-Vue Gantt 是 DHTMLX Gantt 的官方 Vue 封装。它面向 Vue 3，并在保留对 Gantt API 的完整访问的同时，增加了 Vue 友好的 props、events 和组合式函数。
+Vue Gantt 是 DHTMLX Gantt 的官方 Vue 封装器。它面向 Vue 3，并在保留对 Gantt API 的完整访问的同时，增加了 Vue 友好的 props、events 和组合式函数。
+
+:::tip AI 辅助开发
+如果你使用 AI 编程助手，[DHTMLX Vue Gantt 智能体技能](integrations/ai-tools/agent-skills.md#available-skills) 可以帮助它遵循正确的封装器集成模式：匹配 CSS 导入、提供明确的高度链、选择数据所有权模型、围绕 `data.save` / `data.batchSave` 规范化日期，以及通过 Gantt CSS 变量映射应用主题。如需实时 API 参考，请连接 [DHTMLX MCP 服务器](integrations/ai-tools/mcp-server.md)。
+:::
 
 ## 封装器带来的好处
 
@@ -46,7 +50,7 @@ import "@dhtmlx/trial-vue-gantt/dist/vue-gantt.css";
 
 根据你想自行管理多少生命周期和同步逻辑来选择集成路径。
 
-- 使用官方封装器（`@dhtmlx/trial-vue-gantt` 或 `@dhx/vue-gantt`）来处理 Vue 的 props/events、封装器管理的同步，以及类型化辅助 API。
+- 使用**官方封装器**（Community 版使用 `@dhtmlx/vue-gantt-community`，其他版本使用 `@dhtmlx/trial-vue-gantt` 或 `@dhx/vue-gantt`）来处理 Vue 的 props/events、封装器管理的同步，以及类型化辅助 API。
 - 仅在你希望对实例生命周期和手动 API 编排拥有直接控制时，才使用低级 JS 集成。
 
 对于低级路径，请使用 [dhtmlxGantt with Vue.js (Low-Level Integration)](integrations/vue/js-gantt-vue.md)。

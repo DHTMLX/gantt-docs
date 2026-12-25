@@ -1,23 +1,22 @@
 ---
 title: dhtmlxGantt mit Angular
-sidebar_label: Niedrigstufige Integration
-description: "Schritt-für-Schritt-Anleitung zur Verwendung des JS DHTMLX Gantt in Angular ohne das offizielle Angular-Wrapping."
+sidebar_label: Low-Level-Integration
+description: "Schritt-für-Schritt-Anleitung zur Verwendung des JS DHTMLX Gantt in Angular ohne den offiziellen Angular-Wrapper."
 ---
 
 # dhtmlxGantt mit Angular
 
 :::note
-Dieses Tutorial zeigt, wie man das JS DHTMLX Gantt direkt in einer Angular-App ohne das offizielle Wrapper verwendet.
+Dieses Tutorial zeigt, wie Sie das JS DHTMLX Gantt direkt in einer Angular-App ohne den offiziellen Wrapper verwenden.
 
-Wenn Sie Angular-Eingaben/Ausgaben, wrapper-gesteuerte Synchronisation und Angular-Template-Komponente-Unterstützung benötigen, verwenden Sie stattdessen [Angular Gantt](integrations/angular.md).
+Wenn Sie Angular-Eingaben/Ausgaben, wrapper-gesteuerte Synchronisation und Unterstützung für Angular-Template-Komponenten benötigen, verwenden Sie stattdessen [Angular Gantt](integrations/angular.md).
 :::
 
 Sie sollten mit grundlegenden Angular-Konzepten (Komponenten, Lifecycle-Hooks, Services) vertraut sein. Wenn nicht, beginnen Sie mit der [Angular-Dokumentation](https://angular.dev/overview).
 
 DHTMLX Gantt ist mit Angular kompatibel. Sie können das zugehörige Demo-Repository auf GitHub prüfen: [DHTMLX Gantt with Angular Demo](https://github.com/DHTMLX/angular-gantt-demo).
 
-## Creating A Project
-## Erstellen eines Projekts
+## Erstellen eines Projekts {#creating-a-project}
 
 Bevor Sie beginnen, installieren Sie [Node.js](https://nodejs.org/en/) und [Angular CLI](https://angular.dev/tools/cli).
 
@@ -36,15 +35,13 @@ Starten Sie die App einmal, um zu prüfen, ob das Projekt funktioniert:
 
 Die App sollte unter `http://localhost:4200` erreichbar sein.
 
-## Creating Gantt
-## Gantt erstellen
+## Erstellung des Gantt {#creating-gantt}
 
-Stoppen Sie den Dev-Server (`Ctrl+C`) bevor Sie das Gantt-Paket installieren.
+Stoppen Sie den Dev-Server (`Ctrl+C`), bevor Sie das Gantt-Paket installieren.
 
-## Step 1. Package Installation
-## Schritt 1. Paketinstallation
+## Schritt 1. Paketinstallation {#step-1-package-installation}
 
-Professionelle Builds der JS Gantt-Bibliothek sind über private npm verfügbar. Folgen Sie der [Installationsanleitung](guides/installation.md#npmevaluationandproversions), um Zugriff zu erhalten.
+Professionelle Builds der JS Gantt-Bibliothek sind über privates npm verfügbar. Folgen Sie der [Installationsanleitung](guides/installation.md#npmevaluationandproversions), um Zugriff zu erhalten.
 
 Evaluations-Build (öffentliches Paket für Tutorials):
 
@@ -76,8 +73,7 @@ yarn add @dhx/gantt
 
 Sie können Gantt auch [aus einem lokalen Ordner installieren](guides/installation.md#installfromlocalfolder), weil das Paket als npm-Modul strukturiert ist.
 
-## Step 2. Create A Gantt Component
-## Schritt 2. Eine Gantt-Komponente erstellen
+## Schritt 2. Eine Gantt-Komponente erstellen {#step-2-create-a-gantt-component}
 
 Erstellen Sie eine neue Komponente für die direkte JS-Gantt-Integration:
 
@@ -85,8 +81,7 @@ Erstellen Sie eine neue Komponente für die direkte JS-Gantt-Integration:
 ng generate component gantt --skip-tests
 ~~~
 
-### Import Gantt Source Files
-### Importieren der Gantt-Quelldateien
+### Importieren der Gantt-Quelldateien {#import-gantt-source-files}
 
 Öffnen Sie `src/app/gantt/gantt.component.ts` und importieren Sie das Gantt-Paket.
 
@@ -116,8 +111,7 @@ Professioneller Build:
 @import "@dhx/gantt/dist/dhtmlxgantt.css";
 ~~~
 
-### Initialize Gantt In Angular Lifecycle Hooks
-### Gantt in Angular-Lebenszyklus-Hooks initialisieren
+### Gantt in Angular-Lebenszyklus-Hooks initialisieren {#initialize-gantt-in-angular-lifecycle-hooks}
 
 Ersetzen Sie `src/app/gantt/gantt.component.ts` durch eine minimale direkte Integration:
 
@@ -150,7 +144,7 @@ export class GanttComponent implements AfterViewInit, OnDestroy {
 }
 ~~~
 
-Fügen Sie dem Container-Größenangaben in `src/app/gantt/gantt.component.css` hinzu:
+Fügen Sie in `src/app/gantt/gantt.component.css` grundlegende Größenangaben für den Container hinzu:
 
 ~~~css title="src/app/gantt/gantt.component.css"
 @import "@dhx/trial-gantt/codebase/dhtmlxgantt.css";
@@ -161,8 +155,7 @@ Fügen Sie dem Container-Größenangaben in `src/app/gantt/gantt.component.css` 
 }
 ~~~
 
-## Step 3. Add Gantt To The App
-## Schritt 3. Gantt in die App einbinden
+## Schritt 3. Gantt in die App einbinden {#step-3-add-gantt-to-the-app}
 
 Ersetzen Sie `src/app/app.component.ts`, damit die App Ihre Gantt-Komponente rendert:
 
@@ -181,8 +174,7 @@ export class AppComponent {}
 
 Nach dem Start der App sollten Sie ein leeres Gantt-Diagramm sehen.
 
-## Step 4. Provide Data
-## Schritt 4. Daten bereitstellen
+## Schritt 4. Daten bereitstellen {#step-4-provide-data}
 
 Erstellen Sie `src/app/demo-data.ts` mit einem kleinen Datensatz:
 
@@ -235,8 +227,7 @@ this.gantt = gantt;
 
 Wenn Sie die App neu laden, sollten Sie ein Gantt-Diagramm mit Aufgaben und einer Verknüpfung sehen.
 
-## Step 5. Save Data
-## Schritt 5. Daten speichern
+## Schritt 5. Daten speichern {#step-5-save-data}
 
 Um Änderungen zu erfassen, die im Diagramm vorgenommen wurden, verwenden Sie einen [dataProcessor](api/method/dataprocessor.md). Er kann Änderungen an Ihr Backend senden oder sie einfach protokollieren, während Sie die Integration aufbauen.
 
@@ -249,10 +240,9 @@ gantt.createDataProcessor((entity, action, data, id) => {
 
 DHTMLX Gantt akzeptiert Promise-Antworten von `dataProcessor`-Handlern. Falls Ihr Backend IDs bei der Erstellung ändert, geben Sie ein Objekt wie `{ id: newId }` oder `{ tid: newId }` zurück, damit Gantt den Datensatz neu abbilden kann.
 
-Siehe [server-side integration](guides/server-side.md) für vollständige Backend-Muster.
+Siehe [serverseitige Integration](guides/server-side.md) für vollständige Backend-Muster.
 
-## XSS, CSRF Und SQL-Injection-Angriffe
-## XSS-, CSRF- und SQL-Injection-Angriffe
+## XSS-, CSRF- und SQL-Injection-Angriffe {#xss-csrf-and-sql-injection-attacks}
 
 Gantt schützt Ihre Anwendung nicht vor Backend-Sicherheitsproblemen (SQL-Injection, XSS, CSRF). Backend-Validierung, Autorisierung und Ausgabensanitisierung bleiben Ihre Verantwortung.
 

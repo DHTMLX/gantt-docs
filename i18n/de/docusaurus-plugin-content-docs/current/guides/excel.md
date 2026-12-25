@@ -11,19 +11,19 @@ Die dhtmlxGantt-Bibliothek ermöglicht das Exportieren von Daten aus dem Gantt-D
 Der Online-Exportdienst ist kostenlos. Die Lizenzbedingungen finden Sie unter [Lizenz und Wasserzeichen](guides/export-common.md#license-and-watermark).
 :::
 
-Es gibt mehrere Export-Dienste. Sie können sie lokal auf Ihrem Computer installieren und das Gantt-Diagramm lokal nach Excel exportieren. Beachten Sie, dass Export-Dienste nicht im Gantt-Paket enthalten sind. Lesen Sie den [entsprechenden Artikel](https://dhtmlx.com/docs/products/dhtmlxGantt/export.shtml), um die Nutzungsbedingungen jedes Dienstes zu erfahren.
+Es gibt mehrere Export-Dienste. Sie können sie auf Ihrem Computer installieren und das Gantt-Diagramm lokal nach Excel exportieren. Beachten Sie, dass Export-Dienste nicht im Gantt-Paket enthalten sind. Lesen Sie den [entsprechenden Artikel](https://dhtmlx.com/docs/products/dhtmlxGantt/export.shtml), um die Nutzungsbedingungen jedes Dienstes zu erfahren.
 
-## Einschränkungen des Online-Exportdienstes
+## Einschränkungen des Online-Exportdienstes {#online-export-service-restrictions}
 
 :::note
 Der Online-Exportdienst hat Zeit- und Größenlimits. Siehe [Limits des Online-Exportdienstes](guides/export-common.md#service-limits).
 :::
 
-## Verwendung von Export-Modulen
+## Verwendung von Export-Modulen {#using-export-modules}
 
 Um große Diagramme zu exportieren, den Export ohne die Limits des Online-Exportdienstes durchzuführen oder Ihre Daten in Ihrem Netzwerk zu behalten, installieren Sie ein [Exportmodul](guides/export-modules.md) auf Ihrem eigenen Server. Lesen Sie mehr über die Verwendung des [Exportmoduls für PDF, PNG, Excel und iCal](guides/pdf-export-module.md).
 
-## Export nach Excel
+## Export nach Excel {#export-to-excel}
 
 Um Daten aus dem Gantt-Diagramm in ein Excel-Dokument zu exportieren, führen Sie Folgendes aus:
 
@@ -38,6 +38,7 @@ Dadurch können Sie entweder den Online-Exportdienst verwenden oder ein lokales 
 
 :::note
 Wenn Sie eine Gantt-Version älter als 8.0 verwenden, müssen Sie `https://export.dhtmlx.com/gantt/api.js` in Ihre Seite einbinden, um die Exportfunktionalität zu aktivieren, z.B.:
+
 ~~~js
 <script src="codebase/dhtmlxgantt.js"></script>
 <script src="https://export.dhtmlx.com/gantt/api.js"></script>
@@ -56,18 +57,18 @@ Wenn Sie eine Gantt-Version älter als 8.0 verwenden, müssen Sie `https://expor
 ~~~
 
 
-**Related sample**: [Export data : MS Project, PrimaveraP6, Excel & iCal](https://docs.dhtmlx.com/gantt/samples/08_api/08_export_other.html)
+**Zugehöriges Beispiel**: [Export data : MS Project, PrimaveraP6, Excel & iCal](https://docs.dhtmlx.com/gantt/samples/08_api/08_export_other.html)
 
 
-**Related sample**: [Export data: store online](https://docs.dhtmlx.com/gantt/samples/08_api/09_export_store.html)
+**Zugehöriges Beispiel**: [Daten exportieren: online speichern](https://docs.dhtmlx.com/gantt/samples/08_api/09_export_store.html)
   
   
 
-#### Parameter der exportToExcel-Methode
+#### Parameter der Export-Methode {#parameters-of-the-export-method}
 
 Die **exportToExcel()**-Methode nimmt als Parameter ein Objekt mit mehreren Eigenschaften (alle Eigenschaften optional):
 
-- **name** - (*string*) legt den Namen der Ausgabedatei mit der Erweiterung '.xlsx' fest
+- **name** - (*string*) legt den Namen der Ausgabedatei mit der Erweiterung '.xlsx' fest 
 - **columns** - (*array*) ermöglicht die Konfiguration der Spalten des Output-Excel-Blatts. Die Eigenschaften der Spaltenobjekte sind:
     - **'id'** - (*string,number*) eine Eigenschaft des Events, die der Spalte zugeordnet wird
     - **'header'** - (*string*) der Spaltenkopf
@@ -77,11 +78,12 @@ Die **exportToExcel()**-Methode nimmt als Parameter ein Objekt mit mehreren Eige
 - **raw** - (*boolean*) legt fest, wie die Gantt-Daten exportiert werden. Standardmäßig *false*. Weitere Informationen finden Sie im Abschnitt [Gefilterte Aufgaben und ausgeblendete Spalten exportieren](#exporting-filtered-tasks-and-hidden-columns)
 - **callback** - (*function*) Falls Sie eine URL zum Herunterladen einer generierten XLSX-Datei erhalten möchten, kann die callback-Eigenschaft verwendet werden. Sie erhält ein JSON-Objekt mit der Eigenschaft url
 - **visual** - (*boolean*) fügt dem exportierten Excel-Dokument die Timeline-Grafik hinzu. Standardwert: false
-- **cellColors** - (*boolean*) wenn auf *true* gesetzt, erhalten die Zellen des exportierten Dokuments die Farben, die durch die timeline_cell_class-Vorlage definiert sind; die Eigenschaften *color* und *background-color* werden exportiert
-- **data** - (*object*) legt eine benutzerdefinierte Datenquelle fest, die im output Gantt-Diagramm dargestellt wird
+- **cellColors** - (*boolean*) wenn auf *true* gesetzt, erhalten die Zellen des exportierten Dokuments die Farben, die durch die [timeline_cell_class](api/template/timeline_cell_class.md)-Vorlage definiert sind; die Eigenschaften *color* und *background-color* 
+werden exportiert
+- **data** - (*object*) legt eine benutzerdefinierte Datenquelle fest, die im ausgegebenen Gantt-Diagramm dargestellt wird
 - **date_format** - (*string*) legt fest, in welchem Format das Datum im exportierten Excel-Dokument angezeigt wird. Eine vollständige Liste der verfügbaren Formatcodes finden Sie [hier](api/method/exporttoexcel.md).        
 
-~~~jsx title="Aufruf der Export-Methode mit optionalen Eigenschaften"
+~~~jsx title="Calling the export method with optional properties" 
 gantt.exportToExcel({
     name: "document.xlsx", 
     columns:[
@@ -99,7 +101,7 @@ gantt.exportToExcel({
 });
 ~~~
 
-#### Standard-Datum-Parameter
+#### Standard-Datumsparameter {#default-date-parameters}
 
 Das Export-Modul geht davon aus, dass die Spalten start_date und end_date den Typ Date und die Spalte duration den Typ number haben. 
 
@@ -125,7 +127,7 @@ gantt.config.columns = [
 
 Andernfalls werden die Gantt-Daten nicht exportiert. [Check the related example](https://snippet.dhtmlx.com/q1lhyvt3).
 
-### Festlegung einer benutzerdefinierten Datenquelle zum Export
+### Festlegung einer benutzerdefinierten Datenquelle zum Export {#setting-a-custom-data-source-to-export}
 
 Um das Gantt-Diagramm mit einem benutzerdefinierten Datensatz zu exportieren (d. h. nicht mit den Daten, die im anfänglichen Gantt-Diagramm dargestellt werden), verwenden Sie die **data**-Eigenschaft im Parameter der [exportToExcel](api/method/exporttoexcel.md)-Methode:
 
@@ -155,7 +157,7 @@ gantt.exportToExcel({
 })
 ~~~
 
-**Related sample**: [Export colors of tasks](https://snippet.dhtmlx.com/t2znjrfj)
+**Zugehöriges Beispiel**: [Aufgabenfarben exportieren](https://snippet.dhtmlx.com/t2znjrfj)
 
 ### Gefilterte Aufgaben und ausgeblendete Spalten exportieren {#exporting-filtered-tasks-and-hidden-columns}
 
@@ -174,7 +176,7 @@ gantt.exportToExcel({
 });
 ~~~
 
-**Related sample**: [Gantt. Export filtered data to PDF, Excel, and MSProject files](https://snippet.dhtmlx.com/twfy116w)
+**Zugehöriges Beispiel**: [Gantt. Gefilterte Daten in PDF-, Excel- und MSProject-Dateien exportieren](https://snippet.dhtmlx.com/twfy116w)
 
 Um ebenso die über die Einstellung `hide:true` ausgeblendeten Spalten auszuschließen, setzen Sie die Eigenschaft **raw** auf *true*:
 
@@ -192,7 +194,7 @@ gantt.exportToExcel({
 });
 ~~~
 
-**Related sample**: [Gantt. Export to Excel. Hide grid columns with the raw mode](https://snippet.dhtmlx.com/b7y0ps8m)
+**Zugehöriges Beispiel**: [Gantt. Export nach Excel. Grid-Spalten im Raw-Modus ausblenden](https://snippet.dhtmlx.com/b7y0ps8m)
 
 ## Import aus Excel {#importfromexcel}
 
@@ -200,8 +202,8 @@ Da es keine automatische Abbildung beliebiger Spalten des Excel-Dokuments auf da
 
 Um eine Excel-Datei zu konvertieren, müssen Sie die folgende Anfrage an den Exportdienst senden:
 
-- Request URL - `https://export.dhtmlx.com/gantt`
-- Request Method - **POST**
+- Request-URL - `https://export.dhtmlx.com/gantt`
+- Request-Methode - **POST**
 - Content-Type - **multipart/form-data**
 
 Die Request-Parameter lauten:
@@ -234,7 +236,7 @@ gantt.importFromExcel({
 ~~~
 
 
-**Related sample**: [Import Excel file](https://docs.dhtmlx.com/gantt/samples/08_api/21_load_from_excel.html)
+**Zugehöriges Beispiel**: [Excel-Datei importieren](https://docs.dhtmlx.com/gantt/samples/08_api/21_load_from_excel.html)
 
 
 Wobei *file* eine Instanz von [File](https://developer.mozilla.org/en-US/docs/Web/API/File) ist, die eine Excel-Datei (xlsx) enthalten sollte.
@@ -244,7 +246,7 @@ Wobei *file* eine Instanz von [File](https://developer.mozilla.org/en-US/docs/We
 :::
 
 
-### Response
+### Response {#response}
 
 Die Antwort enthält ein JSON mit einem Array von Objekten:
 
@@ -259,10 +261,10 @@ wobei:
 
 - Werte der ersten Zeile als Eigenschaftsnamen der importierten Objekte verwendet werden
 - Jede Zeile als eigenständiges Objekt serialisiert wird
-- Datumswerte im Format "%Y-%m-%d %H:%i" serialisiert werden
+- Datumswerte im Format "%Y-%m-%d %H:%i" serialisiert werden 
 
 
-### Import-Einstellungen
+### Import-Einstellungen {#import-settings}
 
 - Der Importdienst erwartet, dass die erste Zeile des importierten Blatts eine Kopfzeile mit Spaltennamen ist.
 - Standardmäßig gibt der Dienst das erste Blatt des Dokuments zurück. Um ein anderes Blatt zurückzugeben, verwenden Sie den **sheet**-Parameter (nullbasiert)
@@ -271,7 +273,7 @@ wobei:
 gantt.importFromExcel({
     server: "https://export.dhtmlx.com/gantt",
     data: file,
-    sheet: 2, // dritte Blatte
+    sheet: 2, // drittes Blatt drucken
     callback: (rows) => {}
 });
 ~~~

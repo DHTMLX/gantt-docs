@@ -29,7 +29,7 @@ gantt.addTask({
     duration:28
 }, "project_2");
 
-gantt.getTaskNode(10);//-><div task_id=​"2" class=​"gantt_task_line" ​…​​>​​…​</div>​
+gantt.getTaskNode(10);//-><div task_id="2" class="gantt_task_line" …>…</div>
 ~~~
 
 ### Details

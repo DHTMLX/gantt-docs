@@ -70,8 +70,8 @@ The [](api/method/exporttopng.md) method takes as a parameter an object with a n
 | **start** | (*string*) sets the start date of the data range that will be presented in the output Gantt chart. The date format is defined by the [](api/config/date_format.md) config |
 | **end** | (*string*) sets the end date of the data range that will be presented in the output Gantt chart. The date format is defined by the [](api/config/date_format.md) config |
 | **data** | (*object*) sets a custom data source that will be presented in the output Gantt chart |
-| **header** | (*string*) specifies the header that will be added to the output PDF image. Note, you can use any HTML here |
-| **footer** | (*string*) specifies the footer that will be added to the output PDF image. Note, you can use any HTML here |
+| **header** | (*string*) specifies the header that will be added to the output PNG image. Note, you can use any HTML here |
+| **footer** | (*string*) specifies the footer that will be added to the output PNG image. Note, you can use any HTML here |
 | **server** | (*string*) sets the API endpoint for the request. Can be used with the local install of the export service. The default value is `https://export.dhtmlx.com/gantt` |
 | **raw** | (*boolean*) defines that all Gantt markup will be exported as it is, with all custom elements. *false* by default. [Read the details](guides/export.md#exportingcustommarkupandstyles) |
 | **callback** | (*function*) If you want to receive an url to download a generated PNG file, the callback property can be used. It receives a JSON object with the url property |

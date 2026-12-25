@@ -56,14 +56,14 @@ sidebar_label: "Свойства импорта"
 | ConstraintDate | GUID | OvertimeWork | Successors |
 | ConstraintType | HideBar | PercentComplete | Summary |
 | Contact | Hyperlink | PercentWorkComplete | SV |
-| Cost | HyperlinkAddress | PhysicalPercentComplete | SVPercent (internal MSP property that is not added to files) |
-| CostVariance | HyperlinkSubAddress | Placeholder | SV% (internal MSP property that is not added to files) |
-| CPI | ID (don't include it if it doesn't match the task ID) | Predecessors | TaskMode |
+| Cost | HyperlinkAddress | PhysicalPercentComplete | SVPercent (внутреннее свойство MSP, которое не добавляется в файлы) |
+| CostVariance | HyperlinkSubAddress | Placeholder | SV% (внутреннее свойство MSP, которое не добавляется в файлы) |
+| CPI | ID (не включайте его, если он не совпадает с ID задачи) | Predecessors | TaskMode |
 | CreateDate | IgnoreResourceCalendar | Project | TotalSlack |
 | Critical | Indicators | Publish | Type |
 | CV | IsPublished | Priority | UID |
-| CVPercent (internal MSP property that is not added to files) | IsSubproject | Recurring | UpdateNeeded |
-| CV%  (internal MSP property that is not added to files)| LateFinish | RegularWork | WBS |
+| CVPercent (внутреннее свойство MSP, которое не добавляется в файлы) | IsSubproject | Recurring | UpdateNeeded |
+| CV%  (внутреннее свойство MSP, которое не добавляется в файлы)| LateFinish | RegularWork | WBS |
 | Deadline | LateStart | RemainingCost | Work |
 | Duration | LevelAssignments | RemainingDuration | WorkVariance |
 | DurationVariance | LevelingCanSplit | RemainingOvertimeCost | |
@@ -72,7 +72,7 @@ sidebar_label: "Свойства импорта"
 
 Также поддерживаются следующие свойства задач:
 
-<div class="msp-task-properties">
+<div class="msp-ext-properties">
 | Text | Number | Flag | Cost | Date | Start | Finish | Duration | OutlineCode |
 |:---|:---|:---|:---|:---|:---|:---|:---|:---|
 | Text1 | Number1 | Flag1 | Cost1 | Date1 | Start1 | Finish1 | Duration1 | OutlineCode1 |
@@ -110,9 +110,9 @@ sidebar_label: "Свойства импорта"
 ### Свойства, зависящие от формата {#format-specific-properties}
 
 Обратите внимание, что некоторые свойства доступны только из MPP-файлов, так как эти свойства не сохраняются в XML-файлах.
-Таким образом, если вы сохраните MPP-файл в формате XML, а затем откроете его в MS Project, указанные свойства также не будут присутствовать. Например, все свойства OutlineCode работают следующим образом: несмотря на возможность выборa значений из списка, значения, сохранённые в MPP-файле, будут пустыми в XML-файле.
+Таким образом, если вы сохраните MPP-файл в формате XML, а затем откроете его в MS Project, указанные свойства также не будут присутствовать. Например, все свойства OutlineCode работают следующим образом: несмотря на возможность выбора значений из списка, значения, сохранённые в MPP-файле, будут пустыми в XML-файле.
 
-Некоторые свойства рассчитываются на основе других свойств, поэтому если некоторые из необходимых свойств не указаны при импорте, они будут иметь другие значения. Чтобы упростить задачу, мы добавили вычисления на стороне экспортного модуля. Именно поэтому при импорте XML-файлов упомянутые свойства будут иметь значения, но они могут отличаться от результата экспорта файлов и их открытия в MS Project.
+Некоторые свойства рассчитываются на основе других свойств, например CV% и SV%, поэтому в файлах этих значений нет. Чтобы было удобнее, мы добавили вычисления на стороне экспортного модуля. Именно поэтому при импорте XML-файлов упомянутые свойства будут иметь значения, но они могут отличаться от результата экспорта файлов и их открытия в MS Project.
 
 ### Свойство ConstraintName {#constraintname-property}
 
@@ -177,7 +177,7 @@ sidebar_label: "Свойства импорта"
 Некоторые свойства содержат собственные вложенные свойства. При импорте файлов с такими свойствами вы получаете объекты вместо простых значений:
 
 - **Availability** - массив объектов со следующими свойствами: *Start*, *End*, *Units*.
-- **CostRateA** - **CostRateE** - MS Project поддерживает до пяти таблиц ставок на ресурс. Каждая из них представляет собой объект со следующими свойствами: *CostPerUse*, *StandardRate*, *OvertimeRate*, *StartDate*, *EndDate*.
+- От **CostRateA** до **CostRateE** - MS Project поддерживает до пяти таблиц ставок на ресурс. Каждая из них представляет собой объект со следующими свойствами: *CostPerUse*, *StandardRate*, *OvertimeRate*, *StartDate*, *EndDate*.
 - **TaskAssignments** - массив объектов, описывающих назначенные задачи, каждый из которых содержит следующие свойства: *task_id*, *start_date*, *end_date*, *uid*, *units*.
 
 Также поддерживаются следующие свойства ресурсов:
@@ -196,26 +196,27 @@ sidebar_label: "Свойства импорта"
 | Text8 | Number8 | Flag8 | Cost8 | Date8 | Start8 | Finish8 | Duration8 | OutlineCode8 | OutlineCode8Index |
 | Text9 | Number9 | Flag9 | Cost9 | Date9 | Start9 | Finish9 | Duration9 | OutlineCode9 | OutlineCode9Index |
 | Text10 | Number10 | Flag10 | Cost10 | Date10 | Start10 | Finish10 | Duration10 | OutlineCode10 | OutlineCode10Index |
-| Text11 | Number11 | Flag11 | | | | | | |
-| Text12 | Number12 | Flag12 | | | | | | |
-| Text13 | Number13 | Flag13 | | | | | | |
-| Text14 | Number14 | Flag14 | | | | | | |
-| Text15 | Number15 | Flag15 | | | | | | |
-| Text16 | Number16 | Flag16 | | | | | | |
-| Text17 | Number17 | Flag17 | | | | | | |
-| Text18 | Number18 | Flag18 | | | | | | |
-| Text19 | Number19 | Flag19 | | | | | | |
-| Text20 | Number20 | Flag20 | | | | | | |
-| Text21 | | | | | | | | |
-| Text22 | | | | | | | | |
-| Text23 | | | | | | | | |
-| Text24 | | | | | | | | |
-| Text25 | | | | | | | | |
-| Text26 | | | | | | | | |
-| Text27 | | | | | | | | |
-| Text28 | | | | | | | | |
-| Text29 | | | | | | | | |
-| Text30 | | | | | | | | |
+| Text11 | Number11 | Flag11 | | | | | | | |
+| Text12 | Number12 | Flag12 | | | | | | | |
+| Text13 | Number13 | Flag13 | | | | | | | |
+| Text14 | Number14 | Flag14 | | | | | | | |
+| Text15 | Number15 | Flag15 | | | | | | | |
+| Text16 | Number16 | Flag16 | | | | | | | |
+| Text17 | Number17 | Flag17 | | | | | | | |
+| Text18 | Number18 | Flag18 | | | | | | | |
+| Text19 | Number19 | Flag19 | | | | | | | |
+| Text20 | Number20 | Flag20 | | | | | | | |
+| Text21 | | | | | | | | | |
+| Text22 | | | | | | | | | |
+| Text23 | | | | | | | | | |
+| Text24 | | | | | | | | | |
+| Text25 | | | | | | | | | |
+| Text26 | | | | | | | | | |
+| Text27 | | | | | | | | | |
+| Text28 | | | | | | | | | |
+| Text29 | | | | | | | | | |
+| Text30 | | | | | | | | | |
+
 </div>
 
 **Связанный пример**: [Gantt. Import and export MSP files with additional and extended task and resource properties](https://snippet.dhtmlx.com/rveo6ukz)

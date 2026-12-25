@@ -13,15 +13,15 @@ Die Bibliothek bietet die Erweiterung **auto_scheduling**, die Gantt die Fähigk
 
 ![auto_scheduling](/img/auto_scheduling.png)
 
-Stellen Sie sich zum Beispiel vor, Sie haben zwei Aufgaben, die durch eine Abhängigkeit verbunden sind und die zweite Aufgabe beginnt, sobald die erste endet, und
+Stellen Sie sich zum Beispiel vor, Sie haben zwei Aufgaben, die durch eine Abhängigkeit verbunden sind, und die zweite Aufgabe beginnt, sobald die erste endet, und
 Sie müssen den Zeitplan der ersten Aufgabe durch Verschieben auf ein neues Datum ändern.
 
 Die automatische Terminplanung aktualisiert das Startdatum der zweiten Aufgabe jedes Mal in Abhängigkeit vom Enddatum der ersten Aufgabe, wenn dieses sich ändert.
 Diese Funktion ermöglicht es Ihnen, den Projektzeitplan zu erzeugen und zu pflegen, indem Sie Beziehungen zwischen Aufgaben festlegen, ohne die Termine jeder Aufgabe manuell festlegen zu müssen.
 
-## Verwendung
+## Verwendung {#how-to-use}
 
-Um die Auto Scheduling-Funktionalität zu verwenden, sollten Sie das [auto_scheduling](guides/extensions-list.md#autoscheduling) Plugin mit der [gantt.plugins](api/method/plugins.md) Methode aktivieren:
+Um die Auto-Scheduling-Funktionalität zu verwenden, sollten Sie das [auto_scheduling](guides/extensions-list.md#autoscheduling)-Plugin mit der [gantt.plugins](api/method/plugins.md)-Methode aktivieren:
 
 ~~~js
 gantt.plugins({
@@ -38,22 +38,22 @@ gantt.config.auto_scheduling = {
 ~~~
 
 
-[Auto Scheduling extension](https://docs.dhtmlx.com/gantt/samples/02_extensions/12_auto_scheduling.html)
+[Auto-Scheduling-Erweiterung](https://docs.dhtmlx.com/gantt/samples/02_extensions/12_auto_scheduling.html)
 
 
 Wenn Auto Scheduling aktiviert ist, können einzelne Aufgaben weiterhin manuell geplant werden. 
 
-## Forward/backward planning {#forwardbackwardplanning}
+## Vorwärts-/Rückwärtsplanung {#forwardbackwardplanning}
 
-### Strategien der Projektplanung
+### Strategien der Projektplanung {#strategies-of-projects-planning}
 
 Es gibt zwei Strategien der Planung von Aufgaben innerhalb eines Projekts: Vorwärtsplanung und Rückwärtsplanung. Sie werden durch Kombinationen von Konfigurationseinstellungen definiert:
 
 - [gantt.config.auto_scheduling.schedule_from_end](api/config/auto_scheduling.md#schedule_from_end) - (*boolean*) definiert den Typ der Planungsstrategie
-- [project_start](api/config/project_start.md) - (*Date*) das Startdatum eines Projekts; wird standardmäßig als Startdatum der Aufgaben verwendet, falls Vorwärtsplanung angewendet wird, *null* standardmäßig
-- [project_end](api/config/project_end.md) - (*Date*) das Enddatum eines Projekts; wird standardmäßig als Defaultzeit der Aufgaben verwendet, falls Rückwärtsplanung verwendet wird, *null* standardmäßig
+- [project_start](api/config/project_start.md) - (*Date*) das Startdatum eines Projekts; wird standardmäßig als Startdatum der Aufgaben verwendet, falls Vorwärtsplanung angewendet wird, standardmäßig *null*
+- [project_end](api/config/project_end.md) - (*Date*) das Enddatum eines Projekts; wird für die Standardzeit der Aufgaben verwendet, falls Rückwärtsplanung verwendet wird, standardmäßig *null*
 
-### Vorwärtsplanung
+### Vorwärtsplanung {#forward-planning}
 
 Die Vorwärtsplanung der Aufgaben wird standardmäßig verwendet, d. h. **gantt.config.auto_scheduling.schedule_from_end** ist auf *false* gesetzt.
 
@@ -65,7 +65,7 @@ gantt.config.auto_scheduling = {
 };
 ~~~
 
-In diesem Fall wird die Planung der Aufgaben ab dem Startdatum oder vom Datum der frühesten Aufgabe umgesetzt. Aufgaben werden *so früh wie möglich* geplant, sofern keine anderen Einschränkungen auf sie angewendet werden.
+In diesem Fall wird die Planung der Aufgaben ab dem Startdatum oder ab dem Datum der frühesten Aufgabe umgesetzt. Aufgaben werden *so früh wie möglich* geplant, sofern keine anderen Einschränkungen auf sie angewendet werden.
 
 Das Startdatum des Projekts kann optional über die **gantt.config.project_start**-Konfiguration festgelegt werden:
 
@@ -104,11 +104,11 @@ dhtmlxGantt bietet die Möglichkeit, zusätzliche Zeitbeschränkungen für Aufga
 Zeitbeschränkungen gelten nur für Aufgaben und [Meilensteine](guides/milestones.md). Projekte sind davon nicht betroffen.
 :::
 
-### Festlegen von Beschränkungen über Lightbox
+### Festlegen von Beschränkungen über die Lightbox {#setting-constraints-via-lightbox}
 
-Sie können Beschränkungen für eine Aufgabe über die [**Constraint**-Steuerung](guides/constraint.md) in der Lightbox der Aufgabe festlegen.
+Sie können Beschränkungen für eine Aufgabe über das [**Constraint**-Steuerelement](guides/constraint.md) in der Lightbox der Aufgabe festlegen.
 
-![Inbuilt datepicker for constraints](/img/inbuilt_constraint_datepicker.png)
+![Integrierter Datepicker für Beschränkungen](/img/inbuilt_constraint_datepicker.png)
 
 ~~~js
 gantt.config.lightbox.sections = [
@@ -118,11 +118,11 @@ gantt.config.lightbox.sections = [
 ];
 ~~~
 
-### Festlegen von Beschränkungen über Inline-Editoren
+### Festlegen von Beschränkungen über Inline-Editoren {#setting-constraints-via-inline-editors}
 
-Es ist auch möglich, [getrennte Spalten für den Typ der Beschränkung und dessen Datum im Raster zu spezifizieren](guides/specifying-columns.md#timeconstraintsfortasks) und Inline-Editoren zu verwenden, um Beschränkungen für Aufgaben festzulegen.
+Es ist auch möglich, [getrennte Spalten für den Typ der Beschränkung und dessen Datum im Grid zu spezifizieren](guides/specifying-columns.md#timeconstraintsfortasks) und Inline-Editoren zu verwenden, um Beschränkungen für Aufgaben festzulegen.
 
-![Constraints columns](/img/constraints_columns.png)
+![Spalten für Beschränkungen](/img/constraints_columns.png)
 
 Verwenden Sie entsprechend die Spaltennamen **constraint_type** und **constraint_date**.
 
@@ -144,7 +144,7 @@ const constraintDateEditor = {
 };
 
 gantt.config.columns = [
-    { // vorherige Spalte},
+    { /* vorherige Spalte */ },
     {
         name: "constraint_type", align: "center", width: 100,
         template: task => gantt.locale.labels[gantt.getConstraintType(task)],
@@ -164,13 +164,13 @@ gantt.config.columns = [
 [Auto-Schedule From Project Start & Constraints](https://docs.dhtmlx.com/gantt/samples/02_extensions/19_constraints_scheduling.html)
 
 
-### Arten von Beschränkungen
+### Arten von Beschränkungen {#types-of-constraints}
 
 Es gibt mehrere Arten von Zeitbeschränkungen:
 
-1. **So früh wie möglich** - Wenn diese Beschränkung einer unabhängigen Aufgabe zugeordnet ist und der **strikte** Modus aktiviert ist, beginnt die Aufgabe zur gleichen Zeit wie das Projekt. Falls der **strikte**-Modus deaktiviert ist, beginnt die Aufgabe am angegebenen Datum. 
+1. **So früh wie möglich** - Wenn diese Beschränkung einer unabhängigen Aufgabe zugeordnet ist und der **strikte** Modus aktiviert ist, beginnt die Aufgabe zur gleichen Zeit wie das Projekt. Falls der **strikte** Modus deaktiviert ist, beginnt die Aufgabe am angegebenen Datum. 
 
-Wenn diese Beschränkung einer abhängigen Aufgabe zugeordnet ist, beginnt die Aufgabe so früh wie möglich, sobald ihre Vorgängeraufgaben enden.
+Wenn diese Beschränkung einer abhängigen Aufgabe zugeordnet ist, beginnt die Aufgabe, sobald ihre Vorgängeraufgaben enden.
 
 2. **So spät wie möglich** - Wenn diese Beschränkung einer unabhängigen Aufgabe zugeordnet ist, endet die Aufgabe zur gleichen Zeit wie das Projekt. Wenn diese Beschränkung einer abhängigen Aufgabe zugeordnet ist, endet die Aufgabe mit dem Start ihrer unmittelbaren Nachfolgeraufgabe.
 
@@ -184,12 +184,12 @@ Die übrigen Arten von Beschränkungen betreffen Aufgaben unabhängig von ihrem 
 
 6. **Ende spätestens** - Die Aufgabe sollte am angegebenen Datum oder davor enden.
 
-7. **Muss beginnen bei** - Die Aufgabe sollte genau am angegebenen Datum beginnen.
+7. **Muss beginnen am** - Die Aufgabe sollte genau am angegebenen Datum beginnen.
 
-8. **Muss enden bei** - Die Aufgabe sollte genau am angegebenen Datum enden.
+8. **Muss enden am** - Die Aufgabe sollte genau am angegebenen Datum enden.
 
 :::note
-Mit unabhängigen Aufgaben hier meinen wir Aufgaben, die keine Nachfolger oder Vorgänger haben. Mit anderen Worten, dies sind Aufgaben, die keine Verbindungen/Relationen zu anderen Aufgaben oder deren Eltern haben.
+Mit unabhängigen Aufgaben meinen wir hier Aufgaben, die keine Nachfolger oder Vorgänger haben. Mit anderen Worten: Dies sind Aufgaben, bei denen weder sie selbst noch eine ihrer übergeordneten Aufgaben durch Links/Relationen mit anderen Aufgaben verbunden sind.
 :::
 
 ## Auflösen von Constraint-Konflikten {#resolving-constraint-conflicts}
@@ -214,7 +214,7 @@ gantt.init("gantt_here");
 
 Gantt prüft nach dem Verschieben von Aufgaben, Größenänderungen, dem Speichern in der Lightbox und Inline-Bearbeitungen auf neue Konflikte. Es prüft auch programmatische Änderungen, die ausdrücklich als Benutzeränderungen ausgeführt werden. Das Parsen, das Hinzufügen oder Löschen eines Links und der Aufruf von `gantt.autoSchedule()` öffnen diesen Dialog nicht. Das Zeichnen eines Links, der einen Zyklus erzeugen würde, kann einen separaten [Hinweis auf zirkuläre Links](api/event/oncircularlinkerror.md) anzeigen.
 
-Der Dialog beschreibt die betroffenen Aufgaben und Daten. Apply wird verfügbar, sobald der Benutzer eine Lösung auswählt. Die Auswahl gilt für alle Konflikte im Dialog.
+Der Dialog beschreibt die betroffenen Aufgaben und Termine. Apply wird verfügbar, sobald der Benutzer eine Lösung auswählt. Die Auswahl gilt für alle Konflikte im Dialog.
 
 - **Move constraint date** behält den Beschränkungstyp bei.
 - **Deactivate dependency** behält die Links im Projekt und [markiert sie als inaktiv](guides/inactive-tasks-links.md#how-gantt-determines-activity). Gantt bietet diese Option an, wenn die bekannten Abhängigkeiten deaktiviert werden können, um jeden neuen Konflikt aufzulösen.
@@ -259,18 +259,18 @@ Es kann zwei Typen von Nachfolgeraufgaben geben:
 
 Beispiel: Wenn wir dem Abhängigkeitslink einen Lead von 1 Tag zuweisen, beginnt Aufgabe B einen Tag bevor Aufgabe A endet;
 
-- eine Aufgabe, die erst nach einer Verzögerung starten kann, die dem Ende ihrer Vorgängeraufgabe folgt (Aufgabe B startet zu einem späteren Zeitpunkt nach dem Ende von Aufgabe A)
+-  eine Aufgabe, die erst nach einer Verzögerung starten kann, die dem Ende ihrer Vorgängeraufgabe folgt (Aufgabe B startet zu einem späteren Zeitpunkt nach dem Ende von Aufgabe A)
 
-Beispiel: Wenn wir dem Abhängigkeitslink eine Lag von 1 Tag zuweisen, beginnt Aufgabe B einen Tag nach dem Ende von Aufgabe A.
+Beispiel: Wenn wir dem Abhängigkeitslink einen Lag von 1 Tag zuweisen, beginnt Aufgabe B einen Tag nach dem Ende von Aufgabe A.
 
 Lag- und Lead-Werte werden in der zusätzlichen Eigenschaft des Link-Objekts festgelegt - **link.lag**:
 
 - lag - beliebiger positiver ganzzahliger Wert,
 - lead - negativer Wert des Lag.
 
-Standardmäßig gilt, dass der Lag-Wert jeder Abhängigkeitsverbindung auf 0 gesetzt ist.
+Standardmäßig gilt, dass der Lag-Wert jedes Abhängigkeitslinks auf 0 gesetzt ist.
 
-### Bearbeiten von Link-Werten über die UI
+### Bearbeiten von Link-Werten über die UI {#editing-link-values-from-ui}
 
 Gantt bietet keine integrierte UI zum Bearbeiten von Lag oder anderen Eigenschaften des Links. Sie können dies jedoch manuell implementieren, indem Sie den Empfehlungen im
 [verwandten Kapitel](guides/crud-dependency.md#editing-link-values-from-ui) folgen.
@@ -281,14 +281,14 @@ Gantt bietet keine integrierte UI zum Bearbeiten von Lag oder anderen Eigenschaf
 
 Um eine Aufgabe, einen Projektzweig oder eine Abhängigkeit von der Planung auszuschließen und dennoch im Diagramm anzuzeigen, verwenden Sie [inaktive Aufgaben und Verknüpfungen](guides/inactive-tasks-links.md#how-gantt-determines-activity).
 
-Um Auto Scheduling für eine bestimmte Aufgabe zu deaktivieren und manuell zu planen, setzen Sie die **auto_scheduling**-Eigenschaft des Aufgabenobjekts auf *false*:
+Um Auto Scheduling für eine bestimmte Aufgabe zu deaktivieren und sie manuell zu planen, setzen Sie die **auto_scheduling**-Eigenschaft des Aufgabenobjekts auf *false*:
 
 ~~~js
 const task = gantt.getTask(id);
 task.auto_scheduling = false;
 ~~~
 
-Sie können Auto Scheduling einer bestimmten Aufgabe auch verhindern, indem Sie den [onBeforeTaskAutoSchedule](api/event/onbeforetaskautoschedule.md) Handler verwenden:
+Sie können Auto Scheduling einer bestimmten Aufgabe auch verhindern, indem Sie den [onBeforeTaskAutoSchedule](api/event/onbeforetaskautoschedule.md)-Handler verwenden:
 
 ~~~js
 gantt.attachEvent("onBeforeTaskAutoSchedule", (task, start, link, predecessor) => {
@@ -296,11 +296,11 @@ gantt.attachEvent("onBeforeTaskAutoSchedule", (task, start, link, predecessor) =
 });
 ~~~
 
-## Planung abgeschlossener Aufgaben
+## Planung abgeschlossener Aufgaben {#scheduling-completed-tasks}
 
-Standardmäßig gibt es keinen Unterschied darin, wie der Auto Scheduling-Algorithmus erledigte Aufgaben (Aufgaben mit einem Fortschritt von 1) und unvollständige Aufgaben verarbeitet.
+Standardmäßig gibt es keinen Unterschied darin, wie der Auto-Scheduling-Algorithmus erledigte Aufgaben (Aufgaben mit einem Fortschritt von 1) und unvollständige Aufgaben verarbeitet.
 
-Optional können Sie die [auto_scheduling.use_progress](api/config/auto_scheduling.md#use_progress) Konfiguration aktivieren, um dieses Verhalten zu ändern:
+Optional können Sie die [auto_scheduling.use_progress](api/config/auto_scheduling.md#use_progress)-Konfiguration aktivieren, um dieses Verhalten zu ändern:
 
 ~~~js
 gantt.config.auto_scheduling = {
@@ -316,7 +316,7 @@ Wenn die Konfiguration aktiviert ist, werden erledigte Aufgaben vom kritischen P
 Weitere Details finden Sie auf der [API-Seite](api/config/auto_scheduling_use_progress.md).
 
 
-## API-Übersicht
+## API-Übersicht {#api-overview}
 
 Die Liste verfügbarer Methoden und Eigenschaften:
 
@@ -330,7 +330,7 @@ Die Liste verfügbarer Methoden und Eigenschaften:
 - [getConnectedGroup](api/method/getconnectedgroup.md)
 - [gantt.ext.autoScheduling](api/other/autoscheduling-ext.md)
 
-### Activation
+### Aktivierung {#activation}
 
 Um Auto Scheduling im Gantt-Diagramm zu aktivieren, setzen Sie die **enabled**-Eigenschaft der **auto_scheduling**-Konfiguration auf *true*:
 
@@ -340,7 +340,7 @@ gantt.config.auto_scheduling = {
 };
 ~~~
 
-### Strikter Modus
+### Strikter Modus {#strict-mode}
 
 Standardmäßig werden Aufgaben nur neu geplant, wenn ein neues Datum die Beschränkung verletzt.
 Um Aufgaben stets zum frühestmöglichen Datum neu zu planen, verwenden Sie die Eigenschaft [auto_scheduling.gap_behavior](api/config/auto_scheduling.md#gap_behavior):
@@ -357,7 +357,7 @@ gantt.config.auto_scheduling = {
 Beachten Sie, dass in Versionen 6.1.0 - 7.1.3 die Konfiguration nur funktioniert, wenn die Option [auto_scheduling_compatibility](api/config/auto_scheduling_compatibility.md) aktiviert ist.
 :::
 
-### Initiales Auto-Scheduling
+### Initiales Auto-Scheduling {#initial-auto-scheduling}
 
 Die Eigenschaft [auto_scheduling.schedule_on_parse](api/config/auto_scheduling.md#schedule_on_parse) gibt an, ob gantt Auto Scheduling beim Laden der Daten durchführen soll. Sie ist standardmäßig auf *true* gesetzt:
 
@@ -368,9 +368,9 @@ gantt.config.auto_scheduling = {
 };
 ~~~
 
-### Vererbung von Projektbeschränkungen
+### Vererbung von Projektbeschränkungen {#inheritance-of-project-constraint}
 
-Die Eigenschaft [auto_scheduling.project_constraint](api/config/auto_scheduling.md#project_constraint) definiert, ob Aufgaben ohne den angegebenen Beschränkungstyp die Beschränkung von ihrem Elternprojekt erben sollen:
+Die Eigenschaft [auto_scheduling.project_constraint](api/config/auto_scheduling.md#project_constraint) definiert, ob Aufgaben ohne den angegebenen Beschränkungstyp den Beschränkungstyp von ihrem Elternprojekt erben sollen:
 
 ~~~js
 gantt.config.auto_scheduling = {
@@ -379,7 +379,7 @@ gantt.config.auto_scheduling = {
 };
 ~~~
 
-### Neuberechnung des Projekts
+### Neuberechnung des Projekts {#recalculating-the-project}
 
 Um den Zeitplan des gesamten Projekts neu zu berechnen, verwenden Sie die Methode [autoSchedule](api/method/autoschedule.md):
 
@@ -387,13 +387,13 @@ Um den Zeitplan des gesamten Projekts neu zu berechnen, verwenden Sie die Method
 gantt.autoSchedule();
 ~~~
 
-Wenn Sie den Zeitplan starting from einer bestimmten Aufgabe neu berechnen müssen, übergeben Sie die ID der Aufgabe als Argument an die [autoSchedule](api/method/autoschedule.md) Methode:
+Wenn Sie den Zeitplan ab einer bestimmten Aufgabe neu berechnen müssen, übergeben Sie die ID der Aufgabe als Argument an die [autoSchedule](api/method/autoschedule.md)-Methode:
 
 ~~~js
 gantt.autoSchedule(taskId);
 ~~~
 
-### Überprüfung, ob eine Aufgabe ungeplant ist
+### Überprüfung, ob eine Aufgabe ungeplant ist {#checking-whether-a-task-is-unscheduled}
 
 Falls Sie prüfen müssen, ob eine Aufgabe ungeplant ist, verwenden Sie die Methode [isUnscheduledTask](api/method/isunscheduledtask.md) mit dem Aufgabenobjekt als Argument:
 
@@ -401,7 +401,7 @@ Falls Sie prüfen müssen, ob eine Aufgabe ungeplant ist, verwenden Sie die Meth
 const isUnscheduled = gantt.isUnscheduledTask(task);
 ~~~
 
-### Suche nach zirkulären Referenzen
+### Suche nach zirkulären Referenzen {#search-for-circular-references}
 
 Um alle zirkulären Referenzen im Diagramm zu finden, verwenden Sie die Methode [findCycles](api/method/findcycles.md):
 
@@ -409,7 +409,7 @@ Um alle zirkulären Referenzen im Diagramm zu finden, verwenden Sie die Methode 
 gantt.findCycles();
 ~~~
 
-### Überprüfung, ob ein Link zirkulär ist
+### Überprüfung, ob ein Link zirkulär ist {#checking-whether-a-link-is-circular}
 
 Wenn Sie prüfen müssen, ob der Link zirkulär ist, können Sie die Methode [isCircularLink](api/method/iscircularlink.md) anwenden:
 
@@ -417,7 +417,7 @@ Wenn Sie prüfen müssen, ob der Link zirkulär ist, können Sie die Methode [is
 const isCircular = gantt.isCircularLink(link);
 ~~~
 
-### Abrufen verbundener Aufgaben und Links
+### Abrufen verbundener Aufgaben und Links {#getting-connected-tasks-and-links}
 
 Um die Liste der Aufgaben und Links zu erhalten, mit denen eine Aufgabe verbunden ist, verwenden Sie die Methode [getConnectedGroup](api/method/getconnectedgroup.md):
 
@@ -440,9 +440,9 @@ Verwenden Sie [gantt.ext.autoScheduling](api/other/autoscheduling-ext.md) mit de
 
 Für Leveling, Auslastungsberichte, Kandidatenvergleich und Personalplanung verwenden Sie einen [Scheduling-Provider, der diese Funktionen unterstützt](guides/planning-engine.md).
 
-### Neuberechnen und Ergebnis lesen
+### Neuberechnen und Ergebnis lesen {#recalculate-and-read-the-result}
 
-Die Methode `solve()` gibt Daten, Konflikte und Zyklen zurück. Sie gibt `null` zurück, wenn der Lauf abgebrochen wird oder die Planung bereits läuft.
+Die Methode `solve()` gibt Termine, Konflikte und Zyklen zurück. Sie gibt `null` zurück, wenn der Lauf abgebrochen wird oder die Planung bereits läuft.
 
 ~~~js
 const result = gantt.ext.autoScheduling.solve({ subtree: { task: 5 } });
@@ -472,7 +472,7 @@ Prüfen Sie `preview.cycles` und `newConflicts`, bevor Sie die Änderung anwende
 
 Eine Vorschau beschreibt die Daten zum Zeitpunkt des Aufrufs. Führen Sie sie erneut aus, nachdem Sie eine Änderung akzeptiert oder rückgängig gemacht, Daten neu geladen oder Kalender oder Planungsoptionen geändert haben.
 
-### Slack und kritischen Pfad lesen
+### Slack und kritischen Pfad lesen {#read-slack-and-the-critical-path}
 
 Verwenden Sie `analyze()`, um den aktuellen akzeptierten Zeitplan zu untersuchen. Standardmäßig berechnet die Methode sowohl Slack als auch den kritischen Pfad. Zyklen können dazu führen, dass Analysen nicht verfügbar sind.
 
@@ -483,7 +483,7 @@ if (analytics.status === "available") {
 }
 ~~~
 
-### Anwenden eines Änderungssatzes
+### Anwenden eines Änderungssatzes {#apply-a-change-set}
 
 Schreiben Sie einen akzeptierten Änderungssatz mit `apply(changes)`. Übergeben Sie `{ solve: true }`, um anschließend neu zu berechnen. Gantt validiert die Eingabe vor dem Schreiben, verwendet die üblichen Update-Ereignisse und fasst die Änderungen zu einem Undo-Schritt zusammen, wenn das Undo-Plugin aktiviert ist. Ein Event-Handler kann einen Schreibvorgang stoppen. Prüfen Sie auf `status: "stopped"` und untersuchen Sie `applied` und `stoppedAt`, bevor Sie über das weitere Vorgehen entscheiden.
 
@@ -494,9 +494,9 @@ if (result.status === "stopped") {
 }
 ~~~
 
-### Vorschau beim Ziehen einer Aufgabe
+### Vorschau beim Ziehen einer Aufgabe {#previewing-a-task-drag}
 
-Während eines Drag-Vorgangs lesen `preview()` und `analyze()` den Zeitplan von vor Beginn des Drag-Vorgangs. Übergeben Sie die Daten und die Dauer, die das Ablegen schreiben würde, mit `{ interactive: true }` an `preview()`. Dies bildet das Verhalten einer Benutzeränderung ab, einschließlich der beim Verschieben angewendeten Beschränkungen. Wenn mehrere Aufgaben gemeinsam verschoben werden, nehmen Sie alle betroffenen Aufgaben auf. Drosseln Sie die Aktualisierungen oder führen Sie die Vorschau höchstens einmal pro Animationsframe aus.
+Während eines Drag-Vorgangs lesen `preview()` und `analyze()` den Zeitplan von vor Beginn des Drag-Vorgangs. Übergeben Sie die Termine und die Dauer, die das Ablegen schreiben würde, mit `{ interactive: true }` an `preview()`. Dies bildet das Verhalten einer Benutzeränderung ab, einschließlich der beim Verschieben angewendeten Beschränkungen. Wenn mehrere Aufgaben gemeinsam verschoben werden, nehmen Sie alle betroffenen Aufgaben auf. Drosseln Sie die Aktualisierungen oder führen Sie die Vorschau höchstens einmal pro Animationsframe aus.
 
 ### Vorschau eines neuen Links {#previewing-a-new-link}
 
@@ -520,7 +520,7 @@ function previewLink(state) {
 
 Rufen Sie dies aus einem gedrosselten Move-Handler auf. Entfernen Sie die temporäre Vorschau in [onLinkDragEnd](api/event/onlinkdragend.md), auch wenn beim Ablegen kein Link erstellt wird.
 
-### Validieren eines Speichervorgangs auf dem Server
+### Validieren eines Speichervorgangs auf dem Server {#validate-a-save-on-the-server}
 
 Erstellen Sie im Node-Build eine Gantt-Instanz mit aktiviertem Scheduling-Plugin und laden Sie das aktuelle Projekt. Übergeben Sie die vorgeschlagenen Änderungen an `preview()`, um vor dem Speichern auf neu eingeführte Konflikte und Zyklen zu prüfen. Gantt liest das Projekt und gibt das vorgeschlagene Ergebnis zurück, ohne es zu schreiben.
 
@@ -548,7 +548,7 @@ function validateSave(projectData, changes) {
 }
 ~~~
 
-## Die Liste der Ereignisse
+## Die Liste der Ereignisse {#the-list-of-events}
 
 Die Liste der verfügbaren Ereignisse finden Sie unten:
 
@@ -584,7 +584,7 @@ gantt.attachEvent("onAfterTaskAutoSchedule", (task, start, link, predecessor) =>
     // beliebige benutzerdefinierte Logik hier
 });
 
-// wenn der zirkuläre Verweis erkannt wurde und automatisch geplant werden kann
+// wenn der zirkuläre Verweis erkannt wurde und automatisches Scheduling nicht möglich ist
 gantt.attachEvent("onCircularLinkError", (link, group) => {
     // beliebige benutzerdefinierte Logik hier
 });
@@ -595,20 +595,20 @@ gantt.attachEvent("onAutoScheduleCircularLink", (groups) => {
 });
 ~~~
 
-## Versionskompatibilität
+## Versionskompatibilität {#version-compatibility}
 
-Wenn ein Benutzer das Datum einer Aufgabe durch Verschieben mit der Maus oder über die Lightbox ändert, erhält die Aufgabe automatisch eine der beiden Beschränkungstypen: entweder **Beginn nicht früher als+%start date%** oder **Ende spätestens+%end date%**, abhängig von der gewählten Planungsstrategie.
+Wenn ein Benutzer das Datum einer Aufgabe durch Verschieben mit der Maus oder über die Lightbox ändert, erhält die Aufgabe automatisch einen der beiden Beschränkungstypen: entweder **Beginn nicht früher als+%start date%** oder **Ende spätestens+%end date%**, abhängig von der gewählten Planungsstrategie.
 
-So wird eine Aufgabe nicht zum frühesten Datum geplant, falls das spätere Datum aus der UI gesetzt wird. Das kann für nicht vorbereitete Benutzer verwirrend sein, insbesondere da Beschränkungen standardmäßig nicht im Diagramm angezeigt werden.
+So wird eine Aufgabe nicht zum frühesten Datum geplant, falls das spätere Datum über die UI gesetzt wird. Das kann für nicht vorbereitete Benutzer verwirrend sein, insbesondere da Beschränkungen standardmäßig nicht im Diagramm angezeigt werden.
 
 Ab **v9.1** können Sie das Anzeigen von Beschränkungen über die Eigenschaft [auto_scheduling.show_constraints](api/config/auto_scheduling.md#show_constraints) aktivieren. Ältere Versionen erfordern die Verwendung der [addTasklayer](api/method/addtasklayer.md)-Methode, um Beschränkungen dem Diagramm hinzuzufügen.
 
 [Auto-Schedule From Project Start & Constraints](https://docs.dhtmlx.com/gantt/samples/02_extensions/19_constraints_scheduling.html)
 
 
-Dieses Verhalten unterscheidet sich von der Auto Scheduling-Logik von Gantt vor **v6.1** und gilt als korrekt, da es dieselbe Funktionsweise der automatischen Planung wie MS Project hat.
+Dieses Verhalten unterscheidet sich von der Auto-Scheduling-Logik von Gantt vor **v6.1** und gilt als korrekt, da die automatische Planung in MS Project genauso funktioniert.
 
-Wenn das nicht das ist, was Sie möchten, können Sie zur Pre-6.1-Auto Scheduling zurückkehren, indem Sie Beschränkungen wie folgt deaktivieren:
+Wenn das nicht das ist, was Sie möchten, können Sie zum Auto-Scheduling-Verhalten vor Version 6.1 zurückkehren, indem Sie Beschränkungen wie folgt deaktivieren:
 
 ~~~js
 gantt.config.auto_scheduling = {
@@ -617,10 +617,12 @@ gantt.config.auto_scheduling = {
 };
 ~~~
 
-### Verwandte API
+### Verwandte API {#related-api}
 - [auto_scheduling](api/config/auto_scheduling.md)
 
-### Change log
+
+### Change log {#change-log}
 - In v10.1 wurden [gantt.ext.autoScheduling](api/other/autoscheduling-ext.md) und die [Auflösung von Constraint-Konflikten](#resolving-constraint-conflicts) hinzugefügt.
 
-- In v10.0 wurde die Auto-Scheduling-Engine überarbeitet. Die öffentliche API und das sichtbare Verhalten bleiben unverändert, mit Ausnahme von Fällen, die zuvor falsch funktioniert haben. Siehe den [Migration Guide](migration.md#auto-scheduling-v2) für die vollständige Liste der Verhaltensänderungen
+- In v10.0 wurde die Auto-Scheduling-Engine überarbeitet. Die öffentliche API und das sichtbare Verhalten bleiben unverändert, mit Ausnahme von Fällen, die zuvor falsch funktioniert haben. Siehe den [Migration Guide](migration.md#auto-scheduling-v2) für die vollständige Liste der Verhaltensänderungen.
+

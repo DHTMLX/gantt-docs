@@ -9,6 +9,23 @@ sidebar_label: "새로운 기능"
 이전 버전에서 업데이트 중이신가요? 필요한 변경 사항과 업데이트 절차는 [Migration notes](migration.md)를 확인하십시오.
 :::
 
+## 10.1.2
+
+<span class='release_date'>2026년 12월 18일. 버그 수정 릴리스</span>
+
+### 업데이트
+
+- MIT 라이선스의 [React, Vue 및 Angular용 Community 래퍼](guides/editions-comparison.md#wrappers)가 추가되었습니다
+- PRO 및 비공개 평가판 래퍼는 이제 일치하는 Gantt 코어를 종속성으로 설치합니다. 공개 npm 평가판은 여전히 코어를 번들로 포함합니다. [래퍼 마이그레이션 노트](migration.md#wrapper-core-dependency)를 참조하십시오
+
+### 수정 사항
+
+- 포인터가 동일한 작업 위에 머물러 있어도 가로 스크롤 시 [툴팁](guides/tooltips.md)이 숨겨지던 문제를 수정했습니다
+- Gantt가 컨테이너를 제거한 후에도 React Gantt가 [external_render](api/config/external_render.md) portal을 유지하던 문제를 수정했습니다
+- 첫 렌더링 이후에 추가한 [작업 레이어](api/method/addtasklayer.md) 또는 [링크 레이어](api/method/addlinklayer.md)가 다음 `gantt.render()` 호출까지 보이지 않던 문제를 수정했습니다
+- 포인터가 Gantt 컨테이너 또는 브라우저 창을 벗어나도 툴팁이 계속 표시되던 문제를 수정했습니다
+- 불필요한 링크 다시 그리기를 방지하여 [Auto Scheduling](guides/auto-scheduling.md) 및 [DataProcessor](api/other/dataprocessor.md)를 사용하는 작업 편집 속도를 개선했습니다
+
 ## 10.1.1
 
 <span class='release_date'>2026년 12월 2일. 버그 수정 릴리스</span>
@@ -181,10 +198,12 @@ sidebar_label: "새로운 기능"
 - 링크가 없는 작업에 대해 `onBeforeTaskAutoSchedule` 이벤트가 발생하지 않아 일정에서 제외되지 못하던 문제 수정
 - Start-to-Finish 및 Start-to-Start 링크에서 Total Slack 및 임계 경로 계산이 잘못되던 문제 수정
 - 음의 래그 링크로 인해 선행보다 후속이 먼저 종료되어도 선행이 임계로 강조되지 않던 문제 수정
+- [Auto Scheduling](guides/auto-scheduling.md)이 비활성화된 상태에서 후속 작업이 선행 작업보다 먼저 종료될 때 선행 작업의 [임계 경로](guides/critical-path.md)가 계산되지 않던 문제 수정
 - 프로젝트가 단일 상위 작업만 포함하고 하위 작업이 없는 경우 `getTotalSlack`에서 잘못된 end_date 인자를 발생시키던 문제 수정
 - ASAP 동작을 가진 하위 작업이 MSO/MFO 제약을 가진 형제가 있고 상위 프로젝트가 Finish-to-Finish 또는 Start-to-Finish 링크로 연결된 경우 매 Auto Scheduling 실행마다 날짜가 앞뒤로 점프하던 문제 수정
 - Auto Scheduling이 여전히 MSO/MFO 작업에 제약 로직을 적용하던 문제(autScheduling_compatibility가 활성화된 경우) 수정
 - 음의 랑이 더 크고 상위가 Finish-to-Finish/Start-to-Finish 링크로 연결된 경우 연결된 하위 작업의 스케줄이 잘못되던 문제 수정
+- 링크가 변경된 후 상위 프로젝트의 일정이 다시 지정될 때, 링크로 연결된 하위 프로젝트의 자식 작업 간 상대적 위치가 유지되지 않던 문제 수정
 
 다른 수정 사항:
 

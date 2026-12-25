@@ -16,6 +16,14 @@ Wenn Sie mit React, Angular oder Vue entwickeln, verwenden Sie das jeweilige Wra
 - [Angular Gantt-Installation](integrations/angular/installation.md)
 - [Vue Gantt-Installation](integrations/vue/installation.md)
 
+| Framework | Community (MIT) | PRO | Öffentliche Testversion |
+| --- | --- | --- | --- |
+| React | `@dhtmlx/react-gantt-community` | `@dhx/react-gantt` | `@dhtmlx/trial-react-gantt` |
+| Vue | `@dhtmlx/vue-gantt-community` | `@dhx/vue-gantt` | `@dhtmlx/trial-vue-gantt` |
+| Angular | `@dhtmlx/angular-gantt-community` | `@dhx/angular-gantt` | `@dhtmlx/trial-angular-gantt` |
+
+Community-Wrapper installieren `dhtmlx-gantt` und PRO-Wrapper installieren `@dhx/gantt` in der Wrapper-Version. Öffentliche Testversionen enthalten die Kernbibliothek. Private Testversionen (`@dhx/trial-react-gantt`, `@dhx/trial-vue-gantt`, `@dhx/trial-angular-gantt`) installieren das passende `@dhx/trial-gantt`.
+
 Der Rest dieser Anleitung behandelt die JavaScript-Kernbibliothek.
 :::
 
@@ -125,7 +133,7 @@ Bevor Sie die Pro-Version von Gantt installieren, sollten Sie [das Trial-Version
 :::
 
 Die Professional- und Evaluation-Builds werden über das oben beschriebene [private npm-Registry](#npmevaluationandproversions) installiert. Falls das keine Option ist, gibt es zwei weitere Möglichkeiten, die Pro-Version hinzuzufügen:
-
+ 
 - Sie können die Pro-Version manuell zu Ihrem Projekt hinzufügen
 - Sie können die Pro-Version über npm aus einem lokalen Verzeichnis in Ihr Projekt installieren
 
@@ -169,8 +177,8 @@ grep -rin evaluation
 **Unter Windows** können Sie die folgenden Befehle in der Befehlszeile verwenden:
 
 ~~~js
-findstr /mis "dhtmlxGantt v" path_to_your_app*
-findstr /mis "evaluation" path_to_your_app*
+findstr /mis "dhtmlxGantt v" path_to_your_app\*
+findstr /mis "evaluation" path_to_your_app\*
 ~~~
 
 Danach können Sie die Pro-Version des Gantt-Diagramms wie oben beschrieben installieren.

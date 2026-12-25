@@ -78,14 +78,14 @@ Open the layout page and add a yield into the *head* tag. We'll use it to add dh
 <html>
 <head>
   <title>dhtmlxGantt</title>
-  (= stylesheet_link_tag 'application', media:'all','data-turbolinks-track' => true )
-  (= javascript_include_tag 'application', 'data-turbolinks-track' => true )  
-  (= yield(:head) ) /*!*/
-  (= csrf_meta_tags )
+  <%= stylesheet_link_tag 'application', media:'all','data-turbolinks-track' => true %>
+  <%= javascript_include_tag 'application', 'data-turbolinks-track' => true %>  
+  <%= yield(:head) %> /*!*/
+  <%= csrf_meta_tags %>
 </head>
 <body>
 
-    (= yield )
+    <%= yield %>
 
 </body>
 </html>
@@ -95,10 +95,10 @@ After that, go to the *gantt/index* view and add a gantt chart there:
 
 
 ~~~js title="app/views/gantt/index.html.erb"
-( content_for :head do )
-    (= stylesheet_link_tag 'https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.css' )
-    (= javascript_include_tag 'https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.js' )
-( end )
+<% content_for :head do %>
+    <%= stylesheet_link_tag 'https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.css' %>
+    <%= javascript_include_tag 'https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.js' %>
+<% end %>
 
 <div id="gantt_here" style='width:100%; height:800px;'></div>
 
@@ -138,20 +138,20 @@ Now we need to create models for [tasks and links](guides/loading.md#databasestr
 To create a model for tasks, we need to run a command that contains the task properties:
 
 ~~~js
-rails generate model Task 
-    text:string 
-    start_date:datetime 
-    duration:integer 
-    parent:integer 
+rails generate model Task \
+    text:string \
+    start_date:datetime \
+    duration:integer \
+    parent:integer \
     progress:decimal
 ~~~
 
 A similar but shorter command is used to create a model for links:
 
 ~~~js
-rails generate model Link 
-    source:integer 
-    target:integer 
+rails generate model Link \
+    source:integer \
+    target:integer \
     link_type:string:limit1
 ~~~
 
@@ -448,12 +448,12 @@ gantt.init("gantt_here");
 Now, let's reflect these changes on the backend. We need to add the order info to our model, we'll name it *sortorder*. The updated model declaration may look like this:
 
 ~~~js
-rails generate model Task 
-    text:string 
-    start_date:datetime 
-    duration:integer 
-    parent:integer 
-    progress:decimal  
+rails generate model Task \
+    text:string \
+    start_date:datetime \
+    duration:integer \
+    parent:integer \
+    progress:decimal \
     sortorder:integer  /*!*/
 ~~~
 

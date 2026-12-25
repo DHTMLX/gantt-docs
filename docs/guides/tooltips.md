@@ -45,9 +45,7 @@ To set a custom text for tooltips, use the [tooltip_text](api/template/tooltip_t
 
 ~~~js
 gantt.templates.tooltip_text = (start, end, task) => 
-    `<b>Task:</b> ${task.text}
-
-<b>Duration:</b> ${task.duration}`;
+    `<b>Task:</b> ${task.text}<br/><b>Duration:</b> ${task.duration}`;
 ~~~
 
 

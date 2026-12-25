@@ -13,25 +13,27 @@ sidebar_label: "复选框控件"
 
 ![复选框控件](/img/checkbox_control.png)
 
-[复选框控件](https://docs.dhtmlx.com/gantt/samples/05_lightbox/02_checkbox.html)
+
+**相关示例**: [复选框控件](https://docs.dhtmlx.com/gantt/samples/05_lightbox/02_checkbox.html)
+
 
 - 切换 [拆分任务的分割模式和树形模式之间](guides/split-tasks.md)
 
 ![拆分任务复选框](/img/split_task_checkbox.png)
 
 
-~~~js
+~~~js {3-5}
 gantt.config.lightbox.project_sections = [
-    {name: "description", height: 70, map_to: "text", type: "textarea", focus: true},
-    {name: "split", type:"checkbox", map_to: "render", options:[    /*!*/
-        {key:"split", label:"Split Task"}                            /*!*/                        
-    ]},                                                                /*!*/
-    {name: "time", type: "duration", readonly: true, map_to: "auto"}
+    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    { name: "split", type: "checkbox", map_to: "render", options: [
+        { key: "split", label: "Split Task" }
+    ] },
+    { name: "time", type: "duration", readonly: true, map_to: "auto" }
 ];
 ~~~
 
 
-[拆分任务](https://docs.dhtmlx.com/gantt/samples/04_customization/11_split_task.html)
+**相关示例**: [拆分任务](https://docs.dhtmlx.com/gantt/samples/04_customization/11_split_task.html)
 
 
 ## 初始化
@@ -40,27 +42,25 @@ gantt.config.lightbox.project_sections = [
 
 1) 向灯箱配置中添加一个部分：
 
-~~~js
+~~~js {6}
 var opts = [
-    {key:"split", label:"Split Task"}                                        
+    { key: "split", label: "Split Task" }
 ];
 
 gantt.config.lightbox.sections = [
-    {name: "description", height: 70, map_to: "text", type: "textarea", focus: true},
-    {name: "split", type:"checkbox", map_to: "render", options:opts},            /*!*/
-    {name: "time", type: "duration", readonly: true, map_to: "auto"}
+    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    { name: "split", type: "checkbox", map_to: "render", options: opts },
+    { name: "time", type: "duration", readonly: true, map_to: "auto" }
 ];
 ~~~
-
 
 2) 为该部分设置标签：
 
 ~~~js
 gantt.locale.labels.section_split = "Display";
 ~~~
-  
 
-[拆分任务](https://docs.dhtmlx.com/gantt/samples/04_customization/11_split_task.html)
+**相关示例**: [拆分任务](https://docs.dhtmlx.com/gantt/samples/04_customization/11_split_task.html)
 
 
 ## 属性
@@ -84,14 +84,14 @@ gantt.locale.labels.section_split = "Display";
 
 ~~~js
 gantt.config.lightbox.sections = [
-    {name: "split", type:"checkbox", map_to: "render", options:[
-        {key:"split", label:"Split Task"}
-    ]}                                                                
+    { name: "split", type: "checkbox", map_to: "render", options: [
+        { key: "split", label: "Split Task" }
+    ] }
 ];
 ~~~
-
 
 -[options](api/config/lightbox.md) 参数中的条目有 2 个必填属性：
 
 - **key** - (*string*) 选项的标识符
 - **label** - (*string*) 选项标签
+

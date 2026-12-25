@@ -112,7 +112,7 @@ gantt.groupBy({
 2. 将组项作为类型为 'project'、且开启了 'readonly' 属性的数据项添加到数据集中。它们可通过 '$virtual' 属性进行检测，并按常规数据项处理：
 
 ~~~js
-gantt.templates.task_class="function(start," end, task){
+gantt.templates.task_class=function(start, end, task){
     if(task.$virtual)
     return "summary-bar";
 };

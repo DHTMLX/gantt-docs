@@ -268,6 +268,7 @@ h3 {
 
 ~~~
 
+
 ## 태스크 폼을 라우트로 교체하기
 
 편집기가 모달에 맞지 않고 더 큰 공간이나 고유 페이지 구조가 필요할 때 이 패턴을 사용합니다. 커스텀 Lightbox를 공급하는 대신 라이트박스 이벤트를 가로채고 별도의 Vue Router 뷰로 라우팅합니다.
@@ -319,6 +320,8 @@ const data = {
 모달 스타일의 대체의 경우 [`customLightbox`](#replace-the-task-form-customlightbox)을 선호하세요.
 
 ## useWBS
+
+**PRO 전용.** [래퍼 기능 지원 표](guides/editions-comparison.md#wrappers)를 참조하십시오.
 
 Vue 래퍼에서 [저장된 WBS 코드](guides/wbs-and-task-numbering.md)를 읽고 편집하려면 `useWBS(ganttRef)`를 사용합니다. 확장 기능은 `plugins` prop으로 활성화하세요.
 

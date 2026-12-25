@@ -67,9 +67,9 @@ The return value can also match the value specified to the **bar_height** proper
 var tasks = {
       data:[
          { id: 1, text: "Project #2", start_date: "01-04-2018", duration: 18, 
-             progress: 0.4, open: true, bar_height: "full", row:height: 50 }, 
+             progress: 0.4, open: true, bar_height: "full", row_height: 50 }, 
         { id: 2, text: "Task #1", start_date: "02-04-2018", duration: 8, 
-            progress: 0.6, parent: 1, bar_height: 25, row:height: 50 },
+            progress: 0.6, parent: 1, bar_height: 25, row_height: 50 },
        ]
 };
 gantt.init("gantt_here");
@@ -141,7 +141,7 @@ var targetLinks = taskObj.$target;  //-> ["l5","l8"] - ids of coming-into links 
 To get the nearest oncoming task, use the [getTaskByTime](api/method/gettaskbytime.md) method as in:
 
 ~~~js
-var tasks = gantt.getTaskByTime(new Date(), new Date(9999,1,1);    
+var tasks = gantt.getTaskByTime(new Date(), new Date(9999,1,1));    
 // tasks - the list of all oncoming tasks
 tasks.sort(function(a,b){ return (a.start_date > b.start_date ? 1 : -1); });
 // tasks[0] - the nearest oncoming event
@@ -165,7 +165,7 @@ If you can't get the task's id from the data set, use the [getTaskByTime](api/me
 
 ~~~js
 var tasks = gantt.getTaskByTime();   //returns all tasks
-for(var i="0;i" < tasks.length; i++){  //goes over all tasks to find the one needed
+for(var i=0;i < tasks.length; i++){  //goes over all tasks to find the one needed
     if (tasks[i].text == "Task #3") 
         var taskId = tasks[i].id;
 };
@@ -175,7 +175,7 @@ for(var i="0;i" < tasks.length; i++){  //goes over all tasks to find the one nee
 
 ~~~js
 var tasks = gantt.getTaskByTime(new Date(2020,05,01),new Date(2020,05,10)); 
-for(var i="0;i" < tasks.length; i++){  
+for(var i = 0; i < tasks.length; i++){  
     if (tasks[i].text == "Task #3") 
         var taskId = tasks[i].id;
 };

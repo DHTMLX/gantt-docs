@@ -1,20 +1,24 @@
---- 
+---
 title: 在 Angular Gantt 中使用 DHTMLX Gantt 属性
 sidebar_label: 配置
 description: "Angular Gantt 输入、输出、回调契约以及针对 Angular 的模板/自定义助手的完整参考。"
---- 
+---
 
 # 在 Angular Gantt 中使用 DHTMLX Gantt 属性
 
-本文档记录了 `@dhtmlx/trial-angular-gantt` 与 `@dhx/angular-gantt` 的公共包装表面。
+**仅限 PRO**（包括评估版构建）——输入 `resources`、`resourceAssignments`、`baselines`、`resourceFilter`、`markers` 和 `groupTasks`。请参阅[包装器可用性表](guides/editions-comparison.md#wrappers)。
 
-## 可用输入
+Community 组件不包含这些输入。启用 Angular 模板检查时，绑定其中某个输入可能会产生 `NG8002`。请移除该绑定或使用 PRO。`GanttTaskFormService` 同样需要 PRO。在 Community 中，日历设置不起作用，启用 PRO 插件也不会将其激活。
+
+本文档记录了 `@dhtmlx/trial-angular-gantt` 与 `@dhx/angular-gantt` 的包装器公开接口。
+
+## 可用输入 {#available-inputs}
 
 <table>
   <thead>
     <tr>
-      <th>Input</th>
-      <th>Type</th>
+      <th>输入</th>
+      <th>类型</th>
       <th>说明</th>
     </tr>
   </thead>
@@ -92,7 +96,7 @@ description: "Angular Gantt 输入、输出、回调契约以及针对 Angular �
     <tr>
       <td>customLightbox</td>
       <td>CustomLightboxConfig | null</td>
-      <td>用 Angular 组件替换内置的 lightbox。</td>
+      <td>用 Angular 组件替换内置的灯箱。</td>
     </tr>
     <tr>
       <td>groupTasks</td>
@@ -112,14 +116,14 @@ description: "Angular Gantt 输入、输出、回调契约以及针对 Angular �
     <tr>
       <td>htmlTemplatePolicy</td>
       <td>HtmlTemplatePolicy</td>
-      <td>控制模板函数返回的字符串值如何呈现。 <code>"basic-sanitize"</code>（默认）对返回的 HTML 进行白名单清洗：保留安全格式、类、有限的内联样式、<code>data-*</code> 属性和 <code>img</code>，移除脚本、事件处理程序和危险 URL。 <code>"escape"</code> 将字符串渲染为文本； <code>"unsafe-html"</code> 渲染原始字符串（v10 之前的行为）；自定义消毒对象（<code>mode: "sanitize"</code>，带有一个 <code>sanitize(html)</code> 函数）可让你接入如 DOMPurify 之类的库。若要对单个模板进行控制，请将单独的模板函数包裹在导出的 <code>allowRawHTML()</code> 助手中。请参见 [Migration notes](/migration#91---100).</td>
+      <td>控制模板函数返回的字符串值如何呈现。 <code>"basic-sanitize"</code>（默认）对返回的 HTML 进行白名单清洗：保留安全格式、类、有限的内联样式、<code>data-*</code> 属性和 <code>img</code>，移除脚本、事件处理程序和危险 URL。 <code>"escape"</code> 将字符串渲染为文本； <code>"unsafe-html"</code> 渲染原始字符串（v10 之前的行为）；自定义消毒对象（<code>mode: "sanitize"</code>，带有一个 <code>sanitize(html)</code> 函数）可让你接入如 DOMPurify 之类的库。若要对单个模板进行控制，请将单独的模板函数包裹在导出的 <code>allowRawHTML()</code> 助手中。请参见 [迁移说明](/migration#91---100)。</td>
     </tr>
   </tbody>
 </table>
 
-## Outputs And Instance Access
+## 输出与实例访问 {#outputs-and-instance-access}
 
-### `(ready)`
+### `(ready)` {#ready}
 
 包装器在初始化并完成初始同步后发出 `ready`。
 
@@ -133,7 +137,7 @@ description: "Angular Gantt 输入、输出、回调契约以及针对 Angular �
 <dhx-gantt [tasks]="tasks" [links]="links" (ready)="onReady($event)"></dhx-gantt>
 ~~~
 
-### `instance` via `@ViewChild`
+### 通过 `@ViewChild` 访问 `instance` {#instance-via-viewchild}
 
 需要直接的命令式访问时使用 `@ViewChild(DhxGanttComponent)`。
 
@@ -145,11 +149,11 @@ showToday(): void {
 }
 ~~~
 
-## 数据集合与同步
+## 数据集合与同步 {#data-collections-and-synchronization}
 
 在 Angular 状态或 RxJS store 作为事实来源时，请使用这些输入：
 
-- `tasks`、`links`
+- `tasks`, `links`
 - 可选的高级存储：`resources`、`resourceAssignments`、`baselines`
 
 ~~~html
@@ -165,14 +169,14 @@ showToday(): void {
 同步行为摘要：
 
 - 任务/链接更新对常规变更采用差分方式，
-- 当差分不安全/不可行时，包装器可以切换为重置/重新解析 Gantt 布局，
+- 当差分不安全/不可行时，包装器可以切换为重置/重新解析，
 - 资源/分配/基线存储通过 Gantt 数据存储进行刷新。
 
-请参阅 [Data Binding and State Management Basics](integrations/angular/state/state-management-basics.md) 了解模型权衡。
+请参阅 [数据绑定与状态管理基础](integrations/angular/state/state-management-basics.md) 了解模型权衡。
 
-## 配置、模板、插件、主题、区域设置
+## 配置、模板、插件、主题、区域设置 {#config-templates-plugins-theme-locale}
 
-使用这些输入以声明式的图表配置来替代对 `instance` 的调用。
+使用这些输入进行声明式的图表配置，而不是对 `instance` 进行命令式调用。
 
 ~~~ts
 config = {
@@ -192,7 +196,7 @@ config = {
 templates = {
   task_text: (_start: Date, _end: Date, task: any) => `#${task.id}: ${task.text}`,
 };
-~~~ 
+~~~
 
 ~~~html
 <dhx-gantt
@@ -204,13 +208,31 @@ templates = {
 </dhx-gantt>
 ~~~
 
-### 运行时更新行为
+### 运行时更新行为 {#runtime-update-behavior}
 
 - `locale`、`theme`、`config`、`templates` 和 `plugins` 可以在初始化后更新。
 - 如果 `config.layout` 的形状发生变化（不仅仅是嵌套值的变化），包装器可能会重新初始化 Gantt 布局。
 - 在没有变化时保持对象标识的一致性，以避免不必要的重新应用。
 
-## `events` 输入
+### 缩放级别 {#zoom-levels}
+
+`config` 的 `zoom` 属性会传递给 [Zoom 扩展](guides/zoom.md)：`levels` 定义可用的刻度，`current` 选择当前激活的刻度。两者在发生变化时都会被应用，因此可以在运行时替换缩放级别集合：
+
+~~~ts
+zoomLevels: ZoomLevel[] = quarterlyLevels;
+
+config = { zoom: { levels: this.zoomLevels, current: "month" } };
+
+switchLevels(): void {
+  this.zoomLevels = monthlyLevels;
+  // pass a new config object so the change is detected
+  this.config = { zoom: { levels: this.zoomLevels, current: "month" } };
+}
+~~~
+
+替换级别会重新初始化扩展，这会重置当前激活的级别 - 请在配置中保留 `current`，以便包装器重新应用它。
+
+## `events` 输入 {#events-input}
 
 使用一个单一的事件映射来代替许多 Angular 输出。
 
@@ -234,24 +256,22 @@ events: AngularGanttEvents = {
 
 包装器通过同一个映射同时接受常用事件的类型子集和任意事件名称。
 
-## 数据传输：`load`、`save`、`batchSave`
+## 数据传输：`load`、`save`、`batchSave` {#data-transport-load-save-batchsave}
 
-`data` 输入形状：
+`data` 输入的结构：
 
 ~~~ts
 interface AngularGanttDataConfig {
   load?: string | ((gantt: any) => any | Promise<any>);
-
   save?: string | ((entity: string, action: string, data: any, id: string | number) => any);
-
   batchSave?: (changes: BatchChanges) => void;
 }
 ~~~
 
-### `load`
+### `load` {#load}
 
 - URL 字符串 -> 包装器调用 `gantt.load(url)`。
-- 函数 -> 包装器将其与 gantt 实例一起调用，并解析返回的同步/异步数据集。
+- 函数 -> 包装器以 gantt 实例为参数调用它，并解析返回的同步/异步数据集。
 
 ~~~ts
 dataConfig = {
@@ -265,9 +285,9 @@ dataConfig = {
 
 `load` 旨在用于初始加载。包装器在每个组件生命周期内应用一次。
 
-### `save`
+### `save` {#save}
 
-按变更回调或传输（通过 `gantt.createDataProcessor(save)` 连接）。
+每次变更时调用的回调或传输方式（通过 `gantt.createDataProcessor(save)` 连接）。
 
 ~~~ts
 dataConfig = {
@@ -277,9 +297,9 @@ dataConfig = {
 };
 ~~~
 
-### `batchSave`
+### `batchSave` {#batchsave}
 
-用于高容量变更的分组回调（自动排程、大规模编辑、链式更新）。
+用于大批量变更的分组回调（自动排程、大规模编辑、链式更新）。
 
 ~~~ts
 import type { BatchChanges } from '@dhtmlx/trial-angular-gantt';
@@ -295,14 +315,14 @@ dataConfig = {
 
 队列行为摘要：
 
-- 近端的分组（较小的防抖窗口），
+- 短时间内的批量合并（较小的防抖窗口），
 - 将 `create` 与 `update` 合并成一个带有最新载荷的 `create`，
 - 丢弃 `create` 与 `delete` 的配对，
 - 从载荷中剥离内部的 `!nativeeditor_status`。
 
 ## 高级任务表单 {#advanced-task-form}
 
-在付费封装中，通过 `[plugins]` 传入 `task_form: true`。在挂载前使用 `getDefaultTaskFormSections()` 复制内置布局。在组件上提供 `GanttTaskFormService`，并在封装触发 `ready` 时连接它。该服务以信号（signals）形式公开表单状态，并可在保存前验证任务。
+在付费版包装器中，通过 `[plugins]` 传入 `task_form: true`。在挂载前使用 `getDefaultTaskFormSections()` 复制内置布局。在组件上提供 `GanttTaskFormService`，并在包装器触发 `ready` 时连接它。该服务以信号（signals）形式公开表单状态，并可在保存前验证任务。
 
 ~~~ts
 import { Component, inject } from "@angular/core";
@@ -341,11 +361,11 @@ export class TaskChartComponent {
 }
 ~~~
 
-通过 `form.isOpen()` 检查表单是否打开。返回以区段名称为键的错误，或返回 `null` 以允许保存。若要选择经典 lightbox，请将 `config.lightbox.advanced` 设置为 `false`。有关布局选项和验证，请参阅[高级任务表单](guides/advanced-task-form.md)。
+通过 `form.isOpen()` 检查表单是否打开。返回以部分名称为键的错误，或返回 `null` 以允许保存。若要选择经典灯箱，请将 `config.lightbox.advanced` 设置为 `false`。有关布局选项和验证，请参阅[高级任务表单](guides/advanced-task-form.md)。
 
-## `customLightbox` 输入
+## `customLightbox` 输入 {#customlightbox-input}
 
-使用 `customLightbox` 将内置的 Gantt lightbox 替换为 Angular 组件。
+使用 `customLightbox` 将内置的 Gantt 灯箱替换为 Angular 组件。
 
 ~~~ts
 import type { CustomLightboxConfig } from '@dhtmlx/trial-angular-gantt';
@@ -365,7 +385,7 @@ customLightbox: CustomLightboxConfig = {
 - `onCancel()`
 - `onDelete()`
 
-## 模板与 Angular 组件
+## 模板与 Angular 组件 {#templates-and-angular-components}
 
 模板函数可以返回常规字符串/HTML（原生 Gantt 行为）或使用 `templateComponent(...)` 创建的 Angular 组件描述符。
 
@@ -392,7 +412,7 @@ config = {
 
 将此用于网格标题/单元格、任务文本、刻度以及 Gantt 支持的其他可模板化表面。
 
-## 分组、资源、筛选、日历、标记
+## 分组、资源、筛选、日历、标记 {#grouping-resources-filters-calendars-markers}
 
 这些输入通常用于高级时间线和资源视图。
 
@@ -418,7 +438,7 @@ config = {
 - `groupTasks` 可以通过设为 `false` 或一个分组配置对象来切换。
 - `calendars` 与 `markers` 通过 `id` 同步，因此请保持 ID 的稳定。
 
-### 任务筛选
+### 任务筛选 {#task-filtering}
 
 使用 `filter` 输入来控制哪些任务可见。包装器在内部附加一个 `onBeforeTaskDisplay` 监听器，并在筛选引用发生变化时触发重新渲染。
 
@@ -446,7 +466,7 @@ resetFilter(): void {
 
 当筛选逻辑未改变时，请保持引用稳定——包装器通过身份进行比较，只有引用变化时才重新渲染。
 
-## 导出类型与帮助函数
+## 导出类型与帮助函数 {#exported-types-and-helpers}
 
 来自包装器包的有用公开导出：
 
@@ -467,18 +487,18 @@ resetFilter(): void {
 
 要使用[已存储的 WBS 编码](guides/wbs-and-task-numbering.md)，请传入 `[plugins]="{ wbs: true }"`，并在就绪的 Gantt 实例上调用 `instance.ext.wbs`。
 
-### `SerializedTask` vs `Task`
+### `SerializedTask` 与 `Task` {#serializedtask-vs-task}
 
 包装器导出两种与任务相关的类型：
 
-- **`SerializedTask`** - 用于你拥有的数据：存储状态、API 响应、初始字量、`batchSave` 载荷。日期可以是 `Date` 对象或匹配 `date_format` 的字符串。
-- **`Task`**（从 `@dhx/gantt` 重新导出） - Gantt 拥有的数据：在事件处理程序中、Gantt 解析之后。日期为 `Date` 对象。具有以 `$` 开头的系统属性。
+- **`SerializedTask`** - 用于你拥有的数据：存储状态、API 响应、初始字面量、`batchSave` 载荷。日期可以是 `Date` 对象或匹配 `date_format` 的字符串。
+- **`Task`**（从 `@dhx/gantt` 重新导出） - 用于 Gantt 拥有的数据：在事件处理程序中、Gantt 解析之后。日期为 `Date` 对象。具有以 `$` 开头的系统属性。
 
-`SerializedLink` 是 `SerializedTask` 的链接端对等类型。
+`SerializedLink` 是 `SerializedTask` 在链接侧的对应类型。
 
-## 继续阅读
+## 继续阅读 {#continue-with}
 
 - [Angular Gantt 概览](integrations/angular/overview.md)
 - [数据绑定与状态管理基础](integrations/angular/state/state-management-basics.md)
 - [RxJS 状态管理教程](integrations/angular/state/rxjs.md)
-- [在 Angular 中使用 dhtmlxGantt（低级集成）](integrations/angular/js-gantt-angular.md)
+- [在 Angular 中使用 dhtmlxGantt（底层集成）](integrations/angular/js-gantt-angular.md)

@@ -36,19 +36,19 @@ gantt.init("gantt_here");
 要在背景网格中突出显示列和单元格，请使用 [`timeline_cell_class`](api/template/timeline_cell_class.md) 模板：
 
 ~~~js
-gantt.templates.timeline_cell_class = function (task, date) (
-    if (!gantt.isWorkTime(( date: date, task: task ))) (
+gantt.templates.timeline_cell_class = function (task, date) {
+    if (!gantt.isWorkTime({ date: date, task: task })) {
         return "weekend";
-    )
-);
+    }
+};
 ~~~
 
 对于背景行，模板中将添加一个临时任务对象。可以通过它的 id 进行标识：
 
 ~~~js
-if(task.id === "timeline_placeholder_task")(
+if(task.id === "timeline_placeholder_task"){
     ...
-)
+}
 ~~~
 
 ### Related API

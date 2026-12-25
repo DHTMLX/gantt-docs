@@ -1,10 +1,12 @@
---- 
-title: "Хуки React Gantt" 
-sidebar_label: "Хуки" 
-description: "Встроенные хуки React для DHTMLX Gantt — подписки на события, назначения ресурсов, отмена/повтор, масштабирование, выбор, хранилища данных и расчёты рабочего времени." 
+---
+title: "Хуки React Gantt"
+sidebar_label: "Хуки"
+description: "Встроенные хуки React для DHTMLX Gantt — подписки на события, назначения ресурсов, отмена/повтор, масштабирование, выбор, хранилища данных и расчёты рабочего времени."
 ---
 
 # Хуки React Gantt
+
+**Только PRO** — `useResourceAssignments`, `useEffortDriven`, `useWBS` и `useTaskForm`, а также `useUndoRedo` и вспомогательная функция `getDefaultTaskFormSections`. В Community используйте `useGanttDatastore` только для задач и связей. `useWorkTime` считает всё время рабочим. См. [таблицу доступности в обёртках](guides/editions-comparison.md#wrappers).
 
 Обёртка `@dhx/react-gantt` предоставляет набор хуков React, которые соединяют ваши компоненты с внутренними API Gantt, не требуя прямого доступа к экземпляру Gantt. Эти хуки автоматически управляют жизненным циклом — подписки создаются при монтировании и удаляются при размонтировании.
 
@@ -13,16 +15,16 @@ description: "Встроенные хуки React для DHTMLX Gantt — под
 ~~~tsx
 import { useRef } from 'react';
 import ReactGantt, { ReactGanttRef } from '@dhx/react-gantt';
- 
+
 function MyGanttApp() {
   const ganttRef = useRef<ReactGanttRef>(null);
- 
+
   // pass ganttRef to any hook
   return <ReactGantt ref={ganttRef} tasks={tasks} links={links} />;
 }
 ~~~
 
-## useGanttEvent
+## useGanttEvent {#useganttevent}
 
 Подписка на событие Gantt с автоматическим управлением жизненным циклом. Обработчик подключается при монтировании и отключается при размонтировании.
 
@@ -30,46 +32,48 @@ function MyGanttApp() {
 import { useGanttEvent } from '@dhx/react-gantt';
 ~~~
 
-**Подпись:**
+**Сигнатура:**
 ~~~ts
 useGanttEvent(ganttRef, eventName, handler, options?)
 ~~~
 
 **Параметры:**
 
-- `ganttRef` - ссылка на компонент `ReactGantt`
+- `ganttRef` - ссылка на компонент ReactGantt
 - `eventName` - имя события Gantt (например, `'onAfterTaskUpdate'`, `'onStoreUpdated'`)
-- `handler` - функция обратного вызова
-- `options.target` - *(необязательно)* функция доступа, которая разрешает источник события из экземпляра Gantt. Если опция не указана, события привязываются к самому экземпляру Gantt.
+- `handler` - функция-колбэк
+- `options.target` - *(необязательно)* функция доступа, которая определяет источник события по экземпляру Gantt. Если опция не указана, события привязываются к самому экземпляру Gantt.
 
 Работает с любым объектом, который реализует `attachEvent`/`detachEvent` — экземпляром Gantt, расширениями, хранилищами данных и модулями UI:
 
 ~~~tsx
 import { useGanttEvent } from '@dhx/react-gantt';
- 
+
 function MyComponent({ ganttRef }) {
   // События экземпляра Gantt (целевой объект по умолчанию)
   useGanttEvent(ganttRef, 'onAfterTaskUpdate', (id, task) => {
     console.log('Task updated:', id);
   });
- 
+
   // События расширения - передайте целевой accessor
   useGanttEvent(ganttRef, 'onAfterZoom', (level) => {
     console.log('Zoomed to level:', level);
   }, { target: (gantt) => gantt.ext.zoom });
- 
+
   // События datastore
   useGanttEvent(ganttRef, 'onStoreUpdated', () => {
     console.log('Resource store changed');
   }, { target: (gantt) => gantt.getDatastore('resource') });
- 
+
   return null;
 }
 ~~~
 
-Если событие или целевой объект недоступны (например, плагин не включён), хук ничего не делает.
+Если событие или целевой объект недоступны (например, плагин не включён), хук молча ничего не делает.
 
-## useResourceAssignments
+## useResourceAssignments {#useresourceassignments}
+
+**Только PRO.**
 
 Доступ к методам назначения ресурсов и управления ресурсами Gantt.
 
@@ -79,7 +83,7 @@ import { useResourceAssignments } from '@dhx/react-gantt';
 
 **Возвращает:**
 
-- `getResourceAssignments(resourceId, taskId?)` - мост к [](api/method/getresourceassignments.md). Возвращает назначения для ресурса, при желании фильтруется по задаче.
+- `getResourceAssignments(resourceId, taskId?)` - мост к [](api/method/getresourceassignments.md). Возвращает назначения для ресурса, при необходимости с фильтрацией по задаче.
 - `getTaskResources(taskId)` - мост к [](api/method/gettaskresources.md). Возвращает уникальные ресурсы, назначенные на задачу.
 - `getTaskAssignments(taskId)` - мост к [](api/method/gettaskassignments.md). Возвращает все назначения для задачи.
 - `getAllResources()` - возвращает все элементы из хранилища данных ресурсов.
@@ -87,21 +91,21 @@ import { useResourceAssignments } from '@dhx/react-gantt';
 
 ~~~tsx
 import { useResourceAssignments } from '@dhx/react-gantt';
- 
+
 function ResourcePanel({ ganttRef, taskId }) {
   const { getTaskAssignments, getAllResources, setTaskAssignments } = 
     useResourceAssignments(ganttRef);
- 
+
   const assignments = getTaskAssignments(taskId);
   const resources = getAllResources();
- 
+
   function reassign() {
     setTaskAssignments(taskId, [
       { resource_id: 1, value: 8 },
       { resource_id: 3, value: 4 }
     ]);
   }
- 
+
   return (
     <div>
       <p>Assigned: {assignments.map(a => a.resource_id).join(', ')}</p>
@@ -112,15 +116,15 @@ function ResourcePanel({ ganttRef, taskId }) {
 }
 ~~~
 
-## useGanttDatastore
+## useGanttDatastore {#useganttdatastore}
 
-Только для чтения доступ к любому хранилищу данных Gantt — задачи, связи, ресурсы, назначения, базовые линии или пользовательские хранилища.
+Доступ только для чтения к любому хранилищу данных Gantt — задачам, связям, ресурсам, назначениям, базовым линиям или пользовательским хранилищам.
 
 ~~~ts
 import { useGanttDatastore } from '@dhx/react-gantt';
 ~~~
 
-**Подпись:**
+**Сигнатура:**
 ~~~ts
 const store = useGanttDatastore<T>(ganttRef, storeName)
 ~~~
@@ -129,8 +133,8 @@ const store = useGanttDatastore<T>(ganttRef, storeName)
 
 - `getItem(id)` - возвращает элемент по ID
 - `getItems()` - возвращает все элементы
-- `hasChild(id)` - проверяет, есть ли у элемента дети (дерево хран.) 
-- `getChildren(id)` - возвращает дочерние ID (дерево хран.)
+- `hasChild(id)` - проверяет, есть ли у элемента дочерние элементы (древовидные хранилища)
+- `getChildren(id)` - возвращает ID дочерних элементов (древовидные хранилища)
 - `eachItem(callback)` - перебирает все элементы хранилища
 - `find(filter)` - возвращает элементы, удовлетворяющие предикату
 - `count()` - возвращает общее количество элементов
@@ -138,18 +142,18 @@ const store = useGanttDatastore<T>(ganttRef, storeName)
 
 ~~~tsx
 import { useGanttDatastore, ResourceItem } from '@dhx/react-gantt';
- 
+
 function ResourceList({ ganttRef }) {
   const store = useGanttDatastore<ResourceItem>(ganttRef, 'resource');
- 
-  // Найдите все листья (без групп) ресурсов
+
+  // Найти все листовые (не групповые) ресурсы
   const individuals = store.find(r => !store.hasChild(r.id));
- 
+
   // Итерация по всем ресурсам
   store.eachItem(resource => {
     console.log(resource.text, store.hasChild(resource.id) ? '(group)' : '');
   });
- 
+
   return (
     <ul>
       {individuals.map(r => <li key={r.id}>{r.text}</li>)}
@@ -158,9 +162,11 @@ function ResourceList({ ganttRef }) {
 }
 ~~~
 
-## useUndoRedo
+## useUndoRedo {#useundoredo}
 
-Отслеживание состояния стека отмены/возврата и предоставление действий. Автоматически подписывается на события изменения задач и связей, чтобы состояние оставалось актуальным.
+**Только PRO.**
+
+Отслеживание состояния стека отмены/возврата и предоставление действий. Хук автоматически подписывается на события изменения задач и связей, чтобы состояние оставалось актуальным.
 
 ~~~ts
 import { useUndoRedo } from '@dhx/react-gantt';
@@ -173,14 +179,14 @@ import { useUndoRedo } from '@dhx/react-gantt';
 - `undo()` - выполняет операцию отмены
 - `redo()` - выполняет операцию повторения
 
-Возвращает состояние отключено (`canUndo: false, canRedo: false`), если плагин undo не включён.
+Возвращает отключённое состояние (`canUndo: false, canRedo: false`), если плагин undo не включён.
 
 ~~~tsx
 import { useUndoRedo } from '@dhx/react-gantt';
- 
+
 function UndoRedoButtons({ ganttRef }) {
   const { canUndo, canRedo, undo, redo } = useUndoRedo(ganttRef);
- 
+
   return (
     <div>
       <button onClick={undo} disabled={!canUndo}>Undo</button>
@@ -197,23 +203,23 @@ function UndoRedoButtons({ ganttRef }) {
 ~~~
 :::
 
-## useZoom
+## useZoom {#usezoom}
 
-Управление уровнями масштабирования временной шкалы и отслеживание текущего состояния зума. Автоматически инициализирует расширение масштабирования.
+Управление уровнями масштабирования временной шкалы и отслеживание текущего состояния масштабирования. Хук автоматически инициализирует расширение масштабирования.
 
 ~~~ts
 import { useZoom } from '@dhx/react-gantt';
 ~~~
 
-**Подпись:**
+**Сигнатура:**
 ~~~ts
 const zoom = useZoom(ganttRef, levels?)
 ~~~
 
 **Параметры:**
 
-- `ganttRef` - ссылка на компонент `ReactGantt`
-- `levels` - *(необязательно)* массив конфигураций уровней масштабирования. По умолчанию заданы 5 встроенных уровней: Day, Week, Month, Quarter, Year.
+- `ganttRef` - ссылка на компонент ReactGantt
+- `levels` - *(необязательно)* массив конфигураций `ZoomLevel`. По умолчанию заданы 5 встроенных уровней: Day, Week, Month, Quarter, Year.
 
 **Возвращает:**
 
@@ -225,10 +231,10 @@ const zoom = useZoom(ganttRef, levels?)
 
 ~~~tsx
 import { useZoom } from '@dhx/react-gantt';
- 
+
 function ZoomControls({ ganttRef }) {
   const { currentLevel, levels, zoomIn, zoomOut, setLevel } = useZoom(ganttRef);
- 
+
   return (
     <div>
       <button onClick={zoomOut}>-</button>
@@ -257,15 +263,38 @@ const customLevels = [
       { unit: 'week', step: 2, format: 'Sprint %W' },
     ],
   },
-  // ...additional levels
+  // ...другие уровни
 ];
- 
+
 const zoom = useZoom(ganttRef, customLevels);
 ~~~
 
-## useSelection
+Аргумент `levels` реактивен: когда вы передаёте другой набор уровней, хук повторно применяет его к диаграмме. Активный в данный момент уровень сохраняется, если новый набор содержит уровень с тем же `name`, иначе используется ближайшая глубина масштабирования:
 
-Отслеживание того, какая задача в данный момент выбрана на диаграмме Gantt.
+~~~tsx
+const [zoomLevels, setZoomLevels] = useState(quarterlyLevels);
+
+const { currentLevel, levels, setLevel } = useZoom(ganttRef, zoomLevels);
+
+// the chart switches to the new scales, "month" stays active if both sets define it
+<button onClick={() => setZoomLevels(monthlyLevels)}>Monthly scales</button>
+~~~
+
+:::tip
+Пересоздавать массив прямо в коде при каждом рендеринге безопасно - хук сравнивает определения уровней по значению, поэтому расширение сбрасывается только при их фактическом изменении.
+:::
+
+:::info
+`ZoomLevel` — это тот же тип, который использует [конфигурация `zoom`](guides/zoom.md#zoom-levels), поэтому массив уровней можно использовать совместно в `useZoom` и `config.zoom`:
+
+~~~tsx
+import type { ZoomLevel } from '@dhx/react-gantt';
+~~~
+:::
+
+## useSelection {#useselection}
+
+Отслеживание того, какая задача в данный момент выбрана на диаграмме Ганта.
 
 ~~~ts
 import { useSelection } from '@dhx/react-gantt';
@@ -277,17 +306,19 @@ import { useSelection } from '@dhx/react-gantt';
 
 ~~~tsx
 import { useSelection } from '@dhx/react-gantt';
- 
+
 function TaskDetails({ ganttRef }) {
   const { selectedId } = useSelection(ganttRef);
- 
-  if (!selectedId) return <p>Выберите задачу, чтобы увидеть детали.</p>;
- 
-  return <p>Выбранная задача: {selectedId}</p>;
+
+  if (!selectedId) return <p>Select a task to see details.</p>;
+
+  return <p>Selected task: {selectedId}</p>;
 }
 ~~~
 
-## useWBS
+## useWBS {#usewbs}
+
+**Только PRO.**
 
 Используйте `useWBS(ganttRef)`, чтобы читать и редактировать [сохранённые коды WBS](guides/wbs-and-task-numbering.md) в обёртке React. Включите расширение через `plugins={{ wbs: true }}`.
 
@@ -312,7 +343,7 @@ export function ProjectGantt() {
 
 Хук предоставляет операции с сохранёнными кодами, получение номеров структуры (outline) и `lastOperation`, который обновляется, когда применённая операция WBS изменяет коды. Чтобы прочитать номера строк, используйте экземпляр Gantt.
 
-## useWorkTime
+## useWorkTime {#useworktime}
 
 Мост к встроенным функциям расчета рабочего времени в Gantt. Используйте это для подсветки нерабочего времени и для арифметики дат, учитывающей рабочие календари.
 
@@ -329,26 +360,28 @@ import { useWorkTime } from '@dhx/react-gantt';
 
 ~~~tsx
 import ReactGantt, { GanttTemplates, ReactGanttRef, useWorkTime } from '@dhx/react-gantt';
- 
+
 function GanttWithWeekends() {
   const ganttRef = useRef<ReactGanttRef>(null);
   const { isWorkTime } = useWorkTime(ganttRef);
- 
+
   const templates: GanttTemplates = {
     timeline_cell_class: (task, date) => {
       return isWorkTime({ date, task }) ? '' : 'weekend';
     }
   };
- 
+
   return <ReactGantt ref={ganttRef} templates={templates} tasks={tasks} />;
 }
 ~~~
 
 ## useEffortDriven {#useeffortdriven}
 
-Используйте `useEffortDriven(ganttRef)` с диаграммой, настроенной для [задач, управляемых трудозатратами](guides/effort-driven-tasks.md). Вызывайте возвращаемые помощники из колбэков после монтирования диаграммы.
+**Только PRO.**
 
-| Помощник | Действие |
+Используйте `useEffortDriven(ganttRef)` с диаграммой, настроенной для [задач, управляемых трудозатратами](guides/effort-driven-tasks.md). Вызывайте возвращаемые вспомогательные функции из колбэков после монтирования диаграммы.
+
+| Вспомогательная функция | Действие |
 | --- | --- |
 | `isEnabled()` | Возвращает, включены ли расчёты трудозатрат. |
 | `getTaskWork(id)`, `setWork(id, work)` | Читает или задаёт трудозатраты задачи в настроенной единице работы. |
@@ -380,60 +413,60 @@ function EffortChart({ config, tasks, resources }: Pick<ReactGanttProps, "config
 
 В этом примере предполагается, что задача `1` существует, а `config.effort` включает расчёты трудозатрат в часах.
 
-## Composing hooks
+## Комбинирование хуков {#composing-hooks}
 
-Собирайте доменно-ориентированные хуки путем композиции встроенных хуков. Например, хук-гистограмма ресурсов:
+Собирайте доменно-ориентированные хуки путем композиции встроенных хуков. Например, хук для гистограммы ресурсов:
 
 ~~~ts
 import { useMemo, useCallback } from 'react';
 import { useGanttDatastore, useResourceAssignments, useWorkTime } from '@dhx/react-gantt';
- 
+
 export function useResourceHistogram(ganttRef) {
   const resourceStore = useGanttDatastore(ganttRef, 'resource');
   const { getResourceAssignments } = useResourceAssignments(ganttRef);
   const { isWorkTime } = useWorkTime(ganttRef);
- 
+
   const isGroupResource = useCallback((resource) => {
     return resourceStore.hasChild(resource.id);
   }, [resourceStore]);
- 
+
   const getAllocatedValue = useCallback((tasks, resource) => {
     return tasks.reduce((sum, task) => {
       const assignments = getResourceAssignments(resource.id, task.id);
       return sum + assignments.reduce((acc, a) => acc + Number(a.value), 0);
     }, 0);
   }, [getResourceAssignments]);
- 
+
   const getCapacity = useCallback((date, resource) => {
     if (isGroupResource(resource)) return -1;
     return isWorkTime({ date }) ? 8 : 0;
   }, [isGroupResource, isWorkTime]);
- 
+
   return { getAllocatedValue, getCapacity, isGroupResource };
 }
 ~~~
 
-## Прямой доступ к экземпляру Gantt
+## Прямой доступ к экземпляру Gantt {#direct-access-to-gantt-instance}
 
-Хотя хуки закрывают большую часть задач, вы всё ещё можете получить доступ ко всему экземпляру Gantt напрямую через ref:
+Хотя хуки покрывают большинство сложных сценариев, вы всё ещё можете получить доступ ко всему экземпляру Gantt напрямую через ref:
 
 ~~~tsx
 import { useRef, useEffect } from 'react';
 import ReactGantt, { ReactGanttRef } from '@dhx/react-gantt';
- 
+
 function DirectRefExample({ tasks, links }) {
   const ganttRef = useRef<ReactGanttRef>(null);
- 
+
   useEffect(() => {
     const gantt = ganttRef.current?.instance;
     if (!gantt) return;
     gantt.showDate(new Date());
   }, []);
- 
+
   return <ReactGantt ref={ganttRef} tasks={tasks} links={links} />;
 }
 ~~~
 
 :::note
-Если вы изменяете задачи или связи через прямой экземпляр Gantt, одновременно передавая их как пропсы React, держите их синхронизированными. В противном случае следующий повторный рендер React может перезаписать ваши ручные изменения.
+Если вы изменяете задачи или связи напрямую через экземпляр Gantt, одновременно передавая их как пропсы React, держите их синхронизированными. В противном случае следующий повторный рендер React может перезаписать ваши ручные изменения.
 :::

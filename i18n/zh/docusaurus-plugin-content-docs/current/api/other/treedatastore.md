@@ -355,7 +355,7 @@ gantt.createDatastore({
     type: "treeDatastore",
     parentProperty: "parent", //
     initItem: function (item) {
-        item.parent = item.parent \|\| gantt.config.root_id;
+        item.parent = item.parent || gantt.config.root_id;
         item[gantt.config.resource_property] = item.parent;
         item.open = true;
         return item;

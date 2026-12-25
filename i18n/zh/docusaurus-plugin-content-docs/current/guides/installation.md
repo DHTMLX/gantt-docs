@@ -16,6 +16,14 @@ sidebar_label: "安装"
 - [Angular Gantt 安装](integrations/angular/installation.md)
 - [Vue Gantt 安装](integrations/vue/installation.md)
 
+| 框架 | Community 版（MIT） | PRO 版 | 公开试用版 |
+| --- | --- | --- | --- |
+| React | `@dhtmlx/react-gantt-community` | `@dhx/react-gantt` | `@dhtmlx/trial-react-gantt` |
+| Vue | `@dhtmlx/vue-gantt-community` | `@dhx/vue-gantt` | `@dhtmlx/trial-vue-gantt` |
+| Angular | `@dhtmlx/angular-gantt-community` | `@dhx/angular-gantt` | `@dhtmlx/trial-angular-gantt` |
+
+Community 版封装会安装与封装版本相同的 `dhtmlx-gantt`，PRO 版封装会安装与封装版本相同的 `@dhx/gantt`。公开试用版内置核心库。私有试用版（`@dhx/trial-react-gantt`、`@dhx/trial-vue-gantt`、`@dhx/trial-angular-gantt`）会安装匹配的 `@dhx/trial-gantt`。
+
 本指南其余部分介绍核心 JavaScript 库。
 :::
 
@@ -76,6 +84,7 @@ npm install dhtmlx-gantt
 从 v10 开始，公开的 `dhtmlx-gantt` 包是 **社区版**，在 **MIT 许可证** 下分发。该包的早期版本（v9.x 及以下）是遗留的 **GPL** 版本；GPL v2 仍然适用于这些版本。
 :::
 
+
 ## CDN
 
 要从 CDN 包含 JS/CSS 文件，你应设置指向 **dhtmlxgantt.js** 和 **dhtmlxgantt.css** 的直接链接：
@@ -113,7 +122,6 @@ npm install dhtmlx-gantt
 <script type="text/javascript" src="codebase/dhtmlxgantt.js"></script>  
 <link rel="stylesheet" href="codebase/dhtmlxgantt.css">
 ~~~
-
 
 ## 将 PRO 版加入到项目
 
@@ -168,8 +176,8 @@ grep -rin evaluation
 **在 Windows 上**，你可以在命令行使用以下命令：
 
 ~~~js
-findstr /mis "dhtmlxGantt v" path_to_your_app*
-findstr /mis "evaluation" path_to_your_app*
+findstr /mis "dhtmlxGantt v" path_to_your_app\*
+findstr /mis "evaluation" path_to_your_app\*
 ~~~
 
 之后你即可按照上述方法安装 Gantt 图表的 Pro 版本。

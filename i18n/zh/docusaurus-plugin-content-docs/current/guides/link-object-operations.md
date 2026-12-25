@@ -87,7 +87,7 @@ target.forEach(function(linkId) {
 ~~~js
 //搜索从任务 id="1" 到任务 id="2" 的链接
 var links = gantt.serialize().links;                             //returns all links
-for(var i="0;i<links.length;" i++){                              //遍历所有链接
+for(var i=0;i<links.length; i++){                              //遍历所有链接
    if ( (links[i].source == 1) && (links[i].target == 2) )
        var linkId = links[i].id;
 };

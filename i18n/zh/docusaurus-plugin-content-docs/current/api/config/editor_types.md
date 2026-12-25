@@ -15,7 +15,7 @@ description: "包含内联编辑器定义的对象"
 ### Example
 
 ~~~jsx
-gantt.config.editor_types.custom_editor = {// 自定义编辑器逻辑}
+gantt.config.editor_types.custom_editor = {/* 自定义编辑器逻辑 */}
 ~~~
 
 ### Details

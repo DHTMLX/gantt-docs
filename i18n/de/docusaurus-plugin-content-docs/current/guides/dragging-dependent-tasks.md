@@ -80,7 +80,7 @@ gantt.eachSuccessor = function(callback, root){
   var rootTask = this.getTask(root);
   var links = rootTask.$source;
   if(links){
-    for(var i="0;" i < links.length; i++){
+    for(var i=0; i < links.length; i++){
       var link = this.getLink(links[i]);
       if(this.isTaskExists(link.target) && !traversedTasks[link.target]){
         callback.call(this, this.getTask(link.target));

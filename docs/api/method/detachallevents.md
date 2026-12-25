@@ -40,10 +40,10 @@ The **detachAllEvents** method is deprecated. Instead of it, you can use:
 var events = [];
 events.push(gantt.attachEvent("onTaskClick", function(id, e) {
     alert("You've just clicked an item with id="+id);
-});
+}));
 events.push(gantt.attachEvent("onTaskDblClick", function(id, e) {
     alert("You've just double clicked an item with id="+id);
-});
+}));
 
 // detach all saved events
 while (events.length)

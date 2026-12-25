@@ -354,3 +354,26 @@ Ab DHTMLX Gantt v10 ist die kostenlose Edition die **Community edition**, die un
   </tr>
   </tbody>
 </table>
+
+## Wrapper für React, Vue und Angular {#wrappers}
+
+Die Community-Wrapper verwenden die MIT-Lizenz. Evaluation-Builds enthalten PRO-Funktionen zum Testen.
+
+| Framework | Community | PRO | Öffentliche Testversion |
+| --- | --- | --- | --- |
+| React | `@dhtmlx/react-gantt-community` | `@dhx/react-gantt` | `@dhtmlx/trial-react-gantt` |
+| Vue | `@dhtmlx/vue-gantt-community` | `@dhx/vue-gantt` | `@dhtmlx/trial-vue-gantt` |
+| Angular | `@dhtmlx/angular-gantt-community` | `@dhx/angular-gantt` | `@dhtmlx/trial-angular-gantt` |
+
+| Wrapper-API | Community | PRO |
+| --- | --- | --- |
+| Aufgaben, Links, Events und Filtern von Aufgaben | Unterstützt | Unterstützt |
+| Props und Inputs für `resources`, `resourceAssignments`, `baselines`, `resourceFilter`, `markers` und `groupTasks` | Nicht verfügbar | Unterstützt |
+| React-Hooks und Vue-Composables `useResourceAssignments`, `useEffortDriven`, `useWBS` und `useTaskForm` | Nicht verfügbar | Unterstützt |
+| React `useUndoRedo` und die Methoden `undo` und `redo` von Vues `useGanttActions` | Nicht verfügbar | Unterstützt |
+| Angular `GanttTaskFormService` und die Hilfsfunktion `getDefaultTaskFormSections` in allen drei Frameworks | Nicht verfügbar | Unterstützt |
+| Kalender und React oder Vue `useWorkTime` | Die gesamte Zeit zählt als Arbeitszeit | Verwendet Arbeitskalender |
+
+Die Community-Version gibt je Funktion einmal eine Warnung aus, wenn Sie eine nicht leere Kalenderliste übergeben oder ein PRO-Plugin wie `auto_scheduling`, `critical_path`, `grouping`, `marker`, `multiselect`, `overlay`, `task_form`, `undo` oder `wbs` aktivieren. Ein Plugin-Flag kann eine fehlende Funktion nicht aktivieren.
+
+React und Vue ignorieren PRO-Props und geben je Funktion einmal eine Warnung für andere Werte als `undefined`, `null` oder `false` aus, einschließlich leerer Arrays. Angular lässt die entsprechenden Inputs weg, sodass die Template-Prüfung das Binding ablehnen kann. Um diese Funktionen zu nutzen, wechseln Sie zum [PRO-Wrapper](guides/installation.md).

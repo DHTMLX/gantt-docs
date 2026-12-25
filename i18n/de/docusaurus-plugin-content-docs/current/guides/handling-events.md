@@ -1,4 +1,4 @@
---- 
+---
 title: "Ereignisbehandlung"
 sidebar_label: "Ereignisbehandlung"
 ---
@@ -7,9 +7,9 @@ sidebar_label: "Ereignisbehandlung"
 
 Ereignisse ermöglichen die Interaktion mit Benutzern und erhöhen die Interaktivität der Seite.
 
-Wenn der Benutzer eine Aktion im Gantt-Diagramm ausführt, ruft dhtmlxGantt ein Ereignis auf. Sie können dieses Ereignis verwenden, um die Aktion zu erkennen und den gewünschten Code dafür auszuführen.
+Wenn der Benutzer eine Aktion im Gantt-Diagramm ausführt, löst dhtmlxGantt ein Ereignis aus. Sie können dieses Ereignis verwenden, um die Aktion zu erkennen und den gewünschten Code dafür auszuführen.
 
-## Ereignisse anhängen
+## Ereignisse anhängen {#attaching-events}
 
 Um ein Ereignis anzuhängen, verwenden Sie die [`attachEvent()`](api/method/attachevent.md) Methode.
 
@@ -24,8 +24,8 @@ gantt.attachEvent("onTaskClick", (id, e) => {
 
 **Hinweis:**
 
-- Die Namen der Ereignisse sind Groß-/Kleinschreibung unabhängig.
-- Sie können mehreren Handlern denselben Ereignis zuordnen.
+- Bei den Namen der Ereignisse wird nicht zwischen Groß- und Kleinschreibung unterschieden.
+- Sie können mehrere Handler an dasselbe Ereignis anhängen.
 
 ## Ereignisse trennen {#detaching-events}
 
@@ -40,7 +40,7 @@ const eventId = gantt.attachEvent("onTaskClick", (id, e) => {
 gantt.detachEvent(eventId);
 ~~~
 
-Um alle gespeicherten Handler auf einmal zu trennen, können Sie die folgende Logik verwenden:
+Um alle Handler auf einmal zu trennen, können Sie die folgende Logik verwenden:
 
 ~~~js {13}
 // save handler ids when attaching events
@@ -59,7 +59,7 @@ while (eventIds.length) {
 }
 ~~~
 
-## Prüfen, ob ein Handler existiert
+## Prüfen, ob ein Handler existiert {#checking-the-existence-of-a-handler}
 
 Um zu prüfen, ob für ein bestimmtes Ereignis irgendwelche Handler registriert sind, verwenden Sie die [`checkEvent()`](api/method/checkevent.md) Methode:
 
@@ -71,10 +71,9 @@ gantt.attachEvent("onTaskClick", (id, e) => {
 gantt.checkEvent("onTaskClick"); // returns 'true'
 ~~~
 
+## Abbruchbare Ereignisse {#cancelable-events}
 
-## Abbruchbare Ereignisse
-
-Alle Ereignisse, deren Namen mit dem vorstehenden Subwort 'onbefore' beginnen, können abgebrochen werden.
+Alle Ereignisse, deren Namen mit dem Präfix 'onbefore' beginnen, können abgebrochen werden.
 
 Um ein Ereignis abzubrechen, geben Sie im entsprechenden Ereignis-Handler **false** zurück.
 
@@ -93,11 +92,11 @@ gantt.attachEvent("onBeforeTaskChanged", (id, mode, oldTask) => {
 
 **Zugehöriges Beispiel**: [D'n'D Events](https://docs.dhtmlx.com/gantt/samples/08_api/01_dnd_events.html)
 
-## Zugriff auf das Gantt-Objekt innerhalb des Handlers
+## Zugriff auf das Gantt-Objekt innerhalb des Handlers {#accessing-the-gantt-object-inside-the-handler}
 
 Innerhalb des Ereignis-Handlers können Sie sich auf das Gantt-Objekt über das Schlüsselwort `this` beziehen.
 
-~~~jsx title="Bezug innerhalb des Event-Handlers"
+~~~jsx title="Referring within the event handler"
 gantt.attachEvent("onTaskClick", function(id, e) {
     const parentId = this.getTask(id).parent;
 });

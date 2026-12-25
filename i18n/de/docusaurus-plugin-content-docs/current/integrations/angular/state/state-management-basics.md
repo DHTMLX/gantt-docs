@@ -6,6 +6,8 @@ description: "Wählen Sie das richtige Modell der Datenhoheit, implementieren Si
 
 # Datenbindung und Zustandsverwaltung in Angular Gantt
 
+Die Community-Version unterstützt Daten für Aufgaben und Links. Die Sammlungen für Ressourcen, Zuweisungen und Baselines in den Beispielen erfordern PRO oder einen Evaluation-Build. Siehe die [Tabelle zur Wrapper-Verfügbarkeit](guides/editions-comparison.md#wrappers).
+
 Angular Gantt unterstützt zwei Modelle der Datenhoheit:
 
 1. **Angular-Zustand/Store als Quelle der Wahrheit** (empfohlen für die meisten Anwendungen).

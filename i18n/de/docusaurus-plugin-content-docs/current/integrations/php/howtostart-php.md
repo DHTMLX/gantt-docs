@@ -3,7 +3,7 @@ title: "dhtmlxGantt mit PHP:Slim3"
 sidebar_label: "PHP: Slim3"
 ---
 
-# dhtmlxGantt mit PHP:Slim3
+# dhtmlxGantt mit PHP:Slim3 
 
 In diesem Tutorial finden Sie notwendige Informationen dazu, wie Sie mit PHP 5.6x-7.x und einer RESTful API auf dem Server ein Gantt-Diagramm erstellen.
 
@@ -28,9 +28,9 @@ Wir verwenden das [Slim 3](https://www.slimframework.com/) Framework für das Ro
 Der komplette Quellcode ist [auf GitHub verfügbar](https://github.com/DHTMLX/gantt-howto-php/tree/slim-3.x).
 :::
 
-## Schritt 1. Ein Projekt initialisieren
+## Schritt 1. Ein Projekt initialisieren {#step-1-initializing-a-project}
 
-### Ein Projekt erstellen
+### Ein Projekt erstellen {#creating-a-project}
 
 Wir verwenden eine [Skeleton-Anwendung](https://github.com/slimphp/Slim-Skeleton) für das Slim 3 Framework.
 
@@ -55,12 +55,13 @@ php -S 0.0.0.0:8080 -t public public/index.php
 
 Danach können Sie [http://127.0.0.1:8080](http://127.0.0.1:8080/) in einem Browser öffnen und Sie sehen die Standard-Slim-Seite.
 
-## Schritt 2. Gantt zur Seite hinzufügen
+## Schritt 2. Gantt zur Seite hinzufügen {#step-2-adding-gantt-to-the-page}
 
 Jetzt müssen wir eine Seite mit unserem Gantt-Diagramm erstellen.
 Suchen Sie eine Standardseite in <b>templates/index.phtml</b>. Wir möchten dort das Gantt-Diagramm platzieren und Voraussetzungen für das Laden der Daten festlegen.
 
 Der vollständige Code sieht wie folgt aus:
+
 
 ~~~html title="/templates/index.phtml"
 <!DOCTYPE html>
@@ -97,7 +98,7 @@ php -S 0.0.0.0:8080 -t public public/index.php
 
 Öffnen Sie nun [http://127.0.0.1:8080/](http://127.0.0.1:8080/) in einem Browser und Sie sehen, dass ein Gantt-Diagramm auf der Seite gerendert wird.
 
-## Schritt 3. Eine Datenbank konfigurieren
+## Schritt 3. Eine Datenbank konfigurieren {#step-3-configuring-a-database}
 
 Der nächste Schritt besteht darin, eine Datenbank zu erstellen. Wir erstellen eine einfache Datenbank mit zwei Tabellen.
 
@@ -141,14 +142,15 @@ INSERT INTO `gantt_tasks` VALUES ('7', 'Task #2.1', '2017-04-07 00:00:00',
 INSERT INTO `gantt_tasks` VALUES ('8', 'Task #2.2', '2017-04-06 00:00:00', 
   '4', '0.9', '3');
 ~~~
-Siehe hier für ein detailliertes Beispiel [hier](guides/loading.md#databasestructure).
+Ein ausführliches Beispiel finden Sie [hier](guides/loading.md#databasestructure).
 
 Damit haben wir die Vorbereitung unseres Projekts abgeschlossen. Jetzt können wir mit dem Laden der Daten fortfahren.
 
-## Schritt 4. Laden der Daten
+## Schritt 4. Laden der Daten {#step-4-loading-data}
 
-Nun ist es Zeit, das Laden aus der Datenbank zu implementieren. 
-Auf der Client-Seite werden wir Daten mit der [gantt.load](api/method/load.md) Methode anfordern:
+Nun ist es Zeit, das Laden aus der Datenbank zu implementieren.
+Auf der Client-Seite werden wir Daten mit der Methode [gantt.load](api/method/load.md) anfordern:
+
 
 ~~~js title="/templates/index.phtml"
 gantt.config.date_format = "%Y-%m-%d %H:%i:%s";/*!*/
@@ -157,12 +159,14 @@ gantt.init("gantt_here");
 gantt.load("/data");/*!*/
 ~~~
 
-Dieser Befehl sendet eine AJAX-Anfrage an die angegebene URL, die Antwort wird Gantt-Daten im [JSON-Format](guides/supported-data-formats.md) enthalten.
+Dieser Befehl sendet eine AJAX-Anfrage an die angegebene URL, von der Antwort wird erwartet, dass sie Gantt-Daten im [JSON-Format](guides/supported-data-formats.md) enthält. 
 
-Außerdem haben wir den [date_format]-Wert angegeben. Das ist die Art und Weise, wie wir Gantt mitteilen, in welchem Format die Datenquelle Datumswerte bereitstellt, damit die Client-Seite sie parsen kann.
+Außerdem haben wir den [date_format](api/config/date_format.md)-Wert angegeben. 
+Das ist die Art und Weise, wie wir Gantt mitteilen, in welchem Format die Datenquelle Datumswerte bereitstellt, damit die Client-Seite sie parsen kann.
 
 Daraus folgt, dass wir einen notwendigen Handler für eine solche Anfrage im Backend hinzufügen müssen.
 Öffnen Sie dazu die Datei *src/routes.php* und fügen Sie eine neue [Route](https://www.slimframework.com/docs/v3/objects/router.html) hinzu:
+
 
 ~~~js title="src/routes.php"
 <?php
@@ -176,9 +180,9 @@ $app->get('/', function ($request, $response, $args) {
 $app->get('/data',  'getGanttData');/*!*/
 ~~~
 
-Anschließend müssen wir die Logik von *getGanttData* implementieren. Um index.php nicht zu verschmutzen, werden wir alle gantt-bezogenen Dinge in einer separaten Datei deklarieren.
+Anschließend müssen wir die Logik von *getGanttData* implementieren. Um *index.php* nicht zu überladen, deklarieren wir alles, was Gantt betrifft, in einer separaten Datei.
 
-Lassen Sie uns eine neue Datei *src/gantt.php* erstellen und die erforderlichen Codes hinzufügen:
+Lassen Sie uns eine neue Datei *src/gantt.php* erstellen und den erforderlichen Code hinzufügen:
 
 
 ~~~js title="src/gantt.php"
@@ -212,6 +216,7 @@ function getGanttData($request, $response, $args) {
 
 Und fügen Sie *src/gantt.php* in *public/index.php* ein:
 
+
 ~~~js title="public/index.php"
 <?php
 if (PHP_SAPI == 'cli-server') {
@@ -230,7 +235,7 @@ session_start();
 
 // Instantiate the app
 $settings = require __DIR__ . '/../src/settings.php';
-$app = new SlimApp($settings);
+$app = new \Slim\App($settings);
 
 // Set up dependencies
 require __DIR__ . '/../src/dependencies.php';
@@ -250,19 +255,20 @@ $app->run();
 
 Lassen Sie uns den oben beschriebenen Code im Detail betrachten:
 
-- Wir haben eine [Route] für unsere Datenaktion in *src/routes.php* definiert.
-- Im Handler dieser Route lesen wir alle Tasks und Links aus der Datenbank und senden sie dem Client als [JSON] zurück.
-- Wir haben außerdem die *open*-Eigenschaft zu den Task-Objekten hinzugefügt. Sie gibt an, dass der Aufgabenbaum standardmäßig geöffnet sein wird.
+- wir haben eine [Route](https://www.slimframework.com/docs/v3/objects/router.html) für unsere Datenaktion in *src/routes.php* definiert
+- im Handler dieser Route lesen wir alle Aufgaben und Verknüpfungen aus der Datenbank und senden sie dem Client als [JSON](guides/supported-data-formats.md) zurück
+- Wir haben außerdem die *open*-Eigenschaft zu den Aufgabenobjekten hinzugefügt. Sie gibt an, dass der Aufgabenbaum standardmäßig geöffnet sein wird.
 
 Damit haben wir das Laden der Daten in Gantt implementiert.
-Öffnen Sie [http://127.0.0.1:8080/](http://127.0.0.1:8080/) und Sie sehen, dass das Gantt jetzt mit den Testdaten aus dem vorherigen Schritt gefüllt ist.
+Öffnen Sie [http://127.0.0.1:8080/ ](http://127.0.0.1:8080/) und Sie sehen, dass das Gantt jetzt mit den Testdaten aus dem vorherigen Schritt gefüllt ist.
 
 ![load_data](/img/load_data.png)
 
-## Schritt 5. Änderungen speichern
+## Schritt 5. Änderungen speichern {#step-5-saving-changes}
 
-Unser nächster Schritt besteht darin, das Speichern der im Client vorgenommenen Änderungen auf dem Server zu implementieren. Dies erfolgt in der Regel mit der [dataProcessor]-Bibliothek, die in das Gantt integriert ist.
+Unser nächster Schritt besteht darin, das Speichern der im Client vorgenommenen Änderungen auf dem Server zu implementieren. Dies erfolgt in der Regel mit der [dataProcessor](guides/server-side.md#technique)-Bibliothek, die in das Gantt integriert ist.
 Öffnen Sie *index.phtml* und fügen Sie die folgenden Codezeilen ein:
+
 
 ~~~js title="templates/index.phtml"
 gantt.config.date_format = "%Y-%m-%d %H:%i:%s";
@@ -302,6 +308,7 @@ $app->delete("/data/link/{id}", 'deleteLink');
 ~~~
 
 Routen wurden hinzugefügt, nun implementieren wir die mit ihnen verknüpften Methoden:
+
 
 ~~~js title="src/gantt.php"
 function getConnection()
@@ -437,12 +444,12 @@ function deleteLink($request, $response, $args) {
 }
 ~~~
 
-Wie Sie sehen, ist zwar relativ viel Code vorhanden, doch jede Methode ist simpel: Wir erstellen/aktualisieren/löschen Tasks und Links. 
+Wie Sie sehen, ist zwar relativ viel Code vorhanden, doch jede Methode ist simpel: Wir erstellen/aktualisieren/löschen Aufgaben und Verknüpfungen.
 Die Insert-Aktion soll die Datenbank-ID eines neuen Elements an den Client zurückgeben.
 
-Beachten Sie, dass wir hier keine Beziehungen in der Datenbank behandeln, d. h. wir löschen keine verschachtelten Tasks oder verknüpfte Links, wenn Tasks gelöscht werden. Das wird standardmäßig vom Client übernommen. Gantt wird eine separate Anfrage für jeden Kind-Task und jeden zu löschenden Link senden.
+Beachten Sie, dass wir hier keine Beziehungen in der Datenbank behandeln, d. h. wir löschen keine verschachtelten Aufgaben oder verknüpften Links, wenn Aufgaben gelöscht werden. Das wird standardmäßig vom Client übernommen. Gantt wird eine separate Anfrage für jede untergeordnete Aufgabe und jeden zu löschenden Link senden.
 
-Wenn Sie es auf dem Backend handhaben möchten, müssen Sie die Konfiguration cascade_delete einschalten.
+Wenn Sie es auf dem Backend handhaben möchten, müssen Sie die Konfiguration [cascade_delete](api/config/cascade_delete.md) einschalten.
 
 Nun ist alles bereit. Starten Sie unsere Anwendung. Öffnen Sie http://127.0.0.1:8080 und genießen Sie ein hübsches Gantt-Diagramm, das wir gerade erstellt haben.
 
@@ -450,14 +457,15 @@ Nun ist alles bereit. Starten Sie unsere Anwendung. Öffnen Sie http://127.0.0.1
 
 ## Speichern der Reihenfolge der Aufgaben {#storingtheorderoftasks}
 
-Der clientseitige Gantt ermöglicht es, Aufgaben per Drag & Drop neu zu ordnen. Wenn Sie diese Funktion verwenden, müssen Sie diese Reihenfolge in der Datenbank speichern. 
-Sie können [die allgemeine Beschreibung hier](guides/server-side.md#storingtheorderoftasks) einsehen.
+Der clientseitige Gantt erlaubt das [Neuordnen von Aufgaben](guides/reordering-tasks.md) per Drag & Drop. Wenn Sie diese Funktion verwenden, müssen Sie diese Reihenfolge in der Datenbank speichern.
+Sie können [hier die allgemeine Beschreibung finden](guides/server-side.md#storingtheorderoftasks).
 
 Fügen wir diese Funktion nun zu unserer App hinzu.
 
-### Aufgaben-Neuanordnung auf dem Client aktivieren
+### Aufgaben-Neuanordnung auf dem Client aktivieren {#enable-tasks-reordering-on-the-client}
 
 Zunächst müssen wir es den Benutzern ermöglichen, die Aufgabenreihenfolge in der Benutzeroberfläche zu ändern. Öffnen Sie die *Index*-Ansicht und passen Sie die Konfiguration von gantt an:
+
 
 ~~~js title="/templates/index.phtml"
 gantt.config.order_branch = true;/*!*/
@@ -510,6 +518,7 @@ function getGanttData($request, $response, $args) {
 
  return $response->withJson($result);
 }
+
 ~~~
 
 2 . Neue Aufgaben müssen den anfänglichen Wert `sortorder` erhalten: 
@@ -529,7 +538,7 @@ function addTask($request, $response, $args) {
  if(!$maxOrder)
    $maxOrder = 0;
 
- $task[\":sortorder\"] = $maxOrder + 1;
+ $task[":sortorder"] = $maxOrder + 1;
 
  $query="INSERT INTO gantt_tasks(text,start_date,duration,progress,parent,sortorder)".
    "VALUES (:text,:start_date,:duration,:progress,:parent, :sortorder)";
@@ -542,7 +551,7 @@ function addTask($request, $response, $args) {
 }
 ~~~
 
-3 . Schließlich, wenn ein Benutzer Tasks neu anordnet, müssen die Aufgabenreihenfolgen aktualisiert werden:
+3 . Wenn schließlich ein Benutzer Aufgaben neu anordnet, müssen die Aufgabenreihenfolgen [aktualisiert](guides/server-side.md#storingtheorderoftasks) werden:
 
 
 ~~~js title="src/gantt.php"
@@ -599,25 +608,27 @@ function updateOrder($taskId, $target, $db){
     ":taskId"=>$taskId
   ]);
 }
+
 ~~~
 
-Sie können eine fertige Demo [hier](https://github.com/DHTMLX/gantt-howto-php/tree/slim-3.x) auf GitHub finden.
+Sie können sich [eine fertige Demo](https://github.com/DHTMLX/gantt-howto-php/tree/slim-3.x) auf GitHub ansehen.
 
-## Verwendung von dhtmlxConnector
+## Verwendung von dhtmlxConnector {#using-dhtmlxconnector}
 
 Alternativ kann ein PHP-Backend auch unter Verwendung der [dhtmlxConnector-Bibliothek](https://docs.dhtmlx.com/connector__php__index.html) implementiert werden. Eine detaillierte Anleitung finden Sie [hier](integrations/php/howtostart-connector.md). 
 
 
-## Anwendungssicherheit
+## Anwendungssicherheit {#application-security}
 
-Gantt stellt keinerlei Mittel zur Verfügung, um eine Anwendung vor verschiedenen Bedrohungen zu schützen, z. B. vor SQL-Injektionen, XSS- oder CSRF-Angriffen. Es liegt in der Verantwortung der Backend-Entwickler, die Sicherheit der Anwendung sicherzustellen. Details finden Sie im entsprechenden Artikel [Guides/app-security.md](guides/app-security.md).
+Gantt stellt keinerlei Mittel zur Verfügung, um eine Anwendung vor verschiedenen Bedrohungen zu schützen, z. B. vor SQL-Injektionen, XSS- oder CSRF-Angriffen. Es liegt in der Verantwortung der Backend-Entwickler, die Sicherheit der Anwendung sicherzustellen. Details finden Sie [im entsprechenden Artikel](guides/app-security.md).
 
-## Troubleshooting
+## Fehlerbehebung {#trouble-shooting}
 
-Falls Sie die oben beschriebenen Schritte zur Integration von Gantt mit PHP abgeschlossen haben, Gantt aber keine Tasks und Verknüpfungen auf einer Seite rendert, schauen Sie sich den Artikel [Troubleshooting Backend Integration Issues](guides/troubleshooting.md) an. Er beschreibt die Möglichkeiten, die Ursachen der Probleme zu identifizieren.
+Falls Sie die oben beschriebenen Schritte zur Integration von Gantt mit PHP abgeschlossen haben, Gantt aber keine Aufgaben und Verknüpfungen auf einer Seite rendert, schauen Sie sich den Artikel [Fehlersuche bei der Backend-Integration](guides/troubleshooting.md) an. Er beschreibt die Möglichkeiten, die Ursachen der Probleme zu identifizieren.
 
-## Was kommt als Nächstes
+## Was kommt als Nächstes {#whats-next}
 
 Jetzt haben Sie ein voll funktionsfähiges Gantt. Den vollständigen Code können Sie auf [GitHub](https://github.com/DHTMLX/gantt-howto-php/tree/slim-3.x) einsehen, klonen oder herunterladen und für Ihre Projekte verwenden.
 
-Sie können auch [Guides zu den zahlreichen Features von Gantt](guides.md) oder Tutorials zur [Integration von Gantt mit anderen Backend-Frameworks](integrations/howtostart-guides.md) prüfen.
+Sie können sich auch [Guides zu den zahlreichen Features von Gantt](guides.md) oder Tutorials zur [Integration von Gantt mit anderen Backend-Frameworks](integrations/howtostart-guides.md) ansehen.
+

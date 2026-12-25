@@ -223,7 +223,7 @@ const DemoMobXBasic: React.FC = observer(() => {
   useEffect(() => {  
     document.title = 'DHTMLX React Gantt | MobX';  
   }, []);
-}
+});
 ~~~
 
 컴포넌트는 `mobx-react-lite`의 `observer()`로 감싸져 있어 관찰 가능한 상태 변경을 자동으로 추적합니다. 이는 저장소의 관련 속성(tasks, links, config)이 수정될 때 컴포넌트가 리렌더링되도록 합니다.

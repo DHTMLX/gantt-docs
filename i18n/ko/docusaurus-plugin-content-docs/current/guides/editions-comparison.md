@@ -354,3 +354,26 @@ DHTMLX Gantt v10부터 무료 에디션은 **Community edition**이며 **MIT 라
   </tr>
   </tbody>
 </table>
+
+## React, Vue 및 Angular 래퍼 {#wrappers}
+
+Community 래퍼는 MIT 라이선스를 사용합니다. 평가 빌드에는 평가 용도의 PRO 기능이 포함됩니다.
+
+| 프레임워크 | Community | PRO | 공개 평가판 |
+| --- | --- | --- | --- |
+| React | `@dhtmlx/react-gantt-community` | `@dhx/react-gantt` | `@dhtmlx/trial-react-gantt` |
+| Vue | `@dhtmlx/vue-gantt-community` | `@dhx/vue-gantt` | `@dhtmlx/trial-vue-gantt` |
+| Angular | `@dhtmlx/angular-gantt-community` | `@dhx/angular-gantt` | `@dhtmlx/trial-angular-gantt` |
+
+| 래퍼 API | Community | PRO |
+| --- | --- | --- |
+| 작업, 링크, 이벤트 및 작업 필터링 | 지원 | 지원 |
+| `resources`, `resourceAssignments`, `baselines`, `resourceFilter`, `markers` 및 `groupTasks`에 대한 props와 inputs | 사용 불가 | 지원 |
+| React 훅과 Vue 컴포저블 `useResourceAssignments`, `useEffortDriven`, `useWBS` 및 `useTaskForm` | 사용 불가 | 지원 |
+| React `useUndoRedo` 및 Vue `useGanttActions`의 `undo` 및 `redo` 메서드 | 사용 불가 | 지원 |
+| Angular `GanttTaskFormService` 및 세 프레임워크 모두의 `getDefaultTaskFormSections` 헬퍼 | 사용 불가 | 지원 |
+| 캘린더 및 React 또는 Vue `useWorkTime` | 모든 시간이 작업 시간으로 계산됨 | 작업 캘린더 사용 |
+
+Community는 비어 있지 않은 캘린더 목록을 제공하거나 `auto_scheduling`, `critical_path`, `grouping`, `marker`, `multiselect`, `overlay`, `task_form`, `undo` 또는 `wbs`와 같은 PRO 플러그인을 활성화하면 기능마다 한 번씩 경고를 표시합니다. 플러그인 플래그로는 없는 기능을 활성화할 수 없습니다.
+
+React와 Vue는 PRO props를 무시하며, `undefined`, `null` 또는 `false` 이외의 값(빈 배열 포함)에 대해 기능마다 한 번씩 경고를 표시합니다. Angular는 해당 inputs를 생략하므로 템플릿 검사에서 바인딩이 거부될 수 있습니다. 이러한 기능을 사용하려면 [PRO 래퍼](guides/installation.md)로 전환하십시오.

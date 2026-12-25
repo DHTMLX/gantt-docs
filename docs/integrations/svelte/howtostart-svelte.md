@@ -123,7 +123,7 @@ To display Gantt on the page, we need to set the container to render the compone
     });
 </script>
 
-<div bind:this="{container}" style="width: 100%; height: 100%;"></div>
+<div bind:this={container} style="width: 100%; height: 100%;"></div>
 ~~~
 
 To make the Gantt container occupy the entire space of the body, you need to remove the default 
@@ -209,7 +209,7 @@ We should [pass props (our data)](https://svelte.dev/tutorial/svelte/declaring-p
   import { getData } from "./data.js";
 </script>
 
-<Gantt tasks="{getData()}" />
+<Gantt tasks={getData()} />
 ~~~
 
 And use the props in the **gantt.parse()** method in the Gantt component:
@@ -234,7 +234,7 @@ And use the props in the **gantt.parse()** method in the Gantt component:
     });
 </script>
 
-<div bind:this="{container}" style="width: 100%; height: 100%;"></div>
+<div bind:this={container} style="width: 100%; height: 100%;"></div>
 ~~~
 
 Now, if you reopen the app page, you should see a Gantt with tasks:
@@ -250,8 +250,8 @@ dhtmlxGantt accepts a Promise response from the handler, so your Gantt will corr
 You can create a **DataProcessor** via the **createDataProcessor()** API method and capture changes like this:
 
 ~~~
-gantt.createDataProcessor(function(entity, action, data, id) {​
-    gantt.message(`${​entity} ${​action}`);
+gantt.createDataProcessor(function(entity, action, data, id) {
+    gantt.message(`${entity} ${action}`);
 });
 ~~~
 

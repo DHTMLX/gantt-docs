@@ -85,11 +85,11 @@ gantt.attachEvent("onTaskCreated", function(id, task){
 특정 이벤트에서 섹션을 숨기려면 아래와 같이 **set_value** 메서드를 재정의합니다:
 
 ~~~js
-gantt.form_blocks.textarea.set_value="function(node,value,ev){"
-    node.firstChild.value="value||""";
+gantt.form_blocks.textarea.set_value = function(node,value,ev){
+    node.firstChild.value = value || "";
     var style = ev.some_property?"":"none";
-    node.style.display="style;" // 에디터 영역
-    node.previousSibling.style.display="style;" //섹션 헤더
+    node.style.display = style; // 에디터 영역
+    node.previousSibling.style.display = style; //섹션 헤더
     gantt.resizeLightbox(); // 라이트박스의 올바른 크기 조정
 }
 ~~~

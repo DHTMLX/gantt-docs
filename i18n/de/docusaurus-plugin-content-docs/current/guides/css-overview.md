@@ -5,9 +5,9 @@ sidebar_label: "CSS-Dokumentation"
 
 # CSS-Dokumentation
 
-Dieser Artikel zeigt Ihnen die Möglichkeiten, die standardmäßigen Farbeinstellungen der Elemente des Gantt-Diagramms mit benutzerdefinierten Farben zu überschreiben. Der Artikel behandelt die Hauptklassen-Selektoren und Templates für das Styling der folgenden Teile des Gantt: [Grid-Bereich](guides/css-overview.md#styling-grid), [Timeline-Bereich](guides/css-overview.md#styling-timeline), [Resource-Panel](guides/css-overview.md#resource-panel).
+Dieser Artikel zeigt Ihnen die Möglichkeiten, die standardmäßigen Farbeinstellungen der Elemente des Gantt-Diagramms mit benutzerdefinierten Farben zu überschreiben. Der Artikel behandelt die Hauptklassen-Selektoren und Templates für das Styling der folgenden Teile des Gantt: [Grid-Bereich](guides/css-overview.md#styling-grid), [Timeline-Bereich](guides/css-overview.md#styling-timeline), [Ressourcenbereich](guides/css-overview.md#resource-panel).
 
-## Rastergestaltung {#styling-grid}
+## Gestaltung des Grids {#styling-grid}
 
 In diesem Abschnitt finden Sie CSS-Selektoren zum Styling der Hauptelemente des [Grid-Bereichs](guides/table.md).
 
@@ -34,9 +34,9 @@ Die allgemeine Struktur des DOM-Elements des Grids ist unten angegeben:
                 - .gantt_tree_content
 ~~~
 
-### Rasterkopfzeile
+### Grid-Kopfzeile {#grid-header}
 
-Sie können die Gestaltung des Rasterkopfzeilen-Elements über den Klassenselektor `.gantt_grid_scale` ändern.
+Sie können die Gestaltung des Grid-Kopfzeilen-Elements über den Klassenselektor `.gantt_grid_scale` ändern.
 
 Hier ist ein Beispiel für die Anwendung von Hintergrund- und Schriftfarbe für die Kopfzeilen des Grids und der Timeline:
 
@@ -59,7 +59,7 @@ Hier ist ein Beispiel für die Anwendung von Hintergrund- und Schriftfarbe für 
 
 ### Skalenhöhe {#scale_height}
 
-Verändern Sie die Höhe des Rasterkopfs und der Zeitachse nicht über CSS.
+Verändern Sie die Höhe des Grid-Kopfs und der Zeitskala nicht über CSS.
 
 Die Höhe der Skala muss über die [scale_height](api/config/scale_height.md) Konfigurations-Eigenschaft von Gantt festgelegt werden:
 
@@ -67,9 +67,9 @@ Die Höhe der Skala muss über die [scale_height](api/config/scale_height.md) Ko
 gantt.config.scale_height = 50;
 ~~~
 
-### Eine Zelle der Rasterkopfzeile {#grid_header_cell}
+### Eine Zelle der Grid-Kopfzeile {#grid_header_cell}
 
-Sie können einer Zelle der Rasterkopfzeile einen benutzerdefinierten Stil zuweisen über `.gantt_grid_head_cell`.
+Sie können einer Zelle der Grid-Kopfzeile über `.gantt_grid_head_cell` einen benutzerdefinierten Stil zuweisen.
 
 Die Selektoren zur Stilgebung einer Zelle sind unten angegeben:
 
@@ -102,19 +102,19 @@ gantt.config.columns = [
 
 - `.gantt_grid_head_cell[data-column-name="start_date"]` – wählt eine bestimmte Spalte nach dem Namen aus.
 
-### Rasterkörper
+### Grid-Körper {#grid-body}
 
-Sie können dem Rasterkörper-Element eine benutzerdefinierte Farbe hinzufügen, indem Sie CSS-Stile auf den Selektor `.gantt_grid_data` anwenden.
+Sie können dem Grid-Körper-Element eine benutzerdefinierte Farbe hinzufügen, indem Sie CSS-Stile auf den Selektor `.gantt_grid_data` anwenden.
 
 ![grid_body](/img/grid_body.png)
 
-### Styling der Rasterzeilen {#styling_grid_rows}
+### Styling der Grid-Zeilen {#styling_grid_rows}
 
-Der Stil der Rasterzeile wird über `.gantt_row` angepasst.
+Der Stil der Grid-Zeile wird über `.gantt_row` angepasst.
 
 ![grid_row](/img/grid_row.png)
 
-#### Jede zweite Zeile
+#### Jede zweite Zeile {#every-other-row}
 
 Um jede zweite Zeile des Grids zu färben, müssen Sie CSS-Stile für den Selektor `.gantt_row.odd` festlegen, zum Beispiel:
 
@@ -128,9 +128,9 @@ Um jede zweite Zeile des Grids zu färben, müssen Sie CSS-Stile für den Selekt
 
 **Verwandtes Beispiel**: [Styling every other row in grid](https://snippet.dhtmlx.com/ayr3sgov)
 
-Sie sehen, dass die geraden Zeilen auf dem Bildschirm hervorgehoben werden statt der ungeraden. Wenn Sie jedoch die [Indexes der Zeilen](api/method/gettaskindex.md) überprüfen, werden Sie sehen, dass der Stil auf Zeilen mit ungeraden Indizes (1, 3, 5 usw.) angewendet wird.
+Sie sehen, dass die geraden Zeilen auf dem Bildschirm hervorgehoben werden statt der ungeraden. Wenn Sie jedoch die [Indizes der Zeilen](api/method/gettaskindex.md) überprüfen, werden Sie sehen, dass der Stil auf Zeilen mit ungeraden Indizes (1, 3, 5 usw.) angewendet wird.
 
-#### Ausgewählte Zeile
+#### Ausgewählte Zeile {#selected-row}
 
 Sie können eine ausgewählte Zeile im Grid mithilfe des Selektors `.gantt_row.gantt_selected` stylen:
 
@@ -144,7 +144,7 @@ Sie können eine ausgewählte Zeile im Grid mithilfe des Selektors `.gantt_row.g
 
 **Verwandtes Beispiel**: [Styling selected row](https://snippet.dhtmlx.com/c177qsgx)
 
-#### Aufgabenzeilen, Projektzeilen und Meilensteine
+#### Aufgabenzeilen, Projektzeilen und Meilensteine {#task-rows-project-rows-and-milestones}
 
 Um Zeilen von Aufgaben, Projekten oder Meilensteinen zu stylen, verwenden Sie die folgenden Selektoren:
 
@@ -163,7 +163,7 @@ Zum Beispiel:
 
 **Verwandtes Beispiel**: [Styling rows of project tasks](https://snippet.dhtmlx.com/g5oxrq5v)
 
-#### Bestimmte Zeilen
+#### Bestimmte Zeilen {#particular-rows}
 
 Wenn Sie einer bestimmten Zeile benutzerdefinierte Klassen hinzufügen möchten, können Sie die [grid_row_class](api/template/grid_row_class.md) Vorlage wie folgt verwenden:
 
@@ -187,7 +187,7 @@ gantt.templates.grid_row_class = (startDate, endDate, task) => {
 
 **Verwandtes Beispiel**: [Styling a particular row in the grid](https://snippet.dhtmlx.com/9o8pbq8z)
 
-#### Zeilenhöhe
+#### Zeilenhöhe {#row-height}
 
 Die Höhe der Zeile kann entweder durch die Verwendung der [row_height](api/config/row_height.md) Konfiguration geändert werden:
 
@@ -201,7 +201,7 @@ oder über die [row_height](guides/resizing-rows.md#setting-the-row-height) Eige
 { id: 2, text: "Task #1", start_date: "02-04-2028", duration: 8, row_height: 40 },
 ~~~
 
-Versuchen Sie nicht, die Zeilenhöhe über CSS zu ändern, dies bricht das Layout.
+Versuchen Sie nicht, die Zeilenhöhe über CSS zu ändern, dadurch wird das Layout zerstört.
 
 ### Styling von Zellen/Spalten des Grids {#styling_grid_cells}
 
@@ -229,7 +229,7 @@ Beachten Sie, dass `.gantt_grid_head_cell` und `.gantt_cell` verschiedene Datena
 
 Der Abschnitt "Styling Timeline" wird Sie durch die CSS-Selektoren führen, die Sie anwenden können, um die Standard-Stile der Elemente des [Timeline-Bereichs](guides/time-scale.md) zu ändern.
 
-![timeline](/img/timeline.png)
+![Timeline](/img/timeline.png)
 
 Die allgemeine Struktur des DOM-Elements des Timeline-Bereichs wird unten dargestellt:
 
@@ -259,9 +259,9 @@ Die allgemeine Struktur des DOM-Elements des Timeline-Bereichs wird unten darges
         - div - benutzerdefinierte Ebenen
 ~~~
 
-### Zeitmaßstab
+### Zeitskala {#time-scale}
 
-Das DOM-Element des Zeitmaßstabs hat folgende Struktur:
+Das DOM-Element der Zeitskala hat folgende Struktur:
 
 ~~~js
 - .gantt_task_scale
@@ -269,11 +269,11 @@ Das DOM-Element des Zeitmaßstabs hat folgende Struktur:
         - .gantt_scale_cell
 ~~~
 
-### Zeitmaßstabs-Container {#time_scale_container}
+### Zeitskalen-Container {#time_scale_container}
 
-Der `.gantt_task_scale` Selektor wird verwendet, um benutzerdefiniertes CSS auf den Container des Zeitmaßstabs anzuwenden.
+Der `.gantt_task_scale` Selektor wird verwendet, um benutzerdefiniertes CSS auf den Container der Zeitskala anzuwenden.
 
-Beispielsweise sieht das Ändern der Schriftfarbe und der Umrandungen des Zeitmaßstabs so aus:
+Beispielsweise sieht das Ändern der Schriftfarbe und der Umrandungen der Zeitskala so aus:
 
 ~~~css
 .gantt_grid_scale, .gantt_task_scale {
@@ -293,9 +293,9 @@ Beispielsweise sieht das Ändern der Schriftfarbe und der Umrandungen des Zeitma
 
 ### Zeitskalen {#time_scales}
 
-Der Selektor `.gantt_scale_line` wird verwendet, um die gesamte Zeitachse zu färben. Um eine bestimmte Zeitstufe nach ihrer Reihenfolge anzusprechen, verwenden Sie einfach den Selektor `.gantt_scale_line:nth-child(n)`.
+Der Selektor `.gantt_scale_line` wird verwendet, um die gesamte Zeitskala zu färben. Um eine bestimmte Zeitskala nach ihrer Reihenfolge anzusprechen, verwenden Sie einfach den Selektor `.gantt_scale_line:nth-child(n)`.
 
-Ein Beispiel zur Festlegung der Hintergrundfarbe der Zeitachse:
+Ein Beispiel zur Festlegung der Hintergrundfarbe der Zeitskala:
 
 ~~~css
 .gantt_scale_line:nth-child(1) {
@@ -310,9 +310,9 @@ Ein Beispiel zur Festlegung der Hintergrundfarbe der Zeitachse:
 
 **Verwandtes Beispiel**: [Background color of the time scale](https://snippet.dhtmlx.com/jl1k7kxr)
 
-Standardmäßig gibt es keine CSS-Klassen, um Zeitstufen nach Einheiten zu adressieren, aber Sie können solche Klassen über die Vorlage [scale_row_class](api/template/scale_row_class.md) hinzufügen.
+Standardmäßig gibt es keine CSS-Klassen, um Zeitskalen nach Einheiten zu adressieren, aber Sie können solche Klassen über die Vorlage [scale_row_class](api/template/scale_row_class.md) hinzufügen.
 
-Beispiel zum Festlegen unterschiedlicher Stile für die **Monats-, Wochen- und Tages-Skalen** finden Sie unten:
+Ein Beispiel zum Festlegen unterschiedlicher Stile für die **Monats-, Wochen- und Tages-Skalen** finden Sie unten:
 
 ~~~css
 <style>
@@ -337,9 +337,9 @@ gantt.templates.scale_row_class = (scaleConfig) => `${scaleConfig.unit}_scale`;
 
 **Verwandtes Beispiel**: [Styling different time scales](https://snippet.dhtmlx.com/g6ogfvvb)
 
-### Zellen der Zeitachse {#timescale_cells}
+### Zellen der Zeitskala {#timescale_cells}
 
-Sie können den Zellen der Zeitachse eigene Stile hinzufügen, indem Sie den Selektor `.gantt_scale_cell` verwenden.
+Sie können den Zellen der Zeitskala eigene Stile hinzufügen, indem Sie den Selektor `.gantt_scale_cell` verwenden.
 Beispielsweise können Sie die Schriftfarbe und die Umrandungen der Zellen ändern:
 
 ~~~css
@@ -351,7 +351,7 @@ Beispielsweise können Sie die Schriftfarbe und die Umrandungen der Zellen ände
 
 **Verwandtes Beispiel**: [Styling text and borders of the scale cells](https://snippet.dhtmlx.com/dcfo1yek)
 
-Um bestimmte Daten zu färben, verwenden Sie die CSS-Eigenschaft des [gantt.config.scales](api/config/scales.md) Objekts, wie unten gezeigt:
+Um in der Zeitskala [bestimmte Daten zu färben](guides/configuring-time-scale.md#styling), verwenden Sie die **css**-Eigenschaft des [gantt.config.scales](api/config/scales.md)-Objekts, wie unten gezeigt:
 
 ~~~js
 gantt.config.scales = [
@@ -377,7 +377,7 @@ gantt.config.scales = [
 
 Wenn Sie die gesamte Spalte färben müssen, verwenden Sie die **timeline_cell_class** Vorlage, wie unten beschrieben.
 
-### Datenbereich
+### Datenbereich {#data-area}
 
 Das DOM-Element des Datenbereichs hat folgende Struktur:
 
@@ -405,7 +405,7 @@ Das DOM-Element des Datenbereichs hat folgende Struktur:
 
 ### Aufgabe {#task}
 
-#### Aufgabenbalken
+#### Aufgabenbalken {#task-bar}
 
 Um das Aussehen des Aufgabenbalkens zu ändern, sollten Sie einen benutzerdefinierten Stil im Selektor `.gantt_task_line` deklarieren.
 
@@ -425,7 +425,7 @@ Um die Farbe der Aufgabenbalken zu ändern, müssen Sie die folgenden zwei Schri
 
 ~~~css
 .gantt_task_line {
-    border-color: rgba(0, 0, 0, 0.25); /* Schwarze Farbe mit 25% Transparenz/Alpha */
+    border-color: rgba(0, 0, 0, 0.25); /* Schwarze Farbe mit 25% Alpha/Deckkraft */
 }
 
 .gantt_task_line .gantt_task_progress {
@@ -445,9 +445,9 @@ Um die Farbe der Aufgabenbalken zu ändern, müssen Sie die folgenden zwei Schri
 }
 ~~~
 
-Sie finden ein Beispiel für das Anwenden einer gemeinsamen Rahmen- und Fortschrittfarbe auf die Aufgabenbalken mit unterschiedlichen Farben im Artikel [Task Coloring](guides/colouring-tasks.md#redefiningthetaskstemplate).
+Sie finden ein Beispiel für das Anwenden einer gemeinsamen Rahmen- und Fortschrittsfarbe auf die Aufgabenbalken mit unterschiedlichen Farben im Artikel [Task Coloring](guides/colouring-tasks.md#redefiningthetaskstemplate).
 
-Um Zeilen von [Aufgaben](guides/task-types.md#regular-tasks), [Projekten](guides/task-types.md#project-tasks) oder [Meilensteinen](guides/task-types.md#milestones) zu färben, müssen Sie benutzerdefiniertes CSS zur entsprechenden Klassen-Selektor hinzufügen:
+Um Zeilen von [Aufgaben](guides/task-types.md#regular-tasks), [Projekten](guides/task-types.md#project-tasks) oder [Meilensteinen](guides/task-types.md#milestones) zu färben, müssen Sie benutzerdefiniertes CSS zum entsprechenden Klassen-Selektor hinzufügen:
 
 - `.gantt_task_line.gantt_bar_task`
 - `.gantt_task_line.gantt_bar_project`
@@ -475,19 +475,19 @@ Aufgaben eines [benutzerdefinierten Typs](guides/task-types.md#creating-a-custom
 
 Der Aufgabenbalken erhält die CSS-Klasse `.gantt_task_line.gantt_bar_custom_type`.
 
-#### Geteilte Aufgaben (Split tasks)
+#### Split-Aufgaben {#split-tasks}
 
-[Split tasks](guides/split-tasks.md) sind als Unteraufgaben eines übergeordneten Elements definiert, und der hellgrüne Balken im Hintergrund ist der Balken dieses übergeordneten Elements mit zusätzlichen angewendeten Stilen.
+[Split-Aufgaben](guides/split-tasks.md) sind als Unteraufgaben eines übergeordneten Elements definiert, und der hellgrüne Balken im Hintergrund ist der Balken dieses übergeordneten Elements mit zusätzlichen angewendeten Stilen.
 
 ![](/img/split_parent_css.png)
 
 **Verwandtes Beispiel**: [Expand and collapse split tasks](https://docs.dhtmlx.com/gantt/samples/04_customization/21_open_split_task.html)
 
-Wenn Sie das Beispiel öffnen und „Task #2“ erweitern, sehen Sie einen grünen Balken des zusammengefassten Elements „Task #2“.
+Wenn Sie [das Beispiel](https://docs.dhtmlx.com/gantt/samples/04_customization/21_open_split_task.html) öffnen und „Task #2“ erweitern, sehen Sie einen grünen Balken des Zusammenfassungs-Elements „Task #2“.
 
 Wenn Split-Aufgaben in einer einzigen Zeile angezeigt werden, wird dieser grüne Balken immer noch an derselben Position gerendert, jedoch mit modifizierten Opacity- und Z-Index-Werten.
 
-Sie können ihn auf dieselbe Weise stylen, wie Sie es auch bei allen Balken im [Timeline]-Bereich tun können, und ihn vollständig mit dem folgenden CSS ausblenden:
+Sie können ihn auf dieselbe Weise stylen, wie Sie es auch bei allen Balken in der [Timeline](guides/css-overview.md#styling-timeline) tun können, und ihn vollständig mit dem folgenden CSS ausblenden:
 
 ~~~css
 .gantt_task_line.gantt_split_parent {
@@ -497,11 +497,11 @@ Sie können ihn auf dieselbe Weise stylen, wie Sie es auch bei allen Balken im [
 
 Wenn Sie nur eine einzige Split-Aufgabe haben, wird das Zusammenfassungs-Element (`type: "project"`) unsichtbar, da es vollständig von der Split-Aufgabe überdeckt wird. Falls es keine Split-Unteraufgaben gibt, hat das Zusammenfassungs-Element ein Standarddatum und eine Standarddauer.
 
-#### Fortschrittsbalken
+#### Fortschrittsbalken {#progress-bar}
 
 Die folgenden Selektoren können verwendet werden, um den Fortschrittsbalken zu färben:
 
-- `.gantt_task_progress` – zum Ändern der Farbe der Fortschrittsanzeige;
+- `.gantt_task_progress` – zum Ändern der Füllfarbe des Fortschrittsbalkens;
 - `.gantt_task_progress_drag` – zum Stylen des Griffs zum Ziehen des Fortschrittsbalkens.
 
 Sie können das Aussehen der Aufgaben- und Fortschrittsbalken durch Anwendung von CSS-Regeln wie folgt ändern:
@@ -528,7 +528,7 @@ Sie können das Aussehen der Aufgaben- und Fortschrittsbalken durch Anwendung vo
 }
 ~~~
 
-- ein Beispiel zur Stilgebung von Projekt-(Zusammenfassungs) Balken:
+- ein Beispiel zur Stilgebung von Projekt-(Zusammenfassungs-)Balken:
 
 ~~~css
 /* project */
@@ -556,7 +556,7 @@ Sie können das Aussehen der Aufgaben- und Fortschrittsbalken durch Anwendung vo
 
 **Verwandtes Beispiel**: [Background, foreground, and progress colors. Styling Project and Milestone bars.](https://snippet.dhtmlx.com/f2rmc1oc)
 
-#### Benutzerdefinierte Farbe für bestimmte Aufgabenbalken
+#### Benutzerdefinierte Farbe für bestimmte Aufgabenbalken {#custom-color-for-particular-task-bars}
 
 Wenn Sie eine Farbe für bestimmte Aufgabenbalken festlegen möchten, müssen Sie ihnen eine benutzerdefinierte Klasse über das [gantt.templates.task_class](api/template/task_class.md) Template zuweisen:
 
@@ -586,7 +586,7 @@ und diese benutzerdefinierte Klasse im Selektor verwenden:
 
 **Verwandtes Beispiel**: [Styling particular task bars](https://snippet.dhtmlx.com/yyoe31vo)
 
-#### Hervorhebung von Bereichen innerhalb des Aufgabenbalkens
+#### Hervorhebung von Bereichen innerhalb des Aufgabenbalkens {#highlighting-area-inside-the-task-bar}
 
 Wenn Sie einige Bereiche innerhalb des Aufgabenbalkens hervorheben möchten, müssen Sie zusätzliche Elemente in den Balken über das [gantt.templates.task_text](api/template/task_text.md) Template einfügen:
 
@@ -638,7 +638,7 @@ Die Struktur des DOM-Elements der Verknüpfung ist unten angegeben:
 - .gantt_link_arrow.gantt_link_arrow_left
 ~~~
 
-Hier ist ein Beispiel, wie Sie die Elemente der Abhängigkeitsverbindungen färben können:
+Hier ist ein Beispiel, wie Sie die Elemente der Abhängigkeitsverknüpfungen färben können:
 
 ~~~css
 .gantt_line_wrapper div {
@@ -657,7 +657,7 @@ Hier ist ein Beispiel, wie Sie die Elemente der Abhängigkeitsverbindungen färb
 
 **Verwandtes Beispiel**: [Styling links](https://snippet.dhtmlx.com/unlr4jbw)
 
-Die Dicke der Verbindungs-Linie wird über die Konfiguration [gantt.config.link_line_width](api/config/link_line_width.md) festgelegt.
+Die Dicke der Verknüpfungslinie wird über die Konfiguration [gantt.config.link_line_width](api/config/link_line_width.md) festgelegt.
 
 ### Resizer {#resizer}
 
@@ -687,7 +687,7 @@ Ein Beispiel zum Deaktivieren des Resizers des Enddatums:
 
 **Verwandtes Beispiel**: [Disabling resizer of the end date](https://snippet.dhtmlx.com/9gtsg4s8)
 
-### Verknüpfungssteuerung {#link_control}
+### Verknüpfungs-Steuerelement {#link_control}
 
 Die folgenden Selektoren können verwendet werden, um Stile auf das Element des runden Griffs am Anfang (Ende) der Aufgabe anzuwenden:
 
@@ -695,9 +695,9 @@ Die folgenden Selektoren können verwendet werden, um Stile auf das Element des 
 - `.gantt_link_control.task_start_date .gantt_link_point`
 - `.gantt_link_control.task_end_date .gantt_link_point`
 
-### Hintergrund-Raster {#background_grid}
+### Hintergrund-Grid {#background_grid}
 
-Die Struktur des DOM-Elements des Hintergrund-Rasters sieht wie folgt aus:
+Die Struktur des DOM-Elements des Hintergrund-Grids sieht wie folgt aus:
 
 ~~~js
 - .gantt_data_area
@@ -707,7 +707,7 @@ Die Struktur des DOM-Elements des Hintergrund-Rasters sieht wie folgt aus:
             - .gantt_task_cell
 ~~~
 
-#### Hintergrundzeilen:
+#### Hintergrundzeilen: {#background-rows}
 
 Um die Standardstil-Einstellungen der Hintergrundzeilen zu ändern, müssen Sie dem Selektor `.gantt_task_row` einen benutzerdefinierten Stil hinzufügen. Zum Beispiel:
 
@@ -736,7 +736,7 @@ Sie können einfach benutzerdefinierte Farben für die ausgewählte Zeile festle
 
 **Verwandtes Beispiel**: [Styling selected row](https://snippet.dhtmlx.com/y393xnmv)
 
-#### Hintergrundzellen
+#### Hintergrundzellen {#background-cells}
 
 Um die Standardeinstellungen der Hintergrundzellen zu ändern, sollten Sie einen benutzerdefinierten Stil im Selektor `.gantt_task_cell` festlegen.
 
@@ -889,7 +889,7 @@ und CSS anwenden:
 }
 ~~~
 
-Um die Histogramm-Linie zu färben, können Sie benutzerdefinierte CSS auf die folgenden Klassen-Selektoren anwenden:
+Um die Histogramm-Linie zu färben, können Sie benutzerdefiniertes CSS auf die folgenden Klassen-Selektoren anwenden:
 
 - `.gantt_histogram_hor_bar`
 - `.gantt_histogram_vert_bar`
@@ -922,7 +922,7 @@ Die allgemeine Struktur des DOM-Elements des Ressourcen-Diagramms:
 
 Der oberste Selektor ist `.resourceTimeline_cell`.
 
-Beispiel für Style der Beschriftungen des Ressourcen-Diagramms:
+Ein Beispiel für den Stil der Beschriftungen des Ressourcen-Diagramms:
 
 ~~~css
 .gantt_resource_marker div {

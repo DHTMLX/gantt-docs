@@ -5,14 +5,15 @@ sidebar_label: "Arbeitszeitberechnung"
 
 # Arbeitszeitberechnung
 
+
 Standardmäßig berechnet dhtmlxGantt die Aufgaben-Dauer in Kalenderzeit. Es wird angenommen, dass die endgültige Dauer der Aufgaben Wochenenden und Feiertage einschließen kann.
 
 :::note
-Lesen Sie den Artikel [Task end date display & Inclusive end dates](guides/loading.md#taskenddatedisplayampinclusiveenddates), um das Format des Enddatums einer Aufgabe zu erfahren.
+Lesen Sie den Artikel [Anzeige des Aufgabenenddatums & inklusive Enddaten](guides/loading.md#taskenddatedisplayampinclusiveenddates), um das Format des Enddatums einer Aufgabe zu erfahren.
 :::
 
 
-## Aktivierung der Arbeitszeitberechnung
+## Aktivierung der Arbeitszeitberechnung {#enabling-work-time-calculation}
 
 Um die Berechnung der Aufgaben-Dauer in Arbeitszeit zu ermöglichen, verwenden Sie die [work_time](api/config/work_time.md) Option:
 
@@ -27,7 +28,7 @@ gantt.init("gantt_here");
 Bitte beachten Sie, dass die [skip_off_time](api/config/skip_off_time.md) Konfigurationsoption nur in der PRO-Version verfügbar ist.
 
 
-[Duration includes only working days](https://docs.dhtmlx.com/gantt/samples/09_worktime/02_working_days.html)
+[Dauer umfasst nur Arbeitstage](https://docs.dhtmlx.com/gantt/samples/09_worktime/02_working_days.html)
 
 
 :::note
@@ -38,7 +39,7 @@ duration_unit = "hour", wird die Dauer in den Arbeitsstunden berechnet).
 ![calculating_different_time](/img/calculating_different_time.png)
 
 
-## Task-Dauer im Dezimalformat {#taskdurationindecimalformat}
+## Aufgabendauer im Dezimalformat {#taskdurationindecimalformat}
 
 :::info
 Diese Funktionalität ist nur in der PRO-Edition verfügbar.
@@ -50,17 +51,16 @@ Ab Version v6.3 ermöglicht dhtmlxGantt das Spezifizieren der Aufgaben-Dauer im 
 
 Wichtiger Punkt: Intern speichert Gantt die Dauer von Aufgaben immer als Ganzzahlen. 
 
-Während das bereitgestellte Modul das Parsen der Aufgaben-Dauer aus dem vom Benutzer eingegebenen Format in das in Gantt gespeicherte Format ermöglicht 
-(beispielsweise wird statt eingegebener "1.5 hours" die Anzahl der Minuten - `90` - gespeichert). Darüber hinaus können die gespeicherten Werte in ein lesbares Format zurück konvertiert werden (von `12` Stunden zu "0.5 Tage").
+Das bereitgestellte Modul ermöglicht es hingegen, die Aufgaben-Dauer aus dem vom Benutzer eingegebenen Format in das in Gantt gespeicherte Format zu parsen (beispielsweise wird statt eingegebener "1.5 hours" die Anzahl der Minuten - `90` - gespeichert). Darüber hinaus können die gespeicherten Werte in ein lesbares Format zurück konvertiert werden (von `12` Stunden zu "0.5 days").
 
 ![decimal_duration](/img/decimal_duration.png)
 
 :::note
-Die Dauer von Aufgaben kann als Bruchteil einer Stunde, eines Tages oder jeder anderen vom [duration_unit](api/config/duration_unit.md) konfigurierten Einheit dargestellt werden, mit Ausnahme von Minuten.
+Die Dauer von Aufgaben kann als Bruchteil einer Stunde, eines Tages oder jeder anderen von der Konfiguration [duration_unit](api/config/duration_unit.md) unterstützten Einheit dargestellt werden, mit Ausnahme von Minuten.
 :::
 
 
-### Implementierung des Dezimalformats
+### Implementierung des Dezimalformats {#implementing-decimal-format}
 
 Um die Anzeige der Aufgaben-Dauer im Dezimalformat bereitzustellen, folgen Sie der untenstehenden Logik:
 
@@ -73,13 +73,14 @@ gantt.config.duration_unit = "minute"; /*!*/
 
 Beachten Sie, dass Sie Aufgabendauern in einer kleineren Einheit speichern müssen als die Einheiten der Werte, die im Dezimalformat angezeigt werden. Einfach ausgedrückt:
 
-    - wenn Sie möchten, dass ein Benutzer Dauern als Bruchteil einer Stunde angeben kann (z.B. "0.5 hours"), setzen Sie [duration_unit](api/config/duration_unit.md) auf minute
+
+    - wenn Sie möchten, dass ein Benutzer Dauern als Bruchteil einer Stunde angeben kann (z.B. "0.5 hours"), setzen Sie [duration_unit](api/config/duration_unit.md) auf minute 
 
 
     - Wenn Sie möchten, dass ein Benutzer Dauern als Bruchteil eines Tages angeben kann, setzen Sie [duration_unit](api/config/duration_unit.md) auf hour. In diesem Fall kann der Benutzer die Dauer der Aufgabe als "0.5 day" eingeben, aber "0.5 hour" wird auf 1 Stunde aufgerundet, da die Dauer in ganzzahligen Stunden gespeichert wird.
 
 :::note
-Standardmäßig werden Aufgaben-Daten an den Zeitmaßstab angepasst. Wenn Sie einen Zeitmaßstab in Tagen haben, möchten Sie ihn möglicherweise deaktivieren, um eine Aufgabe innerhalb eines Tages auf unterschiedliche Stunden ziehen zu können. 
+Standardmäßig werden Aufgaben-Daten an der Zeitskala ausgerichtet. Wenn Sie eine Zeitskala in Tagen haben, möchten Sie diese Ausrichtung möglicherweise deaktivieren, um eine Aufgabe innerhalb eines Tages auf unterschiedliche Stunden ziehen zu können. 
 
 Um dieses Drag-and-Drop zu aktivieren, müssen Sie [round_dnd_dates](api/config/round_dnd_dates.md) deaktivieren und einen passenden Wert für [time_step](api/config/time_step.md) festlegen.
 :::
@@ -126,7 +127,7 @@ gantt.config.columns = [
 ];
 ~~~
 
-- fügen Sie das *formatter*-Objekt der Lightbox-Sektion hinzu, indem Sie die **formatter**-Eigenschaft für die **time**-Steuerung setzen:
+- fügen Sie das *formatter*-Objekt der Lightbox-Sektion hinzu, indem Sie die **formatter**-Eigenschaft für das **time**-Control setzen:
 
 ~~~js
 gantt.config.lightbox.sections = [
@@ -163,7 +164,7 @@ Wenn Sie bereits Gantt mit Aufgaben-Dauern in Minuten, Stunden oder einer andere
 
 ## Globale Einstellungen {#global-settings}
 
-### Arbeitszeit festlegen
+### Arbeitszeit festlegen {#setting-the-working-time}
 
 Die Standard-Arbeitszeit ist folgende:
 
@@ -172,30 +173,30 @@ Die Standard-Arbeitszeit ist folgende:
 
 Um die Standard-Arbeitszeit zu ändern, verwenden Sie die Methode [setWorkTime](api/method/setworktime.md):
 
-~~~js title="Festlegen einer benutzerdefinierten Arbeitszeit"
+~~~js title="Setting a custom working time"
 // ändert die Arbeitszeit der Arbeitstage
 gantt.setWorkTime({ hours: ["9:00-18:00"] });
 
-// macht jeden Freitag freier Tag
+// macht jeden Freitag zu einem freien Tag
 gantt.setWorkTime({ day: 5, hours: false });
 
 // ändert die Arbeitszeit für Freitage und Samstage
 gantt.setWorkTime({ day: 5, hours: ["8:00-12:00"] });
 gantt.setWorkTime({ day: 6, hours: ["8:00-12:00"] });
 
-// macht ein bestimmtes Datum einen Arbeitstag
+// macht ein bestimmtes Datum zu einem Arbeitstag 
 gantt.setWorkTime({ date: new Date(2025, 2, 31) });
 
-// macht ein bestimmtes Datum einen freien Tag
+// macht ein bestimmtes Datum zu einem freien Tag
 gantt.setWorkTime({ date: new Date(2025, 0, 1), hours: false });
 ~~~
 
-**Related sample**: [Custom working days and time](https://docs.dhtmlx.com/gantt/samples/09_worktime/04_custom_workday_duration.html)
+**Verwandtes Beispiel**: [Benutzerdefinierte Arbeitstage und Arbeitszeit](https://docs.dhtmlx.com/gantt/samples/09_worktime/04_custom_workday_duration.html)
 
 
-### Arbeitszeit für Nachtschicht festlegen
+### Arbeitszeit für Nachtschicht festlegen {#setting-working-time-hours-for-the-night-shift}
 
-Die Arbeitszeiteinstellungen für das **hours**-Attribut des Konfigurationsobjekts der [setWorkTime](api/method/setworktime.md)-Methode sollten von der geringeren in die größere Zeitspanne angegeben werden, das heißt in aufsteigender Reihenfolge. Falls die Zeiteinstellungen in absteigender Reihenfolge vorliegen, werden Teile davon ignoriert. Im untenstehenden Beispiel würden die Zeitintervalle nach `18:00` ignoriert:
+Die Arbeitszeiteinstellungen für das **hours**-Attribut des Konfigurationsobjekts der [setWorkTime](api/method/setworktime.md)-Methode sollten vom früheren zum späteren Intervall angegeben werden, das heißt in aufsteigender Reihenfolge. Falls die Zeiteinstellungen in absteigender Reihenfolge vorliegen, werden Teile davon ignoriert. Im untenstehenden Beispiel werden die Zeitintervalle nach `18:00` ignoriert:
 
 ~~~js
 // die untenstehenden Einstellungen sind falsch 
@@ -216,7 +217,7 @@ gantt.setWorkTime({ day: 6, hours: ["00:00-04:00", "05:00-06:00"] });
 ~~~
 
 
-### Konfiguration der Arbeitszeitregeln
+### Konfiguration der Arbeitszeitregeln {#configuring-working-time-rules}
 
 Es besteht die Möglichkeit, verschiedene Arbeitszeitregeln für unterschiedliche Zeiträume über das Attribut **customWeeks** der [setWorkTime](api/method/setworktime.md)-Methode zu konfigurieren. Beispielsweise können Sie die Standard-Arbeitszeit für Wintermonate ändern:
 
@@ -234,12 +235,12 @@ gantt.setWorkTime({
 });
 ~~~
 
-Um die Arbeitszeit nicht nur von Stunde zu Stunde (z.B. "8:00-12:00") zu spezifizieren, sondern auch Minuten einzuschließen (z.B. "8:15-12:45"), setzen Sie die Konfiguration duration_unit auf *"minute"*.
+Um die Arbeitszeit nicht nur von Stunde zu Stunde (z.B. "8:00-12:00") zu spezifizieren, sondern auch Minuten einzuschließen (z.B. "8:15-12:45"), setzen Sie die Konfiguration [duration_unit](api/config/duration_unit.md) auf *"minute"*.
 
-~~~js title="Festlegen einer benutzerdefinierten Arbeitszeit bis zu Minuten"
+~~~js title="Setting a custom working time up to minutes"
 gantt.config.duration_unit = "minute";
 
-// setzt die Arbeitszeit bis zu Minuten
+// legt die Arbeitszeit minutengenau fest
 gantt.setWorkTime({ hours: ["8:15-12:45"] });
 ~~~
 
@@ -252,21 +253,20 @@ gantt.setWorkTime({ hours: [9, 18] });
 :::
 
 
-### Überschreiben einer Arbeitszeitregel
+### Überschreiben einer Arbeitszeitregel {#re-writing-a-working-time-rule} 
 
-Hinweis: Bei jedem nächsten Aufruf der Methode für dasselbe Datum wird die vorherige Arbeitszeit-Regel überschrieben. Wenn Sie also eine Regel zurücksetzen möchten, rufen Sie die [setWorkTime](api/method/setworktime.md) Methode mit einer anderen Konfiguration auf: 
+Hinweis: Jeder weitere Aufruf der Methode für dasselbe Datum überschreibt die vorherige Arbeitszeit-Regel. Wenn Sie also eine Regel zurücksetzen möchten, rufen Sie die [setWorkTime](api/method/setworktime.md) Methode mit einer anderen Konfiguration auf: 
 
 ~~~js
 gantt.setWorkTime({ hours: ["8:00-12:00"] });
 gantt.setWorkTime({ hours: ["13:00-17:00"] });
-// das Ergebnis der obigen Befehle ist die Arbeitszeit 13:00-17:00
-// und nicht eine Mischung aus beiden Befehlen
+//das Ergebnis der obigen Befehle ist die Arbeitszeit 13:00-17:00
+//und nicht eine Mischung aus beiden Befehlen
 ~~~
 
+### Festlegen benutzerdefinierter Arbeitstage / arbeitsfreier Tage {#setting-custom-working-daysdays-off}
 
-### Festlegen benutzerdefinierter Arbeitszeiten / arbeitsfreier Tage
-
-Beachten Sie, dass es nicht möglich ist, Arbeitszeiteinstellungen anzuwenden, die keine Arbeitsstunden enthalten. Zum Beispiel wie folgt:
+Beachten Sie, dass es nicht möglich ist, Arbeitszeiteinstellungen anzuwenden, die keine Arbeitstage bzw. Arbeitsstunden enthalten. Zum Beispiel wie folgt:
 
 ~~~js
 gantt.setWorkTime({ day: 0, hours: [] });
@@ -278,7 +278,7 @@ gantt.setWorkTime({ day: 5, hours: [] });
 gantt.setWorkTime({ day: 6, hours: [] });
 ~~~
 
-Infolgedessen wird Gantt das Anwenden der Methode auf einen der Arbeitstage ignorieren, und es werden dennoch Arbeitsstunden enthalten sein. 
+Infolgedessen wird Gantt das Anwenden der Methode auf einen der Arbeitstage ignorieren, und dieser wird weiterhin Arbeitsstunden enthalten. 
 
 Wenn Sie versuchen würden, die nächste Arbeitszeit oder Dauer von einem Datum aus zu berechnen, gäbe es weder solch ein Datum noch eine Dauer.
 Das bedeutet, dass das Festlegen eines solchen Kalenders keinen Sinn ergibt. Selbst wenn Sie bestimmte Daten mit Arbeitsstunden festlegen, würde es nicht korrekt funktionieren, da Gantt Daten nur innerhalb eines Datumsbereichs mit Arbeitsstunden berechnen kann. Versuche, Daten außerhalb des Bereichs zu berechnen, würden das Fehlen des Datums und verschiedene Fehler verursachen. 
@@ -310,7 +310,7 @@ gantt.setWorkTime({
 });
 ~~~
 
-**Related sample** [Using `customWeeks` to make all days in the calendar days-off](https://snippet.dhtmlx.com/i0o74zg7)
+**Verwandtes Beispiel** [Verwendung von `customWeeks`, um alle Tage im Kalender zu arbeitsfreien Tagen zu machen](https://snippet.dhtmlx.com/i0o74zg7)
 
 
 ### Arbeitszeit zurücksetzen {#unsetting-the-working-time}
@@ -325,7 +325,7 @@ gantt.unsetWorkTime({ hours: ["8:00-12:00"] });
 ~~~
 
 
-### Arbeitszeit prüfen
+### Arbeitszeit prüfen {#checking-the-working-time}
 
 Um zu prüfen, ob ein angegebenes Datum Arbeitszeit ist, verwenden Sie die [isWorkTime](api/method/isworktime.md)-Methode:
 
@@ -341,10 +341,10 @@ gantt.isWorkTime(new Date(2025, 2, 15, 8, 0), "hour"); // -> false  /*!*/
 ~~~
 
 
-**Related sample**: [Correct task position on drag](https://docs.dhtmlx.com/gantt/samples/09_worktime/05_adjust_to_worktime.html)
+**Verwandtes Beispiel**: [Korrekte Aufgabenposition beim Ziehen](https://docs.dhtmlx.com/gantt/samples/09_worktime/05_adjust_to_worktime.html)
 
 
-### Arbeitszeit abrufen
+### Arbeitszeit abrufen {#getting-the-working-time}
 
 Um die Arbeitsstunden des angegebenen Datums zu erhalten, verwenden Sie die Methode [getWorkHours](api/method/getworkhours.md):
 
@@ -359,13 +359,13 @@ gantt.getClosestWorkTime(new Date(2025, 3, 30));
 ~~~
 
 
-### Wiederholung der spezifischen Arbeitszeit
+### Wiederholung der spezifischen Arbeitszeit {#repeating-the-specific-working-time}
 
 Sie müssen häufig eine Arbeitszeit festlegen, die sich nur an bestimmten Tagen wiederholt (z. B. der letzte Freitag eines Monats ist ein kurzer Tag, der 25. Dezember ist ein Feiertag), aber über die gesamte Projektdauer hinweg.
 
-Die aktuelle Version von dhtmlxGantt bietet keine Konfigurationen zur Festlegung dieses Typs von Arbeitszeit.
+Die aktuelle Version von dhtmlxGantt bietet keine Konfigurationen zur Festlegung dieses Typs von Arbeitszeit. 
 
-Die Bibliothek erlaubt Ihnen lediglich:
+Die Bibliothek erlaubt Ihnen lediglich: 
 
 - die Arbeitszeit für einen Wochentag festzulegen (Montag, Dienstag, ...)
 - die Arbeitszeit für ein bestimmtes Datum festzulegen (4. Juni 2025)
@@ -411,9 +411,8 @@ while (currentDate <= projectEnd) {
 }
 ~~~
 
-**Related sample** [Using `customWeeks` to make all days in the calendar days-off](https://snippet.dhtmlx.com/i0o74zg7)
 
-### Die Nicht-Arbeitszeiten einfärben
+### Die Nicht-Arbeitszeiten einfärben {#coloring-the-day-off-times}
 
 Um die Nicht-Arbeitszeiten im Diagrammbereich zu färben, verwenden Sie die [timeline_cell_class](api/template/timeline_cell_class.md) Vorlage:
 
@@ -422,12 +421,14 @@ gantt.templates.timeline_cell_class = (task, date) =>
     !gantt.isWorkTime({ task, date }) ? "week_end" : "";
 ~~~
 
+
 **Verwandtes Beispiel**: [Custom working days and time](https://docs.dhtmlx.com/gantt/samples/09_worktime/04_custom_workday_duration.html)
 
-Weitere Informationen finden Sie im Artikel [Highlighting Time Slots](guides/highlighting-time-slots.md).
+
+Weitere Informationen finden Sie im Artikel [Zeitfenster hervorheben](guides/highlighting-time-slots.md).
 
 :::note
-Um die Nicht-Arbeitszeit auszublenden, verwenden Sie die im Artikel beschriebenen Techniken - [Hiding Time Units in the Scale](guides/custom-scale.md).
+Um die Nicht-Arbeitszeit auszublenden, verwenden Sie die Technik, die im folgenden Artikel beschrieben ist: [Ausblenden von Zeiteinheiten in der Skala](guides/custom-scale.md).
 :::
 
 
@@ -436,7 +437,7 @@ Um die Nicht-Arbeitszeit auszublenden, verwenden Sie die im Artikel beschriebene
 Zusätzlich zu den globalen Arbeitszeiteinstellungen ermöglicht Gantt das Erstellen mehrerer Arbeitszeitkalender. Sie können sie einzelnen Aufgaben oder Aufgaben-Gruppen zuweisen.
 
 
-### Einen Arbeitskalender erstellen
+### Einen Arbeitskalender erstellen {#creating-a-working-calendar}
 
 Eine neue Kalenderinstanz kann mit der [createCalendar](api/method/createcalendar.md) Methode erstellt werden.
 
@@ -454,12 +455,12 @@ const calendar = gantt.createCalendar();
 const newCalendar = gantt.createCalendar(calendar);
 ~~~
 
-Das Kalenderobjekt ist zunächst von Gantt getrennt und wirkt erst, wenn Sie es in Gantt hinzufügen.
+Das Kalenderobjekt ist zunächst von Gantt getrennt und wirkt erst, wenn Sie es zu Gantt hinzufügen.
 
 
-### Einen Arbeitskalender in Gantt hinzufügen
+### Einen Arbeitskalender zu Gantt hinzufügen {#adding-a-working-calendar-into-gantt}
 
-Nachdem Sie einen Kalender erstellt haben, müssen Sie ihn mit der Hilfe der [addCalendar](api/method/addcalendar.md) Methode in Gantt hinzufügen. Wieder gibt es zwei Möglichkeiten:
+Nachdem Sie einen Kalender erstellt haben, müssen Sie ihn mithilfe der [addCalendar](api/method/addcalendar.md) Methode zu Gantt hinzufügen. Wieder gibt es zwei Möglichkeiten:
 
 - Eine vorhandene Kalenderkonfiguration hinzufügen 
 
@@ -467,7 +468,7 @@ Nachdem Sie einen Kalender erstellt haben, müssen Sie ihn mit der Hilfe der [ad
 const calendarId = gantt.addCalendar(calendar);
 ~~~
 
-- Eine neue Kalend-Konfiguration festlegen, die die Kalender-ID und das **worktime**-Objekt mit Arbeits- und Öffnungszeiten enthält:
+- Eine neue Kalender-Konfiguration festlegen, die die Kalender-ID und das **worktime**-Objekt mit Arbeitstagen und -stunden enthält:
 
 ~~~js
 const calendarId = gantt.addCalendar({
@@ -484,7 +485,7 @@ Sie können diese Option auch zum Erstellen eines Kalenders verwenden.
 :::
 
 
-### Verschiedene Arbeitszeiten für verschiedene Zeiträume {#rules_for_periods}
+### Verschiedene Arbeitszeiten für verschiedene Zeiträume festlegen {#rules_for_periods}
 
 Ab Version 7.1 besteht die Möglichkeit, innerhalb eines Kalenders unterschiedliche Arbeitszeitregeln für verschiedene Zeiträume festzulegen. Beispielsweise können Sie beim Hinzufügen eines Kalenders zu Gantt einen separaten Zeitplan für die Wintermonate anwenden. Dafür verwenden Sie die **customWeeks**-Eigenschaft der [addCalendar](api/method/addcalendar.md) Methode:
 
@@ -510,7 +511,7 @@ const calendarId = gantt.addCalendar({
 **Verwandtes Beispiel**: [Different worktimes for different time periods](https://docs.dhtmlx.com/gantt/samples/09_worktime/12_calendar_ranges.html)
 
 
-### Verschiedene Arbeitszeiten festlegen
+### Arbeitszeiten ändern {#changing-working-hours}
 
 Sie können die Arbeitszeit für einzelne Tage des entsprechenden Kalenders über die [setWorkTime()](api/method/setworktime.md) Methode ändern:
 
@@ -526,9 +527,9 @@ calendar.setWorkTime({ date: new Date(2025, 0, 1), hours: ["8:00-12:00"] });
 Sie können Objekte von Arbeitskalendern abrufen, um später damit zu arbeiten. Es gibt mehrere verfügbare Optionen, die unten beschrieben sind.
 
 
-#### Globalen Gantt-Kalender abrufen
+#### Globalen Gantt-Kalender abrufen {#getting-the-global-gantt-calendar}
 
-Um das Objekt des globalen Gantt-Kalenders mit der [getCalendar](api/method/getcalendar.md) Methode zu erhalten:
+Das Objekt des globalen Gantt-Kalenders erhalten Sie mit der [getCalendar](api/method/getcalendar.md) Methode:
 
 ~~~js
 const calendar = gantt.getCalendar(id);
@@ -542,10 +543,10 @@ Die Standardkalenderinstanz (globale Einstellungen) kann über die vordefinierte
 const globalSettings = gantt.getCalendar("global");
 ~~~
 
-Dieser Kalender wird von den [work time methods](guides/working-time.md#global-settings) verwendet, wenn kein anderer Kalender angegeben ist. Er wird standardmäßig Aufgaben zugewiesen.
+Dieser Kalender wird von den [Arbeitszeitmethoden](guides/working-time.md#global-settings) verwendet, wenn kein anderer Kalender angegeben ist. Er wird standardmäßig Aufgaben zugewiesen.
 
 
-#### Den aktuellen Kalender einer Aufgabe abrufen
+#### Den aktuellen Kalender einer Aufgabe abrufen {#getting-the-current-calendar-of-a-task}
 
 Um das Objekt eines Arbeitskalenders zu erhalten, der einer bestimmten Aufgabe zugewiesen ist, verwenden Sie die [getTaskCalendar](api/method/gettaskcalendar.md) Methode. Sie müssen das Aufgabenobjekt an die Methode übergeben:
 
@@ -565,9 +566,11 @@ if (calendar.isWorkTime(date)) {
 Wenn die Arbeitszeit in der Gantt-Konfiguration deaktiviert ist, wird die Methode einen 24/7-Arbeitskalender zurückgeben.
 
 
-### Globale Methoden zum Zugriff auf Kalender verwenden
+### Globale Methoden zum Zugriff auf Kalender verwenden {#using-global-methods-to-access-calendars}
 
-Die [work time methods](guides/working-time.md#global-settings) des Gantt-Objekts können verwendet werden, um die Zeitdauer einer bestimmten Aufgabe zu berechnen, ohne ihren Kalender manuell zu verwenden. In diesem Fall nehmen die Methoden ein Objekt-Argument, bei dem das zugehörige "task"-Objekt als eine der Eigenschaften übergeben wird.
+Die [Arbeitszeitmethoden](guides/working-time.md#global-settings) des Gantt-Objekts können verwendet werden, um die Zeitdauer einer bestimmten Aufgabe zu berechnen, ohne manuell auf ihren Kalender zuzugreifen. 
+
+In diesem Fall nehmen die Methoden ein Objekt-Argument, bei dem das zugehörige "task"-Objekt als eine der Eigenschaften übergeben wird.
 
 
 - [**gantt.isWorkTime**](api/method/isworktime.md)
@@ -615,7 +618,7 @@ const closestTime = gantt.getClosestWorkTime({ date: date, task: task });
 ~~~
 
 
-### Alle Gantt-Kalender abrufen
+### Alle Gantt-Kalender abrufen {#getting-all-gantt-calendars}
 
 Um alle in Gantt hinzugefügten Kalender abzurufen (sowohl der globale als auch die, die einzelnen Aufgaben zugewiesen sind), verwenden Sie die Methode [getCalendars](api/method/getcalendars.md):
 
@@ -623,10 +626,10 @@ Um alle in Gantt hinzugefügten Kalender abzurufen (sowohl der globale als auch 
 const calendars = gantt.getCalendars();
 ~~~
 
-Die Methode gibt ein Array von [Calendar interface](api/other/calendar.md) Objekten zurück.
+Die Methode gibt ein Array von Objekten des [Kalender-Interfaces](api/other/calendar.md) zurück.
 
 
-### Kalender löschen
+### Kalender löschen {#deleting-calendars}
 
 Falls Sie einen Kalender nicht mehr benötigen, können Sie ihn einfach über die Methode [deleteCalendar](api/method/deletecalendar.md) entfernen.
 Sie müssen der Methode die Kalender-ID übergeben:
@@ -646,9 +649,9 @@ gantt.deleteCalendar("custom");
 ~~~
 
 
-## Kalender einem Task zuweisen {#assigningcalendartotask}
+## Kalender einer Aufgabe zuweisen {#assigningcalendartotask}
 
-Um einem Task einen Arbeitskalender zuzuweisen, müssen Sie die Kalender-ID und das **worktime**-Objekt mit Arbeits- und Öffnungszeiten festlegen:
+Um einer Aufgabe einen Arbeitskalender zuzuweisen, müssen Sie die Kalender-ID und das **worktime**-Objekt mit Arbeitstagen und -stunden festlegen:
 
 ~~~js
 gantt.addCalendar({
@@ -660,7 +663,7 @@ gantt.addCalendar({
 });
 ~~~
 
-und anschließend die Kalender-ID als Wert des Attributs **"calendar_id"** im Task-Objekt festlegen:
+und anschließend die Kalender-ID als Wert des Attributs **"calendar_id"** im Aufgabenobjekt festlegen:
 
 ~~~js
 {
@@ -669,7 +672,7 @@ und anschließend die Kalender-ID als Wert des Attributs **"calendar_id"** im Ta
 }
 ~~~
 
-Sie können den Namen der dem Task zuweisenden Kalenderbindung-Eigenschaft über die [calendar_property](api/config/calendar_property.md) Konfigurationsoption ändern:
+Sie können den Namen der Aufgabeneigenschaft, die für die Bindung eines Kalenders an eine Aufgabe zuständig ist, über die [calendar_property](api/config/calendar_property.md) Konfigurationsoption ändern:
 
 ~~~js
 gantt.config.calendar_property = "property_name";
@@ -689,13 +692,13 @@ Es ist auch möglich, bestimmten Aufgaben, die spezielle Ressourcen (Personen, G
 
 Beispielsweise können Sie einzelnen Aufgaben je nach dem Benutzer, dem eine Aufgabe zugewiesen wird, separate Kalender zuweisen. Die Reihenfolge Ihrer Schritte wird wie folgt aussehen:
 
-- Definieren Sie die Eigenschaft eines Aufgabenobjekts, die eine Ressourcen-ID speichert, über das [resource_property]-Konfigurationsattribut. Im folgenden Beispiel speichert die Eigenschaft mit dem Namen **user** die IDs der Benutzer:
+- Definieren Sie die Eigenschaft eines Aufgabenobjekts, die eine Ressourcen-ID speichert, über das [resource_property](api/config/resource_property.md)-Konfigurationsattribut. Im folgenden Beispiel speichert die Eigenschaft mit dem Namen **user** die IDs der Benutzer:
 
 ~~~js
 gantt.config.resource_property = "user";
 ~~~
 
-- Verwenden Sie die Konfigurationsoption [resource_calendars], um den gewünschten Kalender für jeden Benutzer hinzuzufügen und Kalender zu einem einzigen Objekt zusammenzufassen.
+- Verwenden Sie die Konfigurationsoption [resource_calendars](api/config/resource_calendars.md), um den gewünschten Kalender für jeden Benutzer hinzuzufügen und Kalender zu einem einzigen Objekt zusammenzufassen.
 
 ~~~js
 gantt.config.resource_calendars = {
@@ -717,9 +720,9 @@ gantt.config.resource_calendars = {
 };
 ~~~
 
-Das Objekt enthält eine Menge von *Key:Value*-Paaren, wobei der Schlüssel die ID der Ressource ist und der Wert die IDs der durch die [addCalendar]-Methode zurückgegebenen Kalender entspricht.
+Das Objekt enthält eine Menge von *key:value*-Paaren, wobei der Schlüssel die ID der Ressource ist und der Wert den IDs der durch die [addCalendar](api/method/addcalendar.md)-Methode zurückgegebenen Kalender entspricht.
 
-- Geben Sie das **user**-Attribut in Task-Konfigurationsobjekten an. Als Wert dieses Attributs verwenden Sie den Schlüssel des notwendigen Kalenders aus dem Objekt, das in der Konfigurationsoption **resource_calendars** definiert ist:
+- Geben Sie das **user**-Attribut in den Konfigurationsobjekten der Aufgaben an. Als Wert dieses Attributs verwenden Sie den Schlüssel des notwendigen Kalenders aus dem Objekt, das in der Konfigurationsoption **resource_calendars** definiert ist:
 
 ~~~js
 { id: 1, user: 1, text: "Project #2", start_date: "01-04-2025", duration: 5 },
@@ -744,7 +747,7 @@ Beachten Sie, dass, wenn eine Aufgabe sowohl einen benutzerdefinierten Kalender 
 Seit v7.0 ist es möglich, mehrere Kalender zu einem Kalender zusammenzuführen. 
 
 
-Beispielsweise möchten Sie zwei oder mehr Ressourcen mit unterschiedlichen Arbeitskalendern derselben Aufgabe zuweisen. Die Arbeitszeiten der ersten reichen von 9:00 bis 15:00, während die Arbeitszeit eines anderen von 12:00 bis 17:00 geht. Durch deren Zusammenführung erhalten Sie einen Kalender mit Arbeitszeiten von 12:00 bis 15:00.
+Beispielsweise möchten Sie zwei oder mehr Ressourcen mit unterschiedlichen Arbeitskalendern derselben Aufgabe zuweisen. Die Arbeitszeiten der ersten reichen von 9:00 bis 15:00, während die Arbeitszeit der anderen von 12:00 bis 17:00 geht. Durch deren Zusammenführung erhalten Sie einen Kalender mit Arbeitszeiten von 12:00 bis 15:00.
 
 Wenn Sie die Konfiguration [dynamic_resource_calendars](api/config/dynamic_resource_calendars.md) auf true setzen, wird diese Funktion automatisch aktiviert: 
 
@@ -756,7 +759,7 @@ gantt.config.dynamic_resource_calendars = true;
 **Verwandtes Beispiel**: [Merge work Calendars of different resources](https://docs.dhtmlx.com/gantt/samples/09_worktime/10_merge_calendars.html)
 
 
-Sie können Kalender auch manuell zusammenführen mit der Hilfe der [mergeCalendars](api/method/mergecalendars.md) Methode:
+Sie können Kalender aber auch manuell mithilfe der [mergeCalendars](api/method/mergecalendars.md) Methode zusammenführen:
 
 ~~~js
 const johnCalendarId = gantt.addCalendar({
@@ -779,7 +782,7 @@ const joinedCalendar = gantt.mergeCalendars(
 );
 ~~~
 
-Lernen Sie die Logik, wie das Zusammenführen von Arbeitszeiten im [mergeCalendars()](api/method/mergecalendars.md) Artikel durchgeführt wird.
+Die Logik, nach der Arbeitszeiten zusammengeführt werden, wird im Artikel [mergeCalendars()](api/method/mergecalendars.md) erläutert.
 
 
 ## Kalender dem Projekt zuweisen {#assigning-calendar-to-project}
@@ -788,31 +791,31 @@ Lernen Sie die Logik, wie das Zusammenführen von Arbeitszeiten im [mergeCalenda
 Diese Funktionalität ist nur in der PRO-Edition verfügbar.
 :::
 
-Es gibt die Möglichkeit, einen Arbeitskalender nicht nur für eine bestimmte Aufgabe oder Ressource festzulegen, sondern für ein ganzes Projekt, sodass Aufgaben denselben Kalender verwenden können, dem ihr übergeordnetes Projekt zugewiesen ist.
+Es gibt die Möglichkeit, einen Arbeitskalender nicht nur für eine bestimmte Aufgabe oder Ressource festzulegen, sondern für ein ganzes Projekt, sodass Aufgaben denselben Kalender erben können, der ihrem übergeordneten Projekt zugewiesen ist.
 
 Die Logik der Vererbung eines Kalenders durch eine Aufgabe ist folgende:
 
 - Wenn einem Unterprojekt mit Aufgaben ein Kalender zugewiesen wird, verwenden alle seine Aufgaben diesen Kalender. 
 - Wenn einer Aufgabe ein persönlicher Kalender zugewiesen ist, verwendet sie ihren Kalender und nicht den Kalender ihres übergeordneten Projekts.
 
-Um diese Funktionalität zu aktivieren, setzen Sie die Konfigurationsoption [inherit_calendar] auf true. Standardmäßig ist diese Option deaktiviert.
+Um diese Funktionalität zu aktivieren, setzen Sie die Konfigurationsoption [inherit_calendar](api/config/inherit_calendar.md) auf *true*. Standardmäßig ist diese Option deaktiviert.
 
 ~~~js
 gantt.config.inherit_calendar = true;
 ~~~
 
-- Wenn *true*, verwenden Aufgaben, denen kein Kalender zugewiesen ist, den Kalender, der ihrem zusammenfassenden Elternteil zugewiesen ist (welcher wiederum den Kalender seines Elternteils erben kann).
+- Wenn *true*, verwenden Aufgaben, denen kein Kalender zugewiesen ist, den Kalender, der ihrer übergeordneten Sammelaufgabe zugewiesen ist (die wiederum den Kalender ihrer eigenen übergeordneten Aufgabe erben kann).
 - Wenn *false*, verwenden Aufgaben ohne Kalender den globalen Kalender.
 
 Im folgenden Beispiel erben Aufgaben standardmäßig Kalender von ihren übergeordneten Projekten. Falls eine Aufgabe jedoch einen anderen Kalender zugewiesen hat, wird dieser Kalender stattdessen verwendet. Somit verwenden "Task #2.2" und "Task #3" die "Full week"-Kalender im Gegensatz zu ihren übergeordneten Projekten:
 
-![Working calendar for project](/img/working_calendar_project.png)
+![Arbeitskalender für Projekt](/img/working_calendar_project.png)
 
 
 **Verwandtes Beispiel**: [Project level calendars](https://docs.dhtmlx.com/gantt/samples/09_worktime/08_project_calendars.html)
 
 
-## Kalender dynamisch ändern
+## Kalender dynamisch ändern {#changing-calendar-dynamically}
 
 Seit v7.0 erkennt Gantt Änderungen am Kalender einer Aufgabe und berechnet die Zeiten der Aufgaben automatisch neu.
 
@@ -857,9 +860,8 @@ gantt.batchUpdate(() => {
 
 **Verwandtes Beispiel**: [Toggle working time settings and recalculate the task's end dates](https://snippet.dhtmlx.com/wb8vc82p)
 
-
-## Arbeiten-zeitbasierte Anzeige von Aufgabenbalken in Tag-/Wochenskalen
+## Arbeitszeitbasierte Anzeige von Aufgabenbalken in Tag-/Wochenskalen {#work-time-based-displaying-of-task-bars-in-dayweek-scales}
 
 Seit v9.1 erlaubt Gantt das Festlegen der `projection`-Einstellung in der Konfiguration eines Aufgaben-Objekts. Mit dieser Eigenschaft können Sie die Position und Größe der Aufgabenbalken in den Tag- und Wochen-Skalen basierend auf der **Arbeitszeit** festlegen, statt des Intervalls 00:00-24:00.
 
-Weitere Details zu den Möglichkeiten der **scale projection** finden Sie im entsprechenden Leitfaden [in der zugehörigen Anleitung](guides/configuring-time-scale.md#workhourawaretaskbarsrenderingindayweekscales).
+Eine ausführliche Beschreibung der Möglichkeiten der **scale projection** finden Sie [in der zugehörigen Anleitung](guides/configuring-time-scale.md#workhourawaretaskbarsrenderingindayweekscales).

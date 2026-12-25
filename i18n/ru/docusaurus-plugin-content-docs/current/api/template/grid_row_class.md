@@ -48,7 +48,6 @@ gantt.templates.grid_row_class = function(start, end, task){
 ~~~css
 .gantt_row.odd, .gantt_task_row.odd,
 .gantt_row, .gantt_task_row {
-{
     background: white;
 }
 ~~~

@@ -6,13 +6,13 @@ description: "gantt ajax 模块"
 
 # ajax
 
-### Description
+### Description {#description}
 
 @short: Gantt ajax 模块
 
 @signature: ajax: any
 
-### Example
+### Example {#example}
 
 ~~~jsx
 // 假设响应如下所示
@@ -43,9 +43,7 @@ xhr.post({
 });
 ~~~
 
-### Details
-
-## API 参考
+### API 参考 {#api-reference}
 
 所有方法都接受两种参数传递方式之一:
 
@@ -66,14 +64,14 @@ xhr.post({
 
 - url - 服务器 URL
 - method - 可选，HTTP 请求方法，默认为 "GET"
-- data - 可选，POST 或 PUT 请求中发送的数据，可以是字符串或对象
+- data - 可选，通过 POST 请求发送到服务器端的数据。POST 和 PUT 方法既接受字符串，也接受包含数据的对象
 - async - 可选，是否异步请求，默认为 true
 - callback - 可选，响应接收后调用的函数
 - headers - 可选，包含请求头键值对的对象
 
 或者:
 
-2) 三个参数（**query()** 方法除外，query 只接受一个 *RequestConfig* 对象）:
+2) 三个参数（**query()** 方法除外，query 只接受一个 *RequestConfig* 对象）: 
 
 - url - 服务器 URL
 - data - 可选，POST 请求发送的数据
@@ -81,7 +79,7 @@ xhr.post({
 
 下面列出了 ajax 模块 API 中可用的方法:
 
-#### 回调选项
+#### 回调选项 {#callback-options}
 
 所有方法都支持回调函数和 [promises](#promises) 方式来处理响应。
 
@@ -98,7 +96,7 @@ gantt.ajax.post({
 });
 ~~~
 
-出于兼容性考虑，回调函数接收的结果格式稍有不同:
+由于历史原因，回调选项接收的值格式略有不同：
 
 ~~~js
 gantt.ajax.post({ 
@@ -115,9 +113,9 @@ gantt.ajax.post({
 ~~~
 
 
-#### query
+#### query {#query}
 
-通用请求发送方法。可在参数中指定任意 HTTP 方法。
+通用请求发送方法。允许发送任意类型的请求（只需在参数中指定所需的请求）
 
 ~~~js
 gantt.ajax.query({ 
@@ -132,7 +130,7 @@ gantt.ajax.query({
 
 ~~~
 
-#### get
+#### get {#get}
 
 发送 GET 请求。
 
@@ -148,7 +146,7 @@ gantt.ajax.get({
 });
 ~~~
 
-#### put
+#### put {#put}
 
 发送 PUT 请求。
 
@@ -165,9 +163,9 @@ gantt.ajax.put({
 });
 ~~~
 
-#### del
+#### del {#del}
 
-发送 DELETE 请求。
+发送 DELETE 请求。 
 
 ~~~js
 gantt.ajax.del("server.php", function(){
@@ -181,7 +179,7 @@ gantt.ajax.del({
 });
 ~~~
 
-#### post
+#### post {#post}
 
 发送 POST 请求。
 
@@ -198,7 +196,7 @@ gantt.ajax.post({
 });
 ~~~
 
-## 使用 POST/PUT 方法发送数据
+### 使用 POST/PUT 方法发送数据 {#sending-data-with-postput-methods} 
 
 post 和 put 方法中，data 参数可以传入一个对象而非字符串。当传入对象时，ajax 模块会自动处理序列化。简单对象会被序列化为表单数据格式（&param=value），而嵌套结构则使用 JSON.stringify() 序列化。
 
@@ -224,22 +222,22 @@ var promise = new gantt.Promise(function(resolve, reject) {...});
 
 Promise 对象定义在 Gantt 内部，而非全局。
 
-AJAX 模块返回 promise，因此可以使用 promise 语法替代回调。例如，代替:
+AJAX 模块返回 promise，因此可以使用 promise 接口来替代回调。这样，就无需使用：
 
 ~~~js
 gantt.ajax.post(url, params, callback);
 ~~~
 
-可以写成:
+例如，发送 POST 请求时，可以使用以下写法：
 
 ~~~js
 gantt.ajax.post(url, params).then(function(){…});
 ~~~
 
-回调和 promise 可以同时使用。
+回调和 promise 可以同时使用。 
 
-下面示例演示同时发送多个请求，完成后重新加载数据:
-
+下面示例演示同时发送多个请求，完成后重新加载数据: 
+ 
 ~~~js 
 gantt.Promise.all([
       gantt.ajax.post({url: "api/task", data: task1}),
@@ -251,5 +249,5 @@ gantt.Promise.all([
 });
 ~~~
 
-### Change log
+### Change log {#change-log}
 - 版本 4.0 新增

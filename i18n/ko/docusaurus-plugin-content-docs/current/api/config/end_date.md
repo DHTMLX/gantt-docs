@@ -41,7 +41,7 @@ gantt.attachEvent("onLightboxSave", function(id, task, is_new){
  const scaleEnd = gantt.config.end_date;
 
  // if the task is out of the range
- if(scaleStart > taskEnd || scaleEnd  taskEnd || scaleEnd < taskStart ){
+ if(scaleStart > taskEnd || scaleEnd < taskStart ){
     gantt.message({
       type:"warning", 
       text:"Warning! The task is outside the date range!",

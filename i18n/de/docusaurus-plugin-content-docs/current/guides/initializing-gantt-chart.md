@@ -1,15 +1,15 @@
 ---
-title: "dhtmlxGantt in Plain JS/HTML"
+title: "dhtmlxGantt in reinem JS/HTML"
 sidebar_label: "Schnellstart"
 ---
 
 import { FrameworkIcon } from '@site/src/components/FrameworkIcon';
 
-# dhtmlxGantt in einfachem JS/HTML
+# dhtmlxGantt in reinem JS/HTML
 
 Wenn Sie eine Anwendung mit dhtmlxGantt entwickeln, besteht der erste Schritt darin, das Gantt-Diagramm auf der Seite zu initialisieren bzw. einfach gesagt anzuzeigen.
 
-Diese Anleitung beschreibt die Initialisierung von dhtmlxGantt in reinem JS/HTML. Sie können auch die Anleitungen zur Integration mit Frontend-Frameworks prüfen:
+Diese Anleitung beschreibt die Initialisierung von dhtmlxGantt in reinem JS/HTML. Sie können auch die Anleitungen zur Integration mit Frontend-Frameworks ansehen:
 
 
 <table>
@@ -21,18 +21,22 @@ Diese Anleitung beschreibt die Initialisierung von dhtmlxGantt in reinem JS/HTML
   <td><FrameworkIcon name="vue" className="framework-icon" /></td>
   </tr>
   <tr>
-  <td>[Angular](integrations/angular/js-gantt-angular.md)</td>
+  <td>[Angular](integrations/angular/quick-start.md)</td>
   <td>[React](integrations/react/js-gantt-react.md)</td>
   <td>[Svelte](integrations/svelte/howtostart-svelte.md)</td>
-  <td>[Vue.js](integrations/vue/js-gantt-vue.md)</td>
+  <td>[Vue.js](integrations/vue/quick-start.md)</td>
   </tr>
   </tbody>
 </table>
 
+:::tip KI-gestützte Entwicklung
+Wenn Sie einen KI-Coding-Assistenten verwenden, kann ihm der [DHTMLX JS Gantt Agent Skill](integrations/ai-tools/agent-skills.md#available-skills) helfen, korrekte Integrationsmuster zu befolgen und häufige Fehler zu vermeiden. Für eine API-Referenz in Echtzeit binden Sie den [DHTMLX MCP-Server](integrations/ai-tools/mcp-server.md) an.
+:::
 
-## Erstellung eines grundlegenden Gantt-Diagramms
 
-Um ein grundlegendes Gantt-Diagramm auf der Seite anzuzeigen, folgen Sie 3 Schritten: 
+## Erstellung eines grundlegenden Gantt-Diagramms {#creating-basic-gantt-chart}
+
+Um ein grundlegendes Gantt-Diagramm auf der Seite anzuzeigen, führen Sie 3 Schritte aus: 
 
 1. Binden Sie die [dhtmlxGantt-Code-Dateien](guides/initializing-gantt-chart.md#how-to-add-gantt-source-files-into-a-project) auf der Seite ein.
 2. Erstellen Sie einen DIV-Container auf der Seite.
@@ -63,14 +67,14 @@ Um ein grundlegendes Gantt-Diagramm auf der Seite anzuzeigen, folgen Sie 3 Schri
 
 Sie können Gantt-Code-Dateien je nach Art der von Ihnen erstellten Anwendung auf verschiedene Weisen in Ihr Projekt einbinden:
 
-- [Dateien über das &#60;script&#62>-Tag einbinden](#include-files-via-the-script-tag)
+- [Dateien über das &#60;script&#62;-Tag einbinden](#include-files-via-the-script-tag)
 - [Dateien in ES6/7- und TypeScript-Anwendungen importieren](#moduleimport)
 - [Gantt mit Vite verwenden](#using-gantt-with-vite)
 - [Svelte-Produktionsbuild](#svelte-production-build)
 - [Dateien in eine RequireJS-basierte Anwendung einbinden](#include-files-into-a-requirejs-based-app)
 
 
-## Dateien über das &#60;script&#62>-Tag einbinden {#include-files-via-the-script-tag}
+## Dateien über das &#60;script&#62;-Tag einbinden {#include-files-via-the-script-tag}
 
 Für dhtmlxGantt müssen auf der Seite zwei Code-Dateien eingebunden werden:
 
@@ -82,11 +86,11 @@ Für dhtmlxGantt müssen auf der Seite zwei Code-Dateien eingebunden werden:
 <link href="codebase/dhtmlxgantt.css" rel="stylesheet">
 ~~~
 
-Lassen Sie sich schnell die Struktur des dhtmlxGantt-Pakets anzeigen, um herauszufinden, wo sich die Dateien befinden. 
+Sehen wir uns kurz die Struktur des dhtmlxGantt-Pakets an, um herauszufinden, wo sich die Dateien befinden. 
 
 Hauptordner und Dateien, die das dhtmlxGantt-Paket bilden, sind:
 
-- <b>sources</b> - die Quellcodedateien der Bibliothek. Die Dateien sind nicht minimiert und gut lesbar. Das Paket ist überwiegend dafür gedacht, Bausteine zu debuggen.
+- <b>sources</b> - die Quellcodedateien der Bibliothek. Die Dateien sind nicht minimiert und gut lesbar. Das Paket ist überwiegend dafür gedacht, Komponenten zu debuggen.
 - <b>samples</b> - die Code-Beispiele
 - <b>codebase</b> - die gepackten Code-Dateien der Bibliothek. Diese Dateien haben eine deutlich geringere Größe und sind für den Einsatz in der Produktion gedacht. <b>In Ihren Apps müssen Sie Dateien aus diesem Ordner verwenden</b>
 
@@ -133,7 +137,7 @@ build: {
 
 ## Dateien in eine RequireJS-basierte Anwendung einbinden {#include-files-into-a-requirejs-based-app}
 
-Um dhtmlxGantt-Dateien in eine RequireJS-basierte Anwendung einzubinden, müssen Sie der untenstehenden Logik folgen, wie im Beispiel gezeigt:
+Um dhtmlxGantt-Dateien in eine RequireJS-basierte Anwendung einzubinden, müssen Sie der Logik folgen, die im folgenden Beispiel gezeigt wird:
 
 ~~~jsx
 requirejs(["codebase/dhtmlxgantt"], (dhx) => {
@@ -155,13 +159,13 @@ requirejs(["codebase/dhtmlxgantt"], (dhx) => {
 });
 ~~~
 
-Die dhtmlxGantt-Bibliothek gibt ein Objekt mit den Feldern `gantt` und `Gantt` zurück (in kommerziellen, Enterprise- oder Ultimate-Versionen) - Die Objekte *gantt* und *Gantt*, wie unten beschrieben, finden Sie [hier](guides/multiple-gantts.md).
+Die dhtmlxGantt-Bibliothek gibt ein Objekt mit den Feldern `gantt` und `Gantt` zurück (in den Commercial-, Enterprise- oder Ultimate-Versionen) - die Objekte *gantt* und *Gantt*, die [hier](guides/multiple-gantts.md) beschrieben sind.
 
 :::note
-Wenn Sie Gantt mit benutzerdefinierten Erweiterungen in RequireJS verwenden, sollten Sie die `shim`-Konfiguration für RequireJS angeben und die Abhängigkeiten der Erweiterungen direkt von Gantt aus festlegen.
+Wenn Sie Gantt mit benutzerdefinierten Erweiterungen in RequireJS verwenden, sollten Sie die `shim`-Konfiguration für RequireJS angeben und darin direkt die Abhängigkeit der Erweiterungen von Gantt festlegen.
 :::
 
-Das folgende Beispiel demonstriert, wie eine benutzerdefinierte Erweiterungsdatei *custom_tooltip_plugin.js* korrekt gesetzt werden kann:
+Das folgende Beispiel demonstriert, wie eine benutzerdefinierte Erweiterungsdatei *custom_tooltip_plugin.js* korrekt eingebunden werden kann:
 
 ~~~jsx
 requirejs.config({
@@ -202,14 +206,14 @@ requirejs(["dhtmlxgantt"], (dhx) => {
 });
 ~~~
 
-Überprüfen Sie, dass der Modulname für jede Datei im Paket als *relativer Pfad innerhalb des 'codebase'-Ordners des Pakets* plus *dem Dateinamen* angegeben ist, z. B.:
+Stellen Sie sicher, dass der Modulname für jede Datei im Paket als *relativer Pfad innerhalb des 'codebase'-Ordners des Pakets* plus *dem Dateinamen* angegeben ist, z. B.:
 
 **Kernbibliothek:**
 
 - "dhtmlxgantt": "./vendor/dhtmlxgantt/dhtmlxgantt"
 
 
-## Vollbildmodus
+## Vollbildmodus {#full-screen-mode}
 
 Um ein Gantt-Diagramm im Vollbildmodus in verschiedenen Browsern korrekt anzuzeigen, definieren Sie den folgenden Stil auf der Seite:
 
@@ -223,3 +227,4 @@ Um ein Gantt-Diagramm im Vollbildmodus in verschiedenen Browsern korrekt anzuzei
     }
 </style>
 ~~~
+

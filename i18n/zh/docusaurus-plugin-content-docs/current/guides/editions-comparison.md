@@ -73,7 +73,7 @@ PRO 版包含 Community 版的所有功能，并且还包含其他有用的特�
   <td style="text-align:center;">✔️</td>
   </tr>
   <tr>
-  <td>[将日历分配给项目](guides/working-time.md#assigningcalendartoproject)</td>
+  <td>[将日历分配给项目](guides/working-time.md#assigning-calendar-to-project)</td>
   <td style="text-align:center;">❌</td>
   <td style="text-align:center;">✔️</td>
   </tr>
@@ -354,3 +354,26 @@ PRO 版包含 Community 版的所有功能，并且还包含其他有用的特�
   </tr>
   </tbody>
 </table>
+
+## React、Vue 和 Angular 包装器 {#wrappers}
+
+Community 版包装器采用 MIT 许可。评估版构建包含 PRO 版功能，供试用。
+
+| 框架 | Community 版 | PRO 版 | 公开试用版 |
+| --- | --- | --- | --- |
+| React | `@dhtmlx/react-gantt-community` | `@dhx/react-gantt` | `@dhtmlx/trial-react-gantt` |
+| Vue | `@dhtmlx/vue-gantt-community` | `@dhx/vue-gantt` | `@dhtmlx/trial-vue-gantt` |
+| Angular | `@dhtmlx/angular-gantt-community` | `@dhx/angular-gantt` | `@dhtmlx/trial-angular-gantt` |
+
+| 包装器 API | Community 版 | PRO 版 |
+| --- | --- | --- |
+| 任务、链接、事件和任务筛选 | 支持 | 支持 |
+| 用于 `resources`、`resourceAssignments`、`baselines`、`resourceFilter`、`markers` 和 `groupTasks` 的 props 和输入 | 不可用 | 支持 |
+| React 钩子和 Vue 组合式函数 `useResourceAssignments`、`useEffortDriven`、`useWBS` 和 `useTaskForm` | 不可用 | 支持 |
+| React 的 `useUndoRedo`，以及 Vue 的 `useGanttActions` 中的 `undo` 和 `redo` 方法 | 不可用 | 支持 |
+| Angular 的 `GanttTaskFormService`，以及全部三个框架中的 `getDefaultTaskFormSections` 辅助函数 | 不可用 | 支持 |
+| 日历以及 React 或 Vue 的 `useWorkTime` | 所有时间都视为工作时间 | 使用工作日历 |
+
+当你提供非空的日历列表，或启用 PRO 版插件（例如 `auto_scheduling`、`critical_path`、`grouping`、`marker`、`multiselect`、`overlay`、`task_form`、`undo` 或 `wbs`）时，Community 版会对每项功能发出一次警告。插件标志无法启用缺失的功能。
+
+React 和 Vue 会忽略 PRO 版 props，当其值不是 `undefined`、`null` 或 `false` 时（包括空数组），对每项功能发出一次警告。Angular 不提供相应的输入，因此模板检查可能会拒绝该绑定。要使用这些功能，请切换到 [PRO 版包装器](guides/installation.md)。

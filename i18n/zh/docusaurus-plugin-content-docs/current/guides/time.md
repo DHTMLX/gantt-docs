@@ -9,14 +9,14 @@ sidebar_label: "时间控制"
 
 ![time_control](/img/time_control.png)
 
-~~~js
-gantt.config.lightbox.sections="["
-    {name:"description", height:70, map_to:"text", type:"textarea", focus:true},
-    {name:"time",        height:72, map_to:"auto", type:"time"} /*!*/
+~~~js {3}
+gantt.config.lightbox.sections = [
+    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    { name: "time",        height: 72, map_to: "auto", type: "time" }
 ];
 ~~~
 
-[时间控制](https://docs.dhtmlx.com/gantt/samples/05_lightbox/07_time.html)
+**相关示例**: [时间控制](https://docs.dhtmlx.com/gantt/samples/05_lightbox/07_time.html)
 
 ## 初始化
 
@@ -24,10 +24,10 @@ gantt.config.lightbox.sections="["
 
 1) 在 lightbox 配置中添加一个节：
 
-~~~js
-gantt.config.lightbox.sections="["
-    {name:"description", height:70, map_to:"text", type:"textarea",focus:true},
-    {name:"period",      height:72, map_to:"auto", type:"time"}, /*!*/
+~~~js {3}
+gantt.config.lightbox.sections = [
+    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    { name: "period",      height: 72, map_to: "auto", type: "time" }
 ];
 ~~~
 
@@ -60,11 +60,10 @@ gantt.locale.labels.section_period = "Time period";
 
 要配置 "duration" 或 "time" 节的选择器，请使用 [time_format](api/config/lightbox.md) 属性（参见 [Date Format Specification](guides/date-format.md)）：
 
-**将时间选择器添加到 'Time period' 部分**
-~~~js
+~~~js {3} title="Adding the time selector to the 'Time period' section"
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"time",type:"time", map_to:"auto", time_format:["%d","%m","%Y","%H:%i"]}/*!*/
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "time", type: "time", map_to: "auto", time_format: ["%d","%m","%Y","%H:%i"] }
 ];
 ~~~
 
@@ -77,17 +76,17 @@ gantt.config.lightbox.sections = [
 
 你可以仅改变这些成员在数组中的顺序和数量，但不能改变数据呈现格式。
 
- 例如，可以将格式改为：
+例如，可以将格式改为：
 
 ~~~js
 // time goes first
-time_format:["%H:%i", "%m", "%d", "%Y"] 
+time_format: ["%H:%i", "%m", "%d", "%Y"] 
 // month goes first
-time_format:["%m","%d", "%Y", "%H:%i"]
+time_format: ["%m","%d", "%Y", "%H:%i"]
 // the year selector is removed
-time_format:["%H:%i", "%m", "%d"]
+time_format: ["%H:%i", "%m", "%d"]
 // incorrect
-time_format:["%H:%i", "%M", "%d", "%Y"] // "%m" 被改为 "%M"
+time_format: ["%H:%i", "%M", "%d", "%Y"] // "%m" 被改为 "%M"
 ~~~
 
 ## 映射到自定义开始/结束日期时间属性 {#mapping}
@@ -100,16 +99,16 @@ time_format:["%H:%i", "%M", "%d", "%Y"] // "%m" 被改为 "%M"
 
 要将控件映射到自定义日期属性（而不是 'start_date', 'end_date'），请使用 **map_to** 属性的对象表示法：
 
-~~~js
+~~~js {4,5}
 gantt.config.lightbox.sections = [
-    {name: "description", height: 72, type: "textarea", map_to:"text", focus: true},
-    {name: "time",           height: 72, type: "duration", map_to:"auto"},
-    {name: "deadline",    height: 72, type: "time", /*!*/
-     map_to:{start_date:"planned_start",end_date:"planned_end"}} /*!*/
+    { name: "description", height: 72, type: "textarea", map_to: "text", focus: true },
+    { name: "time",        height: 72, type: "duration", map_to: "auto" },
+    { name: "deadline",    height: 72, type: "time",
+     map_to: { start_date: "planned_start", end_date: "planned_end" } }
 ];
 ~~~
 
-[Displaying deadlines](https://docs.dhtmlx.com/gantt/samples/04_customization/14_deadline.html)
+**相关示例**: [显示截止日期](https://docs.dhtmlx.com/gantt/samples/04_customization/14_deadline.html)
 
 作为对象，**map_to** 具有 3 个属性：
 
@@ -125,10 +124,10 @@ gantt.config.lightbox.sections = [
 
 在为 lightbox 配置该节时，指定 **type:"time_optional"** 和 **button: true** 即可切换该节的可见性：
 
-~~~js
+~~~js {3}
 gantt.config.lightbox.sections = [
-  {name: "description", height: 70, map_to: "text", type: "textarea", focus: true},
-  {name: "time", map_to: "auto", button: true, type: "time_optional"} /*!*/
+  { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+  { name: "time", map_to: "auto", button: true, type: "time_optional" }
 ];
 ~~~
 
@@ -159,4 +158,4 @@ gantt.getTask(1);
 
 如果你需要让任务处于未排程状态，这一功能会很有帮助。请查看相关示例：
 
-**相关示例** [未排程的任务](https://snippet.dhtmlx.com/5/81f51a96d)
+**相关示例**: [未排程的任务](https://snippet.dhtmlx.com/5/81f51a96d)

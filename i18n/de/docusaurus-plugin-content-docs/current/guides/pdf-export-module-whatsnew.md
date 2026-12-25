@@ -6,6 +6,25 @@ sidebar_label: "PDF/PNG/Excel-Modul"
 Neuigkeiten im PDF-Export-Modul
 ===============================
 
+## 0.9.0 {#090}
+
+Version 0.9.0 ändert mehrere Standardwerte. Lesen Sie vor dem Update [Migration des PDF/PNG/Excel-Moduls](guides/pdf-export-module-migration.md#08---09).
+
+- **Inkompatible Änderung**: Import und Export für MS Project und Primavera P6 werden standardmäßig nicht mehr an den Online-Exportdienst gesendet. Um ihn weiterhin zu verwenden, legen Sie `MSP_SERVICE_ENDPOINT=https://export.dhtmlx.com/msproject` fest, oder geben Sie die Adresse Ihres eigenen MS-Project-Exportmoduls an
+- Die Render-Timeouts hängen nicht mehr von der Anfrage ab. Wenn sie nicht gesetzt sind, beträgt `PAGE_RENDER_TIMEOUT` bei jeder Installation 5 Minuten und `PROTOCOL_TIMEOUT` 10 Minuten. Legen Sie `0` fest, um ein Timeout zu deaktivieren
+- Beschränkungen für den PDF- und PNG-Export hinzugefügt (Variablen `EXPORT_MAX_*`). Ein Export mit zu vielen Aufgaben, Links, Grid-Spalten, PDF-Seiten oder PNG-Ausschnitten schlägt mit einem Fehler fehl. Eine angeforderte Breite oder Höhe und ein einzelnes PNG-Bild, die größer als die Größenbeschränkung sind (standardmäßig 10000 px), werden auf diesen Wert gekürzt
+- `EXPORT_MAX_QUEUE` hat jetzt den Standardwert `100`, wenn die Variable nicht gesetzt ist. Wenn die Warteschlange voll ist, erhalten neue Exportanfragen HTTP `503`
+- Skripte und Inline-Event-Handler in exportierten Inhalten werden nicht mehr ausgeführt
+- Verbesserte HTML-Bereinigung beim Gantt-Export nach PDF und PNG. Grid-Zellen erlauben mehr Formatierungs-Markup
+- Verbesserte Validierung der Scheduler-Parameter `mode` und `zoom` sowie der Download-Pfade gespeicherter Exporte. Links zu früher gespeicherten Exporten funktionieren weiterhin
+- Der Excel-Export und -Import von Gantt zeigt dieselbe Timeout-Meldung wie der PDF- und PNG-Export von Gantt
+- Behebung des Problems, dass beim Excel-Export und -Import das Timeout einer früheren Anfrage verwendet wurde
+- Behebung des Problems, dass von Spalten-Templates zurückgegebene Zahlen beim Excel-Export leer waren. Sie werden als Text geschrieben
+- Behebung des Problems, dass das Layout von rechts nach links (RTL) beim PDF- und PNG-Export von Scheduler nicht angewendet wurde
+- Behebung des iCal-Exports von Event-Feldern mit Sonderzeichen und des Werts `TZID=undefined`
+- Abhängigkeitspakete aktualisiert
+- Seit 0.8.2 enthalten, aber bisher nicht angekündigt: Blockieren externer Ressourcen auf privaten, Loopback-, Link-Local- und Cloud-Metadaten-Adressen; Chrome-Sandbox mit automatischem Fallback; längere IDs gespeicherter Exporte; das Datenvolume `docker-compose` unter `FILES_ROOT`; eine Behebung eines Speicherlecks unter Last
+
 ## 0.8.4
 
 - Behebung des Scheduler-PDF-Exports mit Wasserzeichen, bei dem die Seite etwa doppelt so hoch wie der Scheduler war und darunter ein leerer Bereich blieb

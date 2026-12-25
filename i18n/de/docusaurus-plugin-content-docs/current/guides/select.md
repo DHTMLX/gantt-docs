@@ -9,22 +9,22 @@ Eine Dropdown-Liste.
 
 ![select_control](/img/select_control.png)
 
-~~~js
+~~~js {3-7}
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea", focus:true},
-    {name:"priority", height:22, map_to:"priority", type:"select", options: [ /*!*/
-        {key:1, label: "High"},                                               /*!*/
-        {key:2, label: "Normal"},                                             /*!*/
-        {key:3, label: "Low"}                                                 /*!*/
-     ]},                                                                      /*!*/
-    {name:"time", height:72, type:"duration", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "priority", height: 22, map_to: "priority", type: "select", options: [
+        { key: 1, label: "High" },
+        { key: 2, label: "Normal" },
+        { key: 3, label: "Low" }
+    ] },
+    { name: "time", height: 72, type: "duration", map_to: "auto" }
 ];
 
 gantt.locale.labels.section_priority = "Priority";
 ~~~
 
 
-[Auswahlliste](https://docs.dhtmlx.com/gantt/samples/05_lightbox/12_select.html)
+**Verwandtes Beispiel**: [Auswahlliste](https://docs.dhtmlx.com/gantt/samples/05_lightbox/12_select.html)
 
 
 ## Initialization
@@ -33,17 +33,17 @@ Um die **select**-Steuerung zum Lightbox hinzuzufügen, befolgen Sie diese Schri
 
 1) Fügen Sie der Lightbox-Konfiguration einen Abschnitt hinzu:
 
-~~~js
+~~~js {9}
 var opts = [
-    {key:1, label: "High"},                                            
-    {key:2, label: "Normal"},                                         
-    {key:3, label: "Low"}                                            
+    { key: 1, label: "High" },
+    { key: 2, label: "Normal" },
+    { key: 3, label: "Low" }
 ];
 
 gantt.config.lightbox.sections = [
-    {name:"description", height:38, map_to:"text", type:"textarea",focus:true},
-    {name:"priority", height:22, map_to:"priority",type:"select",options:opts},      /*!*/                                                                 
-    {name:"time", height:72, type:"duration", map_to:"auto"}
+    { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
+    { name: "priority", height: 22, map_to: "priority", type: "select", options: opts },
+    { name: "time", height: 72, type: "duration", map_to: "auto" }
 ];
 ~~~
 
@@ -52,10 +52,8 @@ gantt.config.lightbox.sections = [
 ~~~js
 gantt.locale.labels.section_priority = "Priority";
 ~~~
-  
-  
 
-[Auswahlliste](https://docs.dhtmlx.com/gantt/samples/05_lightbox/12_select.html)
+**Verwandtes Beispiel**: [Auswahlliste](https://docs.dhtmlx.com/gantt/samples/05_lightbox/12_select.html)
 
 
 ## Eigenschaften
@@ -80,12 +78,12 @@ Im Allgemeinen gilt: Um Werte für die **select**-Steuerung festzulegen, verwend
 
 ~~~js
 gantt.config.lightbox.sections = [
-    { name:"priority",height:22, map_to:"priority",type:"select",
-      options: [ 
-        {key:1, label: "High"},                                               
-        {key:2, label: "Normal"},                                             
-        {key:3, label: "Low"}                                                
-    ]}                                                                    
+    { name: "priority", height: 22, map_to: "priority", type: "select",
+      options: [
+        { key: 1, label: "High" },
+        { key: 2, label: "Normal" },
+        { key: 3, label: "Low" }
+    ] }
 ];
 ~~~
 
@@ -99,14 +97,14 @@ Elemente im [options](api/config/lightbox.md)-Parameter haben 2 Pflicht-Eigensch
 
 Um die Steuerung vom Server aus zu befüllen, setzen Sie die [options](api/config/lightbox.md)-Option auf den Wert, der von der [serverList](api/method/serverlist.md) Methode zurückgegeben wird:
 
-~~~js
+~~~js {4,6}
 gantt.config.lightbox.sections = [
-    {name:"description", ...},
-    { name:"priority",map_to:"priority",type:"select",
-        options:gantt.serverList("priority")}, /*!*/
-    {name:"category", map_to:"category", type:"select", 
-        options:gantt.serverList("category")}, /*!*/
-    {name:"time", ...}
+    { name: "description", ... },
+    { name: "priority", map_to: "priority", type: "select",
+        options: gantt.serverList("priority") },
+    { name: "category", map_to: "category", type: "select",
+        options: gantt.serverList("category") },
+    { name: "time", ... }
 ];
 gantt.init("gantt_here");
 gantt.load("/data");
@@ -114,7 +112,7 @@ gantt.load("/data");
 
 Die Ausgabe der URL **/data** ist Folgendes:
 
-~~~js
+~~~js {11}
 {
   "tasks":[
     {"id":1,"text":"Project #2","start_date":"01-04-2020","duration":18,"parent":0},
@@ -125,7 +123,7 @@ Die Ausgabe der URL **/data** ist Folgendes:
     {"id":1,"source":1,"target":2,"type":"1"},
     {"id":2,"source":2,"target":3,"type":"0"}
   ],
-  "collections": { /*!*/
+  "collections": {
     "priority":[
         {"value":"1","label":"Low"},
         {"value":"2","label":"Medium"},

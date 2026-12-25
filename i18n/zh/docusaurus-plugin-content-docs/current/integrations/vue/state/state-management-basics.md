@@ -6,6 +6,8 @@ description: "为 Vue Gantt 选择一个数据所有权模型、连接保存回�
 
 # 数据绑定与 Vue Gantt 的状态管理
 
+Community 版支持任务和链接数据。示例中的资源、分配和基线集合需要 PRO 版或评估版构建。请参阅 [包装器可用性表](guides/editions-comparison.md#wrappers)。
+
 本指南帮助你选择应用在哪些地方拥有 Gantt 数据，以及如何保持图表编辑的同步。请在每个页面上只选用一个所有权模型并保持一致。
 
 Vue Gantt 支持两种常见模型：

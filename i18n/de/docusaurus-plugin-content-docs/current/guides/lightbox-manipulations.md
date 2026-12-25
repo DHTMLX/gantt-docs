@@ -86,11 +86,11 @@ gantt.attachEvent("onTaskCreated", function(id, task){
 Um einen Abschnitt für bestimmte Ereignisse auszublenden, überschreiben Sie seine **set_value**-Methode wie folgt:
 
 ~~~js
-gantt.form_blocks.textarea.set_value="function(node,value,ev){"
-    node.firstChild.value="value||""";
+gantt.form_blocks.textarea.set_value = function(node,value,ev){
+    node.firstChild.value = value || "";
     var style = ev.some_property?"":"none";
-    node.style.display="style;" // Editor-Bereich
-    node.previousSibling.style.display="style;" // Abschnittskopf
+    node.style.display = style; // Editor-Bereich
+    node.previousSibling.style.display = style; // Abschnittskopf
     gantt.resizeLightbox(); // korrekte Größe der Lightbox
 }
 ~~~

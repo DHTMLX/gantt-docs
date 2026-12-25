@@ -15,7 +15,7 @@ description: "인라인 에디터 정의를 포함하는 객체"
 ### Example
 
 ~~~jsx
-gantt.config.editor_types.custom_editor = {// custom editor logic}
+gantt.config.editor_types.custom_editor = {/* custom editor logic */}
 ~~~
 
 ### Details

@@ -6,6 +6,8 @@ description: "概述 React Gantt 中的两种数据绑定模型，以及在集�
 
 # React Gantt 数据绑定与状态管理
 
+Community 版支持任务和链接数据。示例中的资源、分配和基线集合需要 PRO 版或评估版构建。请参阅 [包装器可用性表](guides/editions-comparison.md#wrappers)。
+
 React Gantt 支持 **两种数据绑定模式**：
 
 1. **以 React state 为真相来源（推荐）** - _大多数 React 应用的首选_。
@@ -363,7 +365,7 @@ React 渲染组件但不会在每次更新后维护必须通过 props 回放的 
 - 自动排程或大规模更新频繁发生
 - React 不需要对每一次更新进行实时响应
 - 页面主要以“Gantt 为中心”
-  
+
 React 仍然负责布局、路由和周边 UI，但 Gantt 拥有数据生命周期。
 
 ### 提供初始数据
@@ -375,6 +377,7 @@ React 仍然负责布局、路由和周边 UI，但 Gantt 拥有数据生命周�
 #### 通过 URL 加载数据
 
 Gantt 可以直接通过后端的 REST 端点加载所有数据：
+
 
 ~~~tsx
 <Gantt
@@ -430,6 +433,7 @@ Gantt 初始会为新创建的记录分配临时 ID。后端必须用真实的�
 { "id": "<database id>"}
 ~~~
 
+
 例如：
 
 ~~~ts
@@ -474,6 +478,40 @@ data.save = async (entity, action, item, id) => {
 gantt.changeTaskId(tempId, realId);
 gantt.changeLinkId(tempId, realId);
 ~~~
+
+## 存储任务顺序 {#storingtaskorder}
+
+Gantt 按任务在 `tasks` 数组中到达的顺序显示它们。如果你的应用程序允许用户通过拖动行来重新排序任务，你需要持久化该顺序，以便后续加载时按正确的顺序返回任务。
+
+标准做法是在后端存储中保留一个数值型的 `sortorder` 列，并在提供数据时按它对任务排序。在客户端启用重新排序：
+
+~~~js
+gantt.config.order_branch = true;
+gantt.config.order_branch_free = true;
+~~~
+
+当用户将任务拖到新位置时，Gantt 会向传递给你的 `data.save`（或 `data.batchSave`）回调的任务对象添加一个 `target` 属性。该值告诉后端任务被放置在何处：
+
+- `target="taskId"` - 将此任务放在指定任务**之前**
+- `target="next:taskId"` - 将此任务放在指定任务**之后**
+
+你的保存处理程序应将此值转发给后端，以便后端为受影响的行重新计算 `sortorder`：
+
+~~~ts
+save: async (entity, action, item, id) => {
+  if (entity === "task" && action === "update") {
+    // item.target contains the drop position, e.g. "14" or "next:14"
+    await fetch(`/api/task/${id}`, {
+      method: "PUT",
+      body: JSON.stringify(item), // includes target
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+  // ...
+}
+~~~
+
+有关完整的后端实现模式（数据库架构、初始值、重新排序逻辑），请参阅服务端集成指南中的 [存储任务顺序](guides/server-side.md#storingtheorderoftasks)。
 
 ## 下一步
 

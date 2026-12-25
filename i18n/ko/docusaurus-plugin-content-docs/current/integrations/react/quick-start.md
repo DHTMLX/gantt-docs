@@ -7,8 +7,8 @@ description: "React Gantt 컴포넌트 사용 방법에 대한 단계별 가이�
 # React Gantt 빠른 시작
 
 :::note
-이 튜토리얼은 DHTMLX Gantt의 **Commercial, Enterprise, 및 Ultimate** 에디션에 포함된 React 래퍼를 다룹니다.
-무료 **Community** 에디션(v10 이상), 구형 **GPL** 에디션(v9.x 및 그 이전), 또는 **Individual** 에디션을 사용 중인 경우, 대체 가이드를 따라가세요:
+이 튜토리얼은 평가판 래퍼를 사용합니다. Community 에디션(MIT)을 사용하려면 설치 명령과 import(CSS 경로 포함)에서 `@dhtmlx/trial-react-gantt`를 `@dhtmlx/react-gantt-community`로 바꾸십시오. [래퍼 기능 지원 표](guides/editions-comparison.md#wrappers)를 참조하십시오.
+구형 **GPL** 에디션(v9.x 및 그 이전) 또는 **Individual** 에디션을 사용 중인 경우, 대체 가이드를 따라가세요:
 [How to Start with React](integrations/react/js-gantt-react.md).
 :::
 
@@ -49,7 +49,9 @@ yarn add @dhtmlx/trial-react-gantt
 
 ## 데모 데이터 추가
 
-이 예제에서는 정적 데이터를 사용할 것입니다. `src/demoData.ts` 파일을 만드세요:
+이 예제에서는 정적 데이터를 사용할 것입니다. `src/demoData.ts` 파일을 만드세요.
+
+초기 데이터에 타입을 지정할 때 작업에는 `SerializedTask`를, 링크에는 `SerializedLink`를 사용할 수 있습니다. 이 타입들은 문자열 날짜를 허용하고 `$` 접두사가 붙은 Gantt 내부 속성을 포함하지 않으므로, Gantt 외부에서 정의하는 데이터(상태 스토어, API 응답, 시드 파일)에 적합합니다:
 
 ~~~ts
 import type { Task, Link } from '@dhtmlx/trial-react-gantt';

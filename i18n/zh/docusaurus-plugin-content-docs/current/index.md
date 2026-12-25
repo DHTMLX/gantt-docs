@@ -52,10 +52,12 @@ import { FrameworkIcon } from '@site/src/components/FrameworkIcon';
 
 React、Angular 和 Vue 支持两种集成方式：
 
-- 官方 [React Gantt](integrations/react/quick-start.md), [Angular Gantt](integrations/angular/quick-start.md), 和 [Vue Gantt](integrations/vue/quick-start.md) 封装（推荐用于 PRO 与评估项目）
-- 将核心 JavaScript Gantt 组件直接与 [React](integrations/react/js-gantt-react.md)、[Angular](integrations/angular/js-gantt-angular.md)、[Vue](integrations/vue/js-gantt-vue.md) 集成（社区版）
+- 用于 Community、评估版和 PRO 项目的官方 [React Gantt](integrations/react/quick-start.md)、[Angular Gantt](integrations/angular/quick-start.md) 和 [Vue Gantt](integrations/vue/quick-start.md) 封装。Community 软件包为 `@dhtmlx/react-gantt-community`、`@dhtmlx/vue-gantt-community` 和 `@dhtmlx/angular-gantt-community`。
+- 将核心 JavaScript Gantt 组件直接与 [React](integrations/react/js-gantt-react.md)、[Angular](integrations/angular/js-gantt-angular.md)、[Vue](integrations/vue/js-gantt-vue.md) 集成
 
 ## 实时演示
+
+要查看 DHTMLX Gantt 的实际效果，请浏览一些最受欢迎的演示：
 
 - [包含任务与链接的基本 Gantt 图表](https://docs.dhtmlx.com/gantt/demos/enterprise-demo/)
 - [自动排程](https://docs.dhtmlx.com/gantt/samples/?sample=%2702_extensions/12_auto_scheduling.html%27&filter=%27%27) 和 [关键路径](https://docs.dhtmlx.com/gantt/samples/?sample=%2702_extensions/03_critical_path.html%27&filter=%27%27)

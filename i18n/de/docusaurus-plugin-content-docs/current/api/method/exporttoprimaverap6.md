@@ -37,25 +37,28 @@ Diese Methode ist in der **export**-Erweiterung definiert, daher müssen Sie das
 :::note
 Wenn Sie eine Gantt-Version älter als 8.0 verwenden, müssen Sie `https://export.dhtmlx.com/gantt/api.js` in Ihre Seite einbinden, um den Online-Export-Service zu aktivieren, z. B.:
 
-~~~js
+~~~html
 <script src="codebase/dhtmlxgantt.js"></script>
 <script src="https://export.dhtmlx.com/gantt/api.js"></script>
 ~~~
+ 
  
 :::
 
 
 Die **exportToPrimaveraP6()**-Methode nimmt als Parameter ein Objekt mit mehreren Eigenschaften (alle Eigenschaften sind optional):
 
-- **name** - (*string*) der Name der erhaltenen Datei ('gantt.xml' standardmäßig).
-- **auto_scheduling** - (*boolean*) gibt den Planungsmodus für Aufgaben im exportierten Projekt an. **true** kennzeichnet Aufgaben als automatisch geplant, **false** als manuell geplant (Standardzustand).
-- **skip_circular_links** - (*boolean*) gibt an, ob zirkuläre Verknüpfungen entfernt werden oder nicht (true – werden entfernt (Standardmodus), false – bleiben erhalten).
-- **project** - (*object*) Ermöglicht das Festlegen benutzerdefinierter Eigenschaften für das exportierte Projekt-Objekt.
-- **tasks** - (*object*) Ermöglicht das Festlegen benutzerdefinierter Eigenschaften für die exportierten Aufgaben.
-- **data** - (*object*) Ermöglicht das Festlegen einer benutzerdefinierten Datenquelle, die im exportierten Gantt-Diagramm dargestellt wird. Es wird erwartet, dass die Eigenschaften **start_date** und **end_date** im Format angegeben werden, das Datum und Uhrzeit umfasst (*%d-%m-%Y %H:%i*).
-- **callback** - (*function*) Falls Sie eine URL zum Download der generierten XML-Datei erhalten möchten, kann die Eigenschaft *callback* verwendet werden. Sie erhält ein JSON-Objekt mit der Eigenschaft *url*.
-- **resources** - (*array*) Ermöglicht den Export der Ressourcenliste in eine Primavera P6-Datei. Wenn Ressourcenkalender verwendet werden, muss während des Exports -1 für eine Aufgabe in der Eigenschaft **CalendarUID** angegeben werden (im **tasks**-Objekt). Dann verwendet die Aufgabe den Ressourcenkalender.
-- **server** - (*string*) der API-Endpunkt für die Anfrage. Kann mit der lokalen Installation des Export-Services verwendet werden. Der Standardwert ist `https://export.dhtmlx.com/gantt`.
+| Property | Description |
+| --- | --- |
+| **name** | (*string*) der Name der erzeugten Datei ('gantt.xml' standardmäßig). |
+| **auto_scheduling** | (*boolean*) legt den Planungsmodus für Aufgaben im exportierten Projekt fest. **true** markiert Aufgaben als automatisch geplant, **false** markiert Aufgaben als manuell geplant (Standardzustand). |
+| **skip_circular_links** | (*boolean*) legt fest, ob zirkuläre Verknüpfungen entfernt werden (true – werden entfernt (Standardmodus), false – werden nicht entfernt). |
+| **project** | (*object*) ermöglicht das Festlegen benutzerdefinierter Eigenschaften für die exportierte Projektentität. |
+| **tasks** | (*object*) ermöglicht das Festlegen benutzerdefinierter Eigenschaften für die exportierten Aufgabenelemente. |
+| **data** | (*object*) ermöglicht das Festlegen einer benutzerdefinierten Datenquelle, die im ausgegebenen Gantt-Diagramm dargestellt wird. Die Eigenschaften **start_date** und **end_date** müssen in einem Format angegeben werden, das sowohl Datum als auch Uhrzeit enthält (*%d-%m-%Y %H:%i*). |
+| **callback** | (*function*) Wenn Sie eine URL zum Herunterladen des erzeugten XML erhalten möchten, kann die Eigenschaft *callback* verwendet werden. Sie erhält ein JSON-Objekt mit der Eigenschaft *url*. |
+| **resources** | (*array*) ermöglicht den Export der Ressourcenliste in eine Primavera-P6-Datei. Wenn Ressourcenkalender verwendet werden, müssen Sie beim Export für eine Aufgabe in der Eigenschaft *CalendarUID* (im Objekt **tasks**) den Wert -1 angeben. Dann verwendet die Aufgabe den Ressourcenkalender. |
+| **server** | (*string*) der API-Endpunkt für die Anfrage. Kann mit der lokalen Installation des Exportdienstes verwendet werden. Der Standardwert ist `https://export.dhtmlx.com/gantt`. |
 
 Prüfen Sie die detaillierten Beschreibungen der Export-Einstellungen im [verwandten Abschnitt](guides/export-primavera.md#export-settings).
 
@@ -72,3 +75,4 @@ Prüfen Sie die detaillierten Beschreibungen der Export-Einstellungen im [verwan
 
 ### Related Guides
 - [Export and Import from Primavera P6](guides/export-primavera.md#exporttoprimaverap6)
+

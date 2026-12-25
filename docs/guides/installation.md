@@ -177,8 +177,8 @@ grep -rin evaluation
 **For Windows**, you can use the following commands in the command line:
 
 ~~~js
-findstr /mis "dhtmlxGantt v" path_to_your_app*
-findstr /mis "evaluation" path_to_your_app*
+findstr /mis "dhtmlxGantt v" path_to_your_app\*
+findstr /mis "evaluation" path_to_your_app\*
 ~~~
 
 After that you can install the Pro version of the Gantt chart as described above.

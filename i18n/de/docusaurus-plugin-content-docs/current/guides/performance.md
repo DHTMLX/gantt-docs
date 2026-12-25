@@ -18,7 +18,7 @@ Lassen Sie das [Smart Rendering](#smart-rendering) (Rendering-Virtualisierung) b
 3. Um eine gröbere Zeitskala zu verwenden (setzen Sie die **unit**-Eigenschaft der [scales](api/config/scales.md) Option auf "month" oder "year" oder erhöhen Sie deren **step**)
 4. Um den Bereich der anzeigbaren Daten zu verkleinern (verwenden Sie die [start_date](api/config/start_date.md) und [end_date](api/config/end_date.md) Optionen)
 5. Um die Geschwindigkeit der Skalen-Darstellung zu erhöhen (aktivieren Sie die [smart_scales](api/config/smart_scales.md) Option, falls sie deaktiviert ist)
-6. Wenn Sie [Arbeitszeitkalender](guides/working-time.md) verwenden, stellen Sie sicher, dass die Arbeitszeiteinstellungen vor dem Laden der Daten in den Gantt festgelegt werden. Wenn Sie die Arbeitszeiteinstellungen nach dem Laden ändern, müssen die Dauern der betroffenen Aufgaben neu berechnet werden. Das geschieht möglicherweise nicht automatisch, daher muss Ihr Code dies gegebenenfalls übernehmen ([siehe hier](guides/working-time.md#kalender-dynamisch-ändern)). Solche Neuberechnungen können die Initialisierungszeit Ihrer Anwendung erhöhen.
+6. Wenn Sie [Arbeitszeitkalender](guides/working-time.md) verwenden, stellen Sie sicher, dass die Arbeitszeiteinstellungen vor dem Laden der Daten in den Gantt festgelegt werden. Wenn Sie die Arbeitszeiteinstellungen nach dem Laden ändern, müssen die Dauern der betroffenen Aufgaben neu berechnet werden. Das geschieht möglicherweise nicht automatisch, daher muss Ihr Code dies gegebenenfalls übernehmen ([siehe hier](guides/working-time.md#changing-calendar-dynamically)). Solche Neuberechnungen können die Initialisierungszeit Ihrer Anwendung erhöhen.
 7. Wenn Sie die [duration_unit](api/config/duration_unit.md) Konfiguration auf "hour" oder "minute" festlegen, setzen Sie außerdem [duration_step](api/config/duration_step.md) auf 1. Eine solche Kombination aktiviert bestimmte Optimierungen bei der Berechnung der Arbeitszeit, die nur funktionieren, wenn der Schritt auf 1 gesetzt ist. Beachten Sie, dass es wesentliche Leistungsunterschiede zwischen "optimized" und "non-optimized" Modi gibt.
 8. Um mehrere Änderungen an Aufgaben oder Verknüpfungen mit einem einzigen Neuzeichnen anzuwenden, verwenden Sie [batchUpdate](api/method/batchupdate.md).
 9. Damit das Smart Rendering wirksam bleibt, aktivieren Sie die [autosize](api/config/autosize.md) Option bei großen Diagrammen nicht. Im Autosize-Modus vergrößert Gantt seinen Container, um alle Aufgaben anzuzeigen, sodass sich alle Zeilen im sichtbaren Bereich befinden und alle gerendert werden.
@@ -39,6 +39,8 @@ Ab Version v6.2 ist das Smart Rendering standardmäßig aktiviert, da es in die 
 :::note
 Wenn Sie die Datei *dhtmlxgantt_smart_rendering.js*, die aus der alten Version stammt, einbinden, wird sie die Verbesserungen der neuen integrierten **smart_rendering**-Erweiterung überschreiben.
 :::
+
+Wenn Sie den Smart-Rendering-Modus deaktivieren müssen, können Sie den entsprechenden Konfigurationsparameter auf false setzen:
 
 ~~~js
 gantt.config.smart_rendering = false;

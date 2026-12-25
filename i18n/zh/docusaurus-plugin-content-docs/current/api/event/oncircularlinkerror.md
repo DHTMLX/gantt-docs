@@ -36,8 +36,8 @@ gantt.attachEvent("onCircularLinkError",function(link, group){
 
 ~~~js
 { 
-    tasks: [//循环中连接的任务ID], 
-    links: [//循环中连接的链接ID]
+    tasks: [/* 循环中连接的任务ID */], 
+    links: [/* 循环中连接的链接ID */]
 }
 ~~~
 

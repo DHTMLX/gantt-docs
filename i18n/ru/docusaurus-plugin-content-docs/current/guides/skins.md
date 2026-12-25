@@ -100,8 +100,8 @@ gantt.skin = "material";
 Начиная с версии v6.3, импорт шрифта `Roboto` был удалён из скина Material. При необходимости вы можете добавить шрифт `Roboto` вручную, как показано:
 
 ~~~js
-<link rel="stylesheet" href="'https://fonts.googleapis.com/css?'+
-    +'family="Open+Sans|Roboto:regular,medium,thin,bold"'">
+<link rel="stylesheet" 
+    href="https://fonts.googleapis.com/css?family=Open+Sans|Roboto:regular,medium,thin,bold">
 ~~~
 
 

@@ -1,9 +1,9 @@
 ---
-title: "Быстрая информация (Поддержка касаний)"
-sidebar_label: "Быстрая информация (Поддержка касаний)"
+title: "Quick Info (поддержка касаний)"
+sidebar_label: "Quick Info (поддержка касаний)"
 ---
 
-# Краткая информация (Поддержка касания)
+# Quick Info (поддержка касаний)
 
 Библиотека включает расширение **Quick Info**, которое позволяет отображать всплывающее окно с деталями задачи, когда пользователь касается задачи на экране. 
 
@@ -13,7 +13,7 @@ sidebar_label: "Быстрая информация (Поддержка каса
 [Расширение Quick Info](https://docs.dhtmlx.com/gantt/samples/02_extensions/01_quickinfo.html)
 
 
-Чтобы начать использовать расширение, включите плагин ["Quick Info"](guides/extensions-list.md#quick-info) с помощью метода [gantt.plugins](api/method/plugins.md) .
+Чтобы начать использовать расширение, включите плагин ["Quick Info"](guides/extensions-list.md#quick-info) с помощью метода [gantt.plugins](api/method/plugins.md).
 
 ~~~js
 gantt.plugins({
@@ -28,12 +28,12 @@ gantt.config.show_quick_info = false;
 gantt.init("gantt_here");
 ~~~
 
-## Обзор API
+## Обзор API {#api-overview}
 
-Расширение Quick Info предоставляет набор API, который позволяет управлять настройками Quick Info, контролировать его поведение или изменять внешний вид всплывающего окна.
+Расширение Quick Info предоставляет набор API, который позволяет управлять настройками Quick Info, контролировать его поведение или изменять внешний вид всплывающего окна. 
 
 
-Вы можете использовать либо API объекта [gantt.ext.quickInfo](guides/quick-info.md#quickinfoobject) или публичный API dhtmlxGantt, перечисленный ниже:
+Вы можете использовать либо [API объекта gantt.ext.quickInfo](guides/quick-info.md#quickinfoobject), либо публичный API dhtmlxGantt, перечисленный ниже:
 
 **Методы**
 
@@ -47,7 +47,7 @@ gantt.init("gantt_here");
 
 **Свойства**
 
-- [quick_info_detached](api/config/quick_info_detached.md) - определяет, будет ли форма задачи появляться слева/справа от экрана или рядом с выбранной задачей
+- [quick_info_detached](api/config/quick_info_detached.md) - определяет, будет ли форма задачи появляться с левой/правой стороны экрана или рядом с выбранной задачей
 - [quickinfo_buttons](api/config/quickinfo_buttons.md) - хранит коллекцию кнопок, размещённых во всплывающей форме деталей задачи
 
 **Шаблоны**
@@ -61,12 +61,12 @@ gantt.init("gantt_here");
 
 Стандартное поведение расширения **Quick Info** подразумевает, что всплывающее окно будет автоматически появляться над выбранной задачей.
 
-Начиная с версии v7.0 функциональность Quick Info расширяется; добавлен объект [gantt.ext.quickInfo](guides/quickinfo-ext.md), который предоставляет методы для ручного управления всплывающим окном.
+Начиная с версии v7.0 функциональность Quick Info расширена: добавлен объект [gantt.ext.quickInfo](guides/quickinfo-ext.md), который предоставляет методы для ручного управления всплывающим окном. 
 
 Методы, доступные через объект **gantt.ext.quickInfo**, следующие:
 
 - **show()** - отображает окно Quick Info для указанной задачи. Принимает один параметр:
-    - **id** - (*string|number*) идентификатор задачи/ссылки/ресурса
+    - **id** - (*string|number*) идентификатор задачи/связи/ресурса
 - **show()**  - отображает окно Quick Info в конкретных координатах. Параметры:
     - **top** - (*number*) координата X
     - **left** - (*number*) координата Y
@@ -78,20 +78,20 @@ gantt.init("gantt_here");
 - **setContent(config)** - (*object*) помещает содержимое в Quick Info. Принимает конфигурационный объект Quick Info в качестве параметра. 
 
 
-Структура *конфигурационного объекта* имеет следующую форму:
-    - **taskId** - (*string|number*) необязательно, идентификатор задачи, к которому будут привязаны кнопки действий Quick Info
-    - **header** - необязательно, заголовок всплываемой формы редактирования, который может включать:
-        - **title** - (*string*) необязательно, заголовок всплываемой формы редактирования
-        - **date** - (*string*) необязательно, дата во всплываемой форме редактирования
+*Конфигурационный объект* имеет следующую структуру:
+    - **taskId** - (*string|number*) необязательно, идентификатор задачи, к которой будут привязаны кнопки действий Quick Info
+    - **header** - необязательно, заголовок всплывающей формы редактирования, который может включать:
+        - **title** - (*string*) необязательно, заголовок всплывающей формы редактирования
+        - **date** - (*string*) необязательно, дата во всплывающей форме редактирования
     - **content** - (*string*) необязательно, содержимое всплывающей формы редактирования
     - **buttons** - (*string[]*) необязательно, кнопки, размещаемые во всплывающей форме редактирования
 
 
 Если ни заголовок, ни кнопки не указаны, соответствующие области всплывающего окна Quick Info будут скрыты.
 
-#### **Показ Quick Info**
+#### **Показ Quick Info** {#showing-quick-info}
 
-Вы можете показать всплывающее окно для указанной задачи, ссылки, панели ресурсов или задать другое положение на экране, где будет отображаться окно, с помощью метода **gantt.ext.quickInfo.show()**:
+Вы можете показать всплывающее окно для указанной задачи, связи, панели ресурсов или задать другое положение на экране, где будет отображаться окно, с помощью метода **gantt.ext.quickInfo.show()**:
 
 ~~~js
 // показываем всплывающее окно для указанной задачи
@@ -135,7 +135,7 @@ gantt.attachEvent("onEmptyClick", function (e) {
 });
 ~~~
 
-И пример показа всплывающего окна для указанной ссылки:
+И пример показа всплывающего окна для указанной связи:
 
 ~~~js
 const quickInfo = gantt.ext.quickInfo;
@@ -168,18 +168,16 @@ gantt.attachEvent("onLinkClick", function(id,e){
             title: `${linkDescr} link`,
             date: ""
         },
-        content: `Source: ${sourceTask.text}
-
-
+        content: `Source: ${sourceTask.text}<br>
                     Target: ${targetTask.text}`,
         buttons: []
     });
 });
 ~~~
 
-#### **Скрыть Quick Info**
+#### **Скрытие Quick Info** {#hiding-quick-info}
 
-Чтобы скрыть форму редактирования поп-апа, используйте метод **gantt.ext.quickInfo.hide()**. Метод зависит от конфигурации **gantt.config.quick_info_detached** и предполагает два возможных варианта:
+Чтобы скрыть всплывающую форму редактирования, используйте метод **gantt.ext.quickInfo.hide()**. Метод зависит от конфигурации **gantt.config.quick_info_detached** и предполагает два возможных варианта:
 
 - когда вызывается без параметров, всплывающая форма редактирования будет скрыта с экрана после короткой анимации 
 
@@ -203,7 +201,7 @@ gantt.ext.quickInfo.hide(true);
 
 Замечание: если конфигурация **gantt.config.quick_info_detached** установлена в *true*, метод всегда будет скрывать всплывающее окно немедленно.
 
-#### **Создание пользовательского QuickInfo**
+#### **Создание пользовательского QuickInfo** {#creating-a-custom-quickinfo}
 
 По умолчанию всплывающее окно Quick Info содержит заголовок, дату, содержимое, кнопки и выглядит так:
 
@@ -228,24 +226,24 @@ gantt.ext.quickInfo.setContent({
 ![quick_custom](/img/quick_custom.png)
 
 
-#### **Добавление кнопок с пользовательским поведением**
+#### **Добавление кнопок с пользовательским поведением** {#adding-custom-buttons-with-custom-behavior}
 
 Объект [$click](api/other/click.md) позволяет добавлять пользовательское поведение для кнопок, размещённых во всплывающей форме редактирования:
 
 ~~~js
-gantt.config.quickinfo_buttons="[""icon_delete","icon_edit","advanced_details_button"]";
+gantt.config.quickinfo_buttons=["icon_delete","icon_edit","advanced_details_button"];
 gantt.locale.labels["advanced_details_button"] = "Advanced Info";
 gantt.init("gantt_here");
  
-gantt.$click.buttons.advanced_details_button="function(id){"
+gantt.$click.buttons.advanced_details_button=function(id){
     gantt.message("These are advanced details");
     return false; //blocks the default behavior
 };
 ~~~
 
-#### **Установка контейнера для QuickInfo**
+#### **Установка контейнера для QuickInfo** {#setting-a-container-for-quickinfo} 
 
-Вы можете использовать метод **gantt.ext.quickInfo.setContainer()** чтобы сделать так, чтобы всплывающее окно QuickInfo отображалось в пользовательском контейнере:
+Вы можете использовать метод **gantt.ext.quickInfo.setContainer()**, чтобы всплывающее окно QuickInfo отображалось в пользовательском контейнере:
 
 ~~~js
 const quickInfo = gantt.ext.quickInfo;
@@ -265,3 +263,4 @@ gantt.ext.quickInfo.setContent({
 Теперь всплывающее окно с произвольным содержимым будет отрисовано в **document.body** вне контейнера Gantt:
 
 ![quick_container](/img/quick_container.png)
+

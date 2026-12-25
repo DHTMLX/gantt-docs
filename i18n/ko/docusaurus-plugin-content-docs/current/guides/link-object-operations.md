@@ -89,7 +89,7 @@ target.forEach(function(linkId) {
 ~~~js
 //task id="1"에서 시작하여 task id="2"로 가는 링크를 찾는 예
 var links = gantt.serialize().links;                             //returns all links
-for(var i="0;i<links.length;" i++){                              //goes over all links
+for(var i=0;i<links.length; i++){                              //goes over all links
    if ( (links[i].source == 1) && (links[i].target == 2) )
        var linkId = links[i].id;
 };

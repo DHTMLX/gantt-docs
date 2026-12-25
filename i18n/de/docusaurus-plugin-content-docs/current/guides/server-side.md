@@ -433,8 +433,8 @@ Das <b>target</b>-Parameter wird die ID der nächstliegenden Aufgabe enthalten, 
 
 Sein Wert kann in zwei Formaten vorliegen:
 
- - *target="targetId"*  - Die aktuelle Aufgabe soll direkt vor der Zielaufgabe mit der ID targetId stehen
- - *target="next:targetId"* - Die aktuelle Aufgabe soll direkt nach der Zielaufgabe mit der ID targetId stehen
+ - *target="targetId"*  - Die aktuelle Aufgabe soll direkt <b>vor</b> der Zielaufgabe mit der ID targetId stehen
+ - *target="next:targetId"* - Die aktuelle Aufgabe soll direkt <b>nach</b> der Zielaufgabe mit der ID targetId stehen
 
 Die Anwendung von Positionsänderungen umfasst üblicherweise die Aktualisierung mehrerer Aufgaben. Hier ein Pseudo-Code-Beispiel, wie dies implementiert werden kann:
 

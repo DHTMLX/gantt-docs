@@ -6,6 +6,25 @@ sidebar_label: "PDF/PNG/Excel 模块"
 PDF 导出模块的新特性
 ================================
 
+## 0.9.0 {#090}
+
+0.9.0 版本更改了多项默认值。在更新之前，请阅读 [迁移 PDF/PNG/Excel 模块](guides/pdf-export-module-migration.md#08---09)。
+
+- **破坏性变更**：默认情况下，MS Project 和 Primavera P6 的导入和导出请求不再发送到在线导出服务。要继续使用它，请设置 `MSP_SERVICE_ENDPOINT=https://export.dhtmlx.com/msproject`，或设置你自己的 MS Project 导出模块的地址
+- 渲染超时不再取决于请求。未设置时，在任何安装中 `PAGE_RENDER_TIMEOUT` 均为 5 分钟，`PROTOCOL_TIMEOUT` 均为 10 分钟。设置 `0` 可关闭超时
+- 为 PDF 和 PNG 导出增加了限制（`EXPORT_MAX_*` 变量）。任务、链接、网格列、PDF 页面或 PNG 分块过多的导出会失败并返回错误。超过大小限制（默认 10000 px）的请求宽度或高度以及单张 PNG 图像会被裁剪到该限制
+- 未设置时，`EXPORT_MAX_QUEUE` 现在默认为 `100`。当队列已满时，新的导出请求会收到 HTTP `503`
+- 导出内容中的脚本和内联事件处理程序不再运行
+- 改进了 Gantt PDF 和 PNG 导出中的 HTML 清理。网格单元格允许更多格式标记
+- 改进了对 Scheduler 的 `mode` 和 `zoom` 参数以及已存储导出的下载路径的验证。指向早先已存储导出的链接仍然有效
+- Gantt Excel 导出和导入显示与 Gantt PDF 和 PNG 导出相同的超时消息
+- 修复 Excel 导出和导入使用了先前请求的超时时间的问题
+- 修复列模板返回的数字在 Excel 导出中为空的问题。它们现在以文本形式写入
+- 修复 Scheduler PDF 和 PNG 导出中未应用从右到左（RTL）布局的问题
+- 修复包含特殊字符的事件字段的 iCal 导出问题，以及 `TZID=undefined` 值的问题
+- 更新了依赖包
+- 自 0.8.2 起已包含但此前未公布的内容：阻止私有地址、环回地址、链路本地地址和云元数据地址上的外部资源；带自动回退的 Chrome 沙箱；更长的已存储导出 id；位于 `FILES_ROOT` 的 `docker-compose` 数据卷；修复了负载下的内存泄漏
+
 ## 0.8.4
 
 - 修复带水印的 Scheduler PDF 导出使页面高度约为 Scheduler 的两倍、下方出现空白区域的问题

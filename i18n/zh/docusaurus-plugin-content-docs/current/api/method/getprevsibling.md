@@ -6,20 +6,20 @@ description: "返回同一级别的前一个任务的 ID"
 
 # getPrevSibling
 
-### Description
+### Description {#description}
 
 @short: 返回同一级别的前一个任务的 ID
 
 @signature: getPrevSibling: (id: string | number) =\> string | number
 
-### Parameters
+### Parameters {#parameters}
 
 - `id` - (必填) *string | number* -  任务 ID
 
-### Returns
-- `prevSibling` - (string, number) - 前一个同级的任务 ID
+### Returns {#returns}
+- ` prevSibling` - (string, number) - 前一个同级任务的 ID
 
-### Example
+### Example {#example}
 
 ~~~jsx
 const tasks = {
@@ -39,12 +39,13 @@ gantt.getPrevSibling("t_2"); ->  "t_1" /*!*/
 gantt.getPrevSibling("t_1"); ->  null (如果没有前一个兄弟任务) /*!*/
 ~~~
 
-### Related API
+### Related API {#related-api}
 - [getNextSibling](api/method/getnextsibling.md)
 - [getSiblings](api/method/getsiblings.md)
 - [getParent](api/method/getparent.md)
 - [hasChild](api/method/haschild.md)
 - [getChildren](api/method/getchildren.md)
 
-### Related Guides
-- [Task Parent/Child](guides/task-tree-operations.md)
+### Related Guides {#related-guides}
+- [任务父子关系](guides/task-tree-operations.md)
+

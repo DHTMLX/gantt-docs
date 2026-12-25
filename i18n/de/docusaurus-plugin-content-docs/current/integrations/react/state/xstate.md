@@ -1,19 +1,20 @@
----  
-title: React Gantt – XState Tutorial  
-sidebar_label: XState  
-description: "Erfahren Sie, wie Sie React Gantt in einer XState-gesteuerten Architektur integrieren. Behandelt die Modellierung von Gantt-Daten in einer Zustandsmaschine, die Verarbeitung von Ereignissen aus dem Save-Callback und die Koordination von UI und Geschäftslogik."  
 ---
+title: React Gantt mit XState verwenden
+sidebar_label: XState
+description: "Erfahren Sie, wie Sie React Gantt in eine XState-gesteuerte Architektur integrieren. Behandelt die Modellierung von Gantt-Daten in einer Zustandsmaschine, die Verarbeitung von Ereignissen aus dem Save-Callback und die Koordination von UI und Geschäftslogik."
+---
+
 
 # React Gantt – XState Tutorial
 
 Diese Anleitung führt Sie durch die Erstellung einer React TypeScript-Anwendung mit Vite, die Integration der DHTMLX React Gantt-Komponente und die Verwaltung des Zustands mit XState.
 
-## Voraussetzungen
+## Voraussetzungen {#prerequisites}
 
-- Grundkenntnisse in React, TypeScript, Vite und XState  
-- Empfohlen: Lies [](integrations/react/state/state-management-basics.md), um das Datenbindungsmuster und den `data.save` Callback zu verstehen, auf dem dieses Tutorial aufbaut.
+- Grundkenntnisse in React, TypeScript, Vite und XState
+- Empfohlen: Lesen Sie [](integrations/react/state/state-management-basics.md), um den Datenbindungsmodus und den `data.save`-Callback zu verstehen, auf dem dieses Tutorial aufbaut.
 
-## Schnellstart – Projekt erstellen
+## Schnellstart – Projekt erstellen {#quick-setup---create-the-project}
 
 Bevor Sie beginnen, installieren Sie [Node.js](https://nodejs.org/en/).
 
@@ -22,7 +23,7 @@ Erstellen Sie ein Vite React + TypeScript-Projekt:
 ~~~bash  
 npm create vite@latest react-gantt-xstate-demo -- --template react-ts  
 cd react-gantt-xstate-demo  
-~~~  
+~~~
 
 Nun installieren wir die benötigten Abhängigkeiten.
 
@@ -30,17 +31,17 @@ Nun installieren wir die benötigten Abhängigkeiten.
 
 ~~~bash
 npm install xstate @xstate/react @mui/material @mui/icons-material @emotion/react @emotion/styled
-~~~  
+~~~
 
 * Für **yarn**:
 
 ~~~bash
 yarn add xstate @xstate/react @mui/material @mui/icons-material @emotion/react @emotion/styled
-~~~  
+~~~
 
-Dann installieren wir das React Gantt-Paket.
+Dann installieren wir das React Gantt-Paket. 
 
-### Installation von React Gantt
+### Installation von React Gantt {#installing-react-gantt}
 
 Installieren Sie React Gantt wie in der [React Gantt-Installationsanleitung](integrations/react/installation.md) beschrieben.
 
@@ -48,13 +49,13 @@ In diesem Tutorial verwenden wir das Evaluierungspaket:
 
 ~~~bash
 npm install @dhtmlx/trial-react-gantt
-~~~  
+~~~
 
 oder
 
 ~~~bash
 yarn add @dhtmlx/trial-react-gantt
-~~~  
+~~~
 
 Wenn Sie bereits das Professional-Paket verwenden, ersetzen Sie `@dhtmlx/trial-react-gantt` durch `@dhx/react-gantt` in den Befehlen und Imports.
 
@@ -63,12 +64,12 @@ Jetzt können Sie den Entwicklungsserver starten:
 
 ~~~bash
 npm run dev 
-~~~  
+~~~
 
 Sie sollten nun Ihr React-Projekt unter `http://localhost:5173` laufen sehen.
 
-:::note  
-Damit Gantt den gesamten verfügbaren Platz des Bodys einnimmt, müssen Sie die Standardstile aus der `App.css`-Datei im `src`-Ordner entfernen und den folgenden Stil hinzufügen:  
+:::note
+Damit Gantt den gesamten verfügbaren Platz des Bodys einnimmt, müssen Sie die Standardstile aus der `App.css`-Datei im `src`-Ordner entfernen und den folgenden Stil hinzufügen:
 
 ~~~css  
 #root { 
@@ -77,10 +78,10 @@ Damit Gantt den gesamten verfügbaren Platz des Bodys einnimmt, müssen Sie die 
   height: 100%; 
   width: 100%; 
 } 
-~~~  
-:::  
+~~~
+:::
 
-## Einrichten von Beispieldaten und Konfiguration
+## Einrichten von Beispieldaten und Konfiguration {#setting-up-sample-data-and-configuration}
 
 Erstellen Sie Beispieldaten für unser Gantt-Diagramm in `src/seed/Seed.ts`, die die Anfangsdaten enthalten:
 
@@ -116,13 +117,13 @@ export const seedLinks: Link[] = [
   { id: 3, source: 3, target: 4, type: '0' },
   { id: 7, source: 8, target: 9, type: '0' }
 ]; 
-~~~  
+~~~
 
-## Aufbau der Kontrolltoolbar-Komponente
+## Aufbau der Steuerungs-Toolbar-Komponente {#building-the-control-toolbar-component}
 
 Nun fügen wir eine **Toolbar**-Komponente in `src/components/Toolbar.tsx` hinzu.
 
-Diese Komponente gibt den Benutzern schnellen Zugriff auf gängige Gantt-Steuerelemente, wie das Zoomen zwischen *day*, *month* und *year*-Ansichten und das Ausführen von **undo/redo**-Aktionen.
+Diese Komponente gibt den Benutzern schnellen Zugriff auf gängige Gantt-Steuerelemente, wie das Zoomen zwischen *day*-, *month*- und *year*-Ansichten und das Ausführen von **undo/redo**-Aktionen.
 
 ~~~tsx
 import Divider from '@mui/material/Divider';  
@@ -165,26 +166,26 @@ export default function Toolbar({ onUndo, onRedo, onZoom, currentZoom = 'month' 
     </div>  
   );  
 }
-~~~  
+~~~
 
-Wir verwenden Material-UI-Komponenten (Button, ButtonGroup, Divider und Icons), um eine einfache, übersichtliche Toolbar-Layout zu erstellen, das intuitive Steuerelemente für das Gantt-Diagramm bereitstellt.
+Wir verwenden Material-UI-Komponenten (Button, ButtonGroup, Divider und Icons), um ein einfaches, übersichtliches Toolbar-Layout zu erstellen, das intuitive Steuerelemente für das Gantt-Diagramm bereitstellt.
 
 Die Toolbar akzeptiert folgende optionale Props, die eine nahtlose Integration mit unserer XState-Maschine ermöglichen:
 
-- `onUndo` und `onRedo` – Callback-Funktionen, die Undo/Redo-Ereignisse an unsere Zustandsmaschine dispatchen.  
-- `onZoom` – ein Callback, der Zoom-Update-Ereignisse an unsere Maschine sendet, wenn Benutzer die Zoom-Schaltflächen anklicken.  
+- `onUndo` und `onRedo` – Callback-Funktionen, die Undo/Redo-Ereignisse an unsere Zustandsmaschine dispatchen.
+- `onZoom` – ein Callback, der Zoom-Update-Ereignisse an unsere Maschine sendet, wenn Benutzer die Zoom-Schaltflächen anklicken.
 - `currentZoom` – zeigt an, welcher Zoom-Level derzeit aktiv ist, sodass die Toolbar die ausgewählte Schaltfläche hervorheben kann.
 
-Die Schaltflächen für "Day", "Month" und "Year" rufen `onZoom('day')`, `onZoom('month')` bzw. `onZoom('year')` auf. Die ausgewählte Zoom-Stufe verwendet `variant="contained"`, die anderen sind `outlined`, was eine klare visuelle Hinweis an den aktuellen Zustand gibt.
+Die Schaltflächen für "Day", "Month" und "Year" rufen `onZoom('day')`, `onZoom('month')` bzw. `onZoom('year')` auf. Die Schaltfläche der ausgewählten Zoom-Stufe verwendet `variant="contained"`, die anderen sind `outlined`, was einen klaren visuellen Hinweis auf den aktuellen Zustand gibt. 
 
 Die Toolbar verbindet sich direkt mit unserer XState-Maschine durch das Dispatchen von Ereignissen:
 
 - Zoom-Steuerungen: Wenn der Benutzer "Day" anklickt, senden wir ein `SET_ZOOM`-Ereignis mit dem Level an unsere Zustandsmaschine, die die Gantt-Konfiguration durch vordefinierte Aktionen aktualisiert  
 - Die Undo-Schaltfläche sendet ein `UNDO`-Ereignis an die Maschine, wodurch die Undo-Aktion ausgelöst wird, während die Redo-Schaltfläche ein `REDO`-Ereignis sendet, um Änderungen erneut anzuwenden  
-- Alle Zustandänderungen (Aufgabenbearbeitung, Löschungen, Zoom-Anpassungen usw.) werden als diskrete Ereignisse in unserer Zustandsmaschine behandelt und können durch das History-System rückgängig gemacht oder erneut angewendet werden
+- Alle Zustandsänderungen (Aufgabenbearbeitungen, Löschungen, Zoom-Anpassungen usw.) werden als diskrete Ereignisse in unserer Zustandsmaschine behandelt und können durch das History-System rückgängig gemacht oder erneut angewendet werden
 
 
-## Erstellung der Haupt-Gantt-Komponente
+## Erstellung der Haupt-Gantt-Komponente {#creating-the-main-gantt-component}
 
 Starten wir damit, unsere Hauptkomponente zu erstellen, die das Gantt-Diagramm hostet. Erstellen Sie `src/components/GanttComponent.tsx`.
 
@@ -217,18 +218,18 @@ export default function DemoXState() {
     document.title = 'DHTMLX React Gantt | XState';  
   }, []);
 }
-~~~  
+~~~
 
 - Wir verwenden den `useMachine`-Hook von `@xstate/react`, um unsere Komponente mit der Zustandsmaschine zu verbinden  
 - Der Hook gibt den aktuellen `state` und eine `send`-Funktion zum Dispatchen von Ereignissen an die Maschine zurück  
 - `ganttRef` bietet direkten Zugriff auf die Gantt-Instanz für imperative Operationen  
 - `useEffect` setzt den Dokumententitel, wenn die Komponente gemountet wird
 
-Lassen Sie uns die Templates der Gantt-Diagrammkonfiguration festlegen, die Datumsformatierung und -parsing für konsistente Datenverarbeitung und Event-Handler definieren:
+Konfigurieren wir nun die Templates des Gantt-Diagramms, die die Formatierung und das Parsen von Datumsangaben für eine konsistente Datenverarbeitung festlegen, sowie die Event-Handler:
 
-:::note  
-Seit v9.1.3 erkennt Gantt ISO-Datumsstrings automatisch und diese Template-Overrides sind nicht mehr nötig. Sie werden hier aus Kompatibilitätsgründen mit älteren Gantt-Versionen gezeigt. Siehe [Laden von Daten im ISO-Format](guides/loading.md#loading-dates-in-iso-format).  
-:::  
+:::note
+Seit v9.1.3 erkennt Gantt ISO-Datumsstrings automatisch und diese Template-Overrides sind nicht mehr nötig. Sie werden hier aus Kompatibilitätsgründen mit älteren Gantt-Versionen gezeigt. Siehe [Laden von Daten im ISO-Format](guides/loading.md#loading-dates-in-iso-format).
+:::
 
 ~~~tsx
 const templates: ReactGanttProps['templates'] = useMemo(
@@ -253,9 +254,9 @@ const handleZoom = useCallback(
   },  
   [send]  
 );
-~~~  
+~~~
 
-Wir verwenden `useCallback`, um die Ereignishandler für Rückgängig, Wiederherstellen und Zoom-Operationen zu speichern. Dadurch werden unnötige Neuberechnungen der Kind-Komponenten bei Aktualisierungen der Komponente vermieden. Jeder Handler löst einen spezifischen Ereignistyp mit dem erforderlichen Payload an die Zustandsmaschine aus.
+Wir verwenden `useCallback`, um die Ereignishandler für Rückgängig-, Wiederherstellen- und Zoom-Operationen zu memoisieren. Dadurch wird unnötiges erneutes Rendern der Kind-Komponenten bei Aktualisierungen der Komponente vermieden. Jeder Handler sendet einen spezifischen Ereignistyp mit dem erforderlichen Payload an die Zustandsmaschine.
 
 Der kritischste Teil – die Verbindung von Gantt-Datenänderungen mit unserer XState-Maschine:
 
@@ -286,14 +287,14 @@ const data: ReactGanttProps['data'] = useMemo(
   }),  
   [send]  
 );
-~~~  
+~~~
 
 - Der `data.save`-Callback behandelt alle Datenänderungen aus dem Gantt-Diagramm  
-- Er leitet verschiedene Operationen (Erstellen, Aktualisieren, Löschen) an passende Maschinenevents mit Hilfe der `send`-Funktion weiter  
+- Er leitet verschiedene Operationen (Erstellen, Aktualisieren, Löschen) mithilfe der `send`-Funktion an die passenden Ereignisse der Maschine weiter  
 - Jede Benutzeraktion im Gantt-Diagramm wird zu einem diskreten Ereignis, das an die Zustandsmaschine gesendet wird  
 - Das Abhängigkeiten-Array stellt sicher, dass der Callback aktualisiert wird, wenn sich die `send`-Funktion ändert
 
-Wenn Sie eine tiefere Erklärung dieses Callbacks benötigen, sehen Sie sich die Anleitung [Umgang mit Änderungen mit data.save](integrations/react/state/state-management-basics.md#handlingchangeswithdatasave) im Grundlagen-Guide an.
+Wenn Sie eine ausführlichere Erklärung dieses Callbacks benötigen, lesen Sie [Änderungen mit data.save behandeln](integrations/react/state/state-management-basics.md#handlingchangeswithdatasave) im Grundlagen-Guide.
 
 Schließlich rendern wir die komplette Komponente:
 
@@ -316,9 +317,9 @@ return (
     />  
   </div>  
 );  
-~~~  
+~~~
 
-- Die Toolbar erhält Ereignishandler, die `UNDO`, `REDO`- und `SET_ZOOM`-Ereignisse an die Zustandsmaschine dispatchen  
+- Die Toolbar erhält Ereignishandler, die `UNDO`-, `REDO`- und `SET_ZOOM`-Ereignisse an die Zustandsmaschine dispatchen  
 - Die ReactGantt-Komponente erhält alle Daten (`tasks`, `links`, `config`) aus dem Kontext der Maschine
 
 Aktualisieren Sie nun Ihre `src/App.tsx`, damit sie unsere Gantt-Komponente verwendet:
@@ -335,9 +336,9 @@ function App() {
   );  
 }  
 export default App;
-~~~  
+~~~
 
-## Einrichten der XState-Maschine
+## Einrichten der XState-Maschine {#setting-up-the-xstate-machine}
 
 Nun erstellen wir unsere Zustandsverwaltungslösung mit XState. Erstellen Sie `src/machine.ts`:
 
@@ -353,7 +354,7 @@ export interface Snapshot {
 }
 
 export interface ContextType {  
-  Tasks: SerializedTask[];  
+  tasks: SerializedTask[];  
   links: Link[];  
   config: GanttConfig;
 
@@ -361,11 +362,11 @@ export interface ContextType {
   future: Snapshot[];  
   maxHistory: number;  
 }
-~~~  
+~~~
 
-- Wir definieren TypeScript-Schnittstellen für den Kontext der Maschine und das Snapshot-Format  
-- `ContextType` definiert alle Gantt-bezogenen Zustände inklusive Aufgaben, Verbindungen, Konfiguration und History-Tracking  
-- `Snapshot`-Schnittstelle repräsentiert die Zustandsstruktur für Undo/Redo-Funktionalität
+- Wir definieren TypeScript-Schnittstellen für den Kontext der Maschine und die Snapshot-Struktur  
+- `ContextType` definiert alle Gantt-bezogenen Zustände inklusive Aufgaben, Links, Konfiguration und History-Tracking  
+- Die `Snapshot`-Schnittstelle repräsentiert die Zustandsstruktur für die Undo/Redo-Funktionalität
 
 Nun definieren wir die Ereignistypen, die unsere Maschine verarbeiten wird:
 
@@ -390,9 +391,9 @@ type EventType =
   | AddLinkEvent  
   | UpsertLinkEvent  
   | DeleteLinkEvent;
-~~~  
+~~~
 
-- Jede Benutzungsinteraktion wird als diskretes Ereignis mit einem bestimmten Typ und Payload dargestellt  
+- Jede Benutzerinteraktion wird als diskretes Ereignis mit einem bestimmten Typ und Payload dargestellt  
 - Ereignisse sind stark typisiert, was Typsicherheit in der gesamten Anwendung sicherstellt
 
 Lassen Sie uns die Maschinenkonfiguration erstellen:
@@ -437,9 +438,9 @@ export const ganttMachine = createMachine(
         },  
       },  
     },  
-  },  
+  },
 )
-~~~  
+~~~
 
 Maschinenkonfiguration:
 
@@ -497,15 +498,15 @@ Nun implementieren wir die Aktionen, die die Zustandsaktualisierungen behandeln:
     }),
   }
 }
-~~~  
+~~~
 
 Historienverwaltungsaktionen:
 
-- `pushHistory` erstellt eine Momentaufnahme des aktuellen Zustands und fügt sie dem Historienstapel hinzu  
-- `undo` stellt den vorherigen Zustand aus dem `past`-Array wieder her und verschiebt den aktuellen Zustand in `future`  
-- `redo` wendet den nächsten Zustand aus `future` erneut an und speichert den aktuellen Zustand in `past`
+* `pushHistory` erstellt eine Momentaufnahme des aktuellen Zustands und fügt sie dem Historienstapel hinzu  
+* `undo` stellt den vorherigen Zustand aus dem `past`-Array wieder her und verschiebt den aktuellen Zustand in `future`  
+* `redo` wendet den nächsten Zustand aus `future` erneut an und speichert den aktuellen Zustand in `past`
 
-Und implementieren wir die Gantt-spezifischen Datenoperationen:
+Und nun implementieren wir die Gantt-spezifischen Datenoperationen:
 
 ~~~ts
 addTask: assign(({ context: ctx, event }) => ({  
@@ -537,55 +538,55 @@ upsertLink: assign(({ context, event }) => ({
 deleteLink: assign(({ context, event }) => ({  
   links: context.links.filter((l) => String(l.id) !== String((event as DeleteLinkEvent).id)),  
 })),  
-~~~  
+~~~
 
 - `addTask` erstellt neue Aufgaben mit simulierten Datenbank-IDs und fügt sie der Aufgabenliste hinzu  
-- `upsertTask` aktualisiert existierende Aufgaben anhand der ID  
+- `upsertTask` aktualisiert existierende Aufgaben anhand der ID 
 - `deleteTask` entfernt Aufgaben anhand der ID aus der Aufgabenliste  
 - Ähnliche Muster werden für Verknüpfungen verwendet (`addLink`, `upsertLink`, `deleteLink`)  
 - Jede Datenänderungsaktion wird mit `pushHistory` gekoppelt, um Undo/Redo-Fähigkeit sicherzustellen  
-- Die `assign`-Funktion von XState wird verwendet, um den Kontext der Maschine unverändert zu aktualisieren
+- Die `assign`-Funktion von XState wird verwendet, um den Kontext der Maschine immutabel (ohne direkte Mutation) zu aktualisieren
 
-## Anwendung ausführen
+## Anwendung ausführen {#run-the-application}
 
-Schließlich können wir den Entwicklungsserver starten und unsere Anwendung testen:
+Schließlich können wir den Entwicklungsserver starten und unsere Anwendung testen: 
 
 ~~~bash
 npm run dev
-~~~  
+~~~
 
 oder:
 
 ~~~bash
 yarn dev 
-~~~  
+~~~ 
 
 
-## Zusammenfassung
+## Zusammenfassung {#summary}
 
 In diesem Tutorial haben Sie:
 
-- ein Vite + React-Projekt erstellt  
-- React Gantt hinzugefügt und über `useMachine` mit einer XState-Maschine verbunden  
-- Aufgaben, Verbindungen und Zoom-Konfiguration im Maschinenkontext modelliert  
-- eine Snapshot-basierte Undo/Redo-Funktionalität mithilfe von `past`/`future`-Historienarrays und einer `pushHistory`-Aktion implementiert  
-- den `data.save` Callback verwendet, sodass jede Änderung im Gantt-Diagramm ein stark typisiertes XState-Ereignis wird
+- ein Vite + React-Projekt erstellt
+- React Gantt hinzugefügt und über `useMachine` mit einer XState-Maschine verbunden
+- Aufgaben, Links und Zoom-Konfiguration im Maschinenkontext modelliert
+- eine Snapshot-basierte Undo/Redo-Funktionalität mithilfe von `past`/`future`-Historienarrays und einer `pushHistory`-Aktion implementiert
+- den `data.save`-Callback verwendet, sodass jede Änderung im Gantt-Diagramm ein stark typisiertes XState-Ereignis wird
 
-Dies hält die Gantt-Komponente vollständig deklarativ, während Mutationlogik und History-Handling innerhalb der Zustandsmaschine stattfinden.
+Dies hält die Gantt-Komponente vollständig deklarativ, während Mutationslogik und History-Handling innerhalb der Zustandsmaschine stattfinden.
 
-## GitHub-Demodaten
+## GitHub-Demo-Repository {#github-demo-repository}
 
-Ein vollständiges, funktionsfähiges Projekt, das dieser Anleitung folgt, finden Sie auf GitHub: https://github.com/dhtmlx/react-gantt-xstate-starter.
+Ein vollständiges, funktionsfähiges Projekt, das dieser Anleitung folgt, wird [auf GitHub bereitgestellt](https://github.com/dhtmlx/react-gantt-xstate-starter).
 
-## Was kommt als Nächstes
+## Was kommt als Nächstes {#whats-next}
 
 Um weiterzugehen:
 
 - Die Konzepte hinter diesem Beispiel erneut betrachten in [](integrations/react/state/state-management-basics.md)
 - Die XState-Maschine mit fortgeschrittener Konfiguration und Template-Optionen im [React Gantt-Überblick](integrations/react/overview.md) kombinieren
 - Diese XState-gesteuerte Architektur mit anderen State-Managern vergleichen:
-  - [Using React Gantt with Redux Toolkit](integrations/react/state/redux-toolkit.md)
-  - [Using React Gantt with MobX](integrations/react/state/mobx.md)
-  - [Using React Gantt with Zustand](integrations/react/state/zustand.md)
-  - [Using React Gantt with Jotai](integrations/react/state/jotai.md)
-  - [Using React Gantt with Valtio](integrations/react/state/valtio.md)
+  - [React Gantt mit Redux Toolkit verwenden](integrations/react/state/redux-toolkit.md)
+  - [React Gantt mit MobX verwenden](integrations/react/state/mobx.md)
+  - [React Gantt mit Zustand verwenden](integrations/react/state/zustand.md)
+  - [React Gantt mit Jotai verwenden](integrations/react/state/jotai.md)
+  - [React Gantt mit Valtio verwenden](integrations/react/state/valtio.md)

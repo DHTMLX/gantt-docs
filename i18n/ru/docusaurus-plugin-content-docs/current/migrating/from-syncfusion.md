@@ -1,19 +1,19 @@
 ---
-title: "Миграция с Syncfusion Gantt на DHTMLX Gantt"
-sidebar_label: "От Syncfusion"
+title: "Миграция с Syncfusion на DHTMLX Gantt"
+sidebar_label: "С Syncfusion"
 ---
 
 :::note
 Полный исходный код демо доступен на GitHub: [https://github.com/DHTMLX/gantt-migrating-from-syncfusion](https://github.com/DHTMLX/gantt-migrating-from-syncfusion).
 :::
 
-# Миграция Syncfusion Gantt на DHTMLX Gantt
+# Миграция с Syncfusion Gantt на DHTMLX Gantt
 
-## Введение
+## Введение {#introduction}
 
-Этот гид проведет вас через процесс миграции существующего приложения с [Syncfusion Gantt](https://www.syncfusion.com/javascript-ui-controls/js-gantt-chart) на [DHTMLX Gantt](https://dhtmlx.com/docs/products/dhtmlxGantt/). Мы рассмотрим все необходимые шаги, включая изменения в схеме базы данных, модификации серверных API и обновления клиентского кода.
+Это руководство проведет вас через процесс миграции существующего приложения с [Syncfusion Gantt](https://www.syncfusion.com/javascript-ui-controls/js-gantt-chart) на [DHTMLX Gantt](https://dhtmlx.com/docs/products/dhtmlxGantt/). Мы рассмотрим все необходимые шаги, включая изменения в схеме базы данных, модификации серверных API и обновления клиентского кода.
 
-## Требования
+## Требования {#prerequisites}
 
 Прежде чем начать миграцию, убедитесь, что у вас есть:
 
@@ -22,9 +22,9 @@ sidebar_label: "От Syncfusion"
 - База данных MySQL со структурой данных Syncfusion
 - Базовые знания Express.js и JavaScript
 
-## Шаг 1: Миграция базы данных
+## Шаг 1: Миграция базы данных {#step-1-database-migration}
 
-### Понимание текущей схемы
+### Понимание текущей схемы {#understanding-current-schema}
 
 Если вы следовали настройке демо Syncfusion, у вас должна быть одна таблица: `syncfusion_tasks`.
 
@@ -33,9 +33,9 @@ sidebar_label: "От Syncfusion"
 ![Таблица задач Syncfusion](/img/migrating/syncfusion/syncfusion-tasks-table.png)
 ![Таблица задач Syncfusion](/img/migrating/syncfusion/syncfusion-tasks-table2.png)
 
-### Создание таблиц DHTMLX
+### Создание таблиц DHTMLX {#create-dhtmlx-tables}
 
-Создайте две новые таблицы, совместимые с Gantt:
+Создайте две новые таблицы, совместимые с DHTMLX Gantt:
 
 ```sql
 CREATE TABLE IF NOT EXISTS `gantt_tasks` (
@@ -61,7 +61,7 @@ CREATE TABLE IF NOT EXISTS `gantt_links` (
 );
 ```
 
-### Миграция существующих данных
+### Миграция существующих данных {#migrate-existing-data}
 
 Теперь мигрируйте существующие данные Syncfusion в новые таблицы DHTMLX.
 
@@ -94,22 +94,22 @@ FROM syncfusion_tasks;
 
 - `id` — идентификатор связи
 - `source` — идентификатор задачи, от которой начинается зависимость
-- `target` — идентификатор задачи, к которой заканчивается зависимость
+- `target` — идентификатор задачи, на которой заканчивается зависимость
 - `type` — тип зависимости: `"0"` (FS), `"1"` (SS), `"2"` (FF), `"3"` (SF)
 - `lag` — необязательный лаг задачи
 
-Мы реализуем Node.js-скрипт миграции для разбора строк Syncfusion и конвертации в структурированный формат DHTMLX.
+Мы реализуем Node.js-скрипт миграции для разбора строкового формата Syncfusion и его преобразования в структурированный формат DHTMLX.
 
-**Понимание формата предшественителя Syncfusion:**
+**Понимание формата Predecessor в Syncfusion:**
 
 | Пример        | Значение                             | Эквивалент DHTMLX               |
 | -------------- | ----------------------------------- | ------------------------------- |
 | `"5"`          | Задача зависит от задачи 5 (по умолчанию FS) | `source: 5, type: "0"`          |
-| `"3,4"`        | Зависит от задач 3 и 4              | Две отдельные связи              |
+| `"3,4"`        | Зависит от задач 3 и 4            | Две отдельные связи              |
 | `"5FS"`        | Зависимость Finish-to-Start          | `source: 5, type: "0"`          |
-| `"5FS+2"`      | FS с положительным лагом 2 дня     | `source: 5, type: "0", lag: 2`  |
-| `"5FS-3"`      | FS с отрицательным лагом 3 дня      | `source: 5, type: "0", lag: -3` |
-| `"2FS-5 days"` | FS с лагом, включая текст "days"    | `source: 2, type: "0", lag: -5` |
+| `"5FS+2"`      | FS с положительным лагом 2 дня         | `source: 5, type: "0", lag: 2`  |
+| `"5FS-3"`      | FS с отрицательным лагом 3 дня         | `source: 5, type: "0", lag: -3` |
+| `"2FS-5 days"` | FS с лагом, содержащим текст "days"   | `source: 2, type: "0", lag: -5` |
 
 Создайте файл `migrate-dependencies.js` и вставьте в него следующий код:
 
@@ -124,7 +124,7 @@ const LINK_TYPE_MAP = {
 };
 
 /**
- * Parse a single predecessor string like "5FS+2" или "7SS-1 days"
+ * Разбираем одну строку предшественника вида "5FS+2" или "7SS-1 days"
  * @param {string} predecessor - Single predecessor string
  * @returns {object|null} - Parsed link object or null if invalid
  */
@@ -293,33 +293,33 @@ SELECT * FROM gantt_links;
 
 Вы должны увидеть, что все задачи и связи корректно перенесены с правильными соответствиями полей.
 
-### Сопоставление полей Syncfusion Task с DHTMLX Gantt
+### Сопоставление полей задач Syncfusion с полями DHTMLX Gantt {#mapping-syncfusion-task-fields-to-dhtmlx-gantt}
 
-| Syncfusion Field | DHTMLX Field    | Примечания                                                                 |
-| ----------------- | --------------- | --------------- |
-| `TaskID`          | `id`            | Идентификатор задачи                                                               |
-| `TaskName`        | `text`          | Название задачи                                                       |
-| `StartDate`       | `start_date`    | Дата начала задачи                                                       |
-| `EndDate`         | `end_date`      | Дата конца задачи (вычисляется в DHTMLX, если не указана)                  |
-| `Duration`        | `duration`      | Продолжительность задачи                                                         |
-| `DurationUnit`    | _(config)_      | DHTMLX Gantt использует глобальную единицу длительности, настроенную через `gantt.config.duration_unit`. При миграции рекомендуется нормализовать все длительности к одной единице. Если вы хотите иметь разные единицы длительности для разных задач, например, показывать длительности некоторых задач в часах, а для других — в "днях", можно использовать модуль [formatter](guides/working-time.md#taskdurationindecimalformat).                     |
-| `Progress`        | `progress`      | Syncfusion: 0-100%, DHTMLX: 0-1 (десятичное число)                             |
-| `ParentId`        | `parent`        | Идентификатор родительской задачи (0 для корневых задач)                                     |
-| `Predecessor`     | _(links table)_ | Syncfusion хранит как строку, DHTMLX использует отдельную таблицу `gantt_links` |
-| `info` (notes)    | -                 | Можно добавить как пользовательский столбец. Дополнительная информация: [Как добавить настраиваемый столбец в грид](guides/how-to.md#how-to-add-a-custom-column-in-the-grid)                                            |
-| `isExpand`        | `open`            | Расширение/свертывание для родительских задач                                |
-| `Indicators`      | `markers`           | DHTMLX использует API `gantt.addMarker()`. Узнайте больше об [добавлении вертикальных маркеров](guides/markers.md)                                   |
+| Поле Syncfusion | Поле DHTMLX    | Примечания                                                                 |
+| ---------------- | --------------- | --------------- | 
+| `TaskID`         | `id`            | Идентификатор задачи                                                               |
+| `TaskName`       | `text`          | Название задачи                                                       |
+| `StartDate`      | `start_date`    | Дата начала задачи                                                       |
+| `EndDate`        | `end_date`      | Дата окончания задачи (вычисляется в DHTMLX, если не указана)                  |
+| `Duration`       | `duration`      | Продолжительность задачи                                                         |
+| `DurationUnit`   | _(config)_      | DHTMLX Gantt использует глобальную единицу длительности, настроенную через `gantt.config.duration_unit`. При миграции рекомендуется нормализовать все длительности к одной единице. Если вы хотите иметь разные единицы длительности для разных задач, например, показывать длительности некоторых задач в часах, а для других — в "днях", можно использовать [модуль форматирования](guides/working-time.md#taskdurationindecimalformat).                     |
+| `Progress`       | `progress`      | Syncfusion: 0-100%, DHTMLX: 0-1 (десятичное число)                             |
+| `ParentId`       | `parent`        | Идентификатор родительской задачи (0 для корневых задач)                                     |
+| `Predecessor`    | _(таблица связей)_ | Syncfusion хранит как строку, DHTMLX использует отдельную таблицу `gantt_links` |
+| `info` (заметки)   | -         | Можно добавить как пользовательский столбец. Дополнительная информация: [Как добавить пользовательский столбец в грид](guides/how-to.md#how-to-add-a-custom-column-in-the-grid)                                            |
+| `isExpand`       | `open`          | Состояние родительских задач (развернуты/свернуты)                                |
+| `Indicators`     | `markers`       | DHTMLX использует API `gantt.addMarker()`. Узнайте больше о [добавлении вертикальных маркеров](guides/markers.md)                                   |
 
-## Шаг 2: Миграция бэкенда (server.js)
+## Шаг 2: Миграция бэкенда (server.js) {#step-2-backend-migration-serverjs}
 
-### Удаление конечных точек Syncfusion
+### Удаление конечных точек Syncfusion {#remove-syncfusion-endpoints}
 
 Удалите следующие конечные точки, специфичные для Syncfusion, из вашего `server.js`:
 
-- `app.post('/api/getTasks', ...)` - точка загрузки данных Syncfusion
-- `app.post('/api/batchTasks', ...)` - точка пакетной синхронизации Syncfusion
+- `app.post('/api/getTasks', ...)` - конечная точка загрузки данных Syncfusion
+- `app.post('/api/batchTasks', ...)` - конечная точка пакетной синхронизации Syncfusion
 
-### Установка DHTMLX Gantt и Vite
+### Установка пакета DHTMLX Gantt и Vite {#install-dhtmlx-gantt-package-and-vite}
 
 Удалите зависимость от Syncfusion:
 
@@ -327,7 +327,9 @@ SELECT * FROM gantt_links;
 npm uninstall @syncfusion/ej2
 ```
 
-Установите DHTMLX Gantt, следуя руководству по установке:
+Установите DHTMLX Gantt согласно [руководству по установке](guides/installation.md).
+
+В этом руководстве мы будем использовать пробную версию DHTMLX Gantt:
 
 ```bash
 npm install @dhx/trial-gantt
@@ -339,7 +341,7 @@ npm install @dhx/trial-gantt
 npm install --save-dev vite
 ```
 
-### Добавление конечной точки загрузки данных
+### Добавление конечной точки загрузки данных {#add-data-loading-endpoint}
 
 Будем использовать библиотеку `date-format-lite` для форматирования дат из формата MySQL DATETIME в формат, ожидаемый DHTMLX.
 
@@ -349,7 +351,7 @@ npm install --save-dev vite
 npm install date-format-lite
 ```
 
-Добавьте GET-эндпойнт для загрузки данных в формате DHTMLX:
+Добавьте конечную точку GET для загрузки данных в формате DHTMLX:
 
 ```js
 import dateFormat from 'date-format-lite';
@@ -382,12 +384,12 @@ app.get('/data', async (req, res) => {
 
 **Примечание:** Формат ответа отличается от Syncfusion (`{ result: [...], count: number }`). DHTMLX ожидает `{ tasks: [], links: [] }`.
 
-### Добавление CRUD-эндпойнтов для задач и связей
+### Добавление конечных точек CRUD для задач и связей {#add-crud-endpoints-for-tasks-and-links}
 
-DHTMLX Gantt `DataProcessor` использует RESTful-эндпойнты для синхронизации данных с сервером. Каждая операция (создание, обновление, удаление) отправляется отдельным HTTP-запросом с соответствующим методом.
-Узнайте больше о [Server-side integration](guides/server-side.md).
+`DataProcessor` в DHTMLX Gantt использует конечные точки RESTful для синхронизации данных с сервером. Каждая операция (создание, обновление, удаление) отправляется отдельным HTTP-запросом с соответствующим методом.
+Узнайте больше об [интеграции с серверной стороной](guides/server-side.md).
 
-Добавьте обработчики для операций **задач**:
+Добавьте обработчики для **операций над задачами**:
 
 ```js
 // Create a new task
@@ -482,7 +484,7 @@ app.delete('/data/link/:id', async (req, res) => {
 });
 ```
 
-### Добавление вспомогательных функций
+### Добавление вспомогательных функций {#add-helper-functions}
 
 Также добавим вспомогательные функции для обработки данных и отправки ответов:
 
@@ -521,11 +523,11 @@ function sendResponse(res, action, tid = null, error = null) {
 }
 ```
 
-### Очистка данных задач (защита от XSS)
+### Очистка данных задач (защита от XSS) {#sanitize-task-data-xss-protection}
 
-DHTMLX Gantt отображает поля, такие как текст задачи, как HTML и по умолчанию не экранирует их — поэтому любые разметки в мигрированных данных (или введенные позже пользователем) отображаются как есть — потенциальный вектор XSS. Syncfusion и большинство других библиотек ведут себя так же, поэтому стоит обрабатывать это явно во время миграции.
+DHTMLX Gantt отображает поля, такие как `text` задачи, как HTML и по умолчанию **не** экранирует их, поэтому любая разметка в мигрированных данных (или введённая позже пользователем) отображается как есть, что создаёт потенциальный вектор XSS-атаки. Syncfusion и большинство других библиотек ведут себя так же, поэтому стоит обрабатывать это явно во время миграции.
 
-**Очистка на сервере (рекомендовано).** Очистите текстовые поля перед попаданием в базу данных:
+**Очистка на сервере (рекомендовано).** Очищайте поля свободного ввода до того, как они попадут в базу данных:
 
 ```bash
 npm install isomorphic-dompurify
@@ -543,7 +545,7 @@ function getTask(data) {
 }
 ```
 
-**Экранирование на клиенте (модульная защита).** Переопределите шаблоны, которые рендерят текст задачи, в `src/app/app.ts`:
+**Экранирование на клиенте (эшелонированная защита).** Переопределите шаблоны, которые рендерят текст задачи, в `src/app/app.ts`:
 
 ```ts
 const escapeHTML = (value: unknown) =>
@@ -554,13 +556,13 @@ gantt.templates.task_text = (start, end, task) => escapeHTML(task.text);
 // также экранируйте любой пользовательский столбец грида, который показывает текст задачи: template: (task) => escapeHTML(task.text)
 ```
 
-Для полного набора рекомендаций — политики безопасности контента, очистка при загрузке изображений и руководство по предотвращению SQL-инъекций — см. руководство [Application Security](guides/app-security.md).
+Полный набор рекомендаций — политика безопасности контента (Content Security Policy), очистка данных в Lightbox и защита от SQL-инъекций — приведен в руководстве [Безопасность приложения](guides/app-security.md).
 
 ---
 
-## Шаг 3: Миграция фронтенда с Vite
+## Шаг 3: Миграция фронтенда с Vite {#step-3-frontend-migration-with-vite}
 
-### Настройка конфигурации Vite
+### Настройка конфигурации Vite {#set-up-vite-configuration}
 
 Создайте файл `vite.config.js` в корне проекта:
 
@@ -600,13 +602,13 @@ dhtmlx-demo/
 ├── .gitignore
 ├── migrate-dependencies.js  # Скрипт миграции зависимостей
 ├── package.json           # Зависимости проекта
-├── server.js              # Express сервер
+├── server.js              # Express-сервер
 ├── setup.sql              # Скрипт настройки базы данных
 ├── tsconfig.json          # Конфигурация TypeScript
 └── vite.config.js         # Конфигурация Vite
 ```
 
-### Обновление index.html
+### Обновление index.html {#update-indexhtml}
 
 Обновите `index.html` следующим образом:
 
@@ -662,11 +664,13 @@ dhtmlx-demo/
 </html>
 ```
 
-**Примечание:** идентификатор контейнера изменён на `gantt_here`, что является обычной практикой для DHTMLX Gantt.
+**Примечание:** идентификатор контейнера изменён на `gantt_here` — это стандартный идентификатор контейнера в DHTMLX Gantt.
 
-### Обновление src/app/app.ts
+### Обновление src/app/app.ts {#update-srcappappts}
 
-В файле `src/app/app.ts` удалите все импорты и код Syncfusion и замените их инициализацией DHTMLX Gantt:
+В файле `src/app/app.ts` удалите все импорты и код, связанные с Syncfusion.
+
+Замените на инициализацию DHTMLX Gantt:
 
 ```ts
 import '@dhx/trial-gantt/codebase/dhtmlxgantt.css';
@@ -704,7 +708,7 @@ DataProcessor автоматически:
 - будет отправлять DELETE-запросы на `/data/task/:id` при удалении задач
 - будет обрабатывать связи аналогично через конечные точки `/data/link`
 
-### Обновление скриптов package.json
+### Обновление скриптов package.json {#update-packagejson-scripts}
 
 Обновите скрипты вашего `package.json` для использования Vite:
 
@@ -722,21 +726,21 @@ DataProcessor автоматически:
 
 ---
 
-## Шаг 4: Тестирование миграции
+## Шаг 4: Тестирование миграции {#step-4-testing-the-migration}
 
-### Запуск приложения
+### Запуск приложения {#running-the-application}
 
 Для режима разработки требуется запустить два процесса:
 
-#### Терминал 1 — Backend (Express):
+Терминал 1 — Бэкенд (Express):
 
 ```bash
 npm run server
 ```
 
-Это запускает API-сервер по адресу `http://localhost:1337` (или указанный вами порт)
+Это запускает API-сервер по адресу `http://localhost:1337` (или на настроенном вами порту)
 
-#### Терминал 2 — Frontend (Vite):
+Терминал 2 — Фронтенд (Vite):
 
 ```bash
 npm run dev
@@ -744,12 +748,12 @@ npm run dev
 
 Это запускает Vite dev-сервер по адресу `http://localhost:5173`. Откройте браузер и перейдите по адресу `http://localhost:5173`. Vite будет проксировать API-запросы к Express-бэкенду автоматически.
 
-Вы должны увидеть диаграмму Gantt DHTMLX с данными, загруженными из базы данных:
+Вы должны увидеть диаграмму DHTMLX Gantt с данными, загруженными из базы данных:
 
-![Gantt with data loaded](/img/migrating/syncfusion/dhtmlx-gantt-data-loaded.png)
+![Gantt с загруженными данными](/img/migrating/syncfusion/dhtmlx-gantt-data-loaded.png)
 
-## Дальнейшие шаги
+## Дальнейшие шаги {#next-steps}
 
-- Ознакомьтесь с документацией по DHTMLX Gantt для расширенных возможностей: [DHTMLX Gantt documentation](/) 
-- Просмотрите [API reference](/api/api-overview/) для вариантов кастомизации
-- Посмотрите примеры [DHTMLX Gantt samples](https://docs.dhtmlx.com/gantt/demos/) для примеров реализации
+- Изучите [документацию DHTMLX Gantt](/), чтобы освоить расширенные возможности
+- Просмотрите [справочник API](/api/api-overview/), чтобы узнать о вариантах кастомизации
+- Посмотрите [примеры DHTMLX Gantt](https://docs.dhtmlx.com/gantt/demos/), чтобы увидеть варианты реализации

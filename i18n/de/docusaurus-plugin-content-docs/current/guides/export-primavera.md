@@ -76,7 +76,7 @@ gantt.exportToPrimaveraP6({
 });
 ~~~
 
-**Zugehöriges Beispiel**: [Custom properties for WBS tasks (PrimaveraP6's Summary tasks)](https://snippet.dhtmlx.com/r90hjlvo?tag="gantt")
+**Zugehöriges Beispiel**: [Custom properties for WBS tasks (PrimaveraP6's Summary tasks)](https://snippet.dhtmlx.com/r90hjlvo?tag=gantt)
 
 ### Exporteinstellungen {#export-settings}
 
@@ -382,7 +382,7 @@ Um eine erwartete Dauer-Einheit festzulegen, kann der **durationUnit**-String ("
     <input type="file" name="file" />
     <input type="hidden" name="type" value="primaveraP6-parse">
     <input type="hidden" name="data" 
-        value="{ "durationUnit": "hour" }" />
+        value='{ "durationUnit": "hour" }' />
     <button type="submit">Get</button>
 </form>
 ~~~
@@ -410,7 +410,7 @@ Sie extrahiert beliebige Eigenschaften der [Project entity](https://learn.micros
     <input type="file" name="file" />
     <input type="hidden" name="type" value="primaveraP6-parse">
     <input type="hidden" name="data" 
-        value="{ "projectProperties": ["Author", "Title"] }" />
+        value='{ "projectProperties": ["Author", "Title"] }' />
     <button type="submit">Get</button>
 </form>
 ~~~
@@ -442,7 +442,7 @@ Sie extrahiert beliebige Eigenschaften der [Task entities](https://learn.microso
     <input type="file" name="file" />
     <input type="hidden" name="type" value="primaveraP6-parse">
     <input type="hidden" name="data" 
-        value="{ "taskProperties": ["Contact", "Priority"] }" />
+        value='{ "taskProperties": ["Contact", "Priority"] }' />
     <button type="submit">Get</button>
 </form>
 ~~~
@@ -468,7 +468,11 @@ gantt.attachEvent("onTaskLoading", function(task) {
 });
 ~~~
 
+**Zugehöriges Beispiel**: [Gantt. Import und Export von Primavera P6-Dateien mit zusätzlichen Eigenschaften und Entitäten für Projekte, Aufgaben und Ressourcen](https://snippet.dhtmlx.com/z1ewe48v)
+
 #### Abholen von Aufgabentypen
+
+In einem Gantt-Diagramm gibt es drei vordefinierte Aufgabentypen: reguläre Aufgaben (Standard), Projektaufgaben und Meilensteine. Außerdem können Sie im Objekt `types` benutzerdefinierte Typen definieren. Eine ausführliche Beschreibung finden Sie im zugehörigen Leitfaden [Aufgabentypen](/guides/task-types).
 
 Die folgende Logik ermöglicht das Erhalten des Aufgabentyps: Aufgaben des Typs Project haben die Eigenschaft Summary: "1" und Aufgaben des Typs Milestone haben die Eigenschaft Milestone: "1". Wir müssen die Daten mit diesen Eigenschaften importieren und dann den Aufgabentyp basierend auf diesen Eigenschaften setzen.
 

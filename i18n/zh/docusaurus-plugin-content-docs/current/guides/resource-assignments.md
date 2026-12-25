@@ -1,17 +1,17 @@
----  
-title: "资源分配控件"  
-sidebar_label: "资源分配控件"  
+---
+title: "资源分配控件"
+sidebar_label: "资源分配控件"
 ---
 
 # 资源分配控件
 
-:::info  
-此功能仅在 Gantt PRO 版中可用。  
-:::  
+:::info
+此功能仅在 Gantt PRO 版中可用。
+:::
 
-一个扩展控件，用于将多个资源及其数量分配给一个任务（[assigningresources](guides/resource-management.md#assigningresources)）。
+一个扩展控件，用于[将多个资源及其数量分配给一个任务](guides/resource-management.md#assigningresources)。
 
-以下是具有默认配置的资源分配控件示例：  
+以下是具有默认配置的资源分配控件示例： 
 
 ![资源分配控件](/img/resource_assignments_control.png)
 
@@ -23,13 +23,13 @@ gantt.config.lightbox.sections = [
 ];
 ~~~
 
-[资源分配控件](https://docs.dhtmlx.com/gantt/samples/11_resources/07_assign_multiple_resources.html)
+**相关示例**： [资源分配控件](https://docs.dhtmlx.com/gantt/samples/11_resources/07_assign_multiple_resources.html)
 
 你可以 [配置控件的资源网格列](#configuring-resource-grid-columns-in-the-lightbox) 并提供必要的资源选项：
 
 ![资源分配控件选项](/img/resource_assignments_control_options.png)
 
-~~~js
+~~~js {38,39}
 // 资源选项
 const usageMap = [
     { key: 1, label: "wood", text: "wood", unit: "box" },
@@ -67,19 +67,20 @@ const resourceLightboxConfig = {
 gantt.config.lightbox.sections = [
     { name: "description", height: 38, map_to: "text", type: "textarea", focus: true },
     { name: "time", type: "duration", map_to: "auto" },
-    { name: "resource_selector", type: "resource_selector", map_to: "auto", /*!*/
-        config: resourceLightboxConfig } /*!*/
+    { name: "resource_selector", type: "resource_selector", map_to: "auto",
+        config: resourceLightboxConfig }
 ];
 
 gantt.locale.labels.section_resource_selector = "Resources";
-~~~  
-[资源分配控件](https://snippet.dhtmlx.com/id54i1b3)
+~~~
+
+**相关示例**： [资源分配控件](https://snippet.dhtmlx.com/id54i1b3)
 
 :::note
- 你也可以创建一个自定义控件，将多个资源分配给一个任务。[自定义第三方编辑器](guides/custom-editor.md#customthirdpartyeditor)。
-:::  
+ 你也可以创建[一个将多个资源分配给任务的自定义控件](guides/custom-editor.md#customthirdpartyeditor)。
+:::
 
-## 初始化
+## 初始化 {#initialization}
 
 要将 **resource_selector** 控件添加到 lightbox，请按下列步骤操作：
 
@@ -94,7 +95,7 @@ gantt.config.lightbox.sections = [
 ~~~
 
 :::note
-默认情况下，资源控件映射到配置中的属性，因此可以省略 **map_to** 选项。
+默认情况下，资源控件映射到 [](api/config/resource_property.md) 配置中指定的属性，因此可以省略 **map_to** 选项。
 :::
 
 2\. 为该部分设置标签：
@@ -103,17 +104,17 @@ gantt.config.lightbox.sections = [
 gantt.locale.labels.section_resource_selector = "Resources";
 ~~~
 
-## 属性
+## 属性 {#properties}
 
 以下属性对 **resource_selector** 控件来说最重要且常被设置：
 
-- **name** - (*string*) 该分区的名称
-- **map_to** - (*string*) 将映射到该分区的数据属性的名称
-- **type** - (*string*) [分区控件](guides/default-edit-form.md#lightboxcontrols) 的类型
-- **label** - (*string*) 该分区的标签
+- **name** - (*string*) 该部分的名称 
+- **map_to** - (*string*) 将映射到该部分的数据属性的名称
+- **type** - (*string*) [部分控件](guides/default-edit-form.md#lightboxcontrols) 的类型
+- **label** - (*string*) 该部分的标签
 - **config** - (*object*) 在 lightbox 中显示所需列的资源网格配置
 - **templates** - (*object*) lightbox 中资源网格的模板
-  
+    
 :::note
 初始的 *start_date*, *end_date*, 和 *duration* 属性可能为 `null`。如果是，它们将使用任务对象中的相应值进行初始化。
 :::
@@ -138,7 +139,7 @@ const resourceStore = gantt.getDatastore(gantt.config.resource_store);
 // 默认列定义
 const defaultResourceLightboxConfig = {
     scale_height: 35, // 网格刻度的高度
-    row_height: 35, // 赋值行的高度
+    row_height: 35, // 分配行的高度
     // 配置网格的列
     columns: [
         {
@@ -178,7 +179,7 @@ const defaultResourceLightboxConfig = {
             }
         },
         {
-            name: "delete", label: "Delete", align: "center", width: 60, 
+            name: "delete", label: "Delete", align: "center", width: 60,
             template: function (assignment) {
                 return `<div
                     data-assignment-id='${assignment.id}'
@@ -189,7 +190,7 @@ const defaultResourceLightboxConfig = {
             }
         }
     ],
-    // 配置通过“Add Assignment”按钮新增的默认分配
+    //配置通过“Add Assignment”按钮新增的默认分配
     resource_default_assignment: {
         duration: null,
         value: 8,
@@ -198,9 +199,9 @@ const defaultResourceLightboxConfig = {
         mode: "default"
     }
 };
-~~~  
+~~~
 
-### 详解
+### 详解 {#details}
 
 在 **columns** 数组中的每一个对象都指定了单列。对象可以采用以下属性：
 
@@ -212,42 +213,43 @@ const defaultResourceLightboxConfig = {
 - **min_width?** - (*number*) - 设置列的最小宽度;
 - **width?** - (*number | string*) - 定义列的宽度;
 - **template? (assignment): any** - 设置数据模板。
-  - **assignment** - (*Assignment*) - 赋值对象;
-- **onrender? (assignment, node): any** - 可选，渲染单元格到 DOM 的回调函数。该函数接收一个 assignment 对象和网格单元的 DOM 元素作为参数，可能返回框架的一个组件。详见 [modifyingcellsafterrendering](guides/specifying-columns.md#modifyingcellsafterrendering)；
-  - **assignment** - (*Assignment*) - 赋值对象;
-  - **_node_** - (*HTMLElement*) - 网格单元的 HTML 元素;
+    - **assignment** - (*Assignment*) - 分配对象；
+- **onrender? (assignment, node): any** - 可选，渲染单元格到 DOM 的回调函数。该函数接收一个 assignment 对象和网格单元的 DOM 元素作为参数，可能返回框架的一个组件。详见[此处](guides/specifying-columns.md#modifyingcellsafterrendering)；
+    - **assignment** - (*Assignment*) - 分配对象；
+    - **_node_** - (*HTMLElement*) - 网格单元的 HTML 元素；
 - **editor?** - (*object*) - 附带的 [内联编辑器](guides/inline-editing.md)；
-  - **_type_** - (*string*) - 内联编辑器的类型；
-  - **_map_to_** - (*string*) - 指定应由内联编辑器更新的赋值的属性；
-  - **_min?_** - (*Date | number*) - 日期和持续时间类型的最小值；
-  - **_max?_** - (*Date | number*) - 日期和持续时间类型的最大值；
-  - **_options?_** - (*Array &lt;any&gt;*) - select 类型的选项数组；
-  - **_formatter?_** - (*DurationFormatter | LinkFormatter*) - 日期和前驱类型的格式化器。
+    - **_type_** - (*string*) - 内联编辑器的类型；
+    - **_map_to_** - (*string*) - 指定应由内联编辑器更新的分配属性；
+    - **_min?_** - (*Date | number*) - 日期和持续时间类型的最小值；
+    - **_max?_** - (*Date | number*) - 日期和持续时间类型的最大值；
+    - **_options?_** - (*Array &lt;any&gt;*) - select 类型的选项数组；
+    - **_formatter?_** - (*DurationFormatter | LinkFormatter*) - 日期和前驱类型的格式化器。
 
 你可以通过在资源 lightbox 配置中指定以下属性来改变默认添加的分配：
 
 - **resource_default_assignment** - (*object*) 默认分配的配置对象（将通过“Add Assignment”按钮添加）
-  - **start_date** - (*Date | string | null*) 该分配计划开始的日期
-  - **end_date** - (*Date | string | null*) 该分配计划完成的日期
-  - **value** - (*number | string*) 指派给任务的资源数量
-  - **duration** - (*number | null*) 该分配的持续时间
-  - **mode** - (*string*) 资源分配时间的计算模式： "default" | "fixedDates" | "fixedDuration"
+    - **start_date** - (*Date | string | null*) 该分配计划开始的日期
+    - **end_date** - (*Date | string | null*) 该分配计划完成的日期
+    - **value** - (*number | string*) 指派给任务的资源数量
+    - **duration** - (*number | null*) 该分配的持续时间
+    - **mode** - (*string*) 资源分配时间的计算模式： "default" | "fixedDates" | "fixedDuration"
 <br>
 
 :::note
 **template** 属性是一个函数，接受一个数据项对象作为参数并返回最终的数据模板。该函数定义允许你展示几乎任意内容。
 :::
 
-## 使用数据填充控件
 
-如果你使用 Gantt 创建的默认资源 Datastore，**resource_selector** 控件将连接到 gantt.serverList("resourceOptions") 集合。  
+## 使用数据填充控件 {#populating-control-with-data}
+
+如果你使用 Gantt 创建的默认资源数据存储，**resource_selector** 控件将连接到 gantt.serverList("resourceOptions") 集合。  
 该集合将由资源数据存储中的资源填充。你可以使用以下代码访问选项：
 
 ~~~js
 const options = gantt.serverList("resourceOptions");
 ~~~
 
-请注意，在将资源加载入 datastore 之前，options 数组将为空。
+请注意，在将资源加载到数据存储之前，options 数组将为空。
 
 你也可以使用自定义的选项列表来更新该集合，如下所示：
 
@@ -257,7 +259,7 @@ gantt.updateCollection("resourceOptions", [...]);
 
 请注意，如果之后将资源加载到 gantt，gantt 将更新此集合并覆盖你的更改。
 
-## 使用服务器端数据填充控件
+## 使用服务器端数据填充控件 {#populating-control-with-data-from-the-server}
 
 要从服务器填充控件，请在资源编辑器的选项中使用 [serverList()](api/method/serverlist.md) 方法：
 
@@ -299,3 +301,6 @@ gantt.updateCollection("resourceOptions", [
     { id: 10, text: "Floe", parent: 3 }
 ]);
 ~~~
+
+
+

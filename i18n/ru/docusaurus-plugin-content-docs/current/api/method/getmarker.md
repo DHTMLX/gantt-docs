@@ -25,7 +25,7 @@ description: "получает объект маркера"
 const todayMarker = gantt.addMarker({
     start_date: new Date(),
     css: "today",
-    text:"Now"
+    text:"Now",
     title:date_to_str( new Date())
 });
 gantt.getMarker(todayMarker); //->{css:"today", text:"Now", id:...}

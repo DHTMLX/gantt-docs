@@ -7,8 +7,8 @@ description: "Schritt-für-Schritt-Anleitung zur Verwendung der React Gantt-Komp
 # Schnellstart mit React Gantt
 
 :::note
-Dieses Tutorial deckt den React-Wrapper ab, der in den Editionen **Commercial, Enterprise und Ultimate** von DHTMLX Gantt enthalten ist. 
-Wenn Sie die kostenlose **Community**-Edition (v10+) verwenden, eine ältere GPL-Edition (v9.x und früher) oder die **Individual**-Edition, folgen Sie der alternativen Anleitung: 
+Dieses Tutorial verwendet den Trial-Wrapper. Um die Community-Edition (MIT) zu verwenden, ersetzen Sie `@dhtmlx/trial-react-gantt` durch `@dhtmlx/react-gantt-community` im Installationsbefehl und in den Imports, einschließlich des CSS-Pfads. Siehe die [Tabelle zur Wrapper-Verfügbarkeit](guides/editions-comparison.md#wrappers).
+Wenn Sie eine ältere **GPL**-Edition (v9.x und früher) oder die **Individual**-Edition verwenden, folgen Sie der alternativen Anleitung:
 [How to Start with React](integrations/react/js-gantt-react.md).
 :::
 
@@ -50,7 +50,9 @@ Wenn Sie bereits das Professional-Paket verwenden, ersetzen Sie `@dhtmlx/trial-r
 
 ## Demo-Daten hinzufügen
 
-Wir verwenden statische Daten für dieses Beispiel. Erstellen Sie eine Datei namens `src/demoData.ts`:
+Wir verwenden statische Daten für dieses Beispiel. Erstellen Sie eine Datei namens `src/demoData.ts`.
+
+Für die Typisierung der Anfangsdaten können Sie `SerializedTask` für Aufgaben und `SerializedLink` für Links verwenden. Diese Typen akzeptieren Datumsangaben als Strings und enthalten nicht die internen Eigenschaften von Gantt mit dem Präfix `$`. Damit eignen sie sich ideal für Daten, die Sie außerhalb von Gantt definieren (State-Stores, API-Antworten, Seed-Dateien):
 
 ~~~ts
 import type { Task, Link } from '@dhtmlx/trial-react-gantt';

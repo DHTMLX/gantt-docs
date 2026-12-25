@@ -363,14 +363,13 @@ Create the **appsettings.json** file (or open it if you have it already) and add
 ~~~js title="appsettings.json"
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server="(localdb)mssqllocaldb;"
-        Database=GanttDatabase;Trusted_Connection=True;"
+    "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=GanttDatabase;Trusted_Connection=True;"
   }
 }
 ~~~
 
 The database context will be registered via 
-[dependency injection](https://learn.microsoft.com/en-us/aspnet/core/data/ef-rp/intro?view=aspnetcore-9.0&viewFallbackFrom=aspnetcore-2.1&tabs=visual-studio)." 
+[dependency injection](https://learn.microsoft.com/en-us/aspnet/core/data/ef-rp/intro?view=aspnetcore-9.0&viewFallbackFrom=aspnetcore-2.1&tabs=visual-studio). 
 
 Add the following namespaces to **Program.cs**:
 
@@ -858,7 +857,7 @@ Everything is ready. You can run the application and see the fully-fledged Gantt
 
 ## Error handling
 
-In order to handle errors, you need to declare a special [middleware class](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/startup?view=aspnetcore-9.0)" 
+In order to handle errors, you need to declare a special [middleware class](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/startup?view=aspnetcore-9.0) 
 that will capture runtime exceptions and write responses. Next it will be added to the app request pipeline. Follow the steps below:
 
 1. Create a middleware class from a template in the project folder.

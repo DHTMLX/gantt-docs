@@ -7,7 +7,7 @@ sidebar_label: "缩放"
 
 dhtmlxGantt 提供一个内置模块，用于便捷地管理时间刻度的缩放。如果你想自定义默认的缩放行为，可以使用 [灵活的 API](guides/zoom.md)，它允许你实现以动态方式更改时间刻度设置的能力。
 
-## 内置缩放模块 {#neizhisuofangmokuai}
+## 内置缩放模块 {#built-in-zooming-module}
 
 内嵌的 [zooming module](guides/zoom.md) 在 `gantt.ext.zoom` 扩展中声明。要启用该模块，你需要调用 `gantt.ext.zoom.init(zoomConfig)`，并传入一个包含缩放级别数组的 `zoomConfig` 对象。举例：
 
@@ -98,9 +98,28 @@ gantt.ext.zoom.setLevel("week");
 
 在需要自定义刻度或标签时，请提供 `levels` 数组。
 
+### 在运行时更改缩放级别 {#changing-the-zoom-levels-at-runtime}
+
+若要在初始化之后替换级别集合，请使用新配置再次调用 `gantt.ext.zoom.init()`。扩展会应用新的级别，并激活由 `activeLevelIndex` 定义的级别（默认为第一个），因此如果希望某个特定级别保持激活状态，请传入 `activeLevelIndex` 或在之后调用 [`setLevel()`](guides/zoom.md#methods)：
+
+~~~js
+const currentLevel = gantt.ext.zoom.getLevels()[gantt.ext.zoom.getCurrentLevel()].name;
+
+gantt.ext.zoom.init({ levels: newLevels });
+
+// keep the previously active level when the new set still contains it
+if (newLevels.some(level => level.name === currentLevel)) {
+    gantt.ext.zoom.setLevel(currentLevel);
+}
+~~~
+
+:::tip
+当级别发生变化时，React、Vue 和 Angular 包装器会为你重新应用它们 - 请参阅 [useZoom](integrations/react/hooks.md#usezoom)（它还会保持当前激活的级别）以及 `config` prop 的 `zoom` 属性。
+:::
+
 ## 缩放以适应 {#zoom-to-fit}
 
-Zoom 扩展可以自动选择最详细的缩放级别，使所有任务都能在时间线宽度内显示，没有水平滚动。请调用 [`gantt.ext.zoom.zoomToFit()`](guides/zoom.md#methods)，若要返回到之前的缩放，请调用 [`gantt.ext.zoom.resetZoom()`](guides/zoom.md#methods)：
+Zoom 扩展可以自动选择最详细的缩放级别，使所有任务都能在时间线宽度内显示，而无需水平滚动。请调用 [`gantt.ext.zoom.zoomToFit()`](guides/zoom.md#methods)，若要返回到之前的刻度，请调用 [`gantt.ext.zoom.resetZoom()`](guides/zoom.md#methods)：
 
 ~~~js
 gantt.ext.zoom.init();
@@ -120,7 +139,7 @@ gantt.ext.zoom.resetZoom();
 gantt.ext.zoom.init({
     levels: [ /* interactive zoom levels */ ],
     fit: {
-        scope: "all", // "all" (default) 适配每个已加载的任务，"visible" - 仅展开的行
+        scope: "all", // "all"（默认）适配每个已加载的任务，"visible" - 仅展开的行
         levels: [ /* optional, a set of scales used only for fitting */ ],
         handler: (context) => {
             // context: { range, viewportWidth, levels, padding, defaultLevel }
@@ -139,7 +158,7 @@ gantt.ext.zoom.zoomToFit({ range: { start_date, end_date } });// 适配一个明
 
 **相关示例**： [Zoom to fit](https://docs.dhtmlx.com/gantt/samples/03_scales/13_zoom_to_fit.html)
 
-## 自定义缩放设置
+## 自定义缩放设置 {#custom-zooming-settings}
 
 如果你不想使用缩放模块、而更倾向于手动控制刻度设置，则可通过相应的配置选项来实现。
 
@@ -205,10 +224,10 @@ gantt.init("gantt_here");
 然后你可以实现一个 UI，让用户切换缩放级别：
 
 ~~~html
-<label><input type="radio" name="scale" value="day" checked/>日刻度</label>
-<label><input type="radio" name="scale" value="week"/>周刻度</label>
-<label><input type="radio" name="scale" value="month"/>月刻度</label>
-<label><input type="radio" name="scale" value="year"/>年刻度</label>
+<label><input type="radio" name="scale" value="day" checked/>Day scale</label>
+<label><input type="radio" name="scale" value="week"/>Week scale</label>
+<label><input type="radio" name="scale" value="month"/>Month scale</label>
+<label><input type="radio" name="scale" value="year"/>Year scale</label>
 ~~~
 
 ~~~js

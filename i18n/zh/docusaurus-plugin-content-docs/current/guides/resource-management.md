@@ -1,4 +1,4 @@
---- 
+---
 title: "资源管理"
 sidebar_label: "资源管理"
 ---
@@ -17,18 +17,18 @@ Gantt 提供用于突出显示资源负载的预定义资源视图、用于按�
 尽管 Gantt 本身并不计算资源负载，也没有可以开箱即用的方法，Gantt 为实现任意自定义行为提供了公开 API。
 :::
 
-## Resource view panel {#resourceviewpanel}
+## 资源视图面板 {#resourceviewpanel}
 
 dhtmlxGantt 有两种用于显示甘特图资源负载的预定义布局视图：资源负载图和资源直方图。
 
-### Resource load diagram {#resourceloaddiagram}
+### 资源负载图 {#resourceloaddiagram}
 
 它包括网格和时间线的对应视图："resourceGrid" 和 "resourceTimeline"。
 
 ![resource_panel](/img/resource_panel.png)
 
-:::note
-你需要为 "resourceGrid"（显示资源列而非任务）和 "resourceTimeline" 视图传入单独的 [config](guides/layout-config.md#configs-and-templates-of-views)，并且为在面板中配置资源分配显示的 [templates](guides/layout-config.md#configs-and-templates-of-views)。
+:::info 注意
+你需要为 "resourceGrid"（用于显示资源（而非任务）的列）和 "resourceTimeline" 视图传入单独的 [config](guides/layout-config.md#configs-and-templates-of-views)，并传入 [templates](guides/layout-config.md#configs-and-templates-of-views) 来配置面板中资源分配的显示方式。
 :::
 
 ~~~js
@@ -36,7 +36,7 @@ gantt.config.layout = {
     css: "gantt_container",
     rows: [
         {
-           // 默认网格和时间线的布局
+            // 默认网格和时间线的布局
             cols: [
                 { view: "grid", group: "grids", scrollY: "scrollVer" },
                 { resizer: true, width: 1 },
@@ -75,23 +75,73 @@ gantt.config.layout = {
 - 资源层 - 专用于 *resourceTimeline* 的一层。它将在资源有任务分配的单元格中显示块。块的样式和内容可使用 [resource_cell_class](api/template/resource_cell_class.md) 和 [resource_cell_value](api/template/resource_cell_value.md) 模板进行模板化：
 
 ~~~js
-gantt.templates.resource_cell_value = (startDate, endDate, resource, tasks, assignments) => 
+gantt.templates.resource_cell_value = function (start_date, end_date, resource, tasks) {
+    let result = 0;
+    // iterate all tasks
+    tasks.forEach(function (item) {
+        const assignments = gantt.getResourceAssignments(resource.id, item.id);
+        // add values from all assignments
+        assignments.forEach(function (assignment) {
+            const task = gantt.getTask(assignment.task_id);
+            result += assignment.value * 1;
+        });
+    });
+
+    if (result % 1) {
+        result = Math.round(result * 10) / 10;
+    }
+    return "<div>" + result + "</div>";
+};
+~~~
+
+此示例会对单元格内每个任务上找到的该资源的所有分配值求和。由于 `getResourceAssignments` 不受单元格日期范围的限制，因此总计反映的是资源在该任务上的整体分配值，而不是按任务跨越的单元格拆分后的值，所以任务涉及的每个单元格中都会显示相同的总计。
+
+你也可以使用同一模板渲染完全自定义的标记来代替数值，如下所示：
+
+~~~js
+gantt.templates.resource_cell_value = function (start_date, end_date, resource, tasks) {
+    // random bar heights, replace with real values in a production template
+    const capacity1 = `height: ${Math.round(Math.random(100) * 44)}px;`;
+    const capacity2 = `height: ${Math.round(Math.random(100) * 44)}px;`;
+
+    // half of the cell width so both bars fit side by side
+    const barWidth = `width: ${gantt.getScale().col_width / 2}px;`;
+
+    // two bars rendered inside the cell
+    var html = `
+        <div style="height:44px; display:flex; align-items: flex-end;">
+        <div style="background: plum; ${capacity1} ${barWidth}"></div>
+        <div style="background: orange; ${capacity2} ${barWidth}"></div>
+        </div>
+    `
+    return html;
+};
+~~~
+
+如果你使用的是不支持资源分配的早期版本 Gantt，或者只是想在不依赖资源分配的情况下可视化资源负载，可以改用以下方法：
+
+~~~js
+// assume each task takes 8 hours
+gantt.templates.resource_cell_value = (start_date, end_date, resource, tasks, assignments) => 
     `<div>${tasks.length * 8}h</div>`;
 ~~~
+
+此示例仅根据单元格中的任务数量来估算资源负载，假设每个任务的工作量固定为 8 小时，而不读取实际的分配值。
 
 
 **相关示例**: [Templates of the Resource diagram](https://docs.dhtmlx.com/gantt/samples/11_resources/05_resource_usage_templates.html)
 
 
-### Resource histogram
+### 资源直方图 {#resource-histogram}
 
 此类型的布局视图用于显示甘特图资源负载，网格和时间线分别包含 "resourceGrid" 和 "resourceHistogram" 视图。
 
-![Resource histogram](/img/resource_histogram.png)
+![资源直方图](/img/resource_histogram.png)
 
-:::note
-你需要为 "resourceGrid"（显示资源列而非任务）和 "resourceHistogram" 视图传入单独的 [config](guides/layout-config.md#configs-and-templates-of-views)，并且为在面板中配置资源分配显示的 [templates](guides/layout-config.md#configs-and-templates-of-views)。
+:::info 注意
+你需要为 "resourceGrid"（用于显示资源（而非任务）的列）和 "resourceHistogram" 视图传入单独的 [config](guides/layout-config.md#configs-and-templates-of-views)，并传入 [templates](guides/layout-config.md#configs-and-templates-of-views) 来配置面板中资源分配的显示方式。
 :::
+
 
 ~~~js
 gantt.config.layout = { 
@@ -110,7 +160,7 @@ gantt.config.layout = {
         { resizer: true, width: 1, next: "resources" },
         {
             // 资源面板的网格和时间线布局
-            gravity:1,
+            gravity: 1,
             id: "resources",
             config: resourceConfig, // 网格和时间线的配置
             templates: resourceTemplates, // 网格和时间线的模板
@@ -135,42 +185,84 @@ gantt.config.layout = {
 **相关示例**: [Resource histogram](https://docs.dhtmlx.com/gantt/samples/11_resources/09_resource_histogram.html)
 
 
-同样地，*resourceGrid* 将像默认网格视图一样工作，但为只读。*resourceHistogram* 还具有以下额外模板：
+与资源负载图一样，*resourceGrid* 的工作方式与默认网格视图相同，但为只读模式。*resourceHistogram* 还具有以下额外模板：
 
 - *histogram_cell_class* - 应用于资源面板单元格的 CSS 类
 
 ~~~js
-gantt.templates.histogram_cell_class =
-    (start_date, end_date, resource, tasks, assignments) => "";
+gantt.templates.histogram_cell_class = function (start_date, end_date, resource, tasks) {
+    // total hours assigned to the resource within this cell
+    let result = 0;
+    tasks.forEach(function (item) {
+        const assignments = gantt.getResourceAssignments(resource.id, item.id);
+        assignments.forEach(function (assignment) {
+            result += assignment.value * 1;
+        });
+    });
+
+    return result > 8 ? "column_overload" : "";
+};
 ~~~
 
+如果你的 Gantt 版本不支持资源分配，或者你不想依赖它们，可以改用这个更简单的模板：
+
+~~~js
+// assume each task takes 8 hours per day
+gantt.templates.histogram_cell_class = (start_date, end_date, resource, tasks, assignments) =>
+    tasks.length * 8 > 8 ? "column_overload" : "";
+~~~
+
+此变体仅根据任务数量来估算相同的过载状态，假设每个任务每天占用 8 小时，而不使用实际的分配值。
 
 - *histogram_cell_label* - 单元格内的标签
 
 ~~~js
 gantt.templates.histogram_cell_label =
-    (start_date, end_date, resource, tasks, assignments) => tasks.length * 8;
+    function (start_date, end_date, resource, tasks, assignments) {
+        // total hours assigned to the resource within this cell
+        const hours = assignments.reduce((sum, assignment) => sum + assignment.value * 1, 0);
+        return `${hours}h`;
+    };
 ~~~
 
+如果你运行的是不支持资源分配的早期版本 Gantt，或者只是想要更简单的计算方式，请改用此方法：
+
+~~~js
+// assume each task takes 8 hours
+gantt.templates.histogram_cell_label = (start_date, end_date, resource, tasks, assignments) => tasks.length * 8;
+~~~
+
+此方法仅根据任务数量计算标签，将每个任务视为一个 8 小时的时间块，而不是提取实际的分配值。
 
 - *histogram_cell_allocated* - 填充区域在直方图中的高度。其值可以设为 0 到 *maxCapacity* 之间。
 
 ~~~js
 gantt.templates.histogram_cell_allocated =
-    (start_date, end_date, resource, tasks, assignments) => tasks.length * 8;
+    function (start_date, end_date, resource, tasks, assignments) {
+        // height of the filled area matches the resource's total assigned hours for the cell
+        return assignments.reduce((sum, assignment) => sum + assignment.value * 1, 0);
+    };
 ~~~
 
+如果你的 Gantt 版本过旧而不支持资源分配，或者你不想依赖它们，也可以像这样近似计算填充高度：
+
+~~~js
+// assume each task takes 8 hours
+gantt.templates.histogram_cell_allocated = (start_date, end_date, resource, tasks, assignments) => tasks.length * 8;
+~~~
+
+这种替代方法纯粹按任务数量确定填充区域的大小，将每个任务视为一个 8 小时的时间块，而不考虑实际分配给资源的内容。
 
 - *histogram_cell_capacity* - 定义资源可用容量的线条高度。其值可以设为 -1 到 *maxCapacity* 之间。小于 0 的值将不渲染该线。
 
 ~~~js
-gantt.templates.histogram_cell_capacity =
-    (start_date, end_date, resource, tasks, assignments) => 24;
+gantt.templates.histogram_cell_capacity = (start_date, end_date, resource, tasks, assignments) => 24;
 ~~~
 
 **maxCapacity 是什么**
 
 如果将直方图的每一行视为柱状图，则 maxCapacity 是该图的 Y 轴高度。下图中 maxCapacity = 24：
+
 
 ![maxCapacity](/img/maxcapacity.png)
 
@@ -180,7 +272,7 @@ gantt.templates.histogram_cell_capacity =
 
 ![filled_capacity](/img/filled_capacity.png)
 
-但你可以一次性为所有直方图配置 **maxCapacity**，也可以对每个资源单独配置。请看下例：
+但你可以一次性为整个直方图配置 **maxCapacity**，也可以对每个资源单独配置。请看下例：
 
 **相关示例**: [Configuring maxCapacity](https://snippet.dhtmlx.com/glnqcsgq)
 
@@ -206,11 +298,11 @@ resourcesStore.parse([
 在资源层定义的容量会覆盖给定资源的全局直方图容量。
 :::
 
-## Working with resource view panel {#shiyongziyuanshitumianban}
+## 使用资源视图面板 {#working-with-resource-view-panel}
 
 默认情况下，两种视图（无论是 "resourceGrid" 与 "resourceTimeline" 还是 "resourceGrid" 与 "resourceHistogram"）都将绑定到由配置选项 [gantt.config.resource_store](api/config/resource_store.md) 指定的数据存储。
 
-### Auto creation of data store
+### 自动创建数据存储 {#auto-creation-of-data-store}
 
 自 8.0 版本起，资源的数据存储在初始化 Gantt 时自动创建，并且在调用 "onGanttReady" 时就可用。要使用 Gantt 创建的数据存储，请使用 [gantt.getDatastore](api/method/getdatastore.md) 方法。
 
@@ -231,10 +323,9 @@ gantt.config.resources = {
 };
 ~~~
 
-
 传递给 **resource_store** 的设置将被 Gantt 用来创建默认的资源数据存储。如果你的代码中已经创建了资源数据存储，Gantt 将使用你自己的存储。
 
-若要加载资源，你可以将资源传递给 **gantt.parse()**/**gantt.load()** 方法，如此处所述，或你也可以访问数据存储并使用 **datastore.parse()** 方法进行填充：
+若要加载资源，你可以将资源传递给 **gantt.parse()**/**gantt.load()** 方法，如[此处](guides/resource-management.md#loading-resources-and-resource-assignments)所述，或你也可以访问数据存储并使用 **datastore.parse()** 方法进行填充：
 
 ~~~js
 gantt.attachEvent("onGanttReady", () => {
@@ -248,7 +339,7 @@ gantt.attachEvent("onGanttReady", () => {
 });
 ~~~
 
-资源的控制在自动弹出层（lightbox）中将自动连接到资源列表：
+弹出层中的资源控件将自动连接到资源列表：
 
 ~~~js
 gantt.config.lightbox = {
@@ -260,7 +351,7 @@ gantt.config.lightbox = {
 ~~~
 
 
-### Manual creation of data store
+### 手动创建数据存储 {#manual-creation-of-data-store}
 
 也可以使用 [createDatastore](api/method/createdatastore.md) 方法手动初始化数据存储：
 
@@ -268,7 +359,7 @@ gantt.config.lightbox = {
 const resourcesStore = gantt.createDatastore({
     name: gantt.config.resource_store,
     // 如果你有分层资源（例如员工/部门），请使用 treeDatastore，
-    // flat 结构可以省略 "type"
+    // 如果是扁平结构，且不使用分配功能或手动渲染所有内容，可以省略 "type"
     type: "treeDatastore",
     initItem: item => {
         item.parent = item.parent || gantt.config.root_id;
@@ -278,7 +369,6 @@ const resourcesStore = gantt.createDatastore({
     }
 });
 ~~~
-
 
 若要填充数据存储，请使用 **datastore.parse** 方法：
 
@@ -297,8 +387,7 @@ resourcesStore.parse([
 ]);
 ~~~
 
-
-如果你想在弹出层中使用资源，最好通过数据存储的 onParse 事件使用 [serverList](api/method/serverlist.md) 方法加载它们，然后将它们与任务自动连接：
+如果你想在弹出层中使用资源，最好在数据存储的 onParse 事件中通过 [serverList](api/method/serverlist.md) 方法来实现：
 
 ~~~js
 resourcesStore.attachEvent("onParse", () => {
@@ -315,12 +404,11 @@ resourcesStore.attachEvent("onParse", () => {
 });
 ~~~
 
+### 展开资源面板 {#expanding-resources-panel}
 
-### Expanding resources panel
+通过在数据存储初始化阶段启用 **fetchTasks** 属性，可以展开资源面板以显示分配给特定资源的所有任务：
 
-通过在数据存储初始化阶段启用 **fetchTasks** 属性，可以扩展资源面板以显示分配给特定资源的所有任务：
-
-![Expanded resource panel](/img/expanded_resource_panel.png)
+![展开的资源面板](/img/expanded_resource_panel.png)
 
 ~~~js
 gantt.config.resources = {
@@ -353,9 +441,11 @@ gantt.$resourcesStore = gantt.createDatastore({
 });
 ~~~
 
+
 **相关示例**: [Show all assigned tasks in the resource panel](https://docs.dhtmlx.com/gantt/samples/11_resources/11_resource_histogram_display_tasks.html)
 
-设置了 *fetchTasks* 属性为 true 时，Gantt 将在资源视图面板中显示分配给某资源的所有任务。此功能同样适用于资源图 diagram 与直方图 histogram 两种布局类型。
+
+当 **fetchTasks** 属性设置为 *true* 时，Gantt 会在资源视图面板中渲染分配给某资源的所有任务。此功能同时适用于资源图和资源直方图两种布局类型。
 
 获取分配给某资源的所有任务有一个简写方法 - [getResourceAssignments](api/method/getresourceassignments.md)：
 
@@ -363,8 +453,7 @@ gantt.$resourcesStore = gantt.createDatastore({
 gantt.getResourceAssignments("6");
 ~~~
 
-
-## 将资源分配给任务 {#assigningresources}
+## 分配资源 {#assigningresources}
 
 ### 将资源连接到任务 {#connecting-resources-to-tasks}
 
@@ -377,7 +466,7 @@ gantt.config.resource_property = "user_id";
 // task.user_id <-> resource.id
 ~~~
 
-资源可以通过任务对象的属性以以下任一方式连接到任务：
+可以按以下任一方式，通过任务对象的属性将资源连接到任务：
 
 - 为单个任务分配一个资源
 
@@ -397,9 +486,9 @@ gantt.config.resource_property = "user_id";
 }
 ~~~
 
-你可以在 [自定义多选控件](guides/custom-editor.md#customthirdpartyeditor) 中使用此格式。
+你可以在 [自定义多选控件](guides/custom-editor.md#customthirdpartyeditor) 中使用此格式。 
 
-- 指定数量的多个资源分配
+- 分配多个资源并指定其数量
 
 ~~~js
 {
@@ -408,7 +497,7 @@ gantt.config.resource_property = "user_id";
 }
 ~~~
 
-这些资源将按如下方式分配给 Task1：id="2" 的资源将分配 8 个单位，id="3" 的资源将分配 4 个单位。这种格式受 [Resources Control](guides/resources.md) 与 [Resource Assignments control](guides/resource-assignments.md) 的弹出层支持。
+这些资源将按如下方式分配给任务 #1：id="2" 的资源将分配 8 个单位，id="3" 的资源将分配 4 个单位。弹出层的 [资源控件](guides/resources.md) 和 [资源分配控件](guides/resource-assignments.md) 支持这种格式。
 
 从 v8.0 开始，你也可以将资源分配作为单独的列表加载，Gantt 将自动把它们连接到任务：
 
@@ -421,11 +510,11 @@ gantt.parse({
 });
 ~~~
 
-你可以在此处了解更多数据格式信息 [here](guides/resource-management.md#loading-resources-and-resource-assignments)。
+你可以在[此处](guides/resource-management.md#loading-resources-and-resource-assignments)阅读更多关于数据格式的信息。
 
 将数据发送到服务器时，DataProcessor 会将所描述属性的值序列化为 JSON。为了便于在服务器上处理此类记录，请使用 ["REST_JSON"](guides/server-side.md#restjson) dataprocessor 模式。
 
-在某些情况下，您可能希望将资源分配的更改与任务对象分开保存。在这种情况下，可以启用以下配置：
+在某些情况下，你可能希望将资源分配的更改与任务对象分开保存。在这种情况下，可以启用以下配置：
 
 ~~~js
 gantt.config.resources = {
@@ -434,16 +523,16 @@ gantt.config.resources = {
 };
 ~~~
 
-更多信息请参阅独立文章 [servers-side 资源 CRUD](guides/server-side.md#resources_crud)。
+更多信息请参阅[另一篇文章](guides/server-side.md#resources_crud)。
 
 
 ### 设置资源分配的时间 {#resourceassignmenttime}
 
 默认情况下，资源被认为是在整个任务持续时间内分配。
 
-在 [暂停的任务](guides/resource-leveling.md#assignments-and-resource-load) 上，分配的延迟和固定工期按工作时间计算，并跳过暂停时段。非活动任务不计入资源负载计算。请参阅 [非活动任务和链接](guides/inactive-tasks-links.md#how-gantt-determines-activity)。
+在 [暂停的任务](guides/resource-leveling.md#assignments-and-resource-load) 上，分配的延迟和固定持续时间按工作时间计算，并跳过暂停时段。非活动任务不计入资源负载计算。请参阅 [非活动任务和链接](guides/inactive-tasks-links.md#how-gantt-determines-activity)。
 
-自 v7.1 起，资源分配对象可以接受额外的可选参数，允许在任务内指定分配的日期。
+自 v7.1 起，资源分配对象可以接受额外的可选参数，允许在任务内指定分配的日期。 
 
 附加属性为：
 
@@ -486,7 +575,7 @@ gantt.config.resources = {
 **相关示例**: [Assign resource values to specific days](https://docs.dhtmlx.com/gantt/samples/11_resources/13_resource_assignments_for_days.html)
 
 
-1. 资源分配的*开始日期和结束日期*将反映在资源直方图和图 Diagram 中。
+1. 资源分配的*开始日期和结束日期*将反映在资源直方图和资源图中。
 
 2. 分配对象的可选 *id* 属性可以添加到资源分配对象中：
 
@@ -508,9 +597,10 @@ gantt.config.resources = {
 const assignment = gantt.getDatastore("resourceAssignments").getItem(5);
 ~~~
 
-:::note
+:::info 注意
 只有在启用 [process_resource_assignments](api/config/process_resource_assignments.md) 配置时，才可以使用 ["resourceAssignments"](api/config/resource_assignment_store.md) 数据存储。
 :::
+
 
 3. 其余属性的处理取决于 **mode** 属性的值：
 
@@ -524,21 +614,22 @@ const assignment = gantt.getDatastore("resourceAssignments").getItem(5);
         { resource_id: 3, value: 6},
     ]
 }
-~~~  
+~~~
 
 如果未指定 *mode* 或将其设为 "default"，则分配的 *start_date* 和 *end_date* 将从任务的日期中计算。默认情况下，分配的开始日期与任务的开始日期相同。相同的方式也应用于结束日期。
 
-*delay* 属性的工作方式类似于 MS Project 的 Delay 属性。 
+*delay* 属性的工作方式类似于 <a href="https://support.microsoft.com/en-us/office/assignment-delay-fields-427ac799-225c-4e10-9dcb-f58e524c8173">MS Project</a> 的 *Delay* 属性。 
 
 如果指定了 delay，分配的 *start_date* 将计算为 
 
-`gantt.calculateEndDate({start_date:task.start_date, duration:assignment.delay, task:task})`。
+`gantt.calculateEndDate({start_date:task.start_date, duration:assignment.delay, task:task})`.
 
-分配将从任务开始的指定延迟时间开始。分配的结束日期将与任务的结束日期相匹配。
+资源分配将在任务开始后经过指定的延迟时开始。分配的结束日期将与任务的结束日期一致。
+
 
 每当任务对象更新，分配的开始/结束日期也会相应更新。
 
-- **_固定持续时间模式（"fixedDuration"）_**
+- **_固定持续时间（"fixedDuration"）模式_**
 
 ~~~js
 {
@@ -549,17 +640,17 @@ const assignment = gantt.getDatastore("resourceAssignments").getItem(5);
         { resource_id: 2, value: 3, delay: 2, mode: "default" }
     ]
 }
-~~~ 
+~~~
 
 分配的 *start_date* 的计算方式与在 *"default"* 模式中计算的方式相同。
 
 *end_date* 不再与任务的结束日期相关联。相反，它被计算为
 
- `gantt.calculateEndDate({start_date:assignment.start_date, duration:assignment.delay, task:task}).`
+ `gantt.calculateEndDate({start_date:assignment.start_date, duration:assignment.delay, task:task})`.
 
 当任务对象更新时，分配的日期将重新计算，分配的持续时间保持不变。
 
-- **_固定日期（"fixedDates"）模式_** 
+- **_固定日期（"fixedDates"）模式_**
 
 ~~~js
 {
@@ -574,6 +665,7 @@ const assignment = gantt.getDatastore("resourceAssignments").getItem(5);
 在此模式下，资源分配的日期与数据中指定的值完全相同，并在修改任务时不会更改。
 
 使用 *"fixedDates"* 模式时，*delay* 字段不会影响分配的日期。
+
 
 以下是各模式下分配日期计算的简要汇总：
 
@@ -593,7 +685,7 @@ const assignment = gantt.getDatastore("resourceAssignments").getItem(5);
   - assignment.end_date = assignment.end_date
 
 
-### 获取资源被分配到的任务
+### 获取资源被分配到的任务 {#getting-tasks-a-resource-is-assigned-to} 
 
 获取分配给某资源的所有任务有一个简写方法 - [getResourceAssignments](api/method/getresourceassignments.md)：
 
@@ -601,7 +693,7 @@ const assignment = gantt.getDatastore("resourceAssignments").getItem(5);
 gantt.getResourceAssignments("6"); 
 ~~~
 
-该方法的参数是资源的 id，返回一个包含分配给该资源的任务对象数组：
+该方法的参数是资源的 id，返回一个对象数组，其中包含分配给该资源的任务：
 
 ~~~js
 [ 
@@ -633,7 +725,7 @@ gantt.getResourceAssignments("6");
 - *mode* - 资源分配时间的计算模式："default"|"fixedDates"|"fixedDuration"
 
 
-### 获取任务被分配到的资源分配
+### 获取任务的资源分配 {#getting-resource-assignments-of-a-task}
 
 [getTaskAssignments](api/method/gettaskassignments.md) 方法允许从数据存储中获取特定任务的解析后的资源分配：
 
@@ -656,8 +748,7 @@ gantt.getTaskAssignments(5);
 
 返回对象包含与 [getResourceAssignments](api/method/getresourceassignments.md) 方法返回对象相同的属性列表。
 
-
-### 通过弹出层设置连接
+### 通过弹出层设置连接 {#setting-connection-via-lightbox}
 
 资源可以通过内置的弹出层被分配到任务对象的任一属性。
 
@@ -680,14 +771,14 @@ gantt.config.lightbox.sections = [
 ];
 ~~~
 
-请参阅 [Resources Control](guides/resources.md) 与 [Resource Assignments control](guides/resource-assignments.md) 文章，了解如何配置弹出层中的资源控制。
+请参阅 [资源控件](guides/resources.md) 与 [资源分配控件](guides/resource-assignments.md) 文章，了解如何配置弹出层中的资源控件。
 
-### 加载集合
+### 加载集合 {#loading-collections}
 
 以服务器列表形式指定的集合可以在初始化 Gantt 之后动态加载和更新：
 
 ~~~js
-// 使用一个空集合初始化弹出层
+// 使用一个空集合初始化弹出层 
 gantt.locale.labels.section_owner = "Owner";
 
 gantt.config.lightbox.sections = [
@@ -697,7 +788,7 @@ gantt.config.lightbox.sections = [
     { name: "time", type: "duration", map_to: "auto" }
 ];
 
-// 选项加载后
+// 选项加载后 
 gantt.updateCollection("people", [
     { key: 1, label: "John" },
     { key: 2, label: "Mike" },
@@ -713,9 +804,9 @@ gantt.updateCollection("people", [
 **相关示例**: [Assigning owners to tasks](https://docs.dhtmlx.com/gantt/samples/11_resources/01_assigning_resources.html)
 
 
-如果你通过 serverList 集合定义资源，它们可以与其他数据一起加载，否则你需要手动加载它们。
+如果你通过 *serverList* 集合定义资源，它们可以[与其他数据一起加载](guides/supported-data-formats.md#jsonwithcollections)，否则你需要手动加载它们。
 
-请参阅 [Resources control](guides/resources.md) 与 [Resource Assignments control](guides/resource-assignments.md) 文章，了解如何配置弹出层中的资源控制。
+请参阅 [资源控件](guides/resources.md) 与 [资源分配控件](guides/resource-assignments.md) 文章，了解如何配置弹出层中的资源控件。
 
 ## 加载资源和资源分配 {#loading-resources-and-resource-assignments}
 
@@ -753,7 +844,6 @@ gantt.parse({
     ]
 });
 ~~~
-
 
 资源分配也可以作为单独的参数传入，与任务分开：
 
@@ -793,16 +883,15 @@ gantt.parse({
 });
 ~~~
 
-
 ## 管理资源分配 {#managingresourceassignments}
 
-### 解析资源分配
+### 解析资源分配 {#parsing-resource-assignments}
 
-从 v7.1 开始，你可以像处理数据存储对象一样处理 [资源分配](guides/resource-management.md#resourceassignmenttime) 。
+从 v7.1 开始，你可以像处理数据存储对象一样处理 [资源分配](guides/resource-management.md#resourceassignmenttime)。 
 
 新的 [process_resource_assignments](api/config/process_resource_assignments.md) 属性启用将任务的 [gantt.config.resource_property](api/config/resource_property.md) 中的值解析为资源分配的内部对象的过程。因此，你可以通过 DataStore 对象来操作资源分配。例如，你可以获取所需的分配对象或更新它。
 
-**注意**，如果你希望在构建资源图 Diagram 和直方图 Histogram 时指定资源的期望时长和时间，这个功能是必需的。
+**注意**，如果你希望在构建资源图和直方图时[指定资源的期望持续时间和时间](guides/resource-management.md#resourceassignmenttime)，这个功能是必需的。
 
 该过程可能带来明显的性能开销，较大项目可能会变慢。
 因此，如果你不需要设置分配的时间或持续时间，可以通过以下配置禁用解析资源分配：
@@ -811,12 +900,11 @@ gantt.parse({
 gantt.config.process_resource_assignments = false;
 ~~~
 
-
 当配置被禁用时，`gantt.getDatastore("resourceAssignments")` 数据存储将不可用，分配对象也不会有任何动态属性。资源图和直方图将把资源视为在整个任务持续时间内已分配。
 
-### 更新资源分配
+### 更新资源分配 {#updating-resource-assignments}
 
-资源分配存储在自动创建的 [数据存储](api/config/resource_assignment_store.md) 中。
+资源分配存储在自动创建的 [数据存储](api/config/resource_assignment_store.md) 中。 
 
 默认情况下，分配的存储是由任务对象填充的。这意味着如果你修改了任务对象的资源属性（例如 task.users），更改将自动反映到数据存储中。
 
@@ -833,8 +921,7 @@ task[gantt.config.resource_property] = [
 gantt.updateTask(taskId);
 ~~~
 
-
-但你可能需要在资源分配通过数据存储 API 修改之后，刷新到任务对象中。也就是说，你可能需要在数据存储中更新值后，将更改写回到任务对象中，使用 [gantt.updateTaskAssignments()](api/method/updatetaskassignments.md) 方法：
+但你可能也需要按相反方向刷新分配数据。也就是说，在通过数据存储 API 修改资源分配后，你可能需要将更改应用到任务对象。在这种情况下，需要调用 [gantt.updateTaskAssignments()](api/method/updatetaskassignments.md) 方法，用数据存储中的值更新任务对象的资源属性：
 
 ~~~js
 const assignmentStore = gantt.getDatastore(gantt.config.resource_assignment_store);
@@ -848,17 +935,16 @@ assignmentStore.addItem({
 assignmentStore.removeItem(assignment.id);
 assignmentStore.updateItem(assignment.id);
 
-// 在数据存储中的分配更新后，你需要调用
+// 在数据存储中的分配更新后，你需要调用 
 // `updateTaskAssignments` 将更改写回到任务对象：
 gantt.updateTaskAssignments(taskId);
 ~~~
 
+### 在任务拖动过程中重新渲染资源分配 {#re-rendering-resource-assignments-during-task-drag}
 
-### 在任务拖动过程中重新渲染资源分配
+拖动任务时，资源面板会重新渲染，但资源分配不会被修改。仅受任务拖动影响的资源面板单元格会重新渲染（默认情况下仅为任务日期范围内的单元格）。 
 
-拖动任务时，资源面板会重新渲染，但资源分配不会被修改。仅受任务拖动影响的资源面板单元格会重新渲染（默认情况下只在任务日期范围内的单元格）。
-
-要在所有单元格中更新资源分配，你需要禁用 [process_resource_assignments](api/config/process_resource_assignments.md) 配置选项，或在数据存储 API 修改分配后手动更新任务对象中的所有资源分配，如下所示： 
+要在所有单元格中更新资源分配，你需要禁用 [process_resource_assignments](api/config/process_resource_assignments.md) 配置选项，或手动更新任务的所有资源分配，如下例所示： 
 
 ~~~js
 gantt.attachEvent("onTaskDrag", (id, mode, task, original) => {
@@ -872,11 +958,10 @@ gantt.attachEvent("onTaskDrag", (id, mode, task, original) => {
 });
 ~~~
 
+## 显示任务资源 {#showing-task-resource}
 
-## 显示任务资源
-
-资源名称可以显示在任务描述的一部分或网格单元格标签中。
-Gantt 不提供直接通过服务器列表按 id 获取项的就绪方法，因此你需要实现一个小工具来完成此事：
+资源名称可以作为任务描述的一部分显示，也可以作为某个网格单元格中的标签显示。
+Gantt 不提供按 id 获取服务器列表中指定项的现成方法，因此你需要实现一个小工具来完成此事：
 
 ~~~js
 const byId = (list, id) => {
@@ -884,7 +969,6 @@ const byId = (list, id) => {
     return item ? item.label || "" : "";
 };
 ~~~
-
 
 之后你可以在模板中使用资源名称：
 
@@ -904,7 +988,7 @@ gantt.templates.rightside_text =
 **相关示例**: [Assigning owners to tasks](https://docs.dhtmlx.com/gantt/samples/11_resources/01_assigning_resources.html)
 
 
-## 可编辑的资源图 Diagram
+## 可编辑的资源图 {#editable-resource-diagram}
 
 为了使资源分配在资源图中可编辑，可以使用以下配置：
 
@@ -929,15 +1013,13 @@ gantt.templates.resource_cell_value = gantt.ext.resources.editableResourceCellTe
 gantt.templates.resource_cell_class = gantt.ext.resources.editableResourceCellClass;
 ~~~
 
-
 通常你不需要手动为可编辑的图表分配这些模板，Gantt 应该会处理。
 
 下面的示例提供了一个带有可编辑单元格的模板。如果需要，你可以对其进行自定义：
 
-**相关示例**: [Customizable resource diagram template](https://snippet.dhtmlx.com/libwuna4?tag="gantt")
+**相关示例**: [Customizable resource diagram template](https://snippet.dhtmlx.com/libwuna4?tag=gantt)
 
-
-## 资源的自定义样式
+## 资源的自定义样式 {#custom-styling-of-resources}
 
 在着色时通常需要以下模板：
 
@@ -946,15 +1028,16 @@ gantt.templates.resource_cell_class = gantt.ext.resources.editableResourceCellCl
 - [gantt.templates.task_class](api/template/task_class.md) - 任务条元素的 CSS 类
 
 
-根据你的场景，你可以
+根据你的场景，你可以 
 
-- 要么为每个资源定义预定义的类
-- 要么加载样式，例如与资源一起加载的背景色和文本颜色设置。在这种情况下，你需要在页面上动态生成 CSS
+- 要么[为每个资源定义预定义的类](guides/colouring-tasks.md#redefiningthetaskstemplate)
+- 要么加载样式，例如与资源一起加载的背景色和文本颜色设置。在这种情况下，你需要[在页面上动态生成 CSS](guides/colouring-tasks.md#loadingcolorswithdata)
+
 
 **相关示例**: [Assigning owners to tasks](https://docs.dhtmlx.com/gantt/samples/11_resources/01_assigning_resources.html)
 
 
-## 资源日历
+## 资源日历 {#resource-calendars}
 
 Gantt 支持自定义工作时间日历功能。工作时间日历可以与特定资源相关联。
 
@@ -973,44 +1056,47 @@ gantt.config.resource_calendars = {
 };
 ~~~
 
+你可以使用任何属性来为资源分配日历。如果资源属性动态改变，Gantt 将使用新日历自动重新计算任务时间。
 
-你可以使用任何属性来为资源分配日历。如果资源属性动态改变，Gantt 将自动重新计算使用新日历的任务时间。
 
 **相关示例**: [Resource calendars](https://docs.dhtmlx.com/gantt/samples/11_resources/02_resource_calendars.html)
 
 
-如果一个任务可以分配给多位资源，Gantt 可以自动为所有分配的资源生成一个通用日历。
+如果一个任务可以分配给多位资源，Gantt 可以为所有分配的资源[自动生成一个通用日历](api/config/dynamic_resource_calendars.md)。
 
-你可以在相关文档中了解更多信息：guides/working-time.md#assigningcalendartoresource
+你可以[在相关文档中了解更多信息](guides/working-time.md#assigningcalendartoresource)。
 
 
 ## 平衡资源负载 {#balancingresourceload}
 
 若要计算可减少过载的平衡排程，请使用 [带资源平衡的排程提供程序](guides/planning-engine.md#resource-scheduling)。有关 Gantt 如何存储和显示由此产生的延迟和暂停，请参阅 [资源平衡与暂停任务](guides/resource-leveling.md)。
 
-你可以使用 [grouping 扩展](guides/extensions-list.md#grouping) 将整个项目按 **resource（资源）** 属性拆解。
+你可以使用 [grouping 扩展](guides/extensions-list.md#grouping) 将整个项目按 **resource** 属性拆解。 
 
 ![resource_break_down](/img/resource_break_down.png)
 
 此特性可用于日历中的资源负载平衡。
 
+
 **相关示例**: [Break down by resources](https://docs.dhtmlx.com/gantt/samples/11_resources/03_break_down_by_resource.html)
 
-更多关于任务分组的内容，请参阅[相关文档](guides/grouping.md)。
 
-### 按多资源对任务进行分组
+更多关于任务分组的内容，请参阅[相关文档](guides/grouping.md)。 
+
+### 按多资源对任务进行分组 {#grouping-tasks-by-multiple-resources} 
 
 如果你给一个任务分配了若干资源，任务将按分配的资源进行分组。这意味着分配给两个人的同一任务不会为这两个人各自显示两次，而是渲染为一次并将两个人都分配给它。请注意，分组后的任务将按开始日期排序。
 
-![Group resources](/img/grouping_resources.png)
+![对资源分组](/img/grouping_resources.png)
 
 
 **相关示例**: [Group by multiple resources](https://docs.dhtmlx.com/gantt/samples/11_resources/08_resource_usage_groups.html)
 
 
-- 如果加载的数据集中某些任务分配了多位资源，Gantt 将自动为它们创建分组。
+- 如果加载的数据集中某些任务分配了多位资源，Gantt 将自动为它们创建分组。 
 - 对于没有分配资源的任务，Gantt 将创建默认分组 Not assigned。如果传入 groupBy() 方法的数据集中存在这样的分组，则应在该分组上指定 *default:true* 配置，以防止自动创建这种分组。
 
 :::note
 请注意，对按多资源分组的任务进行拖动是不可行的。
 :::
+

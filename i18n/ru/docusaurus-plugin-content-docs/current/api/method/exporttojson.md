@@ -33,7 +33,7 @@ gantt.exportToJSON({
 :::note
 Примечание: Если вы используете Gantt версию старше 8.0, вам нужно подключить на страницу `https://export.dhtmlx.com/gantt/api.js` для включения онлайн-сервиса экспорта, например:
 
-~~~js
+~~~html
 <script src="codebase/dhtmlxgantt.js"></script>
 <script src="https://export.dhtmlx.com/gantt/api.js"></script>
 ~~~
@@ -46,6 +46,7 @@ gantt.exportToJSON({
 - data - (массив) список задач для экспорта. Весь Gantt будет экспортирован, если не указан
 
 ### Related API
+
 - [exportToMSProject](api/method/exporttomsproject.md)
 - [exportToPrimaveraP6](api/method/exporttoprimaverap6.md)
 - [exportToExcel](api/method/exporttoexcel.md)
@@ -55,3 +56,4 @@ gantt.exportToJSON({
 - [importFromExcel](api/method/importfromexcel.md)
 - [importFromPrimaveraP6](api/method/importfromprimaverap6.md)
 - [importFromMSProject](api/method/importfrommsproject.md)
+

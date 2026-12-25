@@ -88,11 +88,11 @@ gantt.attachEvent("onTaskCreated", function(id, task){
 Чтобы скрыть секцию для конкретных событий, переопределите её метод **set_value** следующим образом:
 
 ~~~js
-gantt.form_blocks.textarea.set_value="function(node,value,ev){"
-    node.firstChild.value="value||""";
+gantt.form_blocks.textarea.set_value = function(node,value,ev){
+    node.firstChild.value = value || "";
     var style = ev.some_property?"":"none";
-    node.style.display="style;" // editor area
-    node.previousSibling.style.display="style;" //section header
+    node.style.display = style; // editor area
+    node.previousSibling.style.display = style; //section header
     gantt.resizeLightbox(); //correct size of lightbox
 }
 ~~~

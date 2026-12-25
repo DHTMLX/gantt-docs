@@ -74,14 +74,14 @@ Nun sind wir bereit, ein Gantt-Diagramm zu unserer Seite hinzuzufügen.
 <html>
 <head>
   <title>dhtmlxGantt</title>
-  (= stylesheet_link_tag 'application', media:'all','data-turbolinks-track' => true )
-  (= javascript_include_tag 'application', 'data-turbolinks-track' => true )  
-  (= yield(:head) ) /*!*/
-  (= csrf_meta_tags )
+  <%= stylesheet_link_tag 'application', media:'all','data-turbolinks-track' => true %>
+  <%= javascript_include_tag 'application', 'data-turbolinks-track' => true %>  
+  <%= yield(:head) %> /*!*/
+  <%= csrf_meta_tags %>
 </head>
 <body>
 
-    (= yield )
+    <%= yield %>
 
 </body>
 </html>
@@ -90,10 +90,10 @@ Nun sind wir bereit, ein Gantt-Diagramm zu unserer Seite hinzuzufügen.
 Danach wechseln Sie zur *gantt/index*-View und fügen dort ein Gantt-Diagramm hinzu:
 
 ~~~js title="app/views/gantt/index.html.erb"
-( content_for :head do )
-    (= stylesheet_link_tag 'https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.css' )
-    (= javascript_include_tag 'https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.js' )
-( end )
+<% content_for :head do %>
+    <%= stylesheet_link_tag 'https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.css' %>
+    <%= javascript_include_tag 'https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.js' %>
+<% end %>
 
 <div id="gantt_here" style='width:100%; height:800px;'></div>
 
@@ -131,20 +131,20 @@ Jetzt müssen wir Modelle für [Tasks und Links](guides/loading.md#databasestruc
 Um ein Modell für Tasks zu erstellen, müssen wir einen Befehl ausführen, der die Eigenschaften der Aufgabe enthält:
 
 ~~~js
-rails generate model Task 
-    text:string 
-    start_date:datetime 
-    duration:integer 
-    parent:integer 
+rails generate model Task \
+    text:string \
+    start_date:datetime \
+    duration:integer \
+    parent:integer \
     progress:decimal
 ~~~
 
 Ein ähnlicher, aber kürzerer Befehl wird verwendet, um ein Modell für Links zu erstellen:
 
 ~~~js
-rails generate model Link 
-    source:integer 
-    target:integer 
+rails generate model Link \
+    source:integer \
+    target:integer \
     link_type:string:limit1
 ~~~
 
@@ -425,12 +425,12 @@ gantt.init("gantt_here");
 Nun spiegeln wir diese Änderungen im Backend wider. Wir müssen die Sortierinformation in unserem Modell speichern, wir nennen sie *sortorder*. Die aktualisierte Modell-Definition könnte so aussehen:
 
 ~~~js
-rails generate model Task 
-    text:string 
-    start_date:datetime 
-    duration:integer 
-    parent:integer 
-    progress:decimal  
+rails generate model Task \
+    text:string \
+    start_date:datetime \
+    duration:integer \
+    parent:integer \
+    progress:decimal \
     sortorder:integer  /*!*/
 ~~~
 

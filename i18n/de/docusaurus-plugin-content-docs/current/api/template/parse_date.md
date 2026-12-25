@@ -1,25 +1,25 @@
 ---
 sidebar_label: parse_date
 title: parse_date template
-description: "wandelt Datumszeichenfolge in ein Date-Objekt um"
+description: "wandelt eine Datumszeichenfolge in ein Date-Objekt um"
 ---
 
 # parse_date
 
-### Description
+### Description {#description}
 
-@short: Wandelt Datumszeichenfolge in ein Date-Objekt um
+@short: Wandelt eine Datumszeichenfolge in ein Date-Objekt um
 
 @signature: parse_date: (date: string) =\> Date;
 
-### Parameters
+### Parameters {#parameters}
 
 - `date` - (erforderlich) *string* - der String, der geparst werden muss
 
-### Returns
+### Returns {#returns}
 - ` date` - (Date) - Date-Objekt
 
-### Example
+### Example {#example}
 
 ~~~jsx
 var cfg = gantt.config;
@@ -30,17 +30,17 @@ gantt.templates.parse_date = function(date){
 };
 ~~~
 
-### Details
+### Details {#details}
 
-Diese Funktion kann aus Aufrufen zu **gantt.load()** oder **gantt.parse()** aufgerufen werden, um Datumsangaben von Aufgaben zu parsen, falls sie im Zeichenkettenformat vorliegen. 
+Diese Funktion kann beim Aufruf von **gantt.load()** oder **gantt.parse()** aufgerufen werden, um Datumsangaben von Aufgaben zu parsen, falls sie im Zeichenkettenformat vorliegen. 
 
-Diese Funktion kann neu definiert werden, wenn Sie ein benutzerdefiniertes Datumsformat verwenden, das von der Standardmethode nicht parsen kann. Siehe [Datumsformat-Spezifikation](guides/date-format.md).
+Diese Funktion kann neu definiert werden, wenn Sie ein benutzerdefiniertes Datumsformat verwenden, das die Standardmethode nicht parsen kann. Siehe [Datumsformat-Spezifikation](guides/date-format.md).
 
 [Weitere Informationen zu Date-Objekten](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date).
 
-### Laden von Datumsangaben im ISO-Format
+## Laden von Datumsangaben im ISO-Format {#loading-dates-in-iso-format}
 
-Seit v9.1.3 erkennt und parst ISO-8601-Datumsstrings automatisch Gantt. Ein manueller `parse_date` Override ist für ISO-Datumsangaben nicht erforderlich. Wenn Sie diese Vorlage jedoch überschreiben, hat Ihre Funktion Vorrang - ISO-Autodetektion wird übersprungen und Ihre Funktion verarbeitet alle Datumsstrings.
+Seit v9.1.3 erkennt und parst Gantt ISO-8601-Datumsstrings automatisch. Ein manueller `parse_date`-Override ist für ISO-Datumsangaben nicht erforderlich. Wenn Sie diese Vorlage jedoch überschreiben, hat Ihre Funktion Vorrang - die automatische ISO-Erkennung wird übersprungen und Ihre Funktion verarbeitet alle Datumsstrings.
 
 :::tip Gantt v9.1.2 und früher
 In Versionen vor v9.1.3 wurden ISO-Datumsangaben nicht automatisch erkannt. Wenn Sie eine ältere Version verwenden, müssen Sie diese Vorlage überschreiben, um ISO-Strings zu behandeln:
@@ -54,17 +54,17 @@ gantt.templates.format_date = function(date) {
 };
 ~~~
 
-In v9.1.3+, these overrides are unnecessary for ISO dates.
+Ab v9.1.3 sind diese Überschreibungen für ISO-Datumsangaben nicht mehr erforderlich.
 :::
-
 
 Für weitere Details siehe [Laden von Datumsangaben im ISO-Format](guides/loading.md#loading-dates-in-iso-format).
 
-### Related API
+### Related API {#related-api}
 - [parse](api/method/parse.md)
 - [load](api/method/load.md)
 
-### Related Guides
+### Related Guides {#related-guides}
 - [Datenladen](guides/loading.md)
 - [Datumsformat-Spezifikation](guides/date-format.md)
-- [Server-seitige Integration](guides/server-side.md)
+- [Serverseitige Integration](guides/server-side.md)
+

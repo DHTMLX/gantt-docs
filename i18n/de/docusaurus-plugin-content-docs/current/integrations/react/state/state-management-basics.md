@@ -6,6 +6,8 @@ description: "Überblick über die zwei Modelle der Datenbindung in React Gantt 
 
 # Datenbindung & Zustandsverwaltung in React Gantt
 
+Die Community-Version unterstützt Daten für Aufgaben und Links. Die Sammlungen für Ressourcen, Zuweisungen und Baselines in den Beispielen erfordern PRO oder einen Evaluation-Build. Siehe die [Tabelle zur Wrapper-Verfügbarkeit](guides/editions-comparison.md#wrappers).
+
 React Gantt unterstützt **zwei Muster der Datenbindung**:
 
 1. **React-Zustand als Quelle der Wahrheit** - _empfohlen für die meisten React-Apps_.  
@@ -143,7 +145,9 @@ Die Tutorials zum State-Management bauen auf diesem Muster auf; dieses Beispiel 
 
 ## Bulk-Updates mit `data.batchSave`
 
-`data.save` ist der bequemste Einstiegspunkt, um Benutzereingaben abzubilden, aber es hat einen Nachteil – Auto Scheduling. Wenn Sie drag-and-drop vieler Tasks oder andere schwere Operationen in großen Projekten vermuten, können Sie in den **Batch-Modus** wechseln, indem Sie statt `data.save` `data.batchSave` verwenden. In diesem Modus stellt ReactGantt Ihnen gruppierte Änderungen bereit:
+`data.save` ist der bequemste Einstiegspunkt, um Benutzereingaben abzubilden, aber es hat einen Nachteil – Auto Scheduling: Das Verschieben vieler Aufgaben per Drag-and-Drop oder andere aufwendige Operationen in großen Projekten können Hunderte oder sogar Tausende von Änderungen erzeugen.
+
+Wenn Sie davon ausgehen, dass dies in Ihrer Anwendung der Fall sein wird, können Sie in den **Batch-Modus** wechseln, indem Sie `data.batchSave` statt `data.save` bereitstellen. In diesem Modus stellt ReactGantt Ihnen gruppierte Änderungen bereit:
 
 ~~~ts
 type GanttBatchChanges = {
@@ -474,6 +478,40 @@ Beim Einsatz von `batchSave` müssen Sie neue Datensätze im Backend erstellen, 
 gantt.changeTaskId(tempId, realId);
 gantt.changeLinkId(tempId, realId);
 ~~~
+
+## Speichern der Reihenfolge der Aufgaben {#storingtaskorder}
+
+Gantt zeigt Aufgaben in der Reihenfolge an, in der sie im Array `tasks` ankommen. Wenn Ihre Anwendung es Benutzern erlaubt, Aufgaben durch Ziehen von Zeilen neu anzuordnen, müssen Sie diese Reihenfolge speichern, damit spätere Ladevorgänge die Aufgaben in der richtigen Abfolge zurückgeben.
+
+Der übliche Ansatz besteht darin, eine numerische Spalte `sortorder` in Ihrem Backend-Speicher zu führen und die Aufgaben beim Ausliefern der Daten danach zu sortieren. Aktivieren Sie auf der Client-Seite das Neuanordnen:
+
+~~~js
+gantt.config.order_branch = true;
+gantt.config.order_branch_free = true;
+~~~
+
+Wenn ein Benutzer eine Aufgabe an eine neue Position zieht, fügt Gantt dem Aufgabenobjekt, das an Ihren Callback `data.save` (oder `data.batchSave`) übergeben wird, eine Eigenschaft `target` hinzu. Der Wert teilt dem Backend mit, wo die Aufgabe abgelegt wurde:
+
+- `target="taskId"` - platzieren Sie diese Aufgabe **vor** der angegebenen Aufgabe
+- `target="next:taskId"` - platzieren Sie diese Aufgabe **nach** der angegebenen Aufgabe
+
+Ihr Speicher-Handler sollte diesen Wert an das Backend weiterleiten, damit es `sortorder` für die betroffenen Zeilen neu berechnen kann:
+
+~~~ts
+save: async (entity, action, item, id) => {
+  if (entity === "task" && action === "update") {
+    // item.target contains the drop position, e.g. "14" or "next:14"
+    await fetch(`/api/task/${id}`, {
+      method: "PUT",
+      body: JSON.stringify(item), // includes target
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+  // ...
+}
+~~~
+
+Das vollständige Muster für die Backend-Implementierung (Datenbankschema, Anfangswerte, Logik zum Neuanordnen) finden Sie unter [Speichern der Reihenfolge der Aufgaben](guides/server-side.md#storingtheorderoftasks) im Leitfaden Server-seitige Integration.
 
 ## Was kommt als Nächstes
 

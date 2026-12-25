@@ -63,3 +63,5 @@ gantt.getTaskPosition(task, new Date(2019, 3, 19, 1, 0), new Date(2019, 3, 19, 1
 // 和
 gantt.getTaskPosition(task, new Date(2019, 3, 19, 1, 0), new Date(2019, 3, 19, 5, 0)); 
 ~~~
+
+将返回不同大小的框，不仅在 *hour* 刻度中如此，在 *day/month/year* 刻度中也是如此。

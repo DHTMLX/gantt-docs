@@ -124,7 +124,7 @@ export default function GanttView() { /*!*/
     }; /*!*/
   }, []); /*!*/
 
-  return <div ref="{container}" style="{" {width: "100%", height: "100%"} }></div>; /*!*/
+  return <div ref={container} style={ {width: "100%", height: "100%"} }></div>; /*!*/
 } /*!*/
 ~~~ 
 
@@ -207,7 +207,7 @@ import Gantt from "./Gantt";
 import { getData } from "./data.js";
 
 function App() {
-  return <Gantt tasks="{getData()}" />;
+  return <Gantt tasks={getData()} />;
 }
 
 export default App;
@@ -234,7 +234,7 @@ export default function GanttView(props) {
     };
   }, []);
 
-  return <div ref="{container}" style="{" {width: "100%", height: "100%"} }></div>;
+  return <div ref={container} style={ {width: "100%", height: "100%"} }></div>;
 }
 ~~~
 
@@ -249,8 +249,8 @@ Gantt에서 변경된 내용을 캡처하려면 서버 측 백엔드와의 통�
 다음과 같이 API 메서드 **createDataProcessor()**를 통해 **DataProcessor**를 생성하고 변경 사항을 캡처할 수 있습니다:
 
 ~~~
-gantt.createDataProcessor(function(entity, action, data, id) {​
-    gantt.message(`${​entity} ${​action}`);
+gantt.createDataProcessor(function(entity, action, data, id) {
+    gantt.message(`${entity} ${action}`);
 });
 ~~~
 
