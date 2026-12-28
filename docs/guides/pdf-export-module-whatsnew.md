@@ -55,6 +55,7 @@ Version 0.9.0 changes several defaults. Before you update, read [Migrating the P
 - Header and footer that are displayed for each page in multipage PDF export are now displayed over the page content
 - Set correct DPI scale for Scheduler in PDF and PNG export
 - Reduced Docker image size
+- Security: this version removes a command injection vulnerability that affects earlier versions of the self-hosted module on Windows
 
 ## 0.7.7
 
