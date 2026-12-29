@@ -24,7 +24,7 @@ Vue를 처음 접하신다면 공식 [Vue 문서](https://vuejs.org/guide/introd
 - Node.js 설치
 - npm 또는 Yarn
 - Vue 3 프로젝트(이 페이지는 Vite를 사용하여 생성하는 방법을 보여줍니다)
-- Vue Gantt 패키지 접근(평가판 또는 Professional)
+- Vue Gantt 패키지 접근(Community, 평가판 또는 Professional)
 
 ## 1. Vue 3 프로젝트 만들기
 
@@ -51,6 +51,8 @@ npm install @dhtmlx/trial-vue-gantt
 ~~~bash
 yarn add @dhtmlx/trial-vue-gantt
 ~~~
+
+무료 Community 에디션(MIT)을 사용하려면 명령 및 import에서 `@dhtmlx/trial-vue-gantt`를 `@dhtmlx/vue-gantt-community`로 교체하십시오.
 
 Professional 패키지를 이미 사용 중인 경우, 명령 및 import에서 `@dhtmlx/trial-vue-gantt`를 `@dhx/vue-gantt`로 교체하십시오.
 
@@ -117,6 +119,11 @@ const data: VueGanttDataConfig = {
   </div>
 </template>
 ~~~
+
+Community 패키지를 사용하는 경우 두 import를 모두 교체하십시오:
+
+- `@dhtmlx/trial-vue-gantt` -> `@dhtmlx/vue-gantt-community`
+- `@dhtmlx/trial-vue-gantt/dist/vue-gantt.css` -> `@dhtmlx/vue-gantt-community/dist/vue-gantt.css`
 
 프로페셔널 패키지를 사용하는 경우 두 import를 모두 교체하십시오:
 

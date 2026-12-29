@@ -46,6 +46,8 @@ npm install @dhtmlx/trial-react-gantt
 yarn add @dhtmlx/trial-react-gantt
 ~~~
 
+Чтобы использовать бесплатную редакцию Community (MIT), замените `@dhtmlx/trial-react-gantt` на `@dhtmlx/react-gantt-community` в командах и импортах.
+
 Если вы уже используете Professional-пакет, замените `@dhtmlx/trial-react-gantt` на `@dhx/react-gantt` в командах и импортах.
 
 ## Добавление демонстрационных данных {#adding-demo-data}

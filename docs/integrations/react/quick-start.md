@@ -46,6 +46,8 @@ or
 yarn add @dhtmlx/trial-react-gantt
 ~~~
 
+To use the free Community edition (MIT), replace `@dhtmlx/trial-react-gantt` with `@dhtmlx/react-gantt-community` in the commands and imports.
+
 If you already use the Professional package, replace `@dhtmlx/trial-react-gantt` with `@dhx/react-gantt` in the commands and imports.
 
 ## Adding demo data

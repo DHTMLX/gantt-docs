@@ -24,7 +24,7 @@ Check [a complete working project that follows this tutorial on GitHub](https://
 - Node.js installed
 - npm or Yarn
 - Vue 3 project (this page shows how to create one with Vite)
-- Vue Gantt package access (evaluation or professional)
+- Vue Gantt package access (Community, evaluation or professional)
 
 ## 1. Create A Vue 3 Project
 
@@ -51,6 +51,8 @@ or
 ~~~bash
 yarn add @dhtmlx/trial-vue-gantt
 ~~~
+
+To use the free Community edition (MIT), replace `@dhtmlx/trial-vue-gantt` with `@dhtmlx/vue-gantt-community` in the commands and imports.
 
 If you already use the Professional package, replace `@dhtmlx/trial-vue-gantt` with `@dhx/vue-gantt` in the commands and imports.
 
@@ -117,6 +119,11 @@ const data: VueGanttDataConfig = {
   </div>
 </template>
 ~~~
+
+If you use the Community package, replace both imports:
+
+- `@dhtmlx/trial-vue-gantt` -> `@dhtmlx/vue-gantt-community`
+- `@dhtmlx/trial-vue-gantt/dist/vue-gantt.css` -> `@dhtmlx/vue-gantt-community/dist/vue-gantt.css`
 
 If you use the professional package, replace both imports:
 

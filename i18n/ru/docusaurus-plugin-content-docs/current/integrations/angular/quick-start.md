@@ -6,6 +6,10 @@ description: "Пошаговое руководство по отображен�
 
 # Быстрый старт с Gantt в Angular
 
+:::note
+Этот учебник использует пробную обертку. Чтобы использовать редакцию Community (MIT), замените `@dhtmlx/trial-angular-gantt` на `@dhtmlx/angular-gantt-community` в команде установки и в импортах, включая путь к CSS. См. [таблицу доступности в обертках](guides/editions-comparison.md#wrappers).
+:::
+
 Этот быстрый старт использует самостоятельное приложение Angular и официальную обертку. Он создаёт Gantt внутри отдельного компонента Angular и монтирует этот компонент в `AppComponent`, чтобы пример оставался минимальным, но соответствовал более реалистичной структуре приложения.
 
 ## 1. Создайте проект Angular
@@ -21,7 +25,7 @@ cd angular-gantt-quick-start
 
 ## 2. Установите Angular Gantt
 
-Установите React Gantt, как описано в [руководстве по установке Angular Gantt](integrations/angular/installation.md).
+Установите Angular Gantt, как описано в [руководстве по установке Angular Gantt](integrations/angular/installation.md).
 
 В этом руководстве мы используем пакет-оценку:
 
@@ -34,6 +38,8 @@ npm install @dhtmlx/trial-angular-gantt
 ~~~bash
 yarn add @dhtmlx/trial-angular-gantt
 ~~~
+
+Чтобы использовать бесплатную редакцию Community (MIT), замените `@dhtmlx/trial-angular-gantt` на `@dhtmlx/angular-gantt-community` в командах и импортах.
 
 Если вы уже используете Professional пакет, замените `@dhtmlx/trial-angular-gantt` на `@dhx/angular-gantt` в командах и импортax.
 

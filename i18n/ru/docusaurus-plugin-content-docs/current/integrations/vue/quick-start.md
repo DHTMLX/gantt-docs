@@ -24,7 +24,7 @@ description: "Пошаговое руководство по рендеринг�
 - Node.js установлен
 - npm или Yarn
 - Проект Vue 3 (на этой странице показано, как создать его с помощью Vite)
-- Доступ к пакету Vue Gantt (оценочный или профессиональный)
+- Доступ к пакету Vue Gantt (Community, оценочный или профессиональный)
 
 ## 1. Создайте проект Vue 3
 
@@ -51,6 +51,8 @@ npm install @dhtmlx/trial-vue-gantt
 ~~~bash
 yarn add @dhtmlx/trial-vue-gantt
 ~~~
+
+Чтобы использовать бесплатную редакцию Community (MIT), замените `@dhtmlx/trial-vue-gantt` на `@dhtmlx/vue-gantt-community` в командах и импортах.
 
 Если вы уже используете Professional пакет, замените `@dhtmlx/trial-vue-gantt` на `@dhx/vue-gantt` в командах и импортах.
 
@@ -117,6 +119,11 @@ const data: VueGanttDataConfig = {
   </div>
 </template>
 ~~~
+
+Если вы используете пакет Community, замените оба импорта:
+
+- `@dhtmlx/trial-vue-gantt` -> `@dhtmlx/vue-gantt-community`
+- `@dhtmlx/trial-vue-gantt/dist/vue-gantt.css` -> `@dhtmlx/vue-gantt-community/dist/vue-gantt.css`
 
 Если вы используете Professional пакет, замените оба импорта:
 

@@ -46,6 +46,8 @@ oder
 yarn add @dhtmlx/trial-react-gantt
 ~~~
 
+Um die kostenlose Community-Edition (MIT) zu verwenden, ersetzen Sie `@dhtmlx/trial-react-gantt` in den Befehlen und Imports durch `@dhtmlx/react-gantt-community`.
+
 Wenn Sie bereits das Professional-Paket verwenden, ersetzen Sie `@dhtmlx/trial-react-gantt` durch `@dhx/react-gantt` in den Befehlen und Importen.
 
 ## Demo-Daten hinzufügen
@@ -256,7 +258,6 @@ Siehe den vollständigen Abschnitt hier: [React Gantt Templates Documentation](i
 ## GitHub-Demo-Repository
 
 Ein vollständiges funktionsfähiges Projekt, das dieser Anleitung folgt, wird [auf GitHub bereitgestellt](https://github.com/dhtmlx/react-gantt-quick-start).
-
 
 ## Nächste Schritte
 

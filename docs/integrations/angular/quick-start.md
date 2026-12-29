@@ -6,6 +6,10 @@ description: "Step-by-step guide to render the official Angular Gantt wrapper in
 
 # Quick Start with Angular Gantt
 
+:::note
+This tutorial uses the trial wrapper. To use the Community edition (MIT), replace `@dhtmlx/trial-angular-gantt` with `@dhtmlx/angular-gantt-community` in the install command and imports, including the CSS path. See the [wrapper availability table](guides/editions-comparison.md#wrappers).
+:::
+
 This quick start uses a standalone Angular application and the official wrapper package. It creates Gantt inside a dedicated Angular component and mounts that component in `AppComponent`, so the example stays minimal while matching a more realistic app structure.
 
 ## 1. Create An Angular Project
@@ -21,7 +25,7 @@ If Angular CLI is not installed yet, install it first (`npm install -g @angular/
 
 ## 2. Install Angular Gantt
 
-Install React Gantt as described in the [Angular Gantt installation guide](integrations/angular/installation.md).
+Install Angular Gantt as described in the [Angular Gantt installation guide](integrations/angular/installation.md).
 
 In this tutorial we use the evaluation package:
 
@@ -34,6 +38,8 @@ or
 ~~~bash
 yarn add @dhtmlx/trial-angular-gantt
 ~~~
+
+To use the free Community edition (MIT), replace `@dhtmlx/trial-angular-gantt` with `@dhtmlx/angular-gantt-community` in the commands and imports.
 
 If you already use the Professional package, replace `@dhtmlx/trial-angular-gantt` with `@dhx/angular-gantt` in the commands and imports.
 

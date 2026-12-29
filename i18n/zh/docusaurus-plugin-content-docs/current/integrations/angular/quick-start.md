@@ -6,6 +6,10 @@ description: "逐步在一个独立的 Angular 应用中渲染官方的 Angular 
 
 # 使用 Angular Gantt 的快速入门
 
+:::note
+本教程使用试用版包装器。若要使用 Community 版（MIT），请在安装命令和导入语句（包括 CSS 路径）中将 `@dhtmlx/trial-angular-gantt` 替换为 `@dhtmlx/angular-gantt-community`。请参阅 [包装器可用性表](guides/editions-comparison.md#wrappers)。
+:::
+
 本快速入门使用一个独立的 Angular 应用和官方包装包。它在一个专用的 Angular 组件中创建 Gantt，并将该组件挂载到 `AppComponent` 中，因此示例保持简洁，同时更贴近实际应用结构。
 
 ## 1. 创建一个 Angular 项目
@@ -21,7 +25,7 @@ cd angular-gantt-quick-start
 
 ## 2. 安装 Angular Gantt
 
-按照 [Angular Gantt 安装指南](integrations/angular/installation.md) 中的说明安装 React Gantt。
+按照 [Angular Gantt 安装指南](integrations/angular/installation.md) 中的说明安装 Angular Gantt。
 
 在本教程中我们使用评估包：
 
@@ -34,6 +38,8 @@ npm install @dhtmlx/trial-angular-gantt
 ~~~bash
 yarn add @dhtmlx/trial-angular-gantt
 ~~~
+
+若要使用免费的 Community 版（MIT），请在命令和导入语句中将 `@dhtmlx/trial-angular-gantt` 替换为 `@dhtmlx/angular-gantt-community`。
 
 如果你已经使用 Professional 包，请在命令和导入中把 `@dhtmlx/trial-angular-gantt` 替换为 `@dhx/angular-gantt`。
 
