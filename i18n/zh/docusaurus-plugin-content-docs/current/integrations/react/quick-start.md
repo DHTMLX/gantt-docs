@@ -46,6 +46,8 @@ npm install @dhtmlx/trial-react-gantt
 yarn add @dhtmlx/trial-react-gantt
 ~~~
 
+若要使用免费的 Community 版（MIT），请在命令和导入语句中将 `@dhtmlx/trial-react-gantt` 替换为 `@dhtmlx/react-gantt-community`。
+
 如果你已经使用 Professional 包，请在命令和导入中将 `@dhtmlx/trial-react-gantt` 替换为 `@dhx/react-gantt`。
 
 ## 添加演示数据

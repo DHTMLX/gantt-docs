@@ -6,6 +6,10 @@ description: "독립형 Angular 앱에서 공식 Angular Gantt 래퍼를 렌더�
 
 # Angular Gantt 빠른 시작
 
+:::note
+이 튜토리얼은 평가판 래퍼를 사용합니다. Community 에디션(MIT)을 사용하려면 설치 명령과 import(CSS 경로 포함)에서 `@dhtmlx/trial-angular-gantt`를 `@dhtmlx/angular-gantt-community`로 바꾸십시오. [래퍼 기능 지원 표](guides/editions-comparison.md#wrappers)를 참조하십시오.
+:::
+
 이 빠른 시작은 독립형 Angular 애플리케이션과 공식 래퍼 패키지를 사용합니다. Gantt를 전용 Angular 컴포넌트 안에 생성하고 그 컴포넌트를 `AppComponent`에 마운트하므로 예제가 최소화되면서도 보다 현실적인 앱 구조를 따릅니다.
 
 ## 1. Angular 프로젝트 생성
@@ -21,7 +25,7 @@ cd angular-gantt-quick-start
 
 ## 2. Angular Gantt 설치
 
-설치는 [Angular Gantt 설치 가이드](integrations/angular/installation.md)에 설명된 대로 React Gantt를 설치합니다.
+[Angular Gantt 설치 가이드](integrations/angular/installation.md)에 설명된 대로 Angular Gantt를 설치합니다.
 
 이 튜토리얼에서는 평가용 패키지를 사용합니다:
 
@@ -34,6 +38,8 @@ npm install @dhtmlx/trial-angular-gantt
 ~~~bash
 yarn add @dhtmlx/trial-angular-gantt
 ~~~
+
+무료 Community 에디션(MIT)을 사용하려면 명령과 import에서 `@dhtmlx/trial-angular-gantt`를 `@dhtmlx/angular-gantt-community`로 바꾸십시오.
 
 이미 Professional 패키지를 사용하는 경우, 명령과 imports에서 `@dhtmlx/trial-angular-gantt`를 `@dhx/angular-gantt`로 바꾸십시오.
 

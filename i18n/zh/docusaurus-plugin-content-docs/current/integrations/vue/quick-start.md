@@ -24,7 +24,7 @@ description: "逐步指南，演示在一个 Vue 3 + Vite 应用中渲染官方 
 - Node.js 已安装
 - npm 或 Yarn
 - Vue 3 项目（本页演示如何用 Vite 创建一个）
-- Vue Gantt 包访问（评估版或专业版）
+- Vue Gantt 包访问（Community 版、评估版或专业版）
 
 ## 1. 创建 Vue 3 项目 {#1-create-a-vue-3-project}
 
@@ -51,6 +51,8 @@ npm install @dhtmlx/trial-vue-gantt
 ~~~bash
 yarn add @dhtmlx/trial-vue-gantt
 ~~~
+
+若要使用免费的 Community 版（MIT），请在命令和导入语句中将 `@dhtmlx/trial-vue-gantt` 替换为 `@dhtmlx/vue-gantt-community`。
 
 如果您已在使用专业版软件包，请在命令和导入中将 `@dhtmlx/trial-vue-gantt` 替换为 `@dhx/vue-gantt`。
 
@@ -117,6 +119,11 @@ const data: VueGanttDataConfig = {
   </div>
 </template>
 ~~~
+
+如果您使用 Community 版软件包，请替换这两处导入：
+
+- `@dhtmlx/trial-vue-gantt` -> `@dhtmlx/vue-gantt-community`
+- `@dhtmlx/trial-vue-gantt/dist/vue-gantt.css` -> `@dhtmlx/vue-gantt-community/dist/vue-gantt.css`
 
 如果您使用专业版软件包，请替换这两处导入：
 

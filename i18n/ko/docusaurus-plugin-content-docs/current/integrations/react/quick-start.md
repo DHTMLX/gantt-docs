@@ -45,6 +45,8 @@ npm install @dhtmlx/trial-react-gantt
 yarn add @dhtmlx/trial-react-gantt
 ~~~
 
+무료 Community 에디션(MIT)을 사용하려면 명령과 import에서 `@dhtmlx/trial-react-gantt`를 `@dhtmlx/react-gantt-community`로 교체하십시오.
+
 이미 Professional 패키지를 사용 중이라면 명령과 import에서 `@dhtmlx/trial-react-gantt`를 `@dhx/react-gantt`로 교체하십시오.
 
 ## 데모 데이터 추가

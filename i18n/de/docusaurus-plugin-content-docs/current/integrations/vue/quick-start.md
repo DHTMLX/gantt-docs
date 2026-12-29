@@ -24,7 +24,7 @@ Wenn Sie neu bei Vue sind, beginnen Sie mit der offiziellen [Vue-Dokumentation](
 - Node.js installiert
 - npm oder Yarn
 - Vue 3-Projekt (diese Seite zeigt, wie man eines mit Vite erstellt)
-- Zugriff auf das Vue Gantt-Paket (Evaluierung oder Professional)
+- Zugriff auf das Vue Gantt-Paket (Community, Evaluierung oder Professional)
 
 ## 1. Erstellen Sie ein Vue 3-Projekt
 
@@ -51,6 +51,8 @@ oder
 ~~~bash
 yarn add @dhtmlx/trial-vue-gantt
 ~~~
+
+Um die kostenlose Community-Edition (MIT) zu verwenden, ersetzen Sie `@dhtmlx/trial-vue-gantt` in den Befehlen und Imports durch `@dhtmlx/vue-gantt-community`.
 
 Wenn Sie bereits das Professional-Paket verwenden, ersetzen Sie `@dhtmlx/trial-vue-gantt` in den Befehlen und Imports durch `@dhx/vue-gantt`.
 
@@ -117,6 +119,11 @@ const data: VueGanttDataConfig = {
   </div>
 </template>
 ~~~
+
+Wenn Sie das Community-Paket verwenden, ersetzen Sie beide Imports:
+
+- `@dhtmlx/trial-vue-gantt` -> `@dhtmlx/vue-gantt-community`
+- `@dhtmlx/trial-vue-gantt/dist/vue-gantt.css` -> `@dhtmlx/vue-gantt-community/dist/vue-gantt.css`
 
 Wenn Sie das Professional-Paket verwenden, ersetzen Sie beide Imports:
 
